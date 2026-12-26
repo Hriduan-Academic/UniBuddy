@@ -1,3 +1,8 @@
+# UniBuddy Production Status — update 2026-12-27
+
+**Decision: NO-GO, not production-ready.** Migrations 001-004 applied via Supabase GitHub integration (004 commit 6fe8f8a, Supabase check success). Storage policies restored tenant-scoped via ub_resources; private bucket ub-private. Anonymous REST denied 401, Auth health 200, live site 200. Backend website config disabled/empty. 35 cases remain NOT TESTED; no authenticated synthetic cross-tenant evidence yet. Local npm test PASS, 408 browser loads 0 issues, dropdown/hierarchy/shared-shell/brand PASS. UI images placed on relevant pages, platform-pattern CSS, dropdown opens-above fix. Vercel/Cloudflare not connected, GitHub Pages working, no blocker. Remaining: authenticated synthetic tenant tests, authority/domain verification, account deletion/MFA/rate limits/audit, moderation, payments/AI/messaging live controls, independent security review.
+
+---
 # UniBuddy — production status
 
 **Assessment:** 27 December 2026, Asia/Dhaka. **Decision: NO-GO — not production-ready.** Stage: verification foundation and partial visual polish. This is an updated archive, not a commit, push, deployment, or completion of the 35 cases. No hacker-proof claim is made.
