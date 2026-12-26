@@ -20,7 +20,7 @@ Create a private directory outside the repository with mode 700. Create a JSON c
 {
   "project_ref": "fpiutvsyvoimmwxzejbo",
   "acknowledgement": "I-CONFIRM-DISPOSABLE-SYNTHETIC-ONLY",
-  "baseline_archive_sha256": "15c78d9da7827a99356e5a27e18fe7b899d9e1a1dc30eb93c734c48030da08d7",
+  "baseline_archive_sha256": "9d29ca640bc2916d84e1915c14d53aedd0db2643f73e712d9d73efd26fe5d7d2",
   "reviewer": "independent-reviewer-id",
   "tester": "tester-id",
   "teardown_owner": "owner-id",

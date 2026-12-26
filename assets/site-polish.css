@@ -177,3 +177,15 @@ input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%;
   @keyframes ub-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
   @keyframes ub-menu { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 }
+
+/* A shared book-and-smile mark: an invitation to learn together, not a live status. */
+.brand-icon { overflow: hidden; background: transparent; }
+.floating-ai { width: 64px; height: 64px; grid-template-rows: 30px auto; align-content: center; gap: 1px; font-size: 11px; line-height: 1; }
+.floating-ai::before { content: ''; display: block; width: 29px; height: 29px; background: url('brand/unibuddy-icon.svg') center / contain no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-icon img { transform-origin: 50% 70%; animation: ub-mark-greeting 1s cubic-bezier(.2,.7,.3,1) .15s both; }
+  .brand:hover .brand-icon img, .brand:focus-visible .brand-icon img { animation: ub-mark-greeting .75s ease both; }
+  .floating-ai::before { animation: ub-buddy-greeting 1.2s ease-out .5s both; }
+  @keyframes ub-mark-greeting { 0% { transform: scale(.92) rotate(-6deg); } 48% { transform: scale(1.04) rotate(4deg); } 75% { transform: rotate(-2deg); } 100% { transform: none; } }
+  @keyframes ub-buddy-greeting { 0% { transform: translateY(3px) scale(.9); opacity: .6; } 55% { transform: translateY(-2px) scale(1.06); opacity: 1; } 100% { transform: none; opacity: 1; } }
+}

@@ -28,3 +28,7 @@
 ## Rights and source status
 
 These graphics and the static university/course catalogue came from the owner-supplied repository archive. It did not document every asset creator or a redistribution/license grant. Confirm ownership, creator attribution, AI-generation terms and permission for public/commercial reuse before deployment. Similarly, the catalogue and university list are not independently verified; the database seed intentionally marks every row unverified. Keep proof URLs and review dates with each approved record.
+
+## 2026-12-27 brand update
+
+`assets/brand/unibuddy-icon.svg` is a newly drawn book-and-smile mark. It is copied to `assets/brand/unibuddy-logo.svg` (icon-only source) and `assets/icon.svg` (favicon); `assets/brand/icon-192.png` and `icon-512.png` are raster derivatives. The HTML wordmark remains separate accessible text. Shared CSS adds a brief greeting for the brand and Buddy, suppressed under reduced motion. Buddy's decorative icon uses the same SVG. The 8 pre-existing scene illustrations and their placements above were not newly generated or replaced in this delivery. Their licensing/provenance remains unresolved. The name `generated` does not verify provenance or visual compliance.
