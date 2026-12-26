@@ -71,3 +71,18 @@ MODIFIED public/verify-email.html
 MODIFIED public/video-player.html
 MODIFIED public/videos.html
 MODIFIED public/welcome.html
+
+CURRENT DELIVERY — partial synthetic HTTP probes; NO-GO
+Added:
+- scripts/verification/synthetic_http.py
+- scripts/verification/test_synthetic_http.py
+- docs/SYNTHETIC_HTTP_GUIDE.md
+- docs/LOCAL_TEST_EVIDENCE_THIS_DELIVERY.txt
+Changed:
+- README.md
+- PRODUCTION_STATUS.md
+- PRODUCTION_STATUS.pdf
+- docs/DISPOSABLE_EXECUTION.md
+- docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv (provenance note only; outcomes remain NOT TESTED)
+- docs/CHANGED_FILES.txt (this section)
+No migration, frontend, assets or feature-enable changes in this delivery.

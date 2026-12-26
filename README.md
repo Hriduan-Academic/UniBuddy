@@ -1,3 +1,5 @@
+> **Current delivery: NO-GO.** The disposable verification runner is partial, not a 35-case suite; all 35 cases remain NOT TESTED. See `PRODUCTION_STATUS.md` and `docs/SYNTHETIC_HTTP_GUIDE.md`. Do not enable the backend or use real data.
+
 > **Current handoff (26 Dec 2026):** See `PRODUCTION_STATUS.md` at the repository root and `docs/DISPOSABLE_EXECUTION.md` for the current gate. Older statements below are historical; automatic seeding is disabled and legacy SQL was removed. No live verification was run.
 
 # UniBuddy
