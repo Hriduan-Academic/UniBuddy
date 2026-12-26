@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26T23:43:37.699Z",
+  "core": "buddy-core-2026-12-27.1",
+  "total": 64,
+  "pass": 64,
+  "accuracy": 1,
+  "byRole": {
+    "study-tutor": {
+      "pass": 8,
+      "total": 8
+    },
+    "course-library-guide": {
+      "pass": 8,
+      "total": 8
+    },
+    "upload-assistant": {
+      "pass": 8,
+      "total": 8
+    },
+    "community-moderator": {
+      "pass": 8,
+      "total": 8
+    },
+    "alumni-mentor": {
+      "pass": 8,
+      "total": 8
+    },
+    "career-guide": {
+      "pass": 8,
+      "total": 8
+    },
+    "safety-refusal": {
+      "pass": 8,
+      "total": 8
+    },
+    "bangla-english-explainer": {
+      "pass": 8,
+      "total": 8
+    }
+  },
+  "failures": [],
+  "note": "Synthetic deterministic preview eval only; no generative model trained or connected."
+}

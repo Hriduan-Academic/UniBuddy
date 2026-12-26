@@ -36,22 +36,7 @@
   const aiChat = document.getElementById('aiChat');
   const catalog = window.UniBuddy_CATALOGUE;
   function localAnswer(question) {
-    const text = question.toLocaleLowerCase();
-    const math = question.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)/);
-    if (math) {
-      const a = Number(math[1]), b = Number(math[3]), op = math[2];
-      if (op === '/' && b === 0) return 'Division by zero is undefined.';
-      return `${a} ${op} ${b} = ${op === '+' ? a + b : op === '-' ? a - b : op === '/' ? a / b : a * b}. This is a local calculation, not an AI answer.`;
-    }
-    if (/^(hi|hello|hey|assalamualaikum)/.test(text)) return 'Wa alaikum assalam. This is a limited local preview helper, not a connected AI model.';
-    if (catalog) {
-      const matches = [];
-      catalog.faculties.forEach(f => (f.programs || []).forEach(program => (program.semesters || []).forEach(semester => (semester.courses || []).forEach(course => {
-        const searchable = `${course.code || ''} ${course.title || ''} ${program.name || ''}`.toLocaleLowerCase();
-        if (searchable.includes(text) || (course.code && text.includes(course.code.toLocaleLowerCase()))) matches.push(`${course.code || 'Code pending'} ${course.title} — ${program.name}, semester ${semester.number || 'unspecified'}`);
-      }))));
-      if (matches.length) return `Static catalogue matches (not verified as official): ${matches.slice(0, 5).join('; ')}.`;
-    }
+    if (window.BuddyCore) return window.BuddyCore.answer(question, catalog).text;
     return 'This preview has no connected AI provider or approved private-document retrieval. Try a course code to search the included sample catalogue.';
   }
   aiForm?.addEventListener('submit', event => {
