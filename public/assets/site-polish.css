@@ -100,7 +100,7 @@ html[data-theme="dark"] .floating-ai { color: #171622 !important; }
   .mobile-menu:not([hidden]) { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 10px 16px 14px; border-top: 1px solid var(--ub-line); background: var(--ub-canvas); }
   .mobile-menu a { min-height: 44px; padding: 10px; border-radius: 8px; }
   .preview-notice { text-align: left; justify-content: flex-start; border-radius: 0; }
-  .floating-ai { display: none !important; }
+
   body { padding-bottom: 92px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -154,3 +154,26 @@ input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%;
 .ub-select.is-open { z-index: 30; }
 .ub-select-options { position: absolute; z-index: 31; top: 100%; left: 0; margin-top: 6px; overscroll-behavior: contain; }
 .ub-select.opens-above .ub-select-options { top: auto; bottom: 100%; margin: 0 0 6px; }
+
+/* Shared shell corrections: one wordmark, persistent Buddy and safe-area spacing. */
+.footer-brand .brand-icon, .footer-brand .wordmark, .footer-brand .wordmark .brand-highlight { padding-left: 0; }
+.floating-ai {
+  position: fixed; display: grid !important; place-items: center;
+  width: 56px; height: 56px; border-radius: 50%; font-size: 12px;
+  font-weight: 800; z-index: 95;
+  right: max(16px, env(safe-area-inset-right)) !important;
+  bottom: max(24px, env(safe-area-inset-bottom)) !important;
+}
+@media (max-width: 760px) {
+  .floating-ai { bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+  .bottom-nav { bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: ub-enter .26s ease-out both; }
+  .mobile-menu:not([hidden]) { animation: ub-menu .20s ease-out both; }
+  .feature-card, .course-card, .panel { transition: transform .18s ease, box-shadow .18s ease; }
+  .feature-card:hover, .course-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgb(20 20 30 / 10%); }
+  .button:active, button:not(:disabled):active, .floating-ai:active { transform: scale(.97); }
+  @keyframes ub-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @keyframes ub-menu { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+}

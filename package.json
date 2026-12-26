@@ -16,7 +16,8 @@
     "test:assets": "python3 tests/asset-check.py",
     "test:account": "node tests/account-foundation-check.cjs",
     "test:account-browser": "node tests/account-browser-check.cjs",
-    "test:migration-findings": "node tests/migration-findings-check.cjs"
+    "test:migration-findings": "node tests/migration-findings-check.cjs",
+    "test:shared-shell": "node tests/shared-shell-regression.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"
