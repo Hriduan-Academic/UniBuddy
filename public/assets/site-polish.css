@@ -189,3 +189,18 @@ input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%;
   @keyframes ub-mark-greeting { 0% { transform: scale(.92) rotate(-6deg); } 48% { transform: scale(1.04) rotate(4deg); } 75% { transform: rotate(-2deg); } 100% { transform: none; } }
   @keyframes ub-buddy-greeting { 0% { transform: translateY(3px) scale(.9); opacity: .6; } 55% { transform: translateY(-2px) scale(1.06); opacity: 1; } 100% { transform: none; opacity: 1; } }
 }
+
+/* Platform-pattern upgrade, UniBuddy brand only */
+:root{--ub-indigo:#4f46e5;--ub-mint:#2dd4bf;--ub-coral:#fb7185;--ub-yellow:#facc15}
+.ub-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px auto;max-width:1180px;padding:0 18px}
+.ub-gallery img,.ub-page-banner img,.section-illustration{width:100%;height:auto;border-radius:24px;display:block;object-fit:cover}
+.ub-page-banner{max-width:980px;margin:24px auto;padding:0 18px}
+.chip,.filter-chip,.tab-pill{border-radius:999px!important}
+.story-ring,.avatar-ring{border-radius:50%;padding:3px;background:conic-gradient(var(--ub-indigo),var(--ub-mint),var(--ub-coral),var(--ub-yellow),var(--ub-indigo))}
+.composer,.message-composer,.ai-composer{border-radius:28px!important}
+.course-card,.feature-card,.panel{border-radius:22px}
+@media(max-width:760px){.ub-gallery{grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.ub-page-banner{padding:0 12px}}
+@media(prefers-reduced-motion:no-preference){.ub-gallery img{transition:transform .2s ease}.ub-gallery img:hover{transform:translateY(-3px)}}
+.ub-gallery img,.ub-page-banner img,.section-illustration{aspect-ratio:16/9}
+
+.ub-img-link{display:block;cursor:pointer;border-radius:24px;overflow:hidden}.ub-img-link:focus-visible{outline:3px solid #4f46e5;outline-offset:3px}@media(prefers-reduced-motion:no-preference){.ub-img-link img{transition:transform .2s ease,filter .2s ease}.ub-img-link:hover img{transform:scale(1.02);filter:brightness(1.03)}}

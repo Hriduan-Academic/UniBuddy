@@ -202,3 +202,5 @@ input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%;
 @media(max-width:760px){.ub-gallery{grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.ub-page-banner{padding:0 12px}}
 @media(prefers-reduced-motion:no-preference){.ub-gallery img{transition:transform .2s ease}.ub-gallery img:hover{transform:translateY(-3px)}}
 .ub-gallery img,.ub-page-banner img,.section-illustration{aspect-ratio:16/9}
+
+.ub-img-link{display:block;cursor:pointer;border-radius:24px;overflow:hidden}.ub-img-link:focus-visible{outline:3px solid #4f46e5;outline-offset:3px}@media(prefers-reduced-motion:no-preference){.ub-img-link img{transition:transform .2s ease,filter .2s ease}.ub-img-link:hover img{transform:scale(1.02);filter:brightness(1.03)}}
