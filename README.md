@@ -1,5 +1,7 @@
 # UniBuddy
 
+> **Current update:** Migration `202612260003_migration_findings.sql` is a fresh-empty-project-only, unexecuted proposal. Review all three migrations in order before a disposable synthetic run. See `PRODUCTION_STATUS.md` (or the repository-root status file) for the latest state; older references below are historical.
+
 A reorganized web preview and Supabase foundation for a university community platform. This repository is **not a live production service**: no project credentials, verified university membership reviewers, file scanning, AI provider, payment provider, or deployed database were supplied. Keep all public configuration empty until the backend has been reviewed and configured. Do not enter real personal information in the preview.
 
 ## Latest handoff — migration review readiness

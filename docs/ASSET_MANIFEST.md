@@ -12,10 +12,10 @@
 | `assets/generated/alumni.svg` | `alumni.html` introduction | Alumni/mentoring illustration; descriptive alt text; lazy-loaded | Active |
 | `assets/generated/ai.svg` | `index.html` Ask Buddy card and `ai.html` introduction | Shared AI-assistant illustration; descriptive alt text; the product is a local demo, not a live model | Active |
 | `assets/generated/empty-state.svg` | `index.html` study-library card/empty state | Empty library illustration; descriptive alt text; lazy-loaded | Active |
-| `assets/icon.svg` | Site favicon across HTML routes | Small brand icon | Active |
+| `assets/icon.svg` | Site favicon across HTML routes | Same UniBuddy mark as header/footer | Active |
 | `assets/brand/icon-192.png`, `assets/brand/icon-512.png` | `manifest.webmanifest` installable app icons | PNG derivatives generated from supplied `assets/brand/unibuddy-icon.svg` | Active |
-| `assets/brand/unibuddy-icon.svg` | Brand source / future icon use | Supplied standalone brand mark; current header uses inline SVG | Available, not used directly |
-| `assets/brand/unibuddy-logo.svg` | Brand source / future logo lockup | Supplied logo; current header uses inline wordmark and icon | Available, not used directly |
+| `assets/brand/unibuddy-icon.svg` | Brand source / future icon use | Unified source mark; header and footer use the same SVG | Active |
+| `assets/brand/unibuddy-logo.svg` | Brand source / future logo lockup | Same source icon; text wordmark is rendered next to it in the shell | Active source |
 
 ## Placement rules
 

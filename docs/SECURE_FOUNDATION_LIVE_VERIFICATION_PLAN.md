@@ -1,5 +1,7 @@
 # UniBuddy secure-foundation live verification preparation
 
+> **Current update:** Migration `202612260003_migration_findings.sql` is a fresh-empty-project-only, unexecuted proposal. Review all three migrations in order before a disposable synthetic run. See `PRODUCTION_STATUS.md` (or the repository-root status file) for the latest state; older references below are historical.
+
 **Prepared:** 26 December 2026 (Asia/Dhaka)  
 **Phase:** Independent migration review and disposable Supabase verification readiness  
 **Status:** Preparation only. No live project, credentials, migrations, or security assertions were supplied; all execution rows remain **NOT TESTED**.  

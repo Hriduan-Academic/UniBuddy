@@ -173,7 +173,7 @@
         const posts = await restList('ub_posts', { select: 'id,university_id,author_id,kind,body,created_at', university_id: `eq.${universityId}`, status: 'eq.active', order: 'created_at.desc', limit: String(Math.min(Math.max(Number(limit) || 50, 1), 100)) });
         if (!posts.length) return [];
         const ids = [...new Set(posts.map(p => p.author_id).filter(validUuid))];
-        const profiles = ids.length ? await restList('ub_profiles', { select: 'user_id,full_name,avatar_path,bio', user_id: valueIn(ids) }) : [];
+        const profiles = ids.length ? await restList('ub_profiles', { select: 'user_id,full_name,avatar_path,bio', university_id: `eq.${universityId}`, user_id: valueIn(ids) }) : [];
         const byId = new Map(profiles.map(p => [p.user_id, p]));
         return posts.map(p => ({ ...p, author: byId.get(p.author_id) || { full_name: 'University member' } }));
       },

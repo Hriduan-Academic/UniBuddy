@@ -1,4 +1,4 @@
--- DISPOSABLE Supabase only; run after both migrations using a privileged psql connection.
+-- DISPOSABLE Supabase only; run after all three migrations using a privileged psql connection.
 -- Uses synthetic identities; transaction rolls back. Storage API/signed URLs require separate HTTP tests.
 \set ON_ERROR_STOP on
 begin;
@@ -15,6 +15,9 @@ insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,ra
 insert into public.ub_memberships(university_id,user_id,role) values
  ('10000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000001','student'),
  ('10000000-0000-4000-8000-000000000002','a0000000-0000-4000-8000-000000000002','student');
+insert into public.ub_profiles(university_id,user_id,full_name) values
+ ('10000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000001','A'),
+ ('10000000-0000-4000-8000-000000000002','a0000000-0000-4000-8000-000000000002','B');
 insert into public.ub_faculties(id,university_id,name,verification_status) values
  ('f0000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Faculty A','verified'),
  ('f0000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','Faculty B','verified');
@@ -27,6 +30,21 @@ insert into public.ub_conversation_members(university_id,conversation_id,user_id
  ('10000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000002','a0000000-0000-4000-8000-000000000002');
 insert into public.ub_messages(university_id,conversation_id,sender_id,body) values
  ('10000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000002','a0000000-0000-4000-8000-000000000002','private B');
+-- Referential checks under privileged fixture owner. This does not prove user API authorization.
+insert into public.ub_reports(university_id,reporter_id,target_type,target_id,reason) values
+ ('10000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000001','post','b0000000-0000-4000-8000-000000000001','spam');
+do $$ begin
+  begin
+    insert into public.ub_reports(university_id,reporter_id,target_type,target_id,reason) values
+    ('10000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000001','post','b0000000-0000-4000-8000-000000000002','spam');
+    raise exception 'FAIL cross-tenant report target';
+  exception when foreign_key_violation then null; end;
+  begin
+    insert into public.ub_reports(university_id,reporter_id,target_type,target_id,reason) values
+    ('10000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000001','comment','b0000000-0000-4000-8000-000000000001','spam');
+    raise exception 'FAIL incorrect target type';
+  exception when foreign_key_violation then null; end;
+end $$;
 select set_config('request.jwt.claims','{"sub":"a0000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
 set local role authenticated;
 do $$
@@ -40,7 +58,7 @@ begin
     perform * from public.ub_messages;
     raise exception 'FAIL messages are not frozen';
   exception when insufficient_privilege then null; end;
-  if exists(select 1 from public.ub_profiles where user_id='a0000000-0000-4000-8000-000000000002') then raise exception 'FAIL global profile read'; end if;
+  if exists(select 1 from public.ub_profiles where user_id='a0000000-0000-4000-8000-000000000002') then raise exception 'FAIL foreign profile read'; end if;
   if public.ub_is_member('10000000-0000-4000-8000-000000000002') then raise exception 'FAIL foreign membership'; end if;
   begin
     insert into public.ub_posts(university_id,author_id,kind,body) values ('10000000-0000-4000-8000-000000000002','a0000000-0000-4000-8000-000000000001','text','forged');

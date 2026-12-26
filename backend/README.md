@@ -1,5 +1,7 @@
 # UniBuddy backend foundation
 
+> **Current handoff / NO-GO:** Migration 003 replaces the global profile only on a completely empty, fresh disposable project. Apply 001 → 002 → 003 before any users or traffic, only after independent review. It aborts if any Auth users, profiles, reports, or Storage object policies exist. It is not a production upgrade or data-migration plan. The three migrations remain unexecuted. The older descriptions below are historical where they differ; use `../PRODUCTION_STATUS.md` for current status.
+
 The canonical Supabase setup is under `backend/supabase/`. It is a **schema and client foundation, not a deployed or production-verified service**. No live Supabase project or credentials were supplied. The browser config stays empty by default; the site does not send user data while it is unconfigured.
 
 ## Important hardening update
@@ -10,6 +12,7 @@ The follow-on `202612260002_account_isolation.sql` adds proposed confirmed-email
 
 - `supabase/config.toml` — local Supabase CLI configuration and seed list.
 - `supabase/migrations/202612260001_unibuddy_core.sql` — tenant-scoped tables, RLS policies, private storage bucket, membership-gated directory and trusted conversation RPC.
+- `supabase/migrations/202612260003_migration_findings.sql` — empty-project-only tenant profile and report-target integrity proposal; not executed.
 - `supabase/seed.sql` — 14 directory records, all `unverified`.
 - `supabase/seed_aiub_catalogue.sql` — supplied AIUB hierarchy and course catalogue; every imported row is `unverified`, with original source state/notes retained separately.
 - `../tools/generate-aiub-seed.cjs` — regenerates the catalogue seed from `public/data/catalogue.js` and `public/data/eee-curriculum.js`.

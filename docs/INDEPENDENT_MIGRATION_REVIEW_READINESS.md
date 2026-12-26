@@ -1,5 +1,7 @@
 # UniBuddy — preliminary migration review and disposable verification readiness
 
+> **Current update:** Migration `202612260003_migration_findings.sql` is a fresh-empty-project-only, unexecuted proposal. Review all three migrations in order before a disposable synthetic run. See `PRODUCTION_STATUS.md` (or the repository-root status file) for the latest state; older references below are historical.
+
 **Assessment date:** 26 December 2026 (Asia/Dhaka)  
 **Stage:** Preliminary source-level review complete; independent human review and disposable Supabase execution are **BLOCKED / NOT TESTED**.  
 **Decision:** **NO-GO.** Do not apply these migrations to production, a shared project, or a project containing real data.  
