@@ -127,11 +127,11 @@
       const visibleBottom = navRect && navRect.height && navRect.top > 0 ? Math.min(window.innerHeight, navRect.top) : window.innerHeight;
       const below = Math.max(0, visibleBottom - rect.bottom - 12);
       const above = Math.max(0, rect.top - 12);
-      const showAbove = below < 150 && above > below;
+      const showAbove = below < 320 && above > below;
       wrapper.classList.toggle('opens-above', showAbove);
       list.style.maxHeight = `${Math.max(60, Math.min(280, showAbove ? above : below))}px`;
       const selected = list.querySelector('[aria-selected="true"]:not([aria-disabled="true"])');
-      focusItem(selected || enabledItems()[0]);
+      focusItem(selected || enabledItems()[0]); requestAnimationFrame(()=>{const r2=trigger.getBoundingClientRect();const nb=document.querySelector('.bottom-nav, .mobile-nav')?.getBoundingClientRect();const vb=nb&&nb.height&&nb.top>0?Math.min(window.innerHeight,nb.top):window.innerHeight;const b2=Math.max(0,vb-r2.bottom-12);const a2=Math.max(0,r2.top-12);const sa=b2<320&&a2>b2;wrapper.classList.toggle('opens-above',sa);list.style.maxHeight=`${Math.max(60,Math.min(280,sa?a2:b2))}px`;});
 
     };
     trigger.addEventListener('click', () => list.hidden ? open() : (close(), trigger.focus()));
