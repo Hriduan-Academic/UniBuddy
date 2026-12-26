@@ -2,9 +2,11 @@
 
 This is not a complete 35-case verification suite. Do not use against production. No network calls were made in this delivery. The matrix stays **NOT TESTED**. The runner performs a small set of read-only REST/Storage probes after two synthetic password sign-ins; sign-in itself creates sessions. It does not set up, approve, mutate, revoke or clean up any fixtures. It never uses a database/service-role key or creates accounts.
 
+> **Current delivery:** This original partial-runner guide is supplemented by `SYNTHETIC_EXTENDED_PROBES.md`. The input archive, not a Git checkout, is the baseline. Case coverage remains incomplete; all 35 cases remain NOT TESTED.
+
 ## Safety and authorization gates
 
-Before even preparing credentials, independently confirm the actual project and its dashboard ref, a fresh empty isolated project, owner permission, full reviewed candidate checkout and archive equivalence, exact migrations 001–003 and their independent review, pre-001 Storage inventory, no unknown users/data/policies, approved teardown owner and synthetic-only written approval. Confirm no seeds. Apply reviewed migrations only under the separate gated operator procedure in `DISPOSABLE_EXECUTION.md`. Sign off fixtures and tests with an independent security reviewer. Stop if any gate fails. The harness checks the ref and an acknowledgement string; it **cannot** authenticate the operator's assertions or inspect the project contents and cannot replace these gates. Do not reset, delete, overwrite or attempt to repair an unknown environment.
+Before even preparing credentials, independently confirm the actual project and its dashboard ref, a fresh empty isolated project, owner permission, reviewed candidate derived from the supplied archive, exact migrations 001–003 and their independent review, pre-001 Storage inventory, no unknown users/data/policies, approved teardown owner and synthetic-only written approval. Confirm no seeds. Apply reviewed migrations only under the separate gated operator procedure in `DISPOSABLE_EXECUTION.md`. Sign off fixtures and tests with an independent security reviewer. Stop if any gate fails. The harness checks the ref and an acknowledgement string; it **cannot** authenticate the operator's assertions or inspect the project contents and cannot replace these gates. Do not reset, delete, overwrite or attempt to repair an unknown environment.
 
 Prepare two separately approved synthetic users, synthetic tenants, self profiles and verified hierarchy rows for each of faculties, departments, programs and courses. A privileged fixture observer must independently prove the target rows exist and record tenant, IDs, fixture provenance and post-run state in restricted evidence, without disclosing sensitive details. The runner's self-row checks are not proof that a foreign fixture exists. Active membership alone may not be sufficient: domain verification, eligibility and hierarchy verification are required by the proposed schema. Any operator setup must be independently reviewed and is **not** automated here. There is no implicit seed. Never use real people or student data.
 
@@ -18,7 +20,7 @@ Create a private directory outside the repository with mode 700. Create a JSON c
 {
   "project_ref": "fpiutvsyvoimmwxzejbo",
   "acknowledgement": "I-CONFIRM-DISPOSABLE-SYNTHETIC-ONLY",
-  "full_commit": "FULL_40_CHARACTER_REVIEWED_GIT_SHA",
+  "baseline_archive_sha256": "11d47784357f4f047b9531298b8b993b0327a62d866242748a2299215534977f",
   "reviewer": "independent-reviewer-id",
   "tester": "tester-id",
   "teardown_owner": "owner-id",
@@ -31,7 +33,7 @@ Create a private directory outside the repository with mode 700. Create a JSON c
 }
 ```
 
-All UUIDs must be lowercase canonical form, actor/tenant and per-table row IDs must differ. An optional `storage_objects` object with `A` and `B` paths may be added, with each path rooted in that actor's university UUID as described above. Approval metadata allows only letters, digits and `._:/-`, max 120 characters; no names/emails/tokens needed. The `full_commit` is the **actual tested checkout**, not an assertion that this modified archive equals commit `660f5cc`. Reconcile provenance first. The runner accepts only an anon-role legacy JWT whose ref matches the target, or an `sb_publishable_` key; user sessions are created by password sign-in and verified against expected user IDs/`authenticated` role. It does not independently verify token signatures and its key-type checks are not a security review. HTTPS host is pinned, proxy use and redirects are disabled. No email/reset requests, SQL, mutation endpoints, logout, teardown, load testing or signing URLs occur.
+All UUIDs must be lowercase canonical form, actor/tenant and per-table row IDs must differ. An optional `storage_objects` object with `A` and `B` paths may be added, with each path rooted in that actor's university UUID as described above. Approval metadata allows only letters, digits and `._:/-`, max 120 characters; no names/emails/tokens needed. The baseline hash identifies the supplied input archive; the runner checks the configured string, not the archive itself. Record a separately computed candidate tree digest and reviewer approval before use. No Git checkout is required. The runner accepts only an anon-role legacy JWT whose ref matches the target, or an `sb_publishable_` key; user sessions are created by password sign-in and verified against expected user IDs/`authenticated` role. It does not independently verify token signatures and its key-type checks are not a security review. HTTPS host is pinned, proxy use and redirects are disabled. No email/reset requests, SQL, mutation endpoints, logout, teardown, load testing or signing URLs occur.
 
 After all gates, reviewer approval and fixture controls are documented, run from project root. Provide real private paths through the terminal without exposing secret values:
 
@@ -41,7 +43,7 @@ python3 scripts/verification/test_synthetic_http.py
 python3 scripts/verification/synthetic_http.py --config /secure/operator-config.json --evidence /secure/run-001.json --run-live
 ```
 
-Evidence destination must not exist and its parent must be private (mode 700); evidence is mode 600 and created exclusively. The result records categorical observations, status codes, candidate SHA as an **unverified claim**, source migration hashes, UTC time, review fields and all 35 case outcomes as NOT TESTED. It deliberately excludes headers, response bodies, emails, tokens, passwords, object paths and row IDs. It prints only the output hash and an alert on observed possible leakage. Save the resulting file and complementary evidence outside the archive in approved restricted storage; record its URI and SHA-256 in a separate restricted run record. A failure before the end does not save partial evidence. Record stop/failure separately without secrets. Output checksum is not a security attestation.
+Evidence destination must not exist and its parent must be private (mode 700); evidence is mode 600 and created exclusively. The result records categorical observations, status codes, input archive SHA-256 as an **unverified claim**, source migration hashes, UTC time, review fields and all 35 case outcomes as NOT TESTED. It deliberately excludes headers, response bodies, emails, tokens, passwords, object paths and row IDs. It prints only the output hash and an alert on observed possible leakage. Save the resulting file and complementary evidence outside the archive in approved restricted storage; record its URI and SHA-256 in a separate restricted run record. A failure before the end does not save partial evidence. Record stop/failure separately without secrets. Output checksum is not a security attestation.
 
 ## Coverage and interpretation
 

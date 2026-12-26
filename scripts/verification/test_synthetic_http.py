@@ -6,7 +6,7 @@ import synthetic_http as h
 
 U=lambda n: f'{n:08x}-0000-4000-8000-000000000001'
 def sample():
-    return {'project_ref':h.PROJECT,'acknowledgement':h.ACK,'reviewer':'reviewer','tester':'tester','teardown_owner':'owner','approval_ref':'ticket-1','full_commit':'1'*40,'anon_key':'sb_publishable_abcdefghijklmnop', 'actors':{n:{'user_id':U(i),'university_id':U(i+10),'email':'synthetic@invalid','password':'not-real','fixtures':{t:U(i*100+j) for j,t in enumerate(h.TABLES)}} for n,i in [('A',1),('B',2)]}}
+    return {'project_ref':h.PROJECT,'acknowledgement':h.ACK,'reviewer':'reviewer','tester':'tester','teardown_owner':'owner','approval_ref':'ticket-1','baseline_archive_sha256':h.BASELINE_SHA256,'anon_key':'sb_publishable_abcdefghijklmnop', 'actors':{n:{'user_id':U(i),'university_id':U(i+10),'email':'synthetic@invalid','password':'not-real','fixtures':{t:U(i*100+j) for j,t in enumerate(h.TABLES)}} for n,i in [('A',1),('B',2)]}}
 
 def fake(c, leak=False, positive=True, storage=False):
     def req(method,path,key,token=None,body=None):
@@ -54,6 +54,11 @@ class Tests(unittest.TestCase):
             data=json.loads(evidence.read_text()); self.assertEqual(len(data['case_outcomes']),35); self.assertEqual(set(data['case_outcomes'].values()),{'NOT TESTED'})
             self.assertEqual(os.stat(evidence).st_mode & 0o777,0o600); self.assertRaises(h.Stop,h.write_evidence,c,[],evidence)
             self.assertNotIn(c['anon_key'],evidence.read_text()); self.assertNotIn('not-real',evidence.read_text())
+    def test_wrong_archive_baseline_rejected(self):
+        c=sample(); c["baseline_archive_sha256"]="0"*64
+        with tempfile.TemporaryDirectory() as d:
+            os.chmod(d,0o700); p=Path(d)/"config.json"; p.write_text(json.dumps(c)); os.chmod(p,0o600)
+            self.assertRaises(h.Stop,h.read_config,p)
     def test_cli_requires_explicit_live_switch(self):
         r=subprocess.run([sys.executable,str(Path(h.__file__)),'--config','none','--evidence','none'],capture_output=True,text=True)
         self.assertNotEqual(r.returncode,0); self.assertIn('No network',r.stderr)

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROJECT = 'fpiutvsyvoimmwxzejbo'
 ORIGIN = 'https://' + PROJECT + '.supabase.co'
 ACK = 'I-CONFIRM-DISPOSABLE-SYNTHETIC-ONLY'
+BASELINE_SHA256 = '11d47784357f4f047b9531298b8b993b0327a62d866242748a2299215534977f'
 TABLES = ('ub_faculties', 'ub_departments', 'ub_programs', 'ub_courses')
 FROZEN = ('ub_posts', 'ub_messages', 'ub_events', 'ub_reports', 'ub_resources')
 UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
@@ -33,9 +34,10 @@ def read_config(path):
     if p.stat().st_size > 32768: raise Stop('Credentials file too large')
     with p.open() as f: c=json.load(f)
     if c.get('project_ref') != PROJECT or c.get('acknowledgement') != ACK: raise Stop('Project or disposable acknowledgement mismatch')
-    for k in ('reviewer', 'tester', 'teardown_owner', 'approval_ref', 'full_commit'):
+    for k in ('reviewer', 'tester', 'teardown_owner', 'approval_ref'):
         if not isinstance(c.get(k),str) or not re.fullmatch(r'[A-Za-z0-9._:/-]{1,120}', c[k]): raise Stop('Missing or unsafe approval metadata')
-    if not re.fullmatch(r'[0-9a-f]{40}',c['full_commit']): raise Stop('Full candidate SHA required')
+    if c.get('baseline_archive_sha256') != BASELINE_SHA256:
+        raise Stop('Input archive SHA-256 required; Git commit is not the baseline')
     key=c.get('anon_key','')
     if key.startswith('sb_publishable_'):
         if not re.fullmatch(r'sb_publishable_[A-Za-z0-9_-]{10,}',key): raise Stop('Invalid publishable key')
@@ -137,7 +139,7 @@ def write_evidence(c,observations,dest):
     with (ROOT/'docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv').open(newline='') as f:
         rows=list(csv.DictReader(f))
     migration={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'backend/supabase/migrations').glob('*.sql'))}
-    doc={'format':'unibuddy-partial-evidence-v1','run_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'project_ref':PROJECT,'claimed_full_commit_unverified':c['full_commit'],'tester':c['tester'],'reviewer':c['reviewer'],'teardown_owner':c['teardown_owner'],'approval_ref':c['approval_ref'],'migration_hashes_source_only':migration,'database_version':'NOT RECORDED','scope':'PARTIAL PROBES; NO CASE PASS; independent fixture/observer and review required','observations':observations,'case_outcomes':{r['case_id']:'NOT TESTED' for r in rows},'missing_evidence':'restricted evidence URI, database version, independent fixture existence and affected-row checks, all unimplemented checks'}
+    doc={'format':'unibuddy-partial-evidence-v1','run_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'project_ref':PROJECT,'input_archive_sha256_claim_unverified':c['baseline_archive_sha256'],'tester':c['tester'],'reviewer':c['reviewer'],'teardown_owner':c['teardown_owner'],'approval_ref':c['approval_ref'],'migration_hashes_source_only':migration,'database_version':'NOT RECORDED','scope':'PARTIAL PROBES; NO CASE PASS; independent fixture/observer and review required','observations':observations,'case_outcomes':{r['case_id']:'NOT TESTED' for r in rows},'missing_evidence':'restricted evidence URI, database version, independent fixture existence and affected-row checks, all unimplemented checks'}
     flags=os.O_WRONLY|os.O_CREAT|os.O_EXCL
     if hasattr(os,'O_NOFOLLOW'): flags |= os.O_NOFOLLOW
     fd=os.open(str(parent/p.name),flags,0o600)
