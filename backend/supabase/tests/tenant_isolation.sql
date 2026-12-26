@@ -74,6 +74,16 @@ begin
   exception when insufficient_privilege then null; end;
   raise notice 'PASS tenant A reads only A faculties; posts/messages frozen; role escalation denied';
 end $$;
+-- Repeat read controls in the opposite direction. This is SQL role simulation,
+-- not proof of HTTP JWT behavior. Auth/Storage API checks remain separate.
+select set_config('request.jwt.claims','{"sub":"a0000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
+do $$ begin
+  if (select count(*) from public.ub_faculties) <> 1 or exists(select 1 from public.ub_faculties where university_id='10000000-0000-4000-8000-000000000001') then raise exception 'FAIL faculty tenant read B'; end if;
+  if not exists(select 1 from public.ub_profiles where user_id='a0000000-0000-4000-8000-000000000002') then raise exception 'FAIL B positive profile control'; end if;
+  if exists(select 1 from public.ub_profiles where user_id='a0000000-0000-4000-8000-000000000001') then raise exception 'FAIL foreign profile read B'; end if;
+  if public.ub_is_member('10000000-0000-4000-8000-000000000001') then raise exception 'FAIL foreign membership B'; end if;
+  raise notice 'PASS tenant B faculty and profile direction (SQL role simulation only)';
+end $$;
 select set_config('request.jwt.claims','{"sub":"a0000000-0000-4000-8000-000000000003","role":"authenticated"}',true);
 do $$ begin
   if public.ub_eligible_university('10000000-0000-4000-8000-000000000001') then raise exception 'FAIL unconfirmed email'; end if;

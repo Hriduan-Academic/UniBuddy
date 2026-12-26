@@ -1,3 +1,5 @@
+> **Current handoff (26 Dec 2026):** See `PRODUCTION_STATUS.md` at the repository root and `docs/DISPOSABLE_EXECUTION.md` for the current gate. Older statements below are historical; automatic seeding is disabled and legacy SQL was removed. No live verification was run.
+
 # UniBuddy backend foundation
 
 > **Current handoff / NO-GO:** Migration 003 replaces the global profile only on a completely empty, fresh disposable project. Apply 001 → 002 → 003 before any users or traffic, only after independent review. It aborts if any Auth users, profiles, reports, or Storage object policies exist. It is not a production upgrade or data-migration plan. The three migrations remain unexecuted. The older descriptions below are historical where they differ; use `../PRODUCTION_STATUS.md` for current status.

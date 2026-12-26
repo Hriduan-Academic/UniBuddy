@@ -10,8 +10,8 @@ max_rows = 1000
 major_version = 15
 
 [db.seed]
-enabled = true
-sql_paths = ["./seed.sql", "./seed_aiub_catalogue.sql"]
+enabled = false
+sql_paths = []
 
 [auth]
 enabled = true

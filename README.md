@@ -1,3 +1,5 @@
+> **Current handoff (26 Dec 2026):** See `PRODUCTION_STATUS.md` at the repository root and `docs/DISPOSABLE_EXECUTION.md` for the current gate. Older statements below are historical; automatic seeding is disabled and legacy SQL was removed. No live verification was run.
+
 # UniBuddy
 
 > **Current update:** Migration `202612260003_migration_findings.sql` is a fresh-empty-project-only, unexecuted proposal. Review all three migrations in order before a disposable synthetic run. See `PRODUCTION_STATUS.md` (or the repository-root status file) for the latest state; older references below are historical.

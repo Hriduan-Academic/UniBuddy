@@ -15,7 +15,8 @@ assert(sql.includes('select public.ub_is_member(p_university_id) and exists ('),
 assert(sql.includes('p.status = \'active\''),'comments/reactions must not expose hidden or removed posts');
 assert(!/grant\s+(?:insert|update|all)[^;]*on\s+public\.ub_memberships\s+to\s+authenticated/i.test(sql),'browser must not grant membership mutation');
 assert(!/grant\s+update\s+\([^)]*status[^)]*\)\s+on\s+public\.ub_membership_requests\s+to\s+authenticated/i.test(sql),'browser must not decide membership requests');
-assert(config.includes('seed_aiub_catalogue.sql'),'catalogue seed not included in configured seed list');
+const seedConfig=config.match(/\[db\.seed\]([\s\S]*?)(?=\n\[|$)/)?.[1]||'';
+assert(/enabled\s*=\s*false/.test(seedConfig) && /sql_paths\s*=\s*\[\s*\]/.test(seedConfig),'automatic seeds must stay disabled');
 assert((seed.match(/'unverified'/g)||[]).length>100,'catalogue seed should be explicitly unverified');
 assert(seed.includes('Imported from owner-supplied catalogue; official status not verified.'),'seed must preserve verification caveat');
 console.log('Static database guardrails: PASS (SQL was not executed)');
