@@ -181,7 +181,7 @@ input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%;
 /* A shared book-and-smile mark: an invitation to learn together, not a live status. */
 .brand-icon { overflow: hidden; background: transparent; }
 .floating-ai { width: 66px; height: 66px; grid-template-rows: 34px auto; align-content: center; gap: 1px; font-size: 11px; line-height: 1; }
-.floating-ai::before { content: ''; display: block; width: 34px; height: 34px; background: url('brand/buddy-icon.svg') center / contain no-repeat; border-radius: 9px; }
+.floating-ai::before { content: ''; display: block; width: 34px; height: 34px; background: url('brand/buddy-icon-v2.svg') center / contain no-repeat; border-radius: 9px; }
 @media (prefers-reduced-motion: no-preference) {
   .brand-icon img { transform-origin: 50% 70%; animation: ub-mark-greeting 1s cubic-bezier(.2,.7,.3,1) .15s both; }
   .brand:hover .brand-icon img, .brand:focus-visible .brand-icon img { animation: ub-mark-greeting .75s ease both; }
@@ -247,7 +247,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.62;cur
 
 /* Buddy AI own mark: chat orb with orbit ring and spark, distinct from platform book icon. */
 .ai-bubble.buddy { position: relative; padding-left: 52px; }
-.ai-bubble.buddy::before { content: ''; position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 10px; background: url('brand/buddy-icon.svg') center / contain no-repeat; }
-.bottom-nav a[href="ai.html"]::before { content: ''; display: block; width: 22px; height: 22px; margin: 0 auto 2px; border-radius: 6px; background: url('brand/buddy-icon.svg') center / contain no-repeat; }
+.ai-bubble.buddy::before { content: ''; position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 10px; background: url('brand/buddy-icon-v2.svg') center / contain no-repeat; }
+.bottom-nav a[href="ai.html"]::before { content: ''; display: block; width: 22px; height: 22px; margin: 0 auto 2px; border-radius: 6px; background: url('brand/buddy-icon-v2.svg') center / contain no-repeat; }
 .buddy-mark { width: 54px; height: 54px; border-radius: 16px; vertical-align: middle; margin-right: 12px; }
 .buddy-card-mark { width: 40px; height: 40px; border-radius: 12px; display: block; margin-bottom: 10px; }

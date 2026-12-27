@@ -56,3 +56,9 @@
 @media(max-width:480px){.ub-slide{aspect-ratio:1/1.02;min-height:400px}.ub-slide-copy{max-width:86%}}
 @media(prefers-reduced-motion:reduce){.ub-slide.is-active img{animation:none}.ub-carousel-track{transition:none}}
 @media(max-width:480px){.ub-slide-copy{bottom:4.8rem}.ub-carousel-ui{bottom:.9rem}}
+
+/* Carousel v20261227-2 cache-busted: glass caption, calmer premium finish */
+.ub-slide-copy{background:rgba(13,15,44,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:1rem 1.15rem 1.1rem}
+.ub-scope{box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.ub-carousel{outline:1px solid rgba(255,255,255,.08)}
+@media(max-width:480px){.ub-slide-copy{padding:.85rem .95rem .95rem;border-radius:16px}}
