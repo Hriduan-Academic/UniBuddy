@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buddy AI pet">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset=".55" stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5a4"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+</defs>
+<!-- sprout: growth through learning -->
+<path d="M256 118c-6-42-38-68-82-72 4 44 32 72 82 72Z" fill="url(#leaf)"/>
+<path d="M262 112c8-40 40-62 80-62-6 42-34 66-80 62Z" fill="#34d399"/>
+<path d="M256 126c0-24 2-44 8-62" fill="none" stroke="#0f766e" stroke-width="13" stroke-linecap="round"/>
+<!-- pebble pet body -->
+<path d="M256 104c104 0 178 76 178 184 0 96-74 160-178 160S78 384 78 288c0-108 74-184 178-184Z" fill="url(#body)"/>
+<ellipse cx="188" cy="176" rx="62" ry="34" fill="#fff" opacity=".18" transform="rotate(-24 188 176)"/>
+<!-- cream face panel -->
+<path d="M256 176c74 0 126 50 126 122 0 64-52 108-126 108S130 362 130 298c0-72 52-122 126-122Z" fill="url(#face)"/>
+<!-- futuristic visor glasses -->
+<path d="M154 252c0-18 14-30 34-30h136c20 0 34 12 34 30v18c0 30-24 52-56 52h-12c-16 0-26-8-34-20-8 12-18 20-34 20h-12c-32 0-56-22-56-52v-18Z" fill="#172554" opacity=".94"/>
+<path d="M176 238h92l-34 66h-34c-16 0-28-12-28-30v-14c0-12 2-20 4-22Z" fill="#67e8f9" opacity=".28"/>
+<circle cx="206" cy="270" r="13" fill="#fff"/><circle cx="306" cy="270" r="13" fill="#fff"/>
+<circle cx="210" cy="266" r="4" fill="#172554"/><circle cx="310" cy="266" r="4" fill="#172554"/>
+<!-- smile and cheeks -->
+<path d="M226 348c18 16 42 16 60 0" fill="none" stroke="#312e81" stroke-width="13" stroke-linecap="round"/>
+<circle cx="176" cy="340" r="17" fill="#fb7185" opacity=".55"/><circle cx="336" cy="340" r="17" fill="#fb7185" opacity=".55"/>
+<!-- coral backpack strap + gold spark: student companion, AI insight -->
+<path d="M112 392c44 34 94 50 144 50s100-16 144-50l18 34c-48 42-104 62-162 62s-114-20-162-62l18-34Z" fill="#fb7185"/>
+<path d="M402 150l10 28 28 10-28 10-10 28-10-28-28-10 28-10 10-28Z" fill="#facc15"/>
+</svg>
