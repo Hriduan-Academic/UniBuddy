@@ -120,3 +120,9 @@
 - Ask Buddy redesigned as a UniBuddy-branded app workspace: conversation rail, four Buddy models, centred thread, suggestion cards and pill composer. Chat remains disabled and not connected; Cascade planner remains local preview only.
 - Homepage checked and reordered: hero first, all-university catalogue explorer with totals, then Find your space. Outdated AIUB-only catalogue copy and repeated Ask Buddy/library cards were removed.
 - Status remains early preview, backend disabled, 35 authenticated isolation cases NOT TESTED, NO-GO for real users.
+
+## Run 20 honest-claims fix — 2026-12-27
+- Checker N-13: all-in-one and Buddy Cascade wording changed to designed-to language on home, Ask Buddy and the shared strip; unmeasured best/least/most/faster/lower-cost/saves claims removed, benchmark results to be reported only when recorded. Shared strip no longer appears on the transparency policy page.
+- Videos: old duplicate reel/poll section with stray reaction, follow and poll controls removed; the reviewed educational preview section remains, playback not connected.
+- Login/signup: duplicate preview status note removed, single early-preview notice remains, forms still disabled. Earn now states no real money is involved in this preview.
+- Status remains early preview, backend disabled, 35 authenticated isolation cases NOT TESTED, NO-GO for real users. Phase 1 gate not passed: image faults, policies summary trim and phone verification remain open.

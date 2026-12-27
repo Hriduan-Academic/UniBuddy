@@ -136,7 +136,7 @@
    service pages. Home and Ask Buddy already carry full sections, so they
    are skipped. Auth, admin and policy pages are intentionally excluded. */
 (function () {
-  var pages = ['welcome','library','courses','community','messages','videos','alumni','saved','upload','dashboard','help','transparency','universities','faculties','events','earn','search','profile','settings','academic','course','program','exam-mode','low-data','notifications','shortcuts'];
+  var pages = ['welcome','library','courses','community','messages','videos','alumni','saved','upload','dashboard','help','universities','faculties','events','earn','search','profile','settings','academic','course','program','exam-mode','low-data','notifications','shortcuts'];
   function pageName() {
     var last = (location.pathname.split('/').pop() || '').replace(/\.html$/i, '');
     return last || 'index';
@@ -152,7 +152,7 @@
     section.id = 'ubAllInOneStrip';
     section.setAttribute('aria-labelledby', 'ubAllInOneTitle');
     section.innerHTML = '<div><p class="section-kicker">One app, everything</p>' +
-      '<h2 id="ubAllInOneTitle">All-in-one saves your data and storage.</h2>' +
+      '<h2 id="ubAllInOneTitle">All-in-one, designed to reduce copies.</h2>' +
       '<p>Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.</p></div>' +
       '<nav aria-label="All-in-one shortcuts"><a href="ai.html#buddy-cascade">Buddy Cascade</a><a href="library.html">Library</a><a href="courses.html">Courses</a></nav>';
     if (main) main.appendChild(section);
