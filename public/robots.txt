@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /admin-money
 Disallow: /login
 Disallow: /signup
 Disallow: /reset-password
@@ -17,6 +18,7 @@ Disallow: /report
 Disallow: /upload
 Disallow: /earn
 Disallow: /admin.html
+Disallow: /admin-money.html
 Disallow: /login.html
 Disallow: /signup.html
 Disallow: /reset-password.html

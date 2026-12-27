@@ -33,7 +33,7 @@ const sitemap = [
 const robots = [
   'User-agent: *',
   'Allow: /',
-  ...['/admin', '/login', '/signup', '/reset-password', '/verify-email', '/dashboard', '/messages', '/notifications', '/profile', '/settings', '/saved', '/file-viewer', '/post', '/report', '/upload', '/earn', '/admin.html', '/login.html', '/signup.html', '/reset-password.html', '/verify-email.html', '/dashboard.html', '/messages.html', '/notifications.html', '/profile.html', '/settings.html', '/saved.html', '/file-viewer.html', '/post.html', '/report.html', '/upload.html', '/earn.html'].map(route => `Disallow: ${route}`),
+  ...['/admin', '/admin-money', '/login', '/signup', '/reset-password', '/verify-email', '/dashboard', '/messages', '/notifications', '/profile', '/settings', '/saved', '/file-viewer', '/post', '/report', '/upload', '/earn', '/admin.html', '/admin-money.html', '/login.html', '/signup.html', '/reset-password.html', '/verify-email.html', '/dashboard.html', '/messages.html', '/notifications.html', '/profile.html', '/settings.html', '/saved.html', '/file-viewer.html', '/post.html', '/report.html', '/upload.html', '/earn.html'].map(route => `Disallow: ${route}`),
   `Sitemap: ${origin}/sitemap.xml`,
   ''
 ].join('\n');
