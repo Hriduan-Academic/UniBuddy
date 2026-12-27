@@ -29,6 +29,8 @@
   </script>
   <link href="assets/site-polish.css?v=20261227-allcourses-buddyapp" rel="stylesheet"/>
   <script defer src="assets/cascade-preview.js?v=20261227-allcourses-buddyapp"></script>
+  <link href="assets/buddy-workspace.css?v=20261227-knowledge-vault" rel="stylesheet"/>
+  <script defer src="assets/buddy-knowledge.js?v=20261227-knowledge-vault"></script>
   <script defer src="assets/backend-client.js">
   </script>
   <script defer src="assets/site-ui.js">
@@ -192,6 +194,10 @@
         <button class="ai-suggest" type="button" disabled><strong>Debug my code</strong><span>DevBuddy technical help</span></button>
         <button class="ai-suggest" type="button" disabled><strong>Improve my writing</strong><span>WriteBuddy feedback, honestly</span></button>
        </div>
+       <div class="ub-thread-sample" aria-label="Example cited conversation, preview only">
+        <p class="ub-msg user">Where are the Mid notes for my course?</p>
+        <p class="ub-msg buddy">Open your course, then the Mid folder, then Handwritten. Files stay inside your own university. <span class="ub-cite-chip">[Library Mid and Final folders, p. 2]</span></p>
+       </div>
        <div aria-live="polite" class="ai-chat" id="aiChat">
         <p class="ai-bubble buddy">Hello. Chat is not connected yet. When Buddy opens, answers will cite approved documents from your own university or say the answer is unknown.</p>
        </div>
@@ -204,6 +210,7 @@
        <button class="ub-send" type="submit" disabled aria-label="Ask Buddy, preview only">↑</button>
        <p id="aiMsg" role="status"></p>
       </form>
+      <div class="ub-composer-tools" aria-label="Composer tools, preview only"><span class="ub-tool-chip">Attach file · preview</span><span class="ub-tool-chip">Course files · own university</span><span class="ub-tool-chip">Voice · preview</span><span class="ub-tool-chip">Citations on</span></div>
       <p class="ub-composer-note">Preview only. Please do not enter personal information. Buddy can make mistakes, so cited sources stay visible for checking.</p>
      </section>
     </div>
@@ -243,6 +250,19 @@
     <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario and plan it to see the cheapest safe layer.</div>
     <p><strong>All-in-one bonus:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to live in one app with one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so one copy can serve each place instead of separate copies in separate apps.</p>
     <p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
+   </div></section>
+   <section class="wrap content-area" id="knowledge-vault"><div class="panel ub-vault-panel">
+    <h2>Buddy Knowledge Vault: small index first, cited notes next</h2>
+    <p>Buddy now has a Knowledge Compiler-inspired vault built for UniBuddy. Documents and session learnings are compiled into linked Markdown notes. Buddy reads a small index first, then opens only relevant notes, so answers stay grounded without loading everything. Every note belongs to one university: search is isolated, expired or private notes are excluded, and Buddy cites the note title, page and course or says the answer is unknown. Buddy stays read-only and never changes your files.</p>
+    <form id="vaultSearch" class="ub-vault-form" aria-describedby="vaultNote">
+     <label class="ub-visually-hidden" for="vaultQuery">Search the preview vault</label>
+     <input id="vaultQuery" type="search" placeholder="Try: cascade layers, Mid folders, upload rights" autocomplete="off"/>
+     <label class="ub-visually-hidden" for="vaultUniversity">University vault</label>
+     <select id="vaultUniversity"><option value="aiub" selected>My university (preview)</option><option value="other">Another university</option></select>
+     <button class="button primary" type="submit">Search vault</button>
+    </form>
+    <p id="vaultNote" class="muted">Local preview with synthetic notes only. Nothing is sent anywhere and no personal information is needed. Choosing another university shows isolation: your university notes never appear there.</p>
+    <div id="vaultResult" role="status" aria-live="polite">Search the preview vault to see cited notes.</div>
    </div></section>
    <section class="wrap content-area" id="access-model"><div class="panel"><h2>Files stay in your university. Community scope is your choice.</h2><p><strong>Files:</strong> library files, uploads, downloads and previews are accessible only to verified members of the same university, always. No profile type widens file access, and wider community posts cannot carry file attachments or working file links.</p><p><strong>Community:</strong> choose scope before posting. Default is <strong>My university</strong>. <strong>Nationwide</strong> and <strong>Worldwide</strong> are allowed only for suitable content by profile type: students general discussion, career, open events and study tips; alumni career and mentoring; faculty research and conferences; creators reviewed educational public content; official accounts verified announcements and open events. Course files, class notices, assignments, exam information, section and batch content and personal data stay university-only.</p><p>Nationwide and worldwide posts from new accounts are moderated before publication. Wider scope never exposes email, student ID or private profile fields. Buddy cites only approved documents from your own university and stays read-only.</p><label for="communityScope">Community scope</label> <select id="communityScope" disabled><option selected>My university (default)</option><option>Nationwide</option><option>Worldwide</option></select> <span class="muted">Preview only. Posting is not connected yet.</span></div></section>
   </main>

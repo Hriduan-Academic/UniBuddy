@@ -1,0 +1,25 @@
+/* Buddy workspace polish: app-style rail, thread, composer, vault. UniBuddy brand. */
+.ub-buddy-shell{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(49,46,129,.16)}
+.ub-buddy-rail{background:linear-gradient(180deg,rgba(79,70,229,.10),rgba(45,212,191,.08))}
+.ub-buddy-main{background:radial-gradient(720px 360px at 50% -80px,rgba(129,140,248,.20),transparent 65%)}
+.ub-model-card{transition:transform .18s ease,border-color .18s ease}
+.ub-model-card:hover{transform:translateY(-1px)}
+.ub-model-card[aria-pressed="true"]{border-color:#4f46e5;box-shadow:0 0 0 2px rgba(79,70,229,.25)}
+.ub-buddy-thread{max-width:760px;margin-inline:auto;width:100%}
+.ub-suggestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ai-suggest{text-align:left;border-radius:18px;padding:16px}
+.ub-composer{max-width:760px;margin-inline:auto;width:100%;border-radius:999px;box-shadow:0 12px 32px rgba(49,46,129,.14)}
+.ub-composer-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.ub-tool-chip{border:1px solid rgba(79,70,229,.35);border-radius:999px;padding:6px 12px;font-size:.85rem;opacity:.75}
+.ub-cite-chip{display:inline-block;background:rgba(45,212,191,.18);border:1px solid rgba(13,148,136,.4);border-radius:999px;padding:3px 10px;font-size:.8rem}
+.ub-vault-panel{border-radius:24px}
+.ub-vault-form{display:flex;gap:10px;flex-wrap:wrap}
+.ub-vault-form input[type="search"]{flex:1 1 260px;border-radius:999px;padding:12px 18px}
+.ub-vault-form select{border-radius:999px;padding:12px 14px}
+.ub-vault-hit{border:1px solid rgba(79,70,229,.25);border-radius:18px;padding:14px 16px;margin-top:12px}
+.ub-thread-sample{max-width:760px;margin:18px auto 0;display:grid;gap:10px}
+.ub-msg{border-radius:20px;padding:12px 16px;max-width:88%}
+.ub-msg.user{justify-self:end;background:#4f46e5;color:#fff;border-bottom-right-radius:6px}
+.ub-msg.buddy{justify-self:start;background:rgba(129,140,248,.14);border-bottom-left-radius:6px}
+@media(max-width:760px){.ub-suggestion-grid{grid-template-columns:1fr}.ub-composer{border-radius:24px}.ub-msg{max-width:96%}}
+@media(prefers-reduced-motion:reduce){.ub-model-card{transition:none}}

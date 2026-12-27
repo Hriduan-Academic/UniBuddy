@@ -11,7 +11,7 @@
     "test:browser": "node tests/browser-check.cjs",
     "test:dropdown": "node tests/dropdown-regression.cjs",
     "test:hierarchy": "node tests/hierarchy-check.cjs",
-    "test": "npm run test:api && npm run test:account && npm run test:schema && npm run test:migration-findings && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:courses-filters && npm run test:hierarchy && npm run test:account-browser && npm run test:buddy && npm run test:access && npm run test:cascade && npm run test:all-university",
+    "test": "npm run test:api && npm run test:account && npm run test:schema && npm run test:migration-findings && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:courses-filters && npm run test:hierarchy && npm run test:account-browser && npm run test:buddy && npm run test:access && npm run test:cascade && npm run test:all-university && npm run test:knowledge",
     "test:schema": "node tests/schema-check.cjs",
     "test:assets": "python3 tests/asset-check.py",
     "test:account": "node tests/account-foundation-check.cjs",
@@ -22,7 +22,8 @@
     "test:access": "node tests/access-model-check.cjs",
     "test:cascade": "node tests/cascade-website-check.cjs",
     "test:courses-filters": "node tests/courses-filter-check.cjs",
-    "test:all-university": "node tests/all-university-buddy-home-check.cjs"
+    "test:all-university": "node tests/all-university-buddy-home-check.cjs",
+    "test:knowledge": "node tests/knowledge-compiler-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"
