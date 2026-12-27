@@ -27,6 +27,8 @@
   <script defer="" src="assets/update.js">
   </script>
   <link href="assets/site-polish.css" rel="stylesheet"/>
+  <link href="assets/events-carousel.css" rel="stylesheet"/>
+  <script defer src="assets/events-carousel.js"></script>
   <link href="assets/home-directory.css" rel="stylesheet"/>
   <script defer src="assets/backend-client.js">
   </script>
@@ -220,6 +222,26 @@
      </div>
     </div>
     <div class="hero-art campus-illustration"><a class="ub-img-link ub-hero-link" href="courses.html" aria-label="Browse UniBuddy courses"><img width="1600" height="900" alt="University students with backpacks on a colourful campus" class="hero-campus-art" decoding="async" src="assets/generated/home-hero.webp"/></a>
+    </div>
+   </section>
+
+   <section class="ub-showcase wrap" aria-labelledby="showcase-title">
+    <div class="ub-showcase-head"><div><p class="section-kicker">Events and notices</p><h2 id="showcase-title">Campus moments, showcased</h2></div><p>A preview showcase for university, nationwide, international and platform-wide events, occasions, seminars and important notices. Verified listings will appear here after launch, so nothing here is a live event yet.</p></div>
+    <div class="ub-carousel" data-ub-carousel role="region" aria-roledescription="carousel" aria-label="Events and notices showcase preview">
+     <div class="ub-carousel-track">
+      <article class="ub-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4" data-title="University seminars and occasions"><img src="assets/generated/carousel-university.svg" width="1400" height="600" loading="lazy" decoding="async" alt="Adult students with university backpacks seated in a seminar hall facing a colourful presentation screen"/><div class="ub-slide-copy"><span class="ub-scope" data-scope="university">My university</span><h3>Seminars and campus occasions</h3><p>Department seminars, club occasions and campus programmes from your own university, verified before they are showcased.</p><a class="ub-slide-link" href="community.html">See community preview</a></div></article>
+      <article class="ub-slide" role="group" aria-roledescription="slide" aria-label="2 of 4" data-title="Nationwide student occasions"><img src="assets/generated/carousel-nationwide.svg" width="1400" height="600" loading="lazy" decoding="async" alt="Faceless adult students with university backpacks walking into a colourful nationwide campus festival at sunset"/><div class="ub-slide-copy"><span class="ub-scope" data-scope="nationwide">Nationwide</span><h3>Occasions across the country</h3><p>Student festivals, competitions and national occasions open to eligible students, shown by scope and good standing.</p><a class="ub-slide-link" href="universities.html">Explore universities</a></div></article>
+      <article class="ub-slide" role="group" aria-roledescription="slide" aria-label="3 of 4" data-title="International conferences"><img src="assets/generated/carousel-international.svg" width="1400" height="600" loading="lazy" decoding="async" alt="Adult students with university backpacks gathered around a glowing globe at an international academic conference"/><div class="ub-slide-copy"><span class="ub-scope" data-scope="international">International</span><h3>Conferences beyond borders</h3><p>International conferences, exchanges and research showcases for students who are ready to look further.</p><a class="ub-slide-link" href="alumni.html">Meet mentors preview</a></div></article>
+      <article class="ub-slide" role="group" aria-roledescription="slide" aria-label="4 of 4" data-title="Platform-wide important notices"><img src="assets/generated/carousel-notices.svg" width="1400" height="600" loading="lazy" decoding="async" alt="Adult students with university backpacks reading a glowing notice board with blank announcement cards"/><div class="ub-slide-copy"><span class="ub-scope" data-scope="platform">Platform-wide</span><h3>Important notices, clearly shown</h3><p>Launch updates and important platform notices in one calm place, never mixed with your university files.</p><a class="ub-slide-link" href="prelaunch.html">See launch checklist</a></div></article>
+     </div>
+     <div class="ub-carousel-ui">
+      <button class="ub-carousel-btn" type="button" data-ub-prev aria-label="Previous slide">←</button>
+      <button class="ub-carousel-btn" type="button" data-ub-next aria-label="Next slide">→</button>
+      <button class="ub-carousel-btn" type="button" data-ub-pause aria-label="Pause showcase">❚❚</button>
+      <div class="ub-dots" role="tablist" aria-label="Choose slide"><button class="ub-dot" type="button" aria-label="Slide 1: University seminars" aria-current="true"></button><button class="ub-dot" type="button" aria-label="Slide 2: Nationwide occasions" aria-current="false"></button><button class="ub-dot" type="button" aria-label="Slide 3: International conferences" aria-current="false"></button><button class="ub-dot" type="button" aria-label="Slide 4: Platform-wide notices" aria-current="false"></button></div>
+      <div class="ub-progress" aria-hidden="true"><span></span></div>
+     </div>
+     <p class="ub-visually-hidden" data-ub-status aria-live="polite"></p>
     </div>
    </section>
    <section class="pillars wrap" id="how-it-works">
