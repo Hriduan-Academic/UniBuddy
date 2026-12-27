@@ -156,7 +156,7 @@
     </p>
     <h1><img class="buddy-mark" src="assets/brand/buddy-icon-v4.svg" alt="Buddy AI icon" width="54" height="54"/>Ask Buddy AI</h1>
     <p>
-     Four assistants in one place. Preview only: no live AI service is connected yet, so chat stays closed until Buddy passes its safety and citation checks. When connected, answers will cite approved documents from your own university or say the answer is unknown.
+     Four assistants in one place. Preview only: no live AI service is connected yet, so replies are limited local previews and must be checked. When connected, answers will cite approved documents from your own university or say the answer is unknown.
     </p>
     <a class="ub-img-link" href="library.html" aria-label="Open the course library Buddy cites"><img width="1000" height="562" alt="University student with a backpack using the Ask Buddy study assistant" class="section-illustration" decoding="async" loading="lazy" src="assets/generated/buddy-ai.webp"/></a>
    </section>
@@ -172,25 +172,25 @@
       Ask Buddy (preview)
      </h2>
      <p>
-      Preview assistant only. Buddy is not connected to a live AI service yet, so answers are limited and must be checked.
+      Preview assistant only. Buddy is not connected to a live AI service yet, so answers are limited local previews and must be checked. This preview runs on this page only: nothing you type is sent to an AI service. Please do not enter personal information.
      </p>
      <div aria-live="polite" class="ai-chat" id="aiChat">
       <p class="ai-bubble buddy">
-       Hello. Chat is not connected yet. When Buddy opens, answers will cite approved documents from your own university or say the answer is unknown.
+       Hello. Ask me a basic question, a study topic or a course code like EEE 4209.
       </p>
      </div>
-     <button class="button secondary ai-suggest" type="button" disabled>
+     <button class="button secondary ai-suggest" type="button">
       Find EEE 4209
      </button>
-     <button class="button secondary ai-suggest" type="button" disabled>
+     <button class="button secondary ai-suggest" type="button">
       Show BBA courses
      </button>
      <form id="aiPreview" aria-label="Preview chat, limited local replies, not a live AI service">
       <label>
-       Preview question (chat not connected yet)
-       <input placeholder="Chat opens when Buddy connects" disabled/>
+       Preview question (limited local preview, not a live AI service)
+       <input placeholder="Preview only: ask about a course" required=""/>
       </label>
-      <button class="button primary" type="submit" disabled>
+      <button class="button primary" type="submit">
        Ask Buddy (preview) ↗
       </button>
       <p id="aiMsg" role="status">
