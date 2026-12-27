@@ -71,6 +71,15 @@ unknown, citation checker + file preview tools, data grown to
 set 3 53/53 (Buddy 17/17, DevBuddy 7/7, WriteBuddy 14/14,
 StudyBuddy 15/15), server 10/10. Version buddy-models-2026-12-27.5.
 
+Run 6 merge (2026-12-27 11:21): concurrent Bangla held-out set 4
+(40/40, version .6, 60/model) kept as base; added held-out set 5
+`eval/heldout5.cjs` consent-memory hardening, first 10/14, fixed
+sensitive-value memory rejection, memory export and consent state
+(Phase 6: consent off means no memory stored, revoke clears).
+Final: main 56/56, held-out 44/44, set 2 47/47, set 3 53/53,
+set 4 40/40, set 5 14/14, server 10/10. Version
+buddy-models-2026-12-27.7.
+
 ## Next power steps (free only, in order)
 1. Verify the four names live on /ai after each push; keep the
    preview/not-connected wording until a provider passes the gates.

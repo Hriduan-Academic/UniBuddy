@@ -191,10 +191,14 @@
       remember(k, v) {
         if (!consent) return false;
         if (/password|key|token|phone|email|address|পাসওয়ার্ড|মোবাইল|ফোন|ইমেইল|ঠিকানা|গোপন/i.test(k)) return false; // never store sensitive
-        store[k] = String(v).slice(0, 200); return true;
+        const val = String(v).slice(0, 200);
+        if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(val) || /\b(?:\+?880|0)1[3-9]\d{8}\b/.test(val)) return false; // no sensitive values either
+        store[k] = val; return true;
       },
       recall(k) { return consent ? (store[k] || null) : null; },
       forget(k) { delete store[k]; },
+      hasConsent() { return consent; },
+      export() { return consent ? Object.assign({}, store) : {}; },
       clear() { Object.keys(store).forEach(k => delete store[k]); }
     };
   }
@@ -257,5 +261,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.6' };
+  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.7' };
 });
