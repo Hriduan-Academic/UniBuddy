@@ -88,3 +88,13 @@
  .ub-slide img{transform:none;transition:none}
  .ub-slide-copy{opacity:1;transform:none}
 }
+
+/* Lane A anti-ghosting: only the active slide copy is ever visible */
+.ub-slide:not(.is-active) .ub-slide-copy{opacity:0!important;visibility:hidden!important;transition:none!important}
+.ub-slide.is-leaving{visibility:hidden;transition:none}
+.ub-slide.is-leaving .ub-slide-copy{display:none}
+@media(prefers-reduced-motion:reduce){
+ .ub-slide:not(.is-active){visibility:hidden!important;opacity:0!important}
+ .ub-slide:not(.is-active) .ub-slide-copy{opacity:0!important;visibility:hidden!important}
+ .ub-slide.is-active .ub-slide-copy{opacity:1;visibility:visible;transform:none}
+}

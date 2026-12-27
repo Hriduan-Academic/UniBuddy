@@ -51,7 +51,7 @@
     if (heading) heading.textContent = `Signed in as ${user.email || 'account'}`;
     const signOut = document.createElement('button');
     signOut.type = 'button'; signOut.className = 'button secondary'; signOut.textContent = 'Sign out';
-    signOut.addEventListener('click', async () => { signOut.disabled = true; try { await api.auth.signOut(); location.href = 'login.html'; } catch (e) { status($('membershipNote'), e.message, 'error'); signOut.disabled = false; } });
+    signOut.addEventListener('click', async () => { signOut.disabled = true; try { await api.auth.signOut(); location.href = 'login'; } catch (e) { status($('membershipNote'), e.message, 'error'); signOut.disabled = false; } });
     panel.querySelector('.membership-actions')?.remove();
     const actions = document.createElement('div'); actions.className = 'membership-actions'; actions.append(signOut); panel.prepend(actions);
     try {
@@ -61,7 +61,7 @@
         const row = universities.find(u => u.id === active.university_id);
         status($('membershipStatus'), `Approved ${active.role} access${row ? ` at ${row.name}` : ''}.`, 'success');
         const form = $('membershipRequestForm'); if (form) form.hidden = true;
-        const go = document.createElement('a'); go.className = 'button primary'; go.href = 'index.html'; go.textContent = 'Continue to UniBuddy'; panel.append(go);
+        const go = document.createElement('a'); go.className = 'button primary'; go.href = './'; go.textContent = 'Continue to UniBuddy'; panel.append(go);
         return;
       }
       const pending = requests.find(r => r.status === 'pending');

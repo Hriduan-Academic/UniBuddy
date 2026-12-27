@@ -24,7 +24,7 @@
       else if (c.title) aiubCourses.push({ c, p, key: `e${ci}`, semester: 'Elective' });
     });
   });
-  const aiubUrl = x => `course.html?program=${encodeURIComponent(x.p.id)}&item=${encodeURIComponent(x.key)}`;
+  const aiubUrl = x => `course?program=${encodeURIComponent(x.p.id)}&item=${encodeURIComponent(x.key)}`;
   const otherCourses = [];
   universities.forEach(item => {
     const id = uniId(item);
@@ -32,7 +32,7 @@
     (item.faculties || []).forEach((f, fi) => {
       const addProgram = (p, department, di, pi) => {
         const prog = { name: p.name, facultyName: f.name, department, university: item.name, universityId: id, level: p.level || '' };
-        (p.courses || []).forEach(c => otherCourses.push({ c, p: prog, semester: c.semester ?? '', href: `academic.html?university=${encodeURIComponent(id)}&faculty=${fi}&department=${di}&program=${pi}`, sourceUrl: c.source_url || p.courses_source_url || p.source_url || '' }));
+        (p.courses || []).forEach(c => otherCourses.push({ c, p: prog, semester: c.semester ?? '', href: `academic?university=${encodeURIComponent(id)}&faculty=${fi}&department=${di}&program=${pi}`, sourceUrl: c.source_url || p.courses_source_url || p.source_url || '' }));
       };
       (f.departments || []).forEach((d, di) => (d.programs || []).forEach((p, pi) => addProgram(p, d.name, di, pi)));
       (f.programs || []).forEach((p, pi) => addProgram(p, 'Department mapping pending', 'none', pi));
@@ -141,12 +141,12 @@
     cat.faculties.forEach(f => {
       const el = node('article', undefined, 'course-card');
       el.append(node('span', 'FACULTY', 'badge'), node('h2', fname(f)), node('p', `${(f.programs || []).length} programs in the included sample`));
-      (f.programs || []).forEach(p => el.append(anchor(p.name + ' ↗', 'program.html?id=' + encodeURIComponent(p.id), 'card-link')));
+      (f.programs || []).forEach(p => el.append(anchor(p.name + ' ↗', 'program?id=' + encodeURIComponent(p.id), 'card-link')));
       root.append(el);
     });
   }
   function missing(root, type) {
-    root.replaceChildren(anchor('← Back to catalogue', 'courses.html', 'back-link'));
+    root.replaceChildren(anchor('← Back to catalogue', 'courses', 'back-link'));
     const p = node('div', undefined, 'panel');
     p.append(node('h1', type + ' not found'), node('p', 'This record is not in the included catalogue.'));
     root.append(p);
@@ -155,7 +155,7 @@
     const root = $('programDetail'), id = new URLSearchParams(location.search).get('id'), p = programs.find(x => x.id === id);
     if (!p) missing(root, 'Program');
     else {
-      root.replaceChildren(anchor('← Back to faculties', 'faculties.html', 'back-link'));
+      root.replaceChildren(anchor('← Back to faculties', 'faculties', 'back-link'));
       const heading = node('div', undefined, 'detail-heading');
       heading.append(node('span', p.facultyName, 'badge'), node('h1', p.name),
         node('p', `${p.department || 'Department pending'} · ${p.level || 'Level pending'} · Catalogue record · verify before launch`));
@@ -173,7 +173,7 @@
     if (!x) missing(root, 'Course');
     else {
       document.title = (x.c.code || x.c.title) + ' · UniBuddy';
-      root.replaceChildren(anchor('← Back to catalogue', 'courses.html', 'back-link'));
+      root.replaceChildren(anchor('← Back to catalogue', 'courses', 'back-link'));
       const head = node('div', undefined, 'detail-heading');
       head.append(node('span', x.c.code || 'Code pending', 'badge'), node('h1', x.c.title), node('p', x.p.name + ' · ' + x.p.facultyName));
       root.append(head);
@@ -187,7 +187,7 @@
       resources.style.marginTop = '16px';
       resources.append(node('h2', 'Resource library unavailable'),
         node('p', 'This is a catalogue record only. Resource availability and downloads are not connected; no live library data is shown.'),
-        anchor('Report an issue ↗', 'report.html', 'back-link'));
+        anchor('Report an issue ↗', 'report', 'back-link'));
       root.append(resources);
     }
   }

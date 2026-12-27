@@ -122,7 +122,7 @@
         finally { saveSession(null); }
       },
       async sendPasswordReset(email) {
-        const redirect = (config.siteUrl || location.origin).replace(/\/+$/, '') + '/reset-password.html';
+        const redirect = (config.siteUrl || location.origin).replace(/\/+$/, '') + '/reset-password';
         return authFetch('/auth/v1/recover', { method: 'POST', body: JSON.stringify({ email: email.trim().toLowerCase(), redirect_to: redirect }) });
       },
       setSession(tokens) {

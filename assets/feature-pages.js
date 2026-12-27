@@ -51,12 +51,12 @@
   }
 
   async function resolveMembership(statusId) {
-    if (!api?.configured()) { setStatus(statusId, 'Backend is not configured. No posts or messages are saved or sent from this preview.', 'warning'); addLink($(statusId), 'login.html', 'Account setup'); return null; }
-    if (!api.auth.currentUser()) { setStatus(statusId, 'Sign in with an approved university account to continue.'); addLink($(statusId), 'login.html', 'Sign in'); return null; }
+    if (!api?.configured()) { setStatus(statusId, 'Backend is not configured. No posts or messages are saved or sent from this preview.', 'warning'); addLink($(statusId), 'login', 'Account setup'); return null; }
+    if (!api.auth.currentUser()) { setStatus(statusId, 'Sign in with an approved university account to continue.'); addLink($(statusId), 'login', 'Sign in'); return null; }
     try {
       const memberships = await api.memberships.active();
       const membership = await api.activeMembership(memberships);
-      if (!membership) { setStatus(statusId, 'Your account has no approved university membership. Submit an access request and wait for a trusted reviewer.'); addLink($(statusId), 'login.html', 'Request university access'); return null; }
+      if (!membership) { setStatus(statusId, 'Your account has no approved university membership. Submit an access request and wait for a trusted reviewer.'); addLink($(statusId), 'login', 'Request university access'); return null; }
       await addUniversitySwitcher(statusId, memberships, membership);
       return membership;
     } catch (error) { setStatus(statusId, `Could not verify university access: ${error.message}`, 'error'); return null; }

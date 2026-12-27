@@ -14,7 +14,7 @@
   bindPreview('reportPreview', 'reportMsg', 'Preview only: reports are not connected to a moderation queue. Nothing was sent.');
 
   document.querySelectorAll('.ai-suggest').forEach(button => button.addEventListener('click', () => {
-    location.href = `courses.html?q=${encodeURIComponent(button.textContent.replace('Find ', '').replace('Show ', '').trim())}`;
+    location.href = `courses?q=${encodeURIComponent(button.textContent.replace('Find ', '').replace('Show ', '').trim())}`;
   }));
 
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -154,7 +154,7 @@
     section.innerHTML = '<div><p class="section-kicker">One account, one index</p>' +
       '<h2 id="ubAllInOneTitle">All-in-one, designed to reduce copies.</h2>' +
       '<p>Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.</p></div>' +
-      '<nav aria-label="All-in-one shortcuts"><a href="ai.html#buddy-cascade">Buddy Cascade</a><a href="library.html">Library</a><a href="courses.html">Courses</a></nav>';
+      '<nav aria-label="All-in-one shortcuts"><a href="ai#buddy-cascade">Buddy Cascade</a><a href="library">Library</a><a href="courses">Courses</a></nav>';
     if (main) main.appendChild(section);
     else footer.parentNode.insertBefore(section, footer);
   }

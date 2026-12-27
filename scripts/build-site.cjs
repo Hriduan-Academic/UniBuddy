@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const publicDir = path.resolve(__dirname, '../public');
+const rootDir = path.resolve(__dirname, '..');
 const rawSiteUrl = process.env.SITE_URL || process.env.PUBLIC_SITE_URL || '';
 if (!rawSiteUrl) {
   console.error('Set SITE_URL to the canonical origin before building (use http://localhost:8765 for local tests).');
@@ -40,6 +41,8 @@ const robots = [
 
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), robots);
+fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), sitemap);
+fs.writeFileSync(path.join(rootDir, 'robots.txt'), robots);
 
 const routeNames = fs.readdirSync(publicDir)
   .filter(name => name.endsWith('.html') && name !== '404.html')
@@ -54,6 +57,7 @@ const redirectRules = [
   ''
 ].join('\n');
 fs.writeFileSync(path.join(publicDir, '_redirects'), redirectRules);
+fs.writeFileSync(path.join(rootDir, '_redirects'), redirectRules);
 
 const securityHeaders = [
   ['X-Content-Type-Options', 'nosniff'],
@@ -64,6 +68,7 @@ const securityHeaders = [
 ];
 const netlifyHeaders = ['/*', ...securityHeaders.map(([name, value]) => `  ${name}: ${value}`), ''].join('\n');
 fs.writeFileSync(path.join(publicDir, '_headers'), netlifyHeaders);
+fs.writeFileSync(path.join(rootDir, '_headers'), netlifyHeaders);
 
 const vercelConfig = {
   buildCommand: 'npm run build',

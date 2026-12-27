@@ -1,7 +1,7 @@
-// Buddy Knowledge Vault preview: synthetic notes only, page-local, sends nothing.
+// Buddy study-notes preview: synthetic notes only, page-local, sends nothing.
 (function(){
  var NOTES=[
-  {id:'cascade',university:'aiub',title:'Buddy Cascade layers',course:'UniBuddy guide',page:1,body:'Cascade checks safety first, then instant tools, then cited university documents, then a specialist. Hard questions reach expert reasoning with a verifier.'},
+  {id:'cascade',university:'aiub',title:'Buddy steps',course:'UniBuddy guide',page:1,body:'Buddy is designed to check safety first, then instant tools, then cited university documents, then a specialist. Hard questions reach expert reasoning with a verifier.'},
   {id:'library',university:'aiub',title:'Library Mid and Final folders',course:'Library guide',page:2,body:'Each course has Mid and Final folders with Handwritten, Slides, Books, Links and Other. Files stay inside your own university.'},
   {id:'upload',university:'aiub',title:'Upload rights check',course:'Upload guide',page:3,body:'Upload only your own notes or material you have permission to share. Buddy reads approved files and never changes them.'},
   {id:'other',university:'other',title:'Other university cascade note',course:'Elsewhere',page:1,body:'Cascade notes from another university must never appear in your results.'}];
@@ -21,7 +21,7 @@
    var hits=search(q,uni);
    if(window.UniBuddyBuddyState)window.UniBuddyBuddyState.set('thinking');
    setTimeout(function(){
-    if(!hits.length){out.innerHTML='<strong>No verified answer in this university vault yet.</strong> Buddy would say unknown instead of guessing.';
+    if(!hits.length){out.innerHTML='<strong>No verified answer in these university study notes yet.</strong> Buddy would say unknown instead of guessing.';
       if(window.UniBuddyBuddyState)window.UniBuddyBuddyState.set('error');return;}
     out.innerHTML=hits.map(function(h){return '<article class="ub-vault-hit"><strong>'+h.n.title+'</strong><p>'+h.n.body+'</p><span class="ub-cite-chip">['+h.n.title+', p. '+h.n.page+', '+h.n.course+']</span></article>'}).join('');
     if(window.UniBuddyBuddyState)window.UniBuddyBuddyState.set('success');

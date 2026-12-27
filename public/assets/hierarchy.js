@@ -20,7 +20,7 @@
     if (href) c.append(link(label + ' ↗', href));
     return c;
   };
-  const U = 'academic.html';
+  const U = 'academic';
   const facultyName = f => typeof f.faculty === 'string' ? f.faculty : (f.faculty?.name || 'Faculty name unavailable');
   const facultyKey = (f, i) => typeof f.faculty === 'object' ? (f.faculty.id || f.faculty.code || 'f' + i) : 'f' + i;
   const uniId = item => item.isolation?.university_id || item.database_section || '';
@@ -49,13 +49,13 @@
         const c = counts(item);
         const hasData = c.faculties > 0;
         const detail = i === 0
-          ? 'Included catalogue sample · verify records before launch'
+          ? '5 faculties · 25 programs · included catalogue · authority verification pending'
           : hasData
             ? `${c.faculties} faculties · ${c.departments} departments · ${c.programs} programs · ${c.courses} courses listed from official university pages · authority verification pending`
             : 'Structure only · official catalogue not imported yet';
         const href = i === 0 ? U : (hasData ? `${U}?university=${encodeURIComponent(uniId(item))}` : null);
         const cardEl = card(item.name, detail, href, hasData || i === 0 ? 'Browse faculties' : null);
-        if (i !== 0) cardEl.append(el('span', hasData ? 'Authority verification pending' : 'Official import pending', 'badge'));
+        cardEl.append(el('span', (hasData || i === 0) ? 'Authority verification pending' : 'Official import pending', 'badge'));
         u.append(cardEl);
       });
       const count = document.getElementById('universityCount');
@@ -79,7 +79,7 @@
     root.replaceChildren();
     const path = el('nav', undefined, 'hierarchy-path');
     path.setAttribute('aria-label', 'Academic hierarchy');
-    path.append(link('Universities', 'universities.html', 'back-link'));
+    path.append(link('Universities', 'universities', 'back-link'));
     const grid = el('div', undefined, 'course-grid');
     if (!uni) {
       root.append(path, el('p', 'University not found in the included structures.', 'panel'));
@@ -203,7 +203,7 @@
   const faculty = q.get('faculty'), dept = q.get('department');
   const path = el('nav', undefined, 'hierarchy-path');
   path.setAttribute('aria-label', 'Academic hierarchy');
-  path.append(link('Universities', 'universities.html', 'back-link'), el('span', ' / '), link('AIUB', U, 'back-link'));
+  path.append(link('Universities', 'universities', 'back-link'), el('span', ' / '), link('AIUB', U, 'back-link'));
   const f = cat.faculties.find((x, i) => facultyKey(x, i) === faculty);
   if (f) path.append(el('span', ' / '), link(facultyName(f), U + '?faculty=' + encodeURIComponent(faculty), 'back-link'));
   if (dept) path.append(el('span', ' / '), el('span', dept));
@@ -233,12 +233,12 @@
     const matches = (f.programs || []).filter(p => (p.department || 'Department not specified') === dept);
     matches.forEach(p => grid.append(card(p.name,
       'Sample degree · source details require confirmation',
-      'program.html?id=' + encodeURIComponent(p.id), 'View degree and courses')));
+      'program?id=' + encodeURIComponent(p.id), 'View degree and courses')));
     if (!matches.length) {
       grid.append(el('p', 'No exact department match in sample. Showing faculty programs instead.'));
       (f.programs || []).forEach(p => grid.append(card(p.name,
         'Sample degree · source details require confirmation',
-        'program.html?id=' + encodeURIComponent(p.id), 'View degree and courses')));
+        'program?id=' + encodeURIComponent(p.id), 'View degree and courses')));
     }
   }
 })();
