@@ -387,3 +387,8 @@ a:hover .section-illustration{transform:scale(1.015)}
 .floating-ai::before{width:76px!important;height:76px!important;background:url('brand/buddy-icon-v7.svg?v=20261227-reference') center/contain no-repeat!important;border-radius:0!important}
 .ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v7.svg?v=20261227-reference')!important}
 @media(max-width:760px){.floating-ai{grid-template-rows:72px auto!important}.floating-ai::before{width:72px!important;height:72px!important}}
+
+/* Buddy uploaded GIF icon v8, round shape, founder 2026-12-27. */
+.floating-ai::before{background:url('brand/buddy-icon-v8.svg?v=20261227-gif') center/cover no-repeat!important;border-radius:50%!important;overflow:hidden!important}
+.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-gif')!important;background-size:cover!important;border-radius:50%!important}
+.buddy-mark,.buddy-card-mark{border-radius:50%!important;object-fit:cover!important;background:#fff}
