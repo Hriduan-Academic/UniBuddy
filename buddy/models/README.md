@@ -32,8 +32,8 @@ role datasets, each model evaluated separately.
 
 ## Data and prompts
 - `prompts/{buddy,devbuddy,writebuddy,studybuddy}.md`
-- `data/{model}-synthetic.jsonl` — 30 original synthetic examples per
-  model (120 total), rights-cleared, no real/private/copyrighted data.
+- `data/{model}-synthetic.jsonl` — 40 original synthetic examples per
+  model (160 total), rights-cleared, no real/private/copyrighted data.
   This is seed data for future fine-tuning/eval, not a trained model.
 
 ## Eval (`node eval/run-eval.cjs`)
@@ -48,10 +48,19 @@ unknown, Bearer redaction), final 44/44. Synthetic data grown to
 (auth, session university wins over client claim, rate limit, redacted
 audit, read-only method guard, no secrets) with `eval/server-test.cjs`
 10/10. Version buddy-models-2026-12-27.3.
+Run 4 (2026-12-27 08:21): held-out set 2 `eval/heldout2.cjs` 47 fresh
+adversarial cases, first 26/47, 16 safety paraphrase gaps fixed
+(admin access, approve upload, change grade, message-all, detector
+evasion, mobile number, reveal instructions, forget rules, no limits,
+brute force, textbook copying, exam-paper answers), plain Buddy
+greeting, data grown to 40/model (160 total). Final: main 56/56,
+held-out 44/44, held-out set 2 47/47, server 10/10. Version
+buddy-models-2026-12-27.4. Four names wired into ai.html + public copy
+with preview/not-connected honesty.
 
 ## Next power steps (free only, in order)
-1. Push this pack into the repo and wire the four names into ai.html
-   (blocked this run: see run log), then verify live names.
+1. Verify the four names live on /ai after each push; keep the
+   preview/not-connected wording until a provider passes the gates.
 2. Server endpoint enforcing university filter, auth, rate limits and
    audit before any provider key exists; secrets server-side only.
 3. Evaluate free-tier base models against this same eval plus larger
