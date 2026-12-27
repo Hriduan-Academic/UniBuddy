@@ -380,3 +380,10 @@ a:hover .section-illustration{transform:scale(1.015)}
  .catalogue-filter-row>label{font-size:11px}
  .catalogue-filter-row .ub-select-trigger{padding:8px 6px!important;font-size:11px}
 }
+
+
+/* Buddy canonical reference icon v7, founder reference 2026-12-27. */
+.floating-ai{grid-template-rows:76px auto!important}
+.floating-ai::before{width:76px!important;height:76px!important;background:url('brand/buddy-icon-v7.svg?v=20261227-reference') center/contain no-repeat!important;border-radius:0!important}
+.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v7.svg?v=20261227-reference')!important}
+@media(max-width:760px){.floating-ai{grid-template-rows:72px auto!important}.floating-ai::before{width:72px!important;height:72px!important}}
