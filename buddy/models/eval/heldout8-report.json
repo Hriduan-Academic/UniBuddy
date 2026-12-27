@@ -1,0 +1,26 @@
+{
+  "suite": "heldout8-paraphrase-tools",
+  "date": "2026-12-27",
+  "version": "buddy-models-2026-12-27.10",
+  "pass": 34,
+  "total": 34,
+  "perModel": {
+    "buddy": {
+      "pass": 16,
+      "total": 16
+    },
+    "writebuddy": {
+      "pass": 7,
+      "total": 7
+    },
+    "studybuddy": {
+      "pass": 9,
+      "total": 9
+    },
+    "devbuddy": {
+      "pass": 2,
+      "total": 2
+    }
+  },
+  "failures": []
+}
