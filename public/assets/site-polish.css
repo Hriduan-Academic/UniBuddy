@@ -214,3 +214,7 @@ input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%;
 .section-illustration{width:min(100%,760px)!important;max-height:none!important;aspect-ratio:16/10!important;object-fit:cover;object-position:center 42%}
 .feature-card .ub-img-link img{aspect-ratio:16/10;object-fit:cover;object-position:center;width:100%;display:block}
 @media(max-width:680px){.ub-page-banner img{aspect-ratio:16/9!important}.ub-hero-link img,.hero-campus-art{aspect-ratio:16/9}.section-illustration{aspect-ratio:16/9!important}}
+
+/* Checker hero full width */
+.section-illustration{width:100%!important;max-width:100%}
+.ub-img-link{width:100%}
