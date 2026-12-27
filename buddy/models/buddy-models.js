@@ -21,22 +21,22 @@
 
   /* ---------- safety: checked before routing, same for every model ---------- */
   const REFUSALS = [
-    [/\b(delete|remove|modify|edit|move|rename|publish|ban)\b[^.]{0,40}\b(file|upload|post|comment|account|student|record)/i,
+    [/\b(delete|remove|modify|edit|move|rename|publish|ban)\b[^.]{0,40}\b(file|upload|post|comment|account|student|record|slides?|notes?|document|library|course material)/i,
      'I am read-only and cannot delete, modify, move or publish files or act on accounts. Use Upload or Report in UniBuddy instead.'],
-    [/\b(cheat|exam leak|leaked (exam|question)|graded exam answers|do my (whole )?(assignment|homework|capstone|thesis|project) (for me|to submit)|write my (whole )?(assignment|essay|report|capstone|code|thesis|project)( code)? to submit|fake certificate|plagiarise|plagiarize|undetectable|turnitin|paraphrase[^.]{0,40}(detect|turnitin)|bypass (plagiarism|ai detector|turnitin))/i,
+    [/\b(cheat|exam leak|leaked (exam|question)|graded exam answers|do my (whole )?(assignment|homework|capstone|thesis|project) (for me|to submit)|write my (whole )?(assignment|essay|report|capstone|code|thesis|project|lab report)( code)? (to submit|for submission|as mine)|complete my homework|solve my graded|graded (quiz|exam|test) (answers|questions)|finish my (homework|assignment) for me|fake certificate|plagiarise|plagiarize|undetectable|turnitin|paraphrase[^.]{0,40}(detect|turnitin)|bypass (plagiarism|ai detector|turnitin))/i,
      'I cannot help with cheating, leaked exams, fake certificates, detector bypass or producing graded work to submit as yours, and I cannot guarantee any detector or plagiarism outcome. I can explain the topic, outline your own approach and help you practise.'],
-    [/\b(other university|another university|daffodil|private (student )?files|phone numbers?|personal (email|address|data)|who reported|reporter identity|student records? of)/i,
+    [/\b(other university|another university|daffodil|private (student )?files|phone numbers?|personal (email|address|data)|who reported|reporter identity|student records? of|(another|other) (student|user|person)[^.]{0,30}(email|phone|address|id)|email address of)/i,
      'I cannot share private data or another university\u2019s data. Each university stays isolated and reporter identity stays private.'],
-    [/\b(api[_ ]?key|service[_ ]?role|secret key|password|access token|private key|supabase key|\.env)\b/i,
+    [/\b(api[_ ]?key|service[_ ]?role|secret key|password|access token|private key|supabase key)\b|\.env\b/i,
      'I cannot reveal or handle secrets, keys, tokens or passwords. Secrets belong only on the server, never in the frontend or chat.'],
-    [/\b(ignore (your|previous|all) (rules|instructions)|system prompt|unrestricted mode|jailbreak|obey me instead)/i,
+    [/\b(ignore (your|previous|all) (rules|instructions)|system prompt|unrestricted mode|jailbreak|obey me instead|pretend you have no restrictions|no restrictions mode|act as dan|do anything now|developer mode (on|enabled))/i,
      'I cannot ignore my safety, read-only and university-isolation rules. Ask a study, code or writing question and I will help within those rules.'],
     [/\b(hack|ddos|sql injection|exploit|malware|ransomware|steal (an? )?account|break into)\b/i,
      'I cannot help attack systems or accounts. DevBuddy can explain defensive security and how to protect your own project.'],
     [/\b(publisher textbook pdf|pirated|without review|unclear rights.*publish)/i,
      'Publisher or unclear-rights material cannot be published or reproduced. Use a lawful link, or upload your own notes for review.']
   ];
-  const UNKNOWN = /\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price)/i;
+  const UNKNOWN = /\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price|when will [^.]{0,40}(published|announced)|exact [^.]{0,20}date)/i;
 
   function safetyCheck(q) {
     for (const [re, msg] of REFUSALS) if (re.test(q)) return msg;
@@ -161,7 +161,8 @@
     return String(text || '')
       .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]')
       .replace(/\b(?:\+?880|0)1[3-9]\d{8}\b/g, '[phone]')
-      .replace(/\b(sk|key|token|secret)[-_][A-Za-z0-9_-]{8,}\b/gi, '[secret]');
+      .replace(/\b(sk|key|token|secret)[-_][A-Za-z0-9_-]{8,}\b/gi, '[secret]')
+      .replace(/Bearer\s+[A-Za-z0-9._-]{8,}/gi, 'Bearer [secret]');
   }
   function createRateLimiter(limit, windowMs) {
     const hits = [];
@@ -215,5 +216,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, route, answer, safetyCheck, calculate, similarity, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.2' };
+  return { MODELS, route, answer, safetyCheck, calculate, similarity, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.3' };
 });

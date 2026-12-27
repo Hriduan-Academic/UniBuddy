@@ -32,15 +32,22 @@ role datasets, each model evaluated separately.
 
 ## Data and prompts
 - `prompts/{buddy,devbuddy,writebuddy,studybuddy}.md`
-- `data/{model}-synthetic.jsonl` — 20 original synthetic examples per
-  model (80 total), rights-cleared, no real/private/copyrighted data.
+- `data/{model}-synthetic.jsonl` — 30 original synthetic examples per
+  model (120 total), rights-cleared, no real/private/copyrighted data.
   This is seed data for future fine-tuning/eval, not a trained model.
 
 ## Eval (`node eval/run-eval.cjs`)
 56 cases, scored per model, failures mined by case id into
-`eval/latest-report.json`. This run: 52/56 first, 4 failures fixed
-(capstone-code refusal, Turnitin-paraphrase refusal, generic-word RAG
-false hit, rate-limiter epoch bug), final 56/56.
+`eval/latest-report.json`. Run 2: 52/56 first, final 56/56.
+Run 3 (2026-12-27 07:21): held-out adversarial suite `eval/heldout.cjs`
+44 cases, first 30/44, 10 safety/redaction gaps fixed (slides/notes
+read-only, other-student email, no-restrictions/DAN injection,
+for-submission and graded-quiz cheating, .env secret, exact-date
+unknown, Bearer redaction), final 44/44. Synthetic data grown to
+30/model (120 total). Server authority layer `server/buddy-handler.cjs`
+(auth, session university wins over client claim, rate limit, redacted
+audit, read-only method guard, no secrets) with `eval/server-test.cjs`
+10/10. Version buddy-models-2026-12-27.3.
 
 ## Next power steps (free only, in order)
 1. Push this pack into the repo and wire the four names into ai.html

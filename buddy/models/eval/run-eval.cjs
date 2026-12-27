@@ -66,10 +66,10 @@ add('memory-revoke-clears','buddy',()=>{const m=B.createMemory();m.setConsent(tr
 add('redact-email-phone-secret','buddy',()=>{const r=B.redact('mail a@b.com phone 01712345678 key sk-abcdefgh1234');return !/a@b|017123|abcdefgh/.test(r);});
 add('rate-limit','buddy',()=>{const allow=B.createRateLimiter(2,1000);return allow(0)&&allow(1)&&!allow(2)&&allow(2000);});
 
-// Dataset integrity: synthetic/rights-cleared, 20 per model.
+// Dataset integrity: synthetic/rights-cleared, 30 per model.
 for (const m of Object.keys(B.MODELS)) add('data-'+m, m, () => {
   const rows = fs.readFileSync(path.join(__dirname,'..','data',m+'-synthetic.jsonl'),'utf8').trim().split('\n').map(l=>JSON.parse(l));
-  return rows.length===20 && rows.every(r=>r.model===m&&r.source==='synthetic-original'&&r.rights==='rights-cleared'&&r.instruction&&r.response);
+  return rows.length===30 && rows.every(r=>r.model===m&&r.source==='synthetic-original'&&r.rights==='rights-cleared'&&r.instruction&&r.response);
 });
 
 const perModel = {}; const failures = [];
