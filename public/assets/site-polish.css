@@ -428,3 +428,31 @@ a:hover .section-illustration{transform:scale(1.015)}
    whole popup inside the same circle. */
 html[data-buddy-state="thinking"] .floating-ai::before{background-size:72% 72%!important}
 @media(prefers-reduced-motion:reduce){.floating-ai::before{background-size:88% 88%!important}}
+
+
+/* Buddy Cascade planner + shared all-in-one strip, 2026-12-27 */
+.ub-allinone-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.ub-allinone-links a,.ub-allinone-strip nav a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .9rem;border:1px solid var(--ub-line);border-radius:999px;background:var(--ub-surface);color:var(--ub-ink);font-weight:700;text-decoration:none}
+.ub-allinone-links a:hover,.ub-allinone-links a:focus-visible,.ub-allinone-strip nav a:hover,.ub-allinone-strip nav a:focus-visible{border-color:var(--ub-accent);color:var(--ub-accent)}
+.ub-model-card{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.ub-model-card[aria-pressed="true"]{outline:3px solid var(--ub-accent);outline-offset:2px;background:var(--ub-accent-soft)}
+.ub-model-state{display:block;margin-top:.65rem;font-size:.85rem;font-weight:750;color:var(--ub-accent)}
+.ub-cascade-form{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:1rem;align-items:end;margin:1.2rem 0 .7rem}
+.ub-cascade-form label{display:grid;gap:.45rem;font-weight:750}
+.ub-cascade-form select{width:100%;min-height:48px;padding:.65rem .8rem;border:1px solid var(--ub-line);border-radius:12px;background:var(--ub-surface);color:var(--ub-ink);font:inherit}
+.ub-cascade-form select:focus-visible,.ub-model-card:focus-visible{outline:3px solid var(--ub-focus);outline-offset:2px}
+.ub-cascade-layers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.55rem;list-style:none;margin:1.1rem 0;padding:0}
+.ub-cascade-layers li{min-height:104px;padding:.75rem;border:1px solid var(--ub-line);border-radius:16px;background:var(--ub-surface-soft);color:var(--ub-muted);transition:border-color .25s ease,background .25s ease,color .25s ease,transform .25s ease}
+.ub-cascade-layers strong,.ub-cascade-layers span{display:block}
+.ub-cascade-layers span{margin-top:.35rem;font-size:.82rem;line-height:1.4}
+.ub-cascade-layers li.is-used{border-color:var(--ub-accent);background:var(--ub-accent-soft);color:var(--ub-ink)}
+.ub-cascade-layers li.is-stop{outline:3px solid var(--ub-accent);outline-offset:1px;transform:translateY(-3px)}
+.ub-cascade-result{padding:1rem;border:1px solid var(--ub-line);border-radius:16px;background:var(--ub-surface);line-height:1.6}
+.ub-cascade-result strong{color:var(--ub-accent)}
+.ub-allinone-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2rem;align-items:center;margin-top:2rem;margin-bottom:2rem;padding:clamp(1rem,3vw,1.6rem);border:1px solid var(--ub-line);border-radius:24px;background:var(--ub-surface)}
+.ub-allinone-strip h2{margin:.25rem 0 .55rem}
+.ub-allinone-strip p{max-width:52rem;line-height:1.6}
+.ub-allinone-strip nav{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:flex-end}
+@media(max-width:900px){.ub-cascade-layers{grid-template-columns:repeat(4,minmax(0,1fr))}.ub-allinone-strip{grid-template-columns:1fr}.ub-allinone-strip nav{justify-content:flex-start}}
+@media(max-width:680px){.ub-cascade-form{grid-template-columns:1fr}.ub-cascade-form .button{width:100%}.ub-cascade-layers{grid-template-columns:repeat(2,minmax(0,1fr))}.ub-cascade-layers li{min-height:92px}}
+@media(prefers-reduced-motion:reduce){.ub-cascade-layers li{transition:none}.ub-cascade-layers li.is-stop{transform:none}}

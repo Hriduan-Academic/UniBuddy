@@ -25,9 +25,10 @@
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/buddy-core.js"></script>
-  <script defer="" src="assets/update.js">
+  <script defer="" src="assets/update.js?v=20261227-cascade">
   </script>
-  <link href="assets/site-polish.css?v=20261227-12" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261227-cascade" rel="stylesheet"/>
+  <script defer src="assets/cascade-preview.js?v=20261227-cascade"></script>
   <script defer src="assets/backend-client.js">
   </script>
   <script defer src="assets/site-ui.js">
@@ -161,12 +162,47 @@
     <a class="ub-img-link" href="library.html" aria-label="Open the course library Buddy cites"><img width="1000" height="562" alt="University student with a backpack using the Ask Buddy study assistant" class="section-illustration" decoding="async" loading="lazy" src="assets/generated/buddy-ai.webp"/></a>
    </section>
    <section class="wrap content-area"><div class="panel"><h2>Choose your Buddy (preview)</h2><div class="grid">
-<div class="card"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>Buddy</h3><p>Everyday help and routing to the right expert.</p></div>
-<div class="card"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>DevBuddy</h3><p>Code and technical help.</p></div>
-<div class="card"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>WriteBuddy</h3><p>Academic writing help, with integrity rules.</p></div>
-<div class="card"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>StudyBuddy</h3><p>Literature, research, tutoring and study planning.</p></div></div>
-<p class="muted">Preview only. Model choice is not connected yet.</p></div></section>
-<section class="wrap content-area" id="buddy-cascade"><div class="panel"><h2>Buddy Cascade: best answer, least resources</h2><p>Buddy uses a combined optimisation structure built for UniBuddy. Every question stops at the cheapest layer that can answer it safely and well: safety and university-isolation checks first, then instant tools and cached answers, then cited answers from your own university documents, then a small specialist, and only hard questions reach expert reasoning with a verifier check. That means faster answers, lower cost and less data used, without lowering safety or citation rules.</p><p><strong>All-in-one bonus:</strong> library, courses, community, messages, videos, alumni, storage and Buddy live in one app with one account and one file index. One upload can serve your library, Buddy citations, community and search, so you download and store far less than with a separate app for every service. It is the most efficient and practical way to carry your whole university life.</p><p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p></div></section>
+<button class="card ub-model-card" type="button" data-buddy-model="Buddy" aria-pressed="true"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>Buddy</h3><p>Everyday help and routing to the right expert.</p><span class="ub-model-state">Selected for planner</span></button>
+<button class="card ub-model-card" type="button" data-buddy-model="DevBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>DevBuddy</h3><p>Code and technical help.</p><span class="ub-model-state">Use in planner</span></button>
+<button class="card ub-model-card" type="button" data-buddy-model="WriteBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>WriteBuddy</h3><p>Academic writing help, with integrity rules.</p><span class="ub-model-state">Use in planner</span></button>
+<button class="card ub-model-card" type="button" data-buddy-model="StudyBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>StudyBuddy</h3><p>Literature, research, tutoring and study planning.</p><span class="ub-model-state">Use in planner</span></button></div>
+<p class="muted">Preview choice only: selecting a Buddy updates the local Cascade planner below. No live AI service is connected.</p></div></section>
+<section class="wrap content-area" id="buddy-cascade"><div class="panel ub-cascade-panel">
+<h2>Buddy Cascade: best answer, least resources</h2>
+<p>Buddy uses a combined optimisation structure built for UniBuddy. Every question stops at the cheapest layer that can answer it safely and well: safety and university-isolation checks first, then instant tools and cached answers, then cited answers from your own university documents, then a small specialist, and only hard questions reach expert reasoning with a verifier check. That means faster answers, lower cost and less data used, without lowering safety or citation rules.</p>
+<form id="cascadePlanner" class="ub-cascade-form" aria-describedby="cascadePlannerNote">
+<label>Try a planning scenario
+<select id="cascadeScenario" name="scenario">
+<option value="calculate">Quick calculation</option>
+<option value="document">Question from course notes</option>
+<option value="code">Code debugging help</option>
+<option value="writing">Academic writing feedback</option>
+<option value="research">Hard research and planning</option>
+<option value="unsafe">Unsafe or private request</option>
+</select></label>
+<label>Specialist
+<select id="cascadeModel" name="model">
+<option value="Buddy" selected>Buddy routes automatically</option>
+<option value="DevBuddy">DevBuddy</option>
+<option value="WriteBuddy">WriteBuddy</option>
+<option value="StudyBuddy">StudyBuddy</option>
+</select></label>
+<button class="button primary" type="submit">Plan with Cascade</button>
+</form>
+<p id="cascadePlannerNote" class="muted">Local preview planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
+<ol class="ub-cascade-layers" id="cascadeLayers" aria-label="Buddy Cascade layers">
+<li data-layer="0"><strong>0 Safety</strong><span>Isolation and refusal checks</span></li>
+<li data-layer="1"><strong>1 Instant</strong><span>Cache, tools and templates</span></li>
+<li data-layer="2"><strong>2 Grounded</strong><span>Own-university documents, cite or unknown</span></li>
+<li data-layer="3"><strong>3 Specialist</strong><span>Small Buddy expert</span></li>
+<li data-layer="4"><strong>4 Expert</strong><span>Hard multi-step reasoning</span></li>
+<li data-layer="5"><strong>5 Verifier</strong><span>High-stakes or low-confidence check</span></li>
+<li data-layer="6"><strong>6 Learning</strong><span>Failure review improves later routing</span></li>
+</ol>
+<div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario and plan it to see the cheapest safe layer.</div>
+<p><strong>All-in-one bonus:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to live in one app with one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so you download and store far less than with a separate app for every service. It is the most efficient and practical way to carry your whole university life.</p>
+<p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
+</div></section>
 
 <section class="wrap content-area">
     <div class="panel">

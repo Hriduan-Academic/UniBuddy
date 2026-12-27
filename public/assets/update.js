@@ -59,7 +59,7 @@
      UniBuddyBuddyState.register('listening','assets/brand/buddy-listening.svg')
    Until a state GIF is registered it falls back to the working GIF. */
 (function () {
-  var WORKING = "url('brand/buddy-icon-v8.svg?v=20261227-smooth60')";
+  var WORKING = "url('brand/buddy-icon-v8.svg?v=20261227-smoothfix')";
   var registry = {
     idle: WORKING,
     working: WORKING,
@@ -128,4 +128,36 @@
   } else {
     apply(navigator.onLine === false ? 'offline' : 'idle');
   }
+})();
+
+
+/* Shared all-in-one efficiency strip, 2026-12-27.
+   One source of truth so the bonus message stays consistent across the
+   service pages. Home and Ask Buddy already carry full sections, so they
+   are skipped. Auth, admin and policy pages are intentionally excluded. */
+(function () {
+  var pages = ['welcome','library','courses','community','messages','videos','alumni','saved','upload','dashboard','help','transparency','universities','faculties','events','earn','search','profile','settings','academic','course','program','exam-mode','low-data','notifications','shortcuts'];
+  function pageName() {
+    var last = (location.pathname.split('/').pop() || '').replace(/\.html$/i, '');
+    return last || 'index';
+  }
+  function addStrip() {
+    if (pages.indexOf(pageName()) === -1) return;
+    if (document.getElementById('all-in-one') || document.getElementById('ubAllInOneStrip')) return;
+    var main = document.querySelector('main');
+    var footer = document.querySelector('footer.site-footer, footer');
+    if (!main && !footer) return;
+    var section = document.createElement('section');
+    section.className = 'wrap ub-allinone-strip';
+    section.id = 'ubAllInOneStrip';
+    section.setAttribute('aria-labelledby', 'ubAllInOneTitle');
+    section.innerHTML = '<div><p class="section-kicker">One app, everything</p>' +
+      '<h2 id="ubAllInOneTitle">All-in-one saves your data and storage.</h2>' +
+      '<p>Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.</p></div>' +
+      '<nav aria-label="All-in-one shortcuts"><a href="ai.html#buddy-cascade">Buddy Cascade</a><a href="library.html">Library</a><a href="courses.html">Courses</a></nav>';
+    if (main) main.appendChild(section);
+    else footer.parentNode.insertBefore(section, footer);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addStrip);
+  else addStrip();
 })();
