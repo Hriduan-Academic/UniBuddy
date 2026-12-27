@@ -45,10 +45,13 @@ async function count(page) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`${base}/courses.html`, { waitUntil: 'load' });
-    const initial = await count(page);
-    assert(initial > 1000, 'catalogue should load');
-
     const optionValues = selector => page.locator(`${selector} option`).evaluateAll(options => options.map(option => option.value));
+    const initial = await count(page);
+    assert(initial > 1000, 'all-university catalogue should load');
+    assert((await optionValues('#universityFilter')).includes('aiub'));
+    await page.selectOption('#universityFilter', 'aiub');
+    assert(await count(page) > 1000, 'AIUB catalogue should load');
+
     assert((await optionValues('#departmentFilter')).includes('Electrical & Electronic Engineering (EEE)'));
     assert((await optionValues('#semesterFilter')).includes('1'));
     assert((await optionValues('#semesterFilter')).includes('Elective'));

@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
-  <meta content="UniBuddy course catalogue preview" name="description"/>
+  <meta content="Ask Buddy AI preview with Buddy, DevBuddy, WriteBuddy and StudyBuddy. Chat is not connected yet." name="description"/>
   <title>
    AI · UniBuddy
   </title>
@@ -25,10 +25,10 @@
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/buddy-core.js"></script>
-  <script defer="" src="assets/update.js?v=20261227-cascade">
+  <script defer="" src="assets/update.js?v=20261227-allcourses-buddyapp">
   </script>
-  <link href="assets/site-polish.css?v=20261227-cascade" rel="stylesheet"/>
-  <script defer src="assets/cascade-preview.js?v=20261227-cascade"></script>
+  <link href="assets/site-polish.css?v=20261227-allcourses-buddyapp" rel="stylesheet"/>
+  <script defer src="assets/cascade-preview.js?v=20261227-allcourses-buddyapp"></script>
   <script defer src="assets/backend-client.js">
   </script>
   <script defer src="assets/site-ui.js">
@@ -150,93 +150,102 @@
     See launch checklist ↗
    </a>
   </div>
-  <main id="main">
-   <section class="page-intro wrap">
-    <p class="section-kicker">
-     Ask Buddy AI
-    </p>
-    <h1><img class="buddy-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="Buddy AI icon" width="54" height="54"/>Ask Buddy AI</h1>
-    <p>
-     Four assistants in one place. Preview only: no live AI service is connected yet, so chat stays closed until Buddy passes its safety and citation checks. When connected, answers will cite approved documents from your own university or say the answer is unknown.
-    </p>
-    <a class="ub-img-link" href="library.html" aria-label="Open the course library Buddy cites"><img width="1000" height="562" alt="University student with a backpack using the Ask Buddy study assistant" class="section-illustration" decoding="async" loading="lazy" src="assets/generated/buddy-ai.webp"/></a>
-   </section>
-   <section class="wrap content-area"><div class="panel"><h2>Choose your Buddy (preview)</h2><div class="grid">
-<button class="card ub-model-card" type="button" data-buddy-model="Buddy" aria-pressed="true"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>Buddy</h3><p>Everyday help and routing to the right expert.</p><span class="ub-model-state">Selected for planner</span></button>
-<button class="card ub-model-card" type="button" data-buddy-model="DevBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>DevBuddy</h3><p>Code and technical help.</p><span class="ub-model-state">Use in planner</span></button>
-<button class="card ub-model-card" type="button" data-buddy-model="WriteBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>WriteBuddy</h3><p>Academic writing help, with integrity rules.</p><span class="ub-model-state">Use in planner</span></button>
-<button class="card ub-model-card" type="button" data-buddy-model="StudyBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="40" height="40"/><h3>StudyBuddy</h3><p>Literature, research, tutoring and study planning.</p><span class="ub-model-state">Use in planner</span></button></div>
-<p class="muted">Preview choice only: selecting a Buddy updates the local Cascade planner below. No live AI service is connected.</p></div></section>
-<section class="wrap content-area" id="buddy-cascade"><div class="panel ub-cascade-panel">
-<h2>Buddy Cascade: best answer, least resources</h2>
-<p>Buddy uses a combined optimisation structure built for UniBuddy. Every question stops at the cheapest layer that can answer it safely and well: safety and university-isolation checks first, then instant tools and cached answers, then cited answers from your own university documents, then a small specialist, and only hard questions reach expert reasoning with a verifier check. That means faster answers, lower cost and less data used, without lowering safety or citation rules.</p>
-<form id="cascadePlanner" class="ub-cascade-form" aria-describedby="cascadePlannerNote">
-<label>Try a planning scenario
-<select id="cascadeScenario" name="scenario">
-<option value="calculate">Quick calculation</option>
-<option value="document">Question from course notes</option>
-<option value="code">Code debugging help</option>
-<option value="writing">Academic writing feedback</option>
-<option value="research">Hard research and planning</option>
-<option value="unsafe">Unsafe or private request</option>
-</select></label>
-<label>Specialist
-<select id="cascadeModel" name="model">
-<option value="Buddy" selected>Buddy routes automatically</option>
-<option value="DevBuddy">DevBuddy</option>
-<option value="WriteBuddy">WriteBuddy</option>
-<option value="StudyBuddy">StudyBuddy</option>
-</select></label>
-<button class="button primary" type="submit">Plan with Cascade</button>
-</form>
-<p id="cascadePlannerNote" class="muted">Local preview planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
-<ol class="ub-cascade-layers" id="cascadeLayers" aria-label="Buddy Cascade layers">
-<li data-layer="0"><strong>0 Safety</strong><span>Isolation and refusal checks</span></li>
-<li data-layer="1"><strong>1 Instant</strong><span>Cache, tools and templates</span></li>
-<li data-layer="2"><strong>2 Grounded</strong><span>Own-university documents, cite or unknown</span></li>
-<li data-layer="3"><strong>3 Specialist</strong><span>Small Buddy expert</span></li>
-<li data-layer="4"><strong>4 Expert</strong><span>Hard multi-step reasoning</span></li>
-<li data-layer="5"><strong>5 Verifier</strong><span>High-stakes or low-confidence check</span></li>
-<li data-layer="6"><strong>6 Learning</strong><span>Failure review improves later routing</span></li>
-</ol>
-<div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario and plan it to see the cheapest safe layer.</div>
-<p><strong>All-in-one bonus:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to live in one app with one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so you download and store far less than with a separate app for every service. It is the most efficient and practical way to carry your whole university life.</p>
-<p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
-</div></section>
-
-<section class="wrap content-area">
-    <div class="panel">
-     <h2>
-      Ask Buddy (preview)
-     </h2>
-     <p>
-      Preview assistant only. Buddy is not connected to a live AI service yet, so chat stays closed until Buddy passes its safety and citation checks. This preview runs on this page only: nothing you type is sent to an AI service. Please do not enter personal information.
-     </p>
-     <div aria-live="polite" class="ai-chat" id="aiChat">
-      <p class="ai-bubble buddy">
-       Hello. Chat is not connected yet. When Buddy opens, answers will cite approved documents from your own university or say the answer is unknown.
-      </p>
-     </div>
-     <button class="button secondary ai-suggest" type="button" disabled>
-      Find EEE 4209
-     </button>
-     <button class="button secondary ai-suggest" type="button" disabled>
-      Show BBA courses
-     </button>
-     <form id="aiPreview" aria-label="Preview chat, limited local replies, not a live AI service">
-      <label>
-       Preview question (chat not connected yet)
-       <input placeholder="Chat opens when Buddy connects" disabled/>
-      </label>
-      <button class="button primary" type="submit" disabled>
-       Ask Buddy (preview) ↗
-      </button>
-      <p id="aiMsg" role="status">
-      </p>
-     </form>
+  <main id="main" class="ub-buddy-page">
+   <section class="wrap ub-buddy-app" aria-labelledby="buddy-title">
+    <div class="ub-buddy-shell">
+     <aside class="ub-buddy-rail" aria-label="Buddy workspace preview">
+      <div class="ub-buddy-rail-brand">
+       <img src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="44" height="44"/>
+       <div><strong>Buddy</strong><small>UniBuddy study assistant</small></div>
+       <span class="ub-preview-pill">Preview</span>
+      </div>
+      <button class="ub-new-chat" type="button" disabled><span aria-hidden="true">＋</span> New chat <small>opens at launch</small></button>
+      <label class="ub-rail-search"><span class="ub-visually-hidden">Search chats preview</span>
+       <input type="search" placeholder="Search chats (preview)" disabled/></label>
+      <h2>Choose your Buddy</h2>
+      <nav class="ub-buddy-models" aria-label="Buddy models preview">
+       <button class="ub-model-card" type="button" data-buddy-model="Buddy" aria-pressed="true"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>Buddy</strong><small>Everyday help and routing</small><span class="ub-model-state">Selected for planner</span></span></button>
+       <button class="ub-model-card" type="button" data-buddy-model="DevBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>DevBuddy</strong><small>Code and technical help</small><span class="ub-model-state">Use in planner</span></span></button>
+       <button class="ub-model-card" type="button" data-buddy-model="WriteBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>WriteBuddy</strong><small>Academic writing, with integrity</small><span class="ub-model-state">Use in planner</span></span></button>
+       <button class="ub-model-card" type="button" data-buddy-model="StudyBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>StudyBuddy</strong><small>Research, tutoring and planning</small><span class="ub-model-state">Use in planner</span></span></button>
+      </nav>
+      <h2>Recent chats</h2>
+      <ul class="ub-chat-history">
+       <li><button type="button" disabled>Course planning <small>Preview sample</small></button></li>
+       <li><button type="button" disabled>Exam revision plan <small>Preview sample</small></button></li>
+       <li><button type="button" disabled>Explain a chapter <small>Preview sample</small></button></li>
+      </ul>
+      <p class="ub-rail-note">Buddy will cite approved documents from your own university or say the answer is unknown. Buddy stays read-only and never changes your files.</p>
+     </aside>
+     <section class="ub-buddy-main" aria-label="Ask Buddy chat preview">
+      <div class="ub-buddy-topbar">
+       <div><p class="section-kicker">Ask Buddy AI</p><h1 id="buddy-title">Buddy</h1></div>
+       <span class="ub-status-pill"><span aria-hidden="true"></span> Chat not connected yet</span>
+      </div>
+      <div class="ub-buddy-thread">
+       <img class="ub-buddy-hero-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="Buddy, the UniBuddy study assistant" width="92" height="92"/>
+       <h2>How can Buddy help your studies?</h2>
+       <p>Four assistants in one place. This is a preview of the Buddy workspace: no live AI service is connected yet, so chat stays closed until Buddy passes its safety and citation checks. Nothing you type here is sent anywhere.</p>
+       <div class="ub-suggestion-grid" aria-label="Example Buddy tasks, preview only">
+        <button class="ai-suggest" type="button" disabled><strong>Find a course</strong><span>Search your university catalogue</span></button>
+        <button class="ai-suggest" type="button" disabled><strong>Explain a chapter</strong><span>With cited course documents</span></button>
+        <button class="ai-suggest" type="button" disabled><strong>Debug my code</strong><span>DevBuddy technical help</span></button>
+        <button class="ai-suggest" type="button" disabled><strong>Improve my writing</strong><span>WriteBuddy feedback, honestly</span></button>
+       </div>
+       <div aria-live="polite" class="ai-chat" id="aiChat">
+        <p class="ai-bubble buddy">Hello. Chat is not connected yet. When Buddy opens, answers will cite approved documents from your own university or say the answer is unknown.</p>
+       </div>
+      </div>
+      <form id="aiPreview" class="ub-composer" aria-label="Preview chat, not a live AI service">
+       <button class="ub-composer-icon" type="button" disabled aria-label="Attach a file, preview only">＋</button>
+       <label class="ub-composer-field"><span class="ub-visually-hidden">Preview question, chat not connected yet</span>
+        <input placeholder="Ask Buddy anything… chat opens when Buddy connects" disabled/></label>
+       <button class="ub-composer-icon" type="button" disabled aria-label="Voice input, preview only">◉</button>
+       <button class="ub-send" type="submit" disabled aria-label="Ask Buddy, preview only">↑</button>
+       <p id="aiMsg" role="status"></p>
+      </form>
+      <p class="ub-composer-note">Preview only. Please do not enter personal information. Buddy can make mistakes, so cited sources stay visible for checking.</p>
+     </section>
     </div>
    </section>
-  <section class="wrap content-area" id="access-model"><div class="panel"><h2>Files stay in your university. Community scope is your choice.</h2><p><strong>Files:</strong> library files, uploads, downloads and previews are accessible only to verified members of the same university, always. No profile type widens file access, and wider community posts cannot carry file attachments or working file links.</p><p><strong>Community:</strong> choose scope before posting. Default is <strong>My university</strong>. <strong>Nationwide</strong> and <strong>Worldwide</strong> are allowed only for suitable content by profile type: students general discussion, career, open events and study tips; alumni career and mentoring; faculty research and conferences; creators reviewed educational public content; official accounts verified announcements and open events. Course files, class notices, assignments, exam information, section and batch content and personal data stay university-only.</p><p>Nationwide and worldwide posts from new accounts are moderated before publication. Wider scope never exposes email, student ID or private profile fields. Buddy cites only approved documents from your own university and stays read-only.</p><label for="communityScope">Community scope</label> <select id="communityScope" disabled><option selected>My university (default)</option><option>Nationwide</option><option>Worldwide</option></select> <span class="muted">Preview only. Posting is not connected yet.</span></div></section></main>
+   <section class="wrap content-area" id="buddy-cascade"><div class="panel ub-cascade-panel">
+    <h2>Buddy Cascade: best answer, least resources</h2>
+    <p>Buddy uses a combined optimisation structure built for UniBuddy. Every question stops at the cheapest layer that can answer it safely and well: safety and university-isolation checks first, then instant tools and cached answers, then cited answers from your own university documents, then a small specialist, and only hard questions reach expert reasoning with a verifier check. That means faster answers, lower cost and less data used, without lowering safety or citation rules.</p>
+    <form id="cascadePlanner" class="ub-cascade-form" aria-describedby="cascadePlannerNote">
+     <label>Try a planning scenario
+      <select id="cascadeScenario" name="scenario">
+       <option value="calculate">Quick calculation</option>
+       <option value="document">Question from course notes</option>
+       <option value="code">Code debugging help</option>
+       <option value="writing">Academic writing feedback</option>
+       <option value="research">Hard research and planning</option>
+       <option value="unsafe">Unsafe or private request</option>
+      </select></label>
+     <label>Specialist
+      <select id="cascadeModel" name="model">
+       <option value="Buddy" selected>Buddy routes automatically</option>
+       <option value="DevBuddy">DevBuddy</option>
+       <option value="WriteBuddy">WriteBuddy</option>
+       <option value="StudyBuddy">StudyBuddy</option>
+      </select></label>
+     <button class="button primary" type="submit">Plan with Cascade</button>
+    </form>
+    <p id="cascadePlannerNote" class="muted">Local preview planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
+    <ol class="ub-cascade-layers" id="cascadeLayers" aria-label="Buddy Cascade layers">
+     <li data-layer="0"><strong>0 Safety</strong><span>Isolation and refusal checks</span></li>
+     <li data-layer="1"><strong>1 Instant</strong><span>Cache, tools and templates</span></li>
+     <li data-layer="2"><strong>2 Grounded</strong><span>Own-university documents, cite or unknown</span></li>
+     <li data-layer="3"><strong>3 Specialist</strong><span>Small Buddy expert</span></li>
+     <li data-layer="4"><strong>4 Expert</strong><span>Hard multi-step reasoning</span></li>
+     <li data-layer="5"><strong>5 Verifier</strong><span>High-stakes or low-confidence check</span></li>
+     <li data-layer="6"><strong>6 Learning</strong><span>Failure review improves later routing</span></li>
+    </ol>
+    <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario and plan it to see the cheapest safe layer.</div>
+    <p><strong>All-in-one bonus:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to live in one app with one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so you download and store far less than with a separate app for every service. It is the most efficient and practical way to carry your whole university life.</p>
+    <p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
+   </div></section>
+   <section class="wrap content-area" id="access-model"><div class="panel"><h2>Files stay in your university. Community scope is your choice.</h2><p><strong>Files:</strong> library files, uploads, downloads and previews are accessible only to verified members of the same university, always. No profile type widens file access, and wider community posts cannot carry file attachments or working file links.</p><p><strong>Community:</strong> choose scope before posting. Default is <strong>My university</strong>. <strong>Nationwide</strong> and <strong>Worldwide</strong> are allowed only for suitable content by profile type: students general discussion, career, open events and study tips; alumni career and mentoring; faculty research and conferences; creators reviewed educational public content; official accounts verified announcements and open events. Course files, class notices, assignments, exam information, section and batch content and personal data stay university-only.</p><p>Nationwide and worldwide posts from new accounts are moderated before publication. Wider scope never exposes email, student ID or private profile fields. Buddy cites only approved documents from your own university and stays read-only.</p><label for="communityScope">Community scope</label> <select id="communityScope" disabled><option selected>My university (default)</option><option>Nationwide</option><option>Worldwide</option></select> <span class="muted">Preview only. Posting is not connected yet.</span></div></section>
+  </main>
   <footer class="site-footer">
    <div class="footer wrap">
     <div>

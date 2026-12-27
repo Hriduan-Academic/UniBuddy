@@ -112,3 +112,11 @@
 - Programs without a publicly accessible official curriculum keep `pending-official-curriculum` (342 of 371); no codes, titles, credits or semesters invented. Detail: docs/UNIVERSITY_CATALOGUE_IMPORT.md.
 - Universities page cards show real counts and link to academic hierarchy browsing (faculty -> department -> program -> courses) per university. AIUB sample behaviour unchanged.
 - Backend disabled, 35 synthetic cases NOT TESTED, NO-GO unchanged.
+
+## All-university courses, Buddy app and homepage — 2026-12-27
+
+- Courses search now covers AIUB plus all 13 listed universities with university, faculty, department, semester and sort filters; Academic catalogue shows faculty/department/program/course counts and in-degree course search.
+- Official-source course additions integrated: 2712 courses across 66 programs; 48 faculty-level programs mapped to departments on evidence. Programs still pending an accessible official course list: 276. Authority verification remains pending; no course was invented.
+- Ask Buddy redesigned as a UniBuddy-branded app workspace: conversation rail, four Buddy models, centred thread, suggestion cards and pill composer. Chat remains disabled and not connected; Cascade planner remains local preview only.
+- Homepage checked and reordered: hero first, all-university catalogue explorer with totals, then Find your space. Outdated AIUB-only catalogue copy and repeated Ask Buddy/library cards were removed.
+- Status remains early preview, backend disabled, 35 authenticated isolation cases NOT TESTED, NO-GO for real users.

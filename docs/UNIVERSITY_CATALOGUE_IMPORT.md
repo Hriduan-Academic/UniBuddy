@@ -2,21 +2,23 @@
 
 Faculties, departments, degree programs and listed courses for the 13 non-AIUB universities were imported from official university websites only. Every faculty, department and program record carries its official source URL. Records are `source-listed-unverified`: listed from official pages, not authority-confirmed. Authority verification, email domains and moderation owners remain pending partnership. AIUB keeps its existing catalogue sample.
 
-| University | Faculties | Departments | Programs | Courses listed |
-|---|---:|---:|---:|---:|
-| AIUB | existing catalogue sample (5 faculties) | — | — | — |
-| Daffodil International University | 7 | 34 | 48 | 52 |
-| UIU | 4 | 9 | 17 | 51 |
-| NSU | 4 | 18 | 34 | 37 |
-| BRAC University | 12 | 10 | 41 | 12 |
-| Green University | 4 | 10 | 15 | 123 |
-| IUBAT | 7 | 8 | 16 | 24 |
-| IUT | 3 | 7 | 15 | 77 |
-| Uttara University | 5 | 14 | 36 | 475 |
-| Asian University | 5 | 12 | 22 | 46 |
-| East West University | 3 | 13 | 31 | 45 |
-| AUST | 4 | 8 | 15 | 245 |
-| IUB | 6 | 20 | 55 | 17 |
-| MIST | 6 | 16 | 26 | 76 |
+The Courses page now searches AIUB and every listed university together, with university, faculty, department, semester and sort filters. The Academic catalogue browses university → faculty → department → degree → course, with search and semester filtering inside each degree. Faculty-level programs whose department mapping is not yet evidence-confirmed remain visible and labelled “Department mapping pending”.
+
+| University | Faculties | Departments | Programs | Courses listed | Programs pending official course list |
+|---|---:|---:|---:|---:|---:|
+| AIUB | existing catalogue sample (5 faculties) | — | — | — | — |
+| Daffodil International University | 7 | 34 | 48 | 238 | 41 |
+| UIU | 4 | 9 | 17 | 129 | 14 |
+| NSU | 4 | 18 | 34 | 114 | 31 |
+| BRAC University | 12 | 10 | 41 | 166 | 33 |
+| Green University | 4 | 10 | 15 | 204 | 8 |
+| IUBAT | 7 | 8 | 16 | 95 | 13 |
+| IUT | 3 | 7 | 15 | 606 | 7 |
+| Uttara University | 5 | 14 | 36 | 866 | 13 |
+| Asian University | 5 | 12 | 22 | 695 | 8 |
+| East West University | 3 | 13 | 31 | 341 | 22 |
+| AUST | 4 | 9 | 15 | 335 | 9 |
+| IUB | 6 | 20 | 55 | 25 | 53 |
+| MIST | 6 | 16 | 26 | 178 | 24 |
 
 Course lists are included only where an official curriculum or course list was publicly accessible. Programs without an accessible official list keep `courses_status: pending-official-curriculum` and show a pending note in the website. No course code, title, credit or semester was invented. Next step per university: authority verification, then remaining official curricula program by program.

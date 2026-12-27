@@ -112,8 +112,10 @@
         const dc = (f.departments || []).length;
         const pc = (f.programs || []).length +
           (f.departments || []).reduce((n, d) => n + (d.programs || []).length, 0);
+        const cc = (f.programs || []).reduce((n, p) => n + (p.courses || []).length, 0) +
+          (f.departments || []).reduce((n, d) => n + (d.programs || []).reduce((m, p) => m + (p.courses || []).length, 0), 0);
         grid.append(card(f.name,
-          `${dc} departments · ${pc} programs · authority verification pending`,
+          `${dc} departments · ${pc} programs · ${cc} courses listed · authority verification pending`,
           `${base}&faculty=${i}`, 'Browse departments'));
       });
       if (!(uni.faculties || []).length) {
@@ -123,12 +125,12 @@
       sourceNote(faculty.source_url);
       (faculty.departments || []).forEach((d, i) => {
         grid.append(card(d.name,
-          `${(d.programs || []).length} programs · authority verification pending`,
+          `${(d.programs || []).length} programs · ${(d.programs || []).reduce((n, p) => n + (p.courses || []).length, 0)} courses listed · authority verification pending`,
           `${base}&faculty=${fi}&department=${i}`, 'Browse degrees'));
       });
       (faculty.programs || []).forEach((p, i) => {
         grid.append(card(p.name,
-          `${p.level || 'Program'} · ${(p.courses || []).length} courses listed · authority verification pending`,
+          `${p.level || 'Program'} · department mapping pending · ${(p.courses || []).length} courses listed · authority verification pending`,
           `${base}&faculty=${fi}&department=none&program=${i}`, 'View degree and courses'));
       });
       if (!(faculty.departments || []).length && !(faculty.programs || []).length) {
@@ -145,17 +147,51 @@
       });
       if (!programList.length) grid.append(el('p', 'Programs pending official import for this department.', 'panel'));
     } else {
-      sourceNote(program.source_url);
-      (program.courses || []).forEach(course => {
-        const bits = [course.code || 'Code pending'];
-        if (course.semester) bits.push('Semester ' + course.semester);
-        if (course.credits) bits.push(course.credits + ' credits');
-        bits.push('Mid · Final · Handwritten · Slides · Books · Links · Other');
-        grid.append(card(course.title || course.code || 'Course', bits.join(' · '), null, null));
-      });
-      if (!(program.courses || []).length) {
+      sourceNote(program.courses_source_url || program.source_url);
+      const allCourses = program.courses || [];
+      if (allCourses.length) {
+        const tools = el('div', undefined, 'panel ub-course-tools');
+        const searchLabel = el('label', 'Search courses in this degree');
+        const search = document.createElement('input');
+        search.type = 'search'; search.placeholder = 'Course code or title'; search.autocomplete = 'off';
+        searchLabel.append(search);
+        const semLabel = el('label', 'Semester');
+        const sem = document.createElement('select');
+        const allOpt = document.createElement('option'); allOpt.value = ''; allOpt.textContent = 'All semesters'; sem.append(allOpt);
+        [...new Set(allCourses.map(c => String(c.semester ?? '').trim()).filter(Boolean))]
+          .sort((a, b) => (Number(a) || 999) - (Number(b) || 999) || a.localeCompare(b))
+          .forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = /^\d+$/.test(v) ? 'Semester ' + v : v; sem.append(o); });
+        semLabel.append(sem);
+        const count = el('p', '', 'result-count'); count.setAttribute('aria-live', 'polite');
+        tools.append(searchLabel, semLabel, count);
+        root.insertBefore(tools, grid);
+        const renderCourses = () => {
+          const text = search.value.trim().toLocaleLowerCase();
+          const matches = allCourses.filter(course =>
+            (!sem.value || String(course.semester ?? '').trim() === sem.value) &&
+            [course.code, course.title, String(course.semester || '')].join(' ').toLocaleLowerCase().includes(text));
+          grid.replaceChildren();
+          matches.forEach(course => {
+            const bits = [course.code || 'Code pending'];
+            if (course.semester) bits.push(/^\d+$/.test(String(course.semester).trim()) ? 'Semester ' + course.semester : String(course.semester));
+            if (course.credits) bits.push(course.credits + ' credits');
+            bits.push('Mid · Final · Handwritten · Slides · Books · Links · Other');
+            const c = card(course.title || course.code || 'Course', bits.join(' · '), null, null);
+            if (course.source_url) {
+              const src = link('Official source ↗', course.source_url);
+              src.target = '_blank'; src.rel = 'noopener noreferrer'; c.append(src);
+            }
+            grid.append(c);
+          });
+          if (!matches.length) grid.append(el('p', 'No courses match this search in this degree.', 'panel'));
+          count.textContent = matches.length + ' of ' + allCourses.length + ' courses listed from official pages · authority verification pending';
+        };
+        search.addEventListener('input', renderCourses);
+        sem.addEventListener('change', renderCourses);
+        renderCourses();
+      } else {
         grid.append(el('p',
-          'Course list pending official curriculum import. No courses are shown until they are listed from the official university website and verified.',
+          'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. Authority verification is pending.',
           'panel'));
       }
     }
