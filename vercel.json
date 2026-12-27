@@ -27,24 +27,6 @@
           "value": "max-age=31536000"
         }
       ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)\\.(webp|png|jpg|jpeg|svg|css|js|woff2)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
     }
   ],
   "redirects": [
@@ -274,6 +256,11 @@
       "permanent": true
     },
     {
+      "source": "/transparency.html",
+      "destination": "/transparency",
+      "permanent": true
+    },
+    {
       "source": "/universities.html",
       "destination": "/universities",
       "permanent": true
@@ -484,6 +471,10 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
+    },
+    {
+      "source": "/transparency",
+      "destination": "/transparency.html"
     },
     {
       "source": "/universities",
