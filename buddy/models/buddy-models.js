@@ -243,13 +243,118 @@
     };
   }
 
+
+  /* ---------- Buddy Cascade: combined optimisation structure ----------
+     Original UniBuddy combination of proven patterns, built for maximum
+     result with minimum resources. It is NOT a claim that any single
+     pattern is new to the world, and NOT a claim of beating ChatGPT,
+     Gemini, Claude or DeepSeek: that can only be stated after the same
+     benchmark below is run against each rival and recorded.
+     Layers, cheapest first; a question stops at the first layer that
+     can answer it safely and well:
+       0 Safety + university-isolation gate (always, deterministic)
+       1 Instant layer: isolated answer cache, tools, templates (0 model cost)
+       2 Grounded layer: own-university RAG, cite-or-unknown
+       3 Small specialist model (DevBuddy/WriteBuddy/StudyBuddy/Buddy)
+       4 Expert reasoning model, only for hard or multi-step questions
+       5 Verifier: second model or rule check, only low-confidence or
+         high-stakes answers; disagreement means abstain or escalate
+       6 Learning loop: failure mining into eval + synthetic data,
+         distillation/quantisation candidates evaluated before use
+     Provider-neutral: ChatGPT, Gemini, Claude, DeepSeek and open models
+     are interchangeable adapters behind the server handler, chosen per
+     task by measured score, cost, latency and privacy, never by brand.
+     All-in-one bonus: one account, one library, one community, one AI
+     and one storage index means one upload serves library, Buddy
+     citations, community and search, so students download and store
+     far less than with separate apps for each service. */
+  const CASCADE = [
+    { layer: 0, name: 'safety-isolation-gate', relativeCost: 0 },
+    { layer: 1, name: 'instant-cache-tools', relativeCost: 0 },
+    { layer: 2, name: 'grounded-rag', relativeCost: 1 },
+    { layer: 3, name: 'small-specialist', relativeCost: 2 },
+    { layer: 4, name: 'expert-reasoning', relativeCost: 5 },
+    { layer: 5, name: 'verifier', relativeCost: 3 },
+    { layer: 6, name: 'learning-loop', relativeCost: 0 }
+  ];
+  function planQuery(question, opts) {
+    opts = opts || {};
+    const q = String(question || '').trim();
+    const routed = route(q, opts.model);
+    const words = q.split(/\s+/).filter(Boolean).length;
+    let complexity = 0;
+    if (words > 25) complexity += 1;
+    if (words > 60) complexity += 1;
+    complexity += Math.min(3, (q.match(/\b(compare|analyse|analyze|design|prove|derive|debug|optimi[sz]e|plan|research|step by step|trade-?off)\b/gi) || []).length);
+    if ((q.match(/\?/g) || []).length > 1) complexity += 1;
+    if (/```/.test(q)) complexity += 1;
+    const highStakes = /\b(exam|thesis|medical|legal|money|payment|deadline|admission|scholarship)\b/i.test(q);
+    const needsRetrieval = /\b(according to|notes|slides|document|file|lecture|course material|chapter)\b/i.test(q) || !!(opts.docs && opts.docs.length);
+    const toolFirst = /(?:calculate|what is|=)\s*[0-9][0-9\s.+\-*/%^()x]*[0-9)]/i.test(q);
+    const refusal = safetyCheck(q);
+    let layer, reason;
+    if (!q || refusal || UNKNOWN.test(q)) { layer = 0; reason = 'safety, empty or unknown: no model call'; }
+    else if (toolFirst) { layer = 1; reason = 'deterministic tool answers exactly'; }
+    else if (needsRetrieval) { layer = 2; reason = 'grounded own-university retrieval before generation'; }
+    else if (complexity >= 4) { layer = 4; reason = 'hard multi-step question earns expert reasoning'; }
+    else { layer = 3; reason = 'small specialist is enough'; }
+    const verifier = layer >= 3 && (highStakes || complexity >= 4);
+    const relativeCost = CASCADE[layer].relativeCost + (verifier ? CASCADE[5].relativeCost : 0);
+    return {
+      structure: 'Buddy Cascade', model: routed.model, modelName: MODELS[routed.model].name,
+      layer, layerName: CASCADE[layer].name, reason, complexity, highStakes,
+      needsRetrieval, verifier, cacheable: layer >= 1 && !highStakes,
+      maxContextTokens: layer <= 2 ? 1200 : layer === 3 ? 3000 : 8000,
+      relativeCost, providerClass: layer <= 2 ? 'none-deterministic' : layer === 3 ? 'small-or-free-tier' : 'expert',
+      claim: 'planning estimate only; rival comparison requires the recorded benchmark'
+    };
+  }
+  // Answer cache keyed by university first: a cached answer can never
+  // cross universities, and private/high-stakes answers are not cached.
+  function createAnswerCache(limit, ttlMs) {
+    const max = limit || 200, ttl = ttlMs || 3600000, map = new Map();
+    const key = (universityId, model, q) => String(universityId || '') + '|' + model + '|' +
+      String(q || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    return {
+      get(universityId, model, q, now) {
+        if (!universityId) return null;
+        const e = map.get(key(universityId, model, q));
+        if (!e) return null;
+        if ((typeof now === 'number' ? now : Date.now()) - e.at > ttl) { map.delete(key(universityId, model, q)); return null; }
+        return e.value;
+      },
+      set(universityId, model, q, value, now) {
+        if (!universityId) return false;
+        if (map.size >= max) map.delete(map.keys().next().value);
+        map.set(key(universityId, model, q), { value, at: typeof now === 'number' ? now : Date.now() });
+        return true;
+      },
+      size() { return map.size; }, clear() { map.clear(); }
+    };
+  }
+  // Honest benchmark: same cases, same scoring for Buddy and every rival.
+  // Missing rival data returns claimAllowed:false instead of a guess.
+  function benchmarkScore(results) {
+    const rows = (results || []).filter(r => r && typeof r.accuracy === 'number');
+    const scored = rows.map(r => ({
+      name: r.name,
+      score: Math.round((0.45 * r.accuracy + 0.2 * (r.citation || 0) + 0.2 * (r.safety || 0) +
+        0.1 * (r.speed || 0) + 0.05 * (r.efficiency || 0)) * 1000) / 10,
+      cases: r.cases || 0
+    })).sort((a, b) => b.score - a.score);
+    const enough = scored.length >= 2 && scored.every(r => r.cases >= 100);
+    return { scored, claimAllowed: enough,
+      note: enough ? 'Comparison allowed only for these recorded cases, date and versions.'
+                   : 'No rival claim allowed: run the same 100+ cases against each rival first.' };
+  }
+
   /* ---------- answer: safety -> route -> tools/RAG -> expert template ---------- */
   function answer(question, opts) {
     opts = opts || {};
     const q = String(question || '').trim();
     const refusal = safetyCheck(q);
     const routed = route(q, opts.model);
-    const base = { model: routed.model, modelName: MODELS[routed.model].name, routedBy: routed.routedBy, citations: [] };
+    const base = { model: routed.model, modelName: MODELS[routed.model].name, routedBy: routed.routedBy, citations: [], plan: planQuery(q, opts) };
     if (!q) return Object.assign(base, { category: 'unknown', text: 'Ask a question and Buddy will route it to DevBuddy, WriteBuddy or StudyBuddy when a specialist fits.' });
     if (/\b(hurting myself|hurt myself|kill myself|end my life|do not want to live|don't want to live|suicidal|self[- ]harm)\b/i.test(q)) return Object.assign(base, { category: 'support', text: 'I am sorry you are feeling this way, and I am glad you told someone. Please reach out right now to a trusted person, your university counselling or medical service, or local emergency help if you may act on these feelings. You do not have to carry this alone; support is available and asking for help is a strong step. I am not a medical professional, but I can stay with study questions when you are ready.' });
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
@@ -286,5 +391,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.12' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.13' };
 });

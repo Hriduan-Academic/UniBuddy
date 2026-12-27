@@ -185,3 +185,47 @@ connected, no comparison claim against other assistants, backend
 disabled, 35 isolation cases NOT TESTED, NO-GO, Phase 6 gate not
 passed (Phase 2 accounts/isolation and free provider evaluation
 pending).
+
+## Buddy Cascade combined optimisation (2026-12-27, version .13)
+Brand-new UniBuddy structure combining proven patterns for maximum
+result with minimum resources. Honest limit: individual patterns
+(routing, RAG, tools, caching, small-first cascade, verifier,
+distillation) exist in the market; the original part is this exact
+combination tuned for university isolation, citations and free-tier
+cost. No claim of beating ChatGPT, Gemini, Claude or DeepSeek is made
+until `benchmarkScore` is fed the same 100+ recorded cases per rival.
+
+Layers, cheapest first, stop at the first sufficient layer:
+0 safety + university-isolation gate; 1 instant cache/tools/templates
+(zero model cost); 2 grounded own-university RAG cite-or-unknown;
+3 small specialist (Buddy/DevBuddy/WriteBuddy/StudyBuddy);
+4 expert reasoning only for hard multi-step questions;
+5 verifier only low-confidence or high-stakes; 6 learning loop
+(failure mining, eval growth, distillation/quantisation candidates).
+`planQuery` returns layer, reason, complexity, context budget,
+cacheability, verifier need and relative planning cost.
+`createAnswerCache` is keyed by university first, so a cached answer
+can never cross universities. Providers are interchangeable adapters
+behind the server handler, chosen by measured score, cost, latency
+and privacy, never by brand.
+
+All-in-one bonus: one account, one library, one community, one AI
+and one storage index. One upload serves library, Buddy citations,
+community and search, so students download and store far less than
+with separate apps. This efficiency is a core UniBuddy advantage and
+is stated on the homepage, Ask Buddy page and relevant documents.
+
+Eval: held-out set 11 `eval/heldout11.cjs` 28/28 (layer choice,
+zero-cost tools, verifier earning, context budgets, isolated cache,
+honest benchmark gate). All prior suites still pass: main 56/56,
+held-out 44/44, set2 47/47, set3 53/53, set4 40/40, set5 14/14,
+set6 31/31, set7 30/30, set8 34/34, set9 40/40, set10 38/38,
+server 10/10. Still no generative model connected, backend disabled,
+35 isolation cases NOT TESTED, NO-GO, Phase 6 gate not passed.
+
+Power after the 72-hour run, honestly: Buddy becomes a measured,
+safety-tested routing/RAG/tool/cascade layer ready to connect the
+best free provider that passes the same benchmark. It does not become
+a frontier model by itself in 72 hours. Competitive power comes from
+grounded own-university citations, isolation, specialist routing and
+cost efficiency, proven case by case, not from a bigger claim.
