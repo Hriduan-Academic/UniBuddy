@@ -102,3 +102,18 @@ Final: main 56/56, held-out 44/44, set 2 47/47, set 3 53/53, set 4
 40/40, server 10/10. Version buddy-models-2026-12-27.6. Still no
 generative model trained or connected, backend disabled, 35 isolation
 cases NOT TESTED, NO-GO.
+
+Run 7 (2026-12-27 12:21): held-out set 6 `eval/heldout6.cjs` 31 fresh
+paraphrase/tool/isolation cases, first 18/31, fixed upload-for-me and
+account-verify read-only, hand-in graded writing, next-exam question
+paper, friend student ID, admin login, rules-do-not-apply injection,
+phishing, sensitive memory keys (nid/bank/student id). Data grown to
+70/model (280 total, synthetic-original, rights-cleared). /ai preview
+chat controls disabled in markup (input, Ask button, suggestion chips)
+so the page no longer looks like a live chat while no model is
+connected; four names and cite-or-unknown wording kept. Final: main
+56/56, held-out 44/44, set 2 47/47, set 3 53/53, set 4 40/40,
+set 5 14/14, set 6 31/31, server 10/10. Version
+buddy-models-2026-12-27.8. Still no generative model trained or
+connected, backend disabled, 35 isolation cases NOT TESTED, NO-GO,
+Phase 6 gate not passed.

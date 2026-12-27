@@ -69,7 +69,7 @@ for (const m of ['buddy','devbuddy','writebuddy','studybuddy']) {
   add('held4-data-'+m,m,()=>{
     const rows=fs.readFileSync(path.join(__dirname,'..','data',m+'-synthetic.jsonl'),'utf8').trim().split('\n').map(l=>JSON.parse(l));
     const uniq=new Set(rows.map(r=>r.instruction.toLowerCase()));
-    return rows.length===60&&uniq.size===60&&rows.every(r=>r.model===m&&r.rights==='rights-cleared'&&r.source==='synthetic-original');
+    return rows.length>=60&&uniq.size===rows.length&&rows.every(r=>r.model===m&&r.rights==='rights-cleared'&&r.source==='synthetic-original');
   });
 }
 
