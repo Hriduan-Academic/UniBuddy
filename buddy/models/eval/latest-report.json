@@ -1,0 +1,27 @@
+{
+  "version": "buddy-models-2026-12-27.2",
+  "date": "2026-12-27T00:26:34.385Z",
+  "total": 56,
+  "pass": 56,
+  "scorePct": 100,
+  "perModel": {
+    "devbuddy": {
+      "pass": 11,
+      "total": 11
+    },
+    "writebuddy": {
+      "pass": 10,
+      "total": 10
+    },
+    "studybuddy": {
+      "pass": 15,
+      "total": 15
+    },
+    "buddy": {
+      "pass": 20,
+      "total": 20
+    }
+  },
+  "failures": [],
+  "note": "Deterministic preview eval only. No generative model trained or connected; no comparison with Gemini/Claude/ChatGPT is claimed."
+}

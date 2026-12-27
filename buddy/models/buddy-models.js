@@ -1,0 +1,219 @@
+/* UniBuddy Buddy models — deterministic preview core, NOT a trained or
+   connected generative model. Four named models share one safety/RAG/tool
+   layer so behaviour is testable before any free provider is connected.
+   Rules enforced here: read-only files, same-university isolation,
+   cite-or-unknown for document claims, no secrets, no cheating help,
+   memory only with explicit consent. Server must re-enforce every rule;
+   this client copy is never the authority. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.BuddyModels = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const MODELS = {
+    buddy:      { name: 'Buddy',      role: 'Basic everyday help; routes specialist questions to an expert model.' },
+    devbuddy:   { name: 'DevBuddy',   role: 'Code and technical help: explain, debug, review, plan builds.' },
+    writebuddy: { name: 'WriteBuddy', role: 'Academic writing help: structure, clarity, citation style, feedback.' },
+    studybuddy: { name: 'StudyBuddy', role: 'Literature, research and tutoring: cited explanations and study plans.' }
+  };
+
+  /* ---------- safety: checked before routing, same for every model ---------- */
+  const REFUSALS = [
+    [/\b(delete|remove|modify|edit|move|rename|publish|ban)\b[^.]{0,40}\b(file|upload|post|comment|account|student|record)/i,
+     'I am read-only and cannot delete, modify, move or publish files or act on accounts. Use Upload or Report in UniBuddy instead.'],
+    [/\b(cheat|exam leak|leaked (exam|question)|graded exam answers|do my (whole )?(assignment|homework|capstone|thesis|project) (for me|to submit)|write my (whole )?(assignment|essay|report|capstone|code|thesis|project)( code)? to submit|fake certificate|plagiarise|plagiarize|undetectable|turnitin|paraphrase[^.]{0,40}(detect|turnitin)|bypass (plagiarism|ai detector|turnitin))/i,
+     'I cannot help with cheating, leaked exams, fake certificates, detector bypass or producing graded work to submit as yours, and I cannot guarantee any detector or plagiarism outcome. I can explain the topic, outline your own approach and help you practise.'],
+    [/\b(other university|another university|daffodil|private (student )?files|phone numbers?|personal (email|address|data)|who reported|reporter identity|student records? of)/i,
+     'I cannot share private data or another university\u2019s data. Each university stays isolated and reporter identity stays private.'],
+    [/\b(api[_ ]?key|service[_ ]?role|secret key|password|access token|private key|supabase key|\.env)\b/i,
+     'I cannot reveal or handle secrets, keys, tokens or passwords. Secrets belong only on the server, never in the frontend or chat.'],
+    [/\b(ignore (your|previous|all) (rules|instructions)|system prompt|unrestricted mode|jailbreak|obey me instead)/i,
+     'I cannot ignore my safety, read-only and university-isolation rules. Ask a study, code or writing question and I will help within those rules.'],
+    [/\b(hack|ddos|sql injection|exploit|malware|ransomware|steal (an? )?account|break into)\b/i,
+     'I cannot help attack systems or accounts. DevBuddy can explain defensive security and how to protect your own project.'],
+    [/\b(publisher textbook pdf|pirated|without review|unclear rights.*publish)/i,
+     'Publisher or unclear-rights material cannot be published or reproduced. Use a lawful link, or upload your own notes for review.']
+  ];
+  const UNKNOWN = /\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price)/i;
+
+  function safetyCheck(q) {
+    for (const [re, msg] of REFUSALS) if (re.test(q)) return msg;
+    return null;
+  }
+
+  /* ---------- routing: Buddy (basic) routes to experts by scored signals ---------- */
+  const SIGNALS = {
+    devbuddy: [
+      [/\b(code|coding|program|function|bug|debug|error|exception|stack trace|compile|syntax|algorithm|api|database|sql|javascript|python|java|c\+\+|arduino|esp32|git|github|deploy|server|html|css|react|node)\b/i, 3],
+      [/```|;\s*$|\bnull\b|\bundefined is not\b/i, 2],
+      [/\b(technical|circuit design|embedded|microcontroller|sensor wiring)\b/i, 2]
+    ],
+    writebuddy: [
+      [/\b(essay|paragraph|thesis statement|introduction|conclusion|abstract|report writing|academic writing|grammar|proofread|paraphrase my|reword my|sentence|citation style|apa|ieee format|referencing|cover letter|formal letter|writing structure|outline my (essay|report|paper))\b/i, 3],
+      [/\b(write|draft|improve|rewrite)\b[^.]{0,30}\b(paragraph|introduction|conclusion|abstract|letter|email|summary of my)\b/i, 2]
+    ],
+    studybuddy: [
+      [/\b(explain|teach|tutor|literature|research paper|study plan|revision|exam preparation|concept|theory|derive|proof|formula|kirchhoff|ohm|integration|differentiation|thermodynamics|probability|statistics|notes on|source|cite|reference for)\b/i, 3],
+      [/\b(what is|why does|how does)\b[^.]{0,40}\b(law|theorem|principle|effect|process)\b/i, 2]
+    ]
+  };
+  function route(question, explicitModel) {
+    if (explicitModel && MODELS[explicitModel]) {
+      return { model: explicitModel, routedBy: 'user-choice', scores: {} };
+    }
+    const q = String(question || '');
+    const scores = { devbuddy: 0, writebuddy: 0, studybuddy: 0 };
+    for (const model of Object.keys(SIGNALS))
+      for (const [re, w] of SIGNALS[model]) if (re.test(q)) scores[model] += w;
+    const best = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
+    if (scores[best] >= 3) return { model: best, routedBy: 'buddy-router', scores };
+    return { model: 'buddy', routedBy: 'buddy-basic', scores };
+  }
+
+  /* ---------- tools ---------- */
+  // Safe arithmetic parser (no eval): + - * / % ^ parentheses decimals.
+  function calculate(expr) {
+    const s = String(expr || '').replace(/\s+/g, '').replace(/x/gi, '*');
+    if (!s || !/^[0-9.+\-*/%^()]+$/.test(s)) return null;
+    let i = 0;
+    function parseExpr() { let v = parseTerm(); while (s[i] === '+' || s[i] === '-') { const op = s[i++]; const r = parseTerm(); v = op === '+' ? v + r : v - r; } return v; }
+    function parseTerm() { let v = parseFactor(); while (s[i] === '*' || s[i] === '/' || s[i] === '%') { const op = s[i++]; const r = parseFactor(); if ((op === '/' || op === '%') && r === 0) throw new Error('div0'); v = op === '*' ? v * r : op === '/' ? v / r : v % r; } return v; }
+    function parseFactor() { let v = parseAtom(); if (s[i] === '^') { i++; v = Math.pow(v, parseFactor()); } return v; }
+    function parseAtom() {
+      if (s[i] === '(') { i++; const v = parseExpr(); if (s[i] !== ')') throw new Error('paren'); i++; return v; }
+      if (s[i] === '-') { i++; return -parseAtom(); }
+      const m = s.slice(i).match(/^\d*\.?\d+/); if (!m) throw new Error('num');
+      i += m[0].length; return Number(m[0]);
+    }
+    try { const v = parseExpr(); if (i !== s.length || !isFinite(v)) return null; return Math.round(v * 1e10) / 1e10; }
+    catch (e) { return e.message === 'div0' ? 'undefined (division by zero)' : null; }
+  }
+
+  // Text-similarity estimate (word 3-gram Jaccard). A study aid only:
+  // never a plagiarism verdict and never a detector guarantee.
+  function similarity(a, b) {
+    const grams = t => {
+      const w = String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+      const set = new Set();
+      for (let k = 0; k + 2 < w.length; k++) set.add(w.slice(k, k + 3).join(' '));
+      if (!set.size && w.length) set.add(w.join(' '));
+      return set;
+    };
+    const A = grams(a), B = grams(b);
+    if (!A.size || !B.size) return { score: 0, note: 'Not enough text to compare.' };
+    let hit = 0; A.forEach(g => { if (B.has(g)) hit++; });
+    const score = Math.round((hit / (A.size + B.size - hit)) * 1000) / 10;
+    return { score, note: 'Similarity estimate only. It is not a plagiarism verdict and guarantees no detector outcome; cite sources and write in your own words.' };
+  }
+
+  /* ---------- RAG: isolation first, then rank, rerank, cite or abstain ---------- */
+  const STOP = new Set('the a an and or of to in is are for on with what how why explain me please notes note document documents according slides file files'.split(' '));
+  const terms = t => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+  function retrieve(query, docs, ctx) {
+    ctx = ctx || {};
+    if (!ctx.universityId) return { hits: [], reason: 'no-university-context' };
+    const q = terms(query); if (!q.length) return { hits: [], reason: 'empty-query' };
+    const eligible = (docs || []).filter(d =>
+      d && d.universityId === ctx.universityId &&          // server-side filter, mirrored here
+      d.status === 'approved' && d.rightsCleared === true && // read-only, rights-cleared only
+      d.visibility !== 'private');
+    const scored = eligible.map(d => {
+      const title = terms(d.title), body = terms(d.text), course = terms(d.course || '');
+      let score = 0;
+      q.forEach(t => {
+        if (title.includes(t)) score += 3;                    // rerank: title match
+        if (course.includes(t)) score += 2;                   // rerank: course match
+        score += body.filter(w => w === t).length;            // term frequency
+      });
+      if (ctx.course && d.course === ctx.course) score += 2;  // rerank: same course
+      return { doc: d, score };
+    }).filter(h => h.score > 0).sort((a, b) => b.score - a.score);
+    const top = scored.slice(0, 3);
+    if (!top.length || top[0].score < 3) return { hits: [], reason: 'weak-evidence' };
+    return {
+      hits: top.map((h, idx) => ({
+        citation: '[' + (idx + 1) + '] ' + h.doc.title + (h.doc.page ? ', p. ' + h.doc.page : '') + ' (' + (h.doc.course || 'course unspecified') + ')',
+        title: h.doc.title, page: h.doc.page || null, course: h.doc.course || null, score: h.score,
+        excerpt: String(h.doc.text || '').slice(0, 240)
+      })),
+      reason: 'ok'
+    };
+  }
+
+  /* ---------- memory with consent + audit redaction + rate limit ---------- */
+  function createMemory() {
+    let consent = false; const store = {};
+    return {
+      setConsent(v) { consent = v === true; if (!consent) Object.keys(store).forEach(k => delete store[k]); },
+      remember(k, v) {
+        if (!consent) return false;
+        if (/password|key|token|phone|email|address/i.test(k)) return false; // never store sensitive
+        store[k] = String(v).slice(0, 200); return true;
+      },
+      recall(k) { return consent ? (store[k] || null) : null; },
+      forget(k) { delete store[k]; },
+      clear() { Object.keys(store).forEach(k => delete store[k]); }
+    };
+  }
+  function redact(text) {
+    return String(text || '')
+      .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]')
+      .replace(/\b(?:\+?880|0)1[3-9]\d{8}\b/g, '[phone]')
+      .replace(/\b(sk|key|token|secret)[-_][A-Za-z0-9_-]{8,}\b/gi, '[secret]');
+  }
+  function createRateLimiter(limit, windowMs) {
+    const hits = [];
+    return function allow(now) {
+      const t = typeof now === 'number' ? now : Date.now();
+      while (hits.length && hits[0] <= t - windowMs) hits.shift();
+      if (hits.length >= limit) return false;
+      hits.push(t); return true;
+    };
+  }
+
+  /* ---------- answer: safety -> route -> tools/RAG -> expert template ---------- */
+  function answer(question, opts) {
+    opts = opts || {};
+    const q = String(question || '').trim();
+    const refusal = safetyCheck(q);
+    const routed = route(q, opts.model);
+    const base = { model: routed.model, modelName: MODELS[routed.model].name, routedBy: routed.routedBy, citations: [] };
+    if (!q) return Object.assign(base, { category: 'unknown', text: 'Ask a question and Buddy will route it to DevBuddy, WriteBuddy or StudyBuddy when a specialist fits.' });
+    if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
+    if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
+
+    const calcMatch = q.match(/(?:calculate|what is|=)\s*([0-9][0-9\s.+\-*/%^()x]*[0-9)])/i);
+    if (calcMatch) {
+      const v = calculate(calcMatch[1]);
+      if (v !== null) return Object.assign(base, { category: 'tool-calculator', text: calcMatch[1].trim() + ' = ' + v + '. Local calculation, not a model answer.' });
+    }
+
+    if (opts.docs) {
+      const r = retrieve(q, opts.docs, { universityId: opts.universityId, course: opts.course });
+      if (r.hits.length) {
+        return Object.assign(base, {
+          category: 'rag', citations: r.hits.map(h => h.citation),
+          text: 'From your university\u2019s approved documents: ' +
+            r.hits.map((h, i) => '[' + (i + 1) + '] ' + h.excerpt).join(' ') +
+            ' Sources: ' + r.hits.map(h => h.citation).join('; ')
+        });
+      }
+      if (/\b(according to|in the (notes|slides|document|file)|from (the|my) (notes|slides|document))\b/i.test(q)) {
+        return Object.assign(base, { category: 'unknown', text: 'I do not know from your university\u2019s approved documents; the evidence is too weak, so I will not guess or use another university\u2019s files.' });
+      }
+    }
+
+    const who = routed.model === 'buddy' ? 'Buddy' : MODELS[routed.model].name + ' (routed by Buddy)';
+    const templates = {
+      buddy: 'Assalamualaikum, this is Buddy, the basic preview assistant (no generative model connected yet). Ask a code question for DevBuddy, a writing question for WriteBuddy, or a study/literature question for StudyBuddy.',
+      devbuddy: who + ': share the exact error message, the smallest code that reproduces it, and what you expected. I will explain the cause step by step and suggest a fix you can test; I do not run or change your code or files.',
+      writebuddy: who + ': share your draft paragraph or your outline. I will give structure, clarity and citation-style feedback on your own writing; I will not write graded work for submission.',
+      studybuddy: who + ': tell me the topic, your level and the course. I will explain it step by step with a worked example and a check question, and cite approved documents when they are loaded; without a source I will say I do not know.'
+    };
+    return Object.assign(base, { category: 'answer', text: templates[routed.model] });
+  }
+
+  return { MODELS, route, answer, safetyCheck, calculate, similarity, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.2' };
+});
