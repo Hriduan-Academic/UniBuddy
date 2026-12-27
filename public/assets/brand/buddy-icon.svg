@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buddy AI icon">
+ <defs>
+  <linearGradient id="buddyShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5b54e8"/><stop offset=".55" stop-color="#4338ca"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+  <linearGradient id="buddyOrb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d9f7ee"/></linearGradient>
+ </defs>
+ <rect x="8" y="8" width="496" height="496" rx="150" fill="url(#buddyShell)"/>
+ <ellipse cx="256" cy="252" rx="178" ry="74" fill="none" stroke="#2dd4bf" stroke-width="17" stroke-linecap="round" transform="rotate(-18 256 252)" opacity=".95"/>
+ <path d="M256 96c92 0 158 62 158 146 0 78-58 138-140 146l-74 52 18-64c-62-24-104-74-104-134 0-84 60-146 142-146z" fill="url(#buddyOrb)"/>
+ <path d="M170 306c28-17 58-17 86 2 28-19 58-19 86-2v54c-28-15-58-14-86 4-28-18-58-19-86-4z" fill="#4338ca"/>
+ <path d="M256 308v56" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/>
+ <path d="M256 150l17 48 48 17-48 17-17 48-17-48-48-17 48-17z" fill="#fb7185"/>
+ <circle cx="256" cy="215" r="17" fill="#facc15"/>
+ <circle cx="414" cy="146" r="24" fill="#facc15"/>
+ <circle cx="98" cy="352" r="18" fill="#fb7185"/>
+</svg>
