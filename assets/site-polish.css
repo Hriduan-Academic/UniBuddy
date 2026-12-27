@@ -404,3 +404,8 @@ a:hover .section-illustration{transform:scale(1.015)}
 .floating-ai:hover::before,.floating-ai:focus-visible::before,.floating-ai:active::before{animation:none!important;transform:none!important}
 .floating-ai:hover,.floating-ai:focus-visible,.floating-ai:active{animation:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.floating-ai::before{background-image:url('brand/buddy-icon-v7.svg?v=20261227-reference')!important;background-size:contain!important}}
+
+/* Buddy smooth 24fps GIF icon, founder 2026-12-27. */
+:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-smooth24')}
+.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-smooth24')!important;background-size:cover!important;border-radius:50%!important}
+.buddy-mark,.buddy-card-mark{border-radius:50%!important;object-fit:cover!important;background:#fff}
