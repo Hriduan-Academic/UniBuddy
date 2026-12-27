@@ -1,5 +1,3 @@
-<!doctype html>
-<!DOCTYPE html>
 <!DOCTYPE html>
 <!DOCTYPE html>
 <html lang="en">
@@ -167,11 +165,12 @@
    </section>
    <section class="wrap content-area">
     <div class="panel auth-panel">
+     <p class="feature-connection-status" role="status">Early preview: accounts are not connected yet. Sign-in is disabled, so please do not enter personal information.</p>
      <div aria-label="Account access" class="auth-tabs" role="tablist">
-      <button aria-selected="true" class="button secondary" id="modeSignIn" role="tab" type="button">
+      <button aria-selected="true" class="button secondary" id="modeSignIn" disabled="" role="tab" type="button">
        Sign in
       </button>
-      <button aria-selected="false" class="button secondary" id="modeSignUp" role="tab" type="button">
+      <button aria-selected="false" class="button secondary" id="modeSignUp" disabled="" role="tab" type="button">
        Create account
       </button>
      </div>
@@ -180,17 +179,17 @@
        <label for="authFullName">
         Full name
        </label>
-       <input autocomplete="name" id="authFullName" maxlength="120" name="name" placeholder="Your name"/>
+       <input autocomplete="name" id="authFullName" disabled="" maxlength="120" name="name" placeholder="Your name"/>
       </div>
       <label for="authEmail">
        University or personal email
       </label>
-      <input autocomplete="email" id="authEmail" name="email" placeholder="you@example.edu" required="" type="email"/>
+      <input autocomplete="email" id="authEmail" disabled="" name="email" placeholder="you@example.edu" required="" type="email"/>
       <label for="authPassword">
        Password
       </label>
-      <input autocomplete="current-password" id="authPassword" minlength="10" name="password" placeholder="At least 10 characters" required="" type="password"/>
-      <button class="button primary" id="authSubmit" type="submit">
+      <input autocomplete="current-password" id="authPassword" disabled="" minlength="10" name="password" placeholder="At least 10 characters" required="" type="password"/>
+      <button class="button primary" id="authSubmit" disabled="" type="submit">
        Sign in
       </button>
       <p aria-live="polite" class="status-message" id="authNote" role="status">

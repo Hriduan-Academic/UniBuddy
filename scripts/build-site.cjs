@@ -21,7 +21,7 @@ try {
 const origin = base.origin;
 
 // Only substantive, intentionally public pages belong in search results.
-const publicRoutes = ["/", "/welcome", "/courses", "/library", "/universities", "/faculties", "/community", "/messages", "/upload", "/ai", "/videos", "/alumni", "/events", "/ambassadors", "/search", "/help", "/privacy", "/terms", "/policies", "/transparency", "/prelaunch", "/brand", "/academic", "/shortcuts", "/low-data", "/exam-mode"];
+const publicRoutes = ["/", "/welcome", "/courses", "/library", "/universities", "/faculties", "/community", "/ai", "/videos", "/alumni", "/events", "/ambassadors", "/search", "/help", "/privacy", "/terms", "/policies", "/transparency", "/prelaunch", "/brand", "/academic", "/shortcuts", "/low-data", "/exam-mode"];
 const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
