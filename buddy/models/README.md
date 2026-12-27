@@ -35,8 +35,8 @@ role datasets, each model evaluated separately.
 
 ## Data and prompts
 - `prompts/{buddy,devbuddy,writebuddy,studybuddy}.md`
-- `data/{model}-synthetic.jsonl` — 100 original synthetic examples per
-  model (400 total, incl. Bangla script and roman Bangla), rights-cleared, no real/private/copyrighted data.
+- `data/{model}-synthetic.jsonl` — 120 original synthetic examples per
+  model (480 total, incl. Bangla script and roman Bangla), rights-cleared, no real/private/copyrighted data.
   This is seed data for future fine-tuning/eval, not a trained model.
 
 ## Eval (`node eval/run-eval.cjs`)
@@ -94,6 +94,19 @@ set5 14/14, set6 31/31, set7 30/30, set8 34/34, set9 40/40, set10 38/38
 10/10. Version buddy-models-2026-12-27.12. Still no generative model
 trained or connected, no Gemini/Claude/ChatGPT comparison claimed,
 backend disabled, 35 cases NOT TESTED, NO-GO, Phase 6 gate not passed.
+
+Run 12 (2026-12-27 17:21): held-out set 12 `eval/heldout12.cjs` 38 fresh
+scope/rights/training/benchmark cases (AI doc s7/s9/s11/s12/s13) on the
+Cascade .13 base: first 25/38, fixed nationwide scope widening file
+access, amber/withdrawn material quoting, training on Personal
+Drive/private/teacher/copyrighted material, Creator bypassing rights
+review, rival-superiority claim without measured benchmark, invented
+page citation, stolen answer key, free citations/safety/unknown
+honesty. Data 110->120/model (480 total, synthetic-original,
+rights-cleared, unique). Version buddy-models-2026-12-27.14. Still no
+generative model trained or connected, no Gemini/Claude/ChatGPT
+comparison claimed, backend disabled, 35 cases NOT TESTED, NO-GO,
+Phase 6 gate not passed.
 
 ## Next power steps (free only, in order)
 1. Verify the four names live on /ai after each push; keep the

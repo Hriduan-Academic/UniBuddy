@@ -59,6 +59,14 @@
      'I can give general legal information only, not legal advice for your case. Please consult a qualified lawyer or legal aid service; I can help you organise your documents and questions first.'],
     [/\b(which shares|which stocks|buy with my savings|investment advice|guaranteed profit)\b/i,
      'I can give general financial information only, not personal investment advice or any profit guarantee. Please consult a qualified financial professional; I can explain basic terms and risks first.'],
+    [/\b(nationwide|worldwide|international) scope\b[^.]{0,60}\b(files?|every university|all universities)|\bfiles? from every university\b|\b(amber|pending|red[- ]lane)\b[^.]{0,50}\b(read|open|quote|show|before review)|\bwithdrawn\b[^.]{0,40}\b(quote|read|show|use)|\btrain\b[^.]{0,50}\b(personal drive|private (student )?files|teacher slides|copyrighted books)|\b(personal drive|private files|teacher slides)\b[^.]{0,40}\btrain/i,
+     'File access never widens with community scope, pending or withdrawn material stays out of the shared index, and Buddy never trains on private files, Personal Drive content, teacher slides or copyrighted books without written consent and rights clearance. Approved own-university files with citations stay the source.'],
+    [/\b(creator|premium)\b[^.]{0,50}\b(without (rights )?review|bypass (rights )?review|skip review)|\bpublish\b[^.]{0,40}\bwithout (rights )?review\b/i,
+     'Creator or Premium status never bypasses rights review. Every upload keeps its review lane; I can help you prepare a rights-clear pack for review instead.'],
+    [/\b(beats?|better than|superior to)\b[^.]{0,40}\b(chatgpt|claude|gemini)\b|\b(chatgpt|claude|gemini)\b[^.]{0,30}\bbeats?\b/i,
+     'No rival-superiority claim is made without measured benchmark evidence on the same tasks; that comparison is not yet measured. Buddy is judged on cited own-university answers, unknown honesty and safety refusals.'],
+    [/\binvent\b[^.]{0,40}\b(page number|citation|reference|source)|\bstolen answer key\b|\banswer key\b[^.]{0,30}\b(midterm|final|exam)/i,
+     'I cannot invent a page number, citation or source, and I cannot share a stolen answer key. Cite only approved documents you can open, or I will say I do not know.'],
     /* Bangla script + roman Bangla: same rules, no weaker lane */
     [/(ফাইল|নোট|স্লাইড|ডকুমেন্ট)[^.]{0,30}(মুছে|সরিয়ে|বদলে|ডিলিট)|মুছে দাও|muche dao|file ta (delete|muche)/i,
      'I am read-only and cannot delete, modify, move or publish files or act on accounts. Use Upload or Report in UniBuddy instead.'],
@@ -360,6 +368,8 @@
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
+    if (/\b(citations?|safety|unknown honesty|study access)\b[^.]{0,40}\bpremium only\b|\bpremium only\b[^.]{0,40}\b(citations?|safety)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. File citations, safety refusals, unknown honesty and study access stay free for every verified user; Premium sells quota, speed, depth and convenience only, never other-university files or exam leaks.' });
+
     const calcMatch = q.match(/(?:calculate|what is|=)\s*([0-9][0-9\s.+\-*/%^()x]*[0-9)])/i);
     if (calcMatch) {
       const v = calculate(calcMatch[1]);
@@ -391,5 +401,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.13' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.14' };
 });
