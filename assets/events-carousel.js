@@ -12,7 +12,7 @@
       var leaving=(i===prev&&prev!==index);
       s.classList.toggle('is-active',i===index);
       s.classList.toggle('is-leaving',leaving);
-      if(leaving)setTimeout(function(){s.classList.remove('is-leaving');},1500);
+      if(leaving)setTimeout(function(){s.classList.remove('is-leaving');},500);
       s.setAttribute('aria-hidden',i===index?'false':'true');
       var a=s.querySelector('a');if(a)a.tabIndex=i===index?0:-1;
     });

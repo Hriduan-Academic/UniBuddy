@@ -131,3 +131,10 @@
 - Login/signup: duplicate preview status note removed, single early-preview notice remains, forms still disabled. Earn now states no real money is involved in this preview.
 - Status remains early preview, backend disabled, 35 authenticated isolation cases NOT TESTED, NO-GO for real users. Phase 1 gate not passed: image faults, policies summary trim and phone verification remain open.
 - Buddy app workspace v2 (2026-12-27): full app-style sections (rail navigation, model picker, prompt library, study context, composer tools, settings and shortcuts previews) with UniBuddy identity. Preview only: chat closed, backend disabled, nothing sent, 35 authenticated isolation cases NOT TESTED, NO-GO.
+
+## Run 21 header search, carousel and public-summary fix — 2026-12-27
+- Header search added to every page with the shared header (53 pages, root and public), linking to the search preview; icon-only on small widths. Nav rechecked after the mid-audit deploy settled: primary nav and drawer are consistent across sampled pages, and live robots.txt again disallows private and preview routes.
+- Home events carousel ghosting fixed: leaving slide and its copy now fade out quickly instead of staying visible under the incoming slide; cache-busted carousel CSS and JS.
+- Residual wording cleaned: first sufficient layer wording on Ask Buddy, preview vault described as designed behaviour with synthetic notes only, one account one index kicker on home and the shared strip, competitor storage naming removed from library, privacy and settings.
+- Policies page rewritten toward public summary language: internal mechanism terms replaced with plain user-facing equivalents while keeping the same rules. Premium, Ad-Free and creator tiers remain named as public product tiers.
+- Status remains early preview, backend disabled, 35 authenticated isolation cases NOT TESTED, NO-GO for real users. Phase 1 gate not passed: image faults and phone verification remain open, checker retest owed.

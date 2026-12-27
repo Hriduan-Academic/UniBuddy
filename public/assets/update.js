@@ -151,7 +151,7 @@
     section.className = 'wrap ub-allinone-strip';
     section.id = 'ubAllInOneStrip';
     section.setAttribute('aria-labelledby', 'ubAllInOneTitle');
-    section.innerHTML = '<div><p class="section-kicker">One app, everything</p>' +
+    section.innerHTML = '<div><p class="section-kicker">One account, one index</p>' +
       '<h2 id="ubAllInOneTitle">All-in-one, designed to reduce copies.</h2>' +
       '<p>Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.</p></div>' +
       '<nav aria-label="All-in-one shortcuts"><a href="ai.html#buddy-cascade">Buddy Cascade</a><a href="library.html">Library</a><a href="courses.html">Courses</a></nav>';

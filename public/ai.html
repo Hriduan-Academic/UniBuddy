@@ -25,9 +25,9 @@
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/buddy-core.js"></script>
-  <script defer="" src="assets/update.js?v=20261227-allcourses-buddyapp">
+  <script defer="" src="assets/update.js?v=20261227-run21">
   </script>
-  <link href="assets/site-polish.css?v=20261227-allcourses-buddyapp" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261227-run21" rel="stylesheet"/>
   <script defer src="assets/cascade-preview.js?v=20261227-allcourses-buddyapp"></script>
   <link href="assets/buddy-workspace.css?v=20261227-buddy-app-v4" rel="stylesheet"/>
   <script defer src="assets/buddy-knowledge.js?v=20261227-knowledge-vault"></script>
@@ -73,6 +73,7 @@
      </a>
     </nav>
     <div class="header-actions">
+     <a aria-label="Search UniBuddy" class="header-search" href="search.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span></a>
      <button aria-label="Switch color theme" class="theme-toggle" title="Switch color theme" type="button">
       ◐
      </button>
@@ -320,13 +321,13 @@
      <li data-layer="5"><strong>5 Verifier</strong><span>High-stakes or low-confidence check</span></li>
      <li data-layer="6"><strong>6 Learning</strong><span>Failure review improves later routing</span></li>
     </ol>
-    <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario and plan it to see the cheapest safe layer.</div>
+    <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario and plan it to see the first sufficient layer.</div>
     <p><strong>All-in-one bonus:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to live in one app with one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so one copy can serve each place instead of separate copies in separate apps.</p>
     <p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
    </div></section>
    <section class="wrap content-area" id="knowledge-vault"><div class="panel ub-vault-panel">
     <h2>Buddy Knowledge Vault: small index first, cited notes next</h2>
-    <p>Buddy now has a Knowledge Compiler-inspired vault built for UniBuddy. Documents and session learnings are compiled into linked Markdown notes. Buddy reads a small index first, then opens only relevant notes, so answers stay grounded without loading everything. Every note belongs to one university: search is isolated, expired or private notes are excluded, and Buddy cites the note title, page and course or says the answer is unknown. Buddy stays read-only and never changes your files.</p>
+    <p>The preview vault below shows how Buddy is designed to answer from your own university material. Approved documents are organised into linked notes with sources. Buddy is designed to check a small index first, then open only relevant notes, so answers stay grounded in cited material. Every note belongs to one university: search is isolated, expired or private notes are excluded, and Buddy cites the note title, page and course or says the answer is unknown. Buddy stays read-only and never changes your files.</p>
     <form id="vaultSearch" class="ub-vault-form" aria-describedby="vaultNote">
      <label class="ub-visually-hidden" for="vaultQuery">Search the preview vault</label>
      <input id="vaultQuery" type="search" placeholder="Try: cascade layers, Mid folders, upload rights" autocomplete="off"/>

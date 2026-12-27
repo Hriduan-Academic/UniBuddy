@@ -550,3 +550,9 @@ html[data-theme="dark"] .ub-send{color:#171622}
  .ub-composer-note{width:calc(100% - 24px);padding-bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){.ub-buddy-models .ub-model-card{transition:none}}
+
+/* Run 21: header search on every page (Page Structure: logo, search, account) */
+.header-search{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.45rem .8rem;border:1px solid var(--ub-line,rgba(127,127,160,.35));border-radius:999px;color:inherit;text-decoration:none;font-weight:600;line-height:1}
+.header-search:hover{border-color:currentColor}
+.header-search:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+@media(max-width:680px){.header-search{padding:.45rem .55rem}.header-search span{display:none}}
