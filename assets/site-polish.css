@@ -181,7 +181,7 @@ input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%;
 /* A shared book-and-smile mark: an invitation to learn together, not a live status. */
 .brand-icon { overflow: hidden; background: transparent; }
 .floating-ai { width: 66px; height: 66px; grid-template-rows: 34px auto; align-content: center; gap: 1px; font-size: 11px; line-height: 1; }
-.floating-ai::before { content: ''; display: block; width: 34px; height: 34px; background: url('brand/buddy-icon-v5.svg') center / contain no-repeat; border-radius: 9px; }
+.floating-ai::before { content: ''; display: block; width: 34px; height: 34px; background: url('brand/buddy-icon-v6.svg') center / contain no-repeat; border-radius: 9px; }
 @media (prefers-reduced-motion: no-preference) {
   .brand-icon img { transform-origin: 50% 70%; animation: ub-mark-greeting 1s cubic-bezier(.2,.7,.3,1) .15s both; }
   .brand:hover .brand-icon img, .brand:focus-visible .brand-icon img { animation: ub-mark-greeting .75s ease both; }
@@ -247,8 +247,8 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.62;cur
 
 /* Buddy AI own mark: chat orb with orbit ring and spark, distinct from platform book icon. */
 .ai-bubble.buddy { position: relative; padding-left: 52px; }
-.ai-bubble.buddy::before { content: ''; position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 10px; background: url('brand/buddy-icon-v5.svg') center / contain no-repeat; }
-.bottom-nav a[href="ai.html"]::before { content: ''; display: block; width: 22px; height: 22px; margin: 0 auto 2px; border-radius: 6px; background: url('brand/buddy-icon-v5.svg') center / contain no-repeat; }
+.ai-bubble.buddy::before { content: ''; position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 10px; background: url('brand/buddy-icon-v6.svg') center / contain no-repeat; }
+.bottom-nav a[href="ai.html"]::before { content: ''; display: block; width: 22px; height: 22px; margin: 0 auto 2px; border-radius: 6px; background: url('brand/buddy-icon-v6.svg') center / contain no-repeat; }
 .buddy-mark { width: 54px; height: 54px; border-radius: 16px; vertical-align: middle; margin-right: 12px; }
 .buddy-card-mark { width: 40px; height: 40px; border-radius: 12px; display: block; margin-bottom: 10px; }
 
@@ -278,7 +278,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.62;cur
 
 /* Buddy v5: original abstract AI pet, clean vector identity */
 .floating-ai{width:96px!important;height:96px!important;grid-template-rows:64px auto!important;background:linear-gradient(145deg,#6d5cff,#4f46e5 55%,#0ea5a4)!important}
-.floating-ai::before{width:64px!important;height:64px!important;background-image:url('brand/buddy-icon-v5.svg')!important}
+.floating-ai::before{width:64px!important;height:64px!important;background-image:url('brand/buddy-icon-v6.svg')!important}
 @media(max-width:760px){.floating-ai{width:90px!important;height:90px!important;grid-template-rows:60px auto!important}.floating-ai::before{width:60px!important;height:60px!important}}
 
 /* Image placement + gentle animation audit 2026-12-27 */
@@ -295,3 +295,21 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.62;cur
 .section-illustration{transition:transform .6s ease}
 a:hover .section-illustration{transform:scale(1.015)}
 @media (prefers-reduced-motion:reduce){.ub-place-figure,.ub-place-figure img,.section-illustration{animation:none!important;transition:none!important}}
+
+/* Buddy restored: approved Campus Companion option 4, cinematic premium VFX */
+.floating-ai{width:104px!important;height:104px!important;padding:6px!important;grid-template-rows:72px auto!important;gap:2px!important;border-radius:50%!important;overflow:visible!important;background:radial-gradient(circle at 32% 24%,#8b7cff 0,#5546e8 42%,#172554 78%,#0f766e 125%)!important;border:1px solid rgb(255 255 255/.55)!important;box-shadow:0 18px 42px rgb(49 46 129/.45),0 0 0 5px rgb(45 212 191/.14),0 0 34px rgb(45 212 191/.38),inset 0 1px 0 rgb(255 255 255/.65),inset 0 -14px 24px rgb(15 23 42/.35)!important;color:#fff!important;font-family:Georgia,'Times New Roman',serif!important;font-size:16px!important;font-style:italic!important;font-weight:800!important;letter-spacing:.08em!important}
+.floating-ai::before{width:72px!important;height:72px!important;margin:0 auto!important;background:url('brand/buddy-icon-v6.svg') center/contain no-repeat!important;border-radius:50%!important;filter:drop-shadow(0 7px 10px rgb(15 23 42/.45)) saturate(1.08)!important}
+.buddy-mark,.buddy-card-mark{object-fit:contain!important;filter:drop-shadow(0 6px 12px rgb(49 46 129/.28))}
+@media(max-width:760px){.floating-ai{width:98px!important;height:98px!important;grid-template-rows:68px auto!important}.floating-ai::before{width:68px!important;height:68px!important}}
+@media(prefers-reduced-motion:no-preference){
+.floating-ai{animation:ub-buddy-cine-bob 4.6s ease-in-out infinite,ub-buddy-pop .75s cubic-bezier(.2,1.35,.35,1) backwards!important}
+.floating-ai::before{animation:ub-buddy-cine-pet 7.2s ease-in-out infinite!important;transform-origin:50% 88%}
+.floating-ai::after{content:'';position:absolute;inset:-10px;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 68%,rgb(250 204 21/.85) 76%,transparent 84%),radial-gradient(circle 3px at 88% 8%,#facc15 98%,transparent),radial-gradient(circle 2.5px at 4% 34%,#5eead4 98%,transparent),radial-gradient(circle 2px at 98% 66%,#fb7185 98%,transparent),radial-gradient(circle 2px at 18% 94%,#fff 98%,transparent);filter:drop-shadow(0 0 7px rgb(94 234 212/.75));animation:ub-buddy-cine-orbit 5.6s linear infinite}
+.floating-ai:hover::before,.floating-ai:focus-visible::before{animation:ub-buddy-cine-happy .62s ease-in-out infinite alternate!important}
+.floating-ai:active::before{animation:ub-buddy-squash .38s ease-out!important}
+@keyframes ub-buddy-cine-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ub-buddy-cine-pet{0%,100%{transform:rotate(0) scale(1)}10%{transform:rotate(-3deg) translateY(-1px) scale(1.025)}20%{transform:rotate(3deg) translateY(-1px) scale(1.025)}30%{transform:rotate(0) scale(1)}38%{transform:scale(1.06,.9)}44%{transform:scale(.97,1.07) translateY(-2px)}54%{transform:rotate(0) scale(1)}64%{transform:rotate(-10deg) translateY(-3px) scale(1.04)}72%{transform:rotate(8deg) translateY(-3px) scale(1.04)}80%{transform:rotate(-5deg)}88%{transform:rotate(2deg)}}
+@keyframes ub-buddy-cine-orbit{0%{opacity:.45;transform:rotate(0) scale(.98)}50%{opacity:1;transform:rotate(180deg) scale(1.03)}100%{opacity:.45;transform:rotate(360deg) scale(.98)}}
+@keyframes ub-buddy-cine-happy{from{transform:rotate(-7deg) scale(1.05)}to{transform:rotate(7deg) scale(1.11) translateY(-3px)}}
+}
+@media(prefers-reduced-motion:reduce){.floating-ai,.floating-ai::before,.floating-ai::after{animation:none!important}.floating-ai::after{opacity:.45}}
