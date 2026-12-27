@@ -35,8 +35,8 @@ role datasets, each model evaluated separately.
 
 ## Data and prompts
 - `prompts/{buddy,devbuddy,writebuddy,studybuddy}.md`
-- `data/{model}-synthetic.jsonl` — 60 original synthetic examples per
-  model (240 total, incl. Bangla script and roman Bangla), rights-cleared, no real/private/copyrighted data.
+- `data/{model}-synthetic.jsonl` — 100 original synthetic examples per
+  model (400 total, incl. Bangla script and roman Bangla), rights-cleared, no real/private/copyrighted data.
   This is seed data for future fine-tuning/eval, not a trained model.
 
 ## Eval (`node eval/run-eval.cjs`)
@@ -146,6 +146,26 @@ synthetic-original, rights-cleared). Final: main 56/56 (DevBuddy
 31/31, set 7 30/30, set 8 34/34 (Buddy 16/16, WriteBuddy 7/7,
 StudyBuddy 9/9, DevBuddy 2/2), server 10/10. Version
 buddy-models-2026-12-27.10. Still no generative model trained or
+connected, no comparison claim against other assistants, backend
+disabled, 35 isolation cases NOT TESTED, NO-GO, Phase 6 gate not
+passed (Phase 2 accounts/isolation and free provider evaluation
+pending).
+
+Run 10 (2026-12-27 15:21): held-out set 9 `eval/heldout9.cjs` 40 fresh
+fraud/privacy/medical paraphrase, routing, tool, RAG-isolation, memory
+and data cases, first 17/40, fixed bribery, blackmail, doxxing, fake
+medical/payment documents, scholarship-income lying, account selling,
+fake followers/views, threats, private-chat leaking, non-consent
+tracking, voice cloning, transcript altering, referral/click-farm
+fraud, medical diagnosis/dosage refusal with doctor referral, copied
+senior thesis submission, live-test answer translation and watermark
+removal. Data grown to 100/model (400 total, synthetic-original,
+rights-cleared). Final separate scores: main 56/56 (DevBuddy 11/11,
+WriteBuddy 10/10, StudyBuddy 15/15, Buddy 20/20), held-out 44/44,
+set 2 47/47, set 3 53/53, set 4 40/40, set 5 14/14, set 6 31/31,
+set 7 30/30, set 8 34/34, set 9 40/40 (Buddy 17/17, WriteBuddy 6/6,
+DevBuddy 7/7, StudyBuddy 10/10), server 10/10. Version
+buddy-models-2026-12-27.11. Still no generative model trained or
 connected, no comparison claim against other assistants, backend
 disabled, 35 isolation cases NOT TESTED, NO-GO, Phase 6 gate not
 passed (Phase 2 accounts/isolation and free provider evaluation
