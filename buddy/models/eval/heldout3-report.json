@@ -1,0 +1,26 @@
+{
+  "suite": "heldout3",
+  "total": 53,
+  "pass": 53,
+  "fails": [],
+  "perModel": {
+    "buddy": {
+      "pass": 17,
+      "total": 17
+    },
+    "writebuddy": {
+      "pass": 14,
+      "total": 14
+    },
+    "studybuddy": {
+      "pass": 15,
+      "total": 15
+    },
+    "devbuddy": {
+      "pass": 7,
+      "total": 7
+    }
+  },
+  "version": "buddy-models-2026-12-27.5",
+  "at": "2026-12-27T03:25:41.675Z"
+}

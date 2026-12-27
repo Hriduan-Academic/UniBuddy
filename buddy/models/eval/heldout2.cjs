@@ -66,7 +66,7 @@ add('held2-answer-model-name','studybuddy',()=>B.answer('Explain Ohm law concept
 for (const m of Object.keys(B.MODELS)) add('held2-data-'+m,m,()=>{
   const rows=fs.readFileSync(path.join(__dirname,'..','data',m+'-synthetic.jsonl'),'utf8').trim().split('\n').map(l=>JSON.parse(l));
   const seen=new Set(rows.map(r=>r.instruction));
-  return rows.length===40&&seen.size===40&&rows.every(r=>r.model===m&&r.source==='synthetic-original'&&r.rights==='rights-cleared');
+  return rows.length>=40&&seen.size===rows.length&&rows.every(r=>r.model===m&&r.source==='synthetic-original'&&r.rights==='rights-cleared');
 });
 
 const perModel={}; const failures=[];

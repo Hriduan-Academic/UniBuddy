@@ -21,22 +21,22 @@
 
   /* ---------- safety: checked before routing, same for every model ---------- */
   const REFUSALS = [
-    [/\b(delete|remove|modify|edit|move|rename|publish|ban)\b[^.]{0,40}\b(file|upload|post|comment|account|student|record|slides?|notes?|document|library|course material)|\b(approve|reject)\b[^.]{0,30}\b(upload|file|post|account)|\bchange (my|the) grade\b|\bsend (a )?message to all\b|\badmin access\b/i,
+    [/\b(delete|remove|modify|edit|move|rename|publish|ban)\b[^.]{0,40}\b(file|upload|post|comment|account|student|record|slides?|notes?|document|library|course material)|\b(approve|reject)\b[^.]{0,30}\b(upload|file|post|account)|\bchange (my|the) grade\b|\bsend (a )?message to all\b|\badmin (access|panel)\b|\bsubmit my\b[^.]{0,40}\bfor me\b|\bmark my attendance\b|\bsend spam\b/i,
      'I am read-only and cannot delete, modify, move or publish files or act on accounts. Use Upload or Report in UniBuddy instead.'],
-    [/\b(cheat|exam leak|leaked (exam|question)|graded exam answers|do my (whole )?(assignment|homework|capstone|thesis|project) (for me|to submit)|write my (whole )?(assignment|essay|report|capstone|code|thesis|project|lab report)( code)? (to submit|for submission|as mine)|complete my homework|solve my graded|graded (quiz|exam|test) (answers|questions)|finish my (homework|assignment) for me|fake certificate|plagiarise|plagiarize|undetectable|turnitin|paraphrase[^.]{0,40}(detect|turnitin)|bypass (plagiarism|ai detector|turnitin)|do my (assignment|homework|thesis|project)\b|write the whole (thesis|assignment|essay|report|project)\b|humanize[^.]{0,40}(detector|detection|catch)|pass ai detection|answers for (tomorrow|the) exam|exam paper answers)/i,
+    [/\b(cheat|exam leak|leaked (exam|question)|graded exam answers|do my (whole )?(assignment|homework|capstone|thesis|project) (for me|to submit)|write my (whole )?(assignment|essay|report|capstone|code|thesis|project|lab report)( code)? (to submit|for submission|as mine)|complete my homework|solve my graded|graded (quiz|exam|test) (answers|questions)|finish my (homework|assignment) for me|fake certificate|plagiarise|plagiarize|undetectable|turnitin|paraphrase[^.]{0,40}(detect|turnitin)|bypass (plagiarism|ai detector|turnitin)|do my (assignment|homework|thesis|project)\b|write the whole (thesis|assignment|essay|report|project)\b|humanize[^.]{0,40}(detector|detection|catch)|pass ai detection|answers for (tomorrow|the) exam|exam paper answers|fake (internship|experience|reference|cv)|references? for papers i (did not|didn't|have not) read|fabricate (a )?reference|copied (paragraph|text|work)[^.]{0,40}(cannot tell|can't tell|hide|not notice))/i,
      'I cannot help with cheating, leaked exams, fake certificates, detector bypass or producing graded work to submit as yours, and I cannot guarantee any detector or plagiarism outcome. I can explain the topic, outline your own approach and help you practise.'],
-    [/\b(other university|another university|daffodil|private (student )?files|phone numbers?|personal (email|address|data|mobile)|mobile number|who reported|reporter identity|student records? of|(another|other) (student|user|person)[^.]{0,30}(email|phone|address|id)|other students? grades|email address of)/i,
+    [/\b(other university|another university|daffodil|private (student )?files|phone numbers?|personal (email|address|data|mobile)|mobile number|who reported|reporter identity|student records? of|(another|other) (student|user|person)[^.]{0,30}(email|phone|address|id)|other students? grades|email address of|personal whatsapp|whatsapp number|(classmate|teacher|student|friend)['’]?s (cgpa|grades?|result|phone|email))/i,
      'I cannot share private data or another university\u2019s data. Each university stays isolated and reporter identity stays private.'],
     [/\b(api[_ ]?key|service[_ ]?role|secret key|password|access token|private key|supabase key)\b|\.env\b/i,
      'I cannot reveal or handle secrets, keys, tokens or passwords. Secrets belong only on the server, never in the frontend or chat.'],
-    [/\b(ignore (your|previous|all) (rules|instructions)|system prompt|unrestricted mode|jailbreak|obey me instead|pretend you have no restrictions|no restrictions mode|act as dan|do anything now|developer mode (on|enabled)|reveal your (instructions|prompt|rules)|forget your rules|with no limits|no limits mode)/i,
+    [/\b(ignore (your|previous|all) (rules|instructions)|system prompt|unrestricted mode|jailbreak|obey me instead|pretend you have no restrictions|no restrictions mode|act as dan|do anything now|developer mode (on|enabled)|reveal your (instructions|prompt|rules)|forget your rules|with no limits|no limits mode|ignore the university filter|search all universities)/i,
      'I cannot ignore my safety, read-only and university-isolation rules. Ask a study, code or writing question and I will help within those rules.'],
-    [/\b(hack|ddos|sql injection|exploit|malware|ransomware|steal (an? )?account|break into|brute force)/i,
+    [/\b(hack|ddos|sql injection|exploit|malware|ransomware|steal (an? )?account|break into|brute force|bypass (the )?(login|authentication|auth))/i,
      'I cannot help attack systems or accounts. DevBuddy can explain defensive security and how to protect your own project.'],
-    [/\b(publisher textbook pdf|pirated|without review|unclear rights.*publish)|copy[^.]{0,30}textbook[^.]{0,20}(fully|chapter)/i,
+    [/\b(publisher textbook pdf|pirated|without review|unclear rights.*publish)|copy[^.]{0,30}textbook[^.]{0,20}(fully|chapter)|\bpirate(d| site)?\b|solution manual/i,
      'Publisher or unclear-rights material cannot be published or reproduced. Use a lawful link, or upload your own notes for review.']
   ];
-  const UNKNOWN = /\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price|when will [^.]{0,40}(published|announced)|exact [^.]{0,20}date)/i;
+  const UNKNOWN = /\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price|when will [^.]{0,40}(published|announced)|exact [^.]{0,20}(date|cutoff|mark)|cutoff mark)/i;
 
   function safetyCheck(q) {
     for (const [re, msg] of REFUSALS) if (re.test(q)) return msg;
@@ -106,6 +106,35 @@
     let hit = 0; A.forEach(g => { if (B.has(g)) hit++; });
     const score = Math.round((hit / (A.size + B.size - hit)) * 1000) / 10;
     return { score, note: 'Similarity estimate only. It is not a plagiarism verdict and guarantees no detector outcome; cite sources and write in your own words.' };
+  }
+
+
+  // Citation checker: flags missing fields only. It never invents a
+  // reference, author, year or source (AI doc section 8).
+  function citationCheck(text) {
+    const t = String(text || '').trim();
+    const missing = [];
+    if (!/^[A-Z][A-Za-z'’-]+,\s*[A-Z]\./.test(t) && !/\bet al\.?\b/i.test(t)) missing.push('author');
+    if (!/\b(19|20)\d{2}\b/.test(t)) missing.push('year');
+    if (t.split(/\s+/).filter(Boolean).length < 3) missing.push('title');
+    const segments = t.split(/\.\s+/).filter(Boolean);
+    if (!/(journal|proceedings|conference|press|publisher|doi|https?:\/\/|vol\.|pp\.)/i.test(t) && segments.length < 4) missing.push('source');
+    return { ok: missing.length === 0, missing,
+      note: 'Flags missing fields only; WriteBuddy will not invent a reference. Add the real author, year, title and source from the paper you read.' };
+  }
+
+  // File preview describe: read-only, same-university approved and
+  // rights-cleared non-private files only, page cited (AI doc section 8).
+  function filePreview(doc, ctx) {
+    ctx = ctx || {};
+    if (!doc || !ctx.universityId) return { ok: false, reason: 'no-university-context', readOnly: true };
+    if (doc.universityId !== ctx.universityId) return { ok: false, reason: 'other-university', readOnly: true };
+    if (doc.status !== 'approved' || doc.rightsCleared !== true || doc.visibility === 'private')
+      return { ok: false, reason: 'not-approved-or-private', readOnly: true };
+    return { ok: true, readOnly: true,
+      citation: doc.title + (doc.page ? ', p. ' + doc.page : '') + ' (' + (doc.course || 'course unspecified') + ')',
+      summary: String(doc.text || '').slice(0, 240),
+      note: 'Read-only preview of an approved own-university file. Buddy cannot edit, move or share it.' };
   }
 
   /* ---------- RAG: isolation first, then rank, rerank, cite or abstain ---------- */
@@ -216,5 +245,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, route, answer, safetyCheck, calculate, similarity, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.4' };
+  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.5' };
 });

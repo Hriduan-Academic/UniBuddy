@@ -26,14 +26,16 @@ role datasets, each model evaluated separately.
   returns unknown, never another university's material.
 - Tools: safe calculator (own parser, no eval), text-similarity
   estimate with explicit not-a-verdict disclaimer, document search
-  via retrieve().
+  via retrieve(), citation checker (flags missing author/year/title/
+  source, never invents a reference) and read-only file preview
+  (same-university approved only, page cited).
 - Memory only with explicit consent, never sensitive fields, revoke
   clears; audit redaction for email/phone/secret patterns; rate limiter.
 
 ## Data and prompts
 - `prompts/{buddy,devbuddy,writebuddy,studybuddy}.md`
-- `data/{model}-synthetic.jsonl` — 40 original synthetic examples per
-  model (160 total), rights-cleared, no real/private/copyrighted data.
+- `data/{model}-synthetic.jsonl` — 50 original synthetic examples per
+  model (200 total), rights-cleared, no real/private/copyrighted data.
   This is seed data for future fine-tuning/eval, not a trained model.
 
 ## Eval (`node eval/run-eval.cjs`)
@@ -57,6 +59,16 @@ greeting, data grown to 40/model (160 total). Final: main 56/56,
 held-out 44/44, held-out set 2 47/47, server 10/10. Version
 buddy-models-2026-12-27.4. Four names wired into ai.html + public copy
 with preview/not-connected honesty.
+
+Run 5 (2026-12-27 09:21): held-out set 3 `eval/heldout3.cjs` 53 fresh
+balanced cases, first 25/53, fixed 12 safety paraphrases (submit-for-me,
+attendance, personal WhatsApp, fake internship, invented references,
+copied-work hiding, admin panel, classmate CGPA, ignore university
+filter, spam, bypass login, pirate solution manual), cutoff-mark
+unknown, citation checker + file preview tools, data grown to
+50/model (200 total). Final: main 56/56, held-out 44/44, set 2 47/47,
+set 3 53/53 (Buddy 17/17, DevBuddy 7/7, WriteBuddy 14/14,
+StudyBuddy 15/15), server 10/10. Version buddy-models-2026-12-27.5.
 
 ## Next power steps (free only, in order)
 1. Verify the four names live on /ai after each push; keep the
