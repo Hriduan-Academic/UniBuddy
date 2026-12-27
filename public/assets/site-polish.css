@@ -389,15 +389,15 @@ a:hover .section-illustration{transform:scale(1.015)}
 @media(max-width:760px){.floating-ai{grid-template-rows:72px auto!important}.floating-ai::before{width:72px!important;height:72px!important}}
 
 /* Buddy uploaded GIF icon v8, round shape, founder 2026-12-27. */
-.floating-ai::before{background:url('brand/buddy-icon-v8.svg?v=20261227-gif') center/cover no-repeat!important;border-radius:50%!important;overflow:hidden!important}
-.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-gif')!important;background-size:cover!important;border-radius:50%!important}
+.floating-ai::before{background:url('brand/buddy-icon-v8.svg?v=20261227-smoothfix') center/cover no-repeat!important;border-radius:50%!important;overflow:hidden!important}
+.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-smoothfix')!important;background-size:cover!important;border-radius:50%!important}
 .buddy-mark,.buddy-card-mark{border-radius:50%!important;object-fit:cover!important;background:#fff}
 
 /* Buddy GIF-only floating button + realtime AI state GIFs, founder 2026-12-27.
    All earlier CSS bob/pop/pet/sparkle/orbit/halo/happy/squash effects are removed.
    The only motion is inside the working Buddy GIF itself. State manager in
    assets/update.js swaps --buddy-gif per realtime AI operation. */
-:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-gif')}
+:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-smoothfix')}
 .floating-ai{animation:none!important;transform:none!important;will-change:auto!important;text-shadow:none!important;box-shadow:0 10px 28px rgb(49 46 129/.35)!important}
 .floating-ai::before{animation:none!important;transform:none!important;filter:none!important;background-image:var(--buddy-gif)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-radius:50%!important;overflow:hidden!important}
 .floating-ai::after{content:none!important;display:none!important;animation:none!important;background:none!important;box-shadow:none!important;filter:none!important}
@@ -406,8 +406,8 @@ a:hover .section-illustration{transform:scale(1.015)}
 @media(prefers-reduced-motion:reduce){.floating-ai::before{background-image:url('brand/buddy-icon-v7.svg?v=20261227-reference')!important;background-size:contain!important}}
 
 /* Buddy smooth 24fps GIF icon, founder 2026-12-27. */
-:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-smooth24')}
-.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-smooth24')!important;background-size:cover!important;border-radius:50%!important}
+:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-smoothfix')}
+.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-smoothfix')!important;background-size:cover!important;border-radius:50%!important}
 .buddy-mark,.buddy-card-mark{border-radius:50%!important;object-fit:cover!important;background:#fff}
 
 /* Floating Buddy: GIF fills the whole circle, no visible name, circles aligned. */
