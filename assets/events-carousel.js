@@ -20,7 +20,7 @@
     stop(); if(userPaused||document.hidden)return;
     playing=true;root.classList.add('is-playing');
     if(pauseBtn){pauseBtn.textContent='❚❚';pauseBtn.setAttribute('aria-label','Pause showcase');}
-    timer=setInterval(function(){index=(index+1)%slides.length;render();},6000);
+    timer=setInterval(function(){index=(index+1)%slides.length;render();},8000);
   }
   function go(i){index=(i+slides.length)%slides.length;render();if(playing)start();}
   root.querySelector('[data-ub-prev]').addEventListener('click',function(){go(index-1);});

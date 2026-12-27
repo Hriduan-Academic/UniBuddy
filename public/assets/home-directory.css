@@ -75,3 +75,21 @@
 }
 @media(max-width:360px){.directory-grid{gap:10px}.directory-copy{padding:11px 12px 13px!important}.directory-grid .directory-copy strong{display:block;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.directory-grid a.directory-card,.directory-visual img{transition:none}.directory-grid a.directory-card:hover{transform:none}.directory-card:hover .directory-visual img{transform:none}}
+
+/* Find your space premium compact polish 2026-12-27: smaller images, calmer motion */
+.home-directory{padding-top:30px;padding-bottom:22px}
+.directory-grid{gap:12px}
+.directory-grid a.directory-card{border-radius:18px;box-shadow:0 6px 18px rgb(35 35 68/.06);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.directory-grid a.directory-card::before{height:3px;opacity:.9}
+.directory-grid a.directory-card:hover,.directory-grid a.directory-card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px rgb(35 35 68/.11)}
+.directory-visual{aspect-ratio:21/10}
+.directory-visual img{object-position:center 40%;transition:transform .5s ease}
+.directory-card:hover .directory-visual img,.directory-card:focus-visible .directory-visual img{transform:scale(1.03)}
+.directory-copy{padding:11px 13px 13px!important}
+.directory-grid .directory-copy strong{font-size:15px}
+.directory-grid .directory-copy small{font-size:12px;line-height:1.4;margin-top:3px;padding-right:26px}
+.directory-arrow{width:24px;height:24px;right:10px;bottom:10px;font-size:14px}
+@media(max-width:1100px){.directory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.directory-visual{aspect-ratio:2/1}.directory-copy{padding:10px 12px 12px!important}.directory-grid .directory-copy strong{font-size:14px}.directory-grid .directory-copy small{font-size:11.5px}}
+@media(max-width:360px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
