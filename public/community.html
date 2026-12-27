@@ -5,7 +5,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
-  <meta content="UniBuddy course catalogue preview" name="description"/>
+  <meta content="UniBuddy university community preview" name="description"/>
   <title>
    Community · UniBuddy
   </title>
@@ -27,7 +27,7 @@
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js">
   </script>
-  <link href="assets/site-polish.css" rel="stylesheet"/>
+  <link href="assets/site-polish.css" rel="stylesheet"/><link href="assets/social-preview.css" rel="stylesheet"/>
   <script defer="True" src="assets/backend-client.js">
   </script>
   <script defer="True" src="assets/site-ui.js">
@@ -243,7 +243,40 @@
      </aside>
     </div>
    </section>
-  <section class="wrap content-area" id="access-model"><div class="panel"><h2>Files stay in your university. Community scope is your choice.</h2><p><strong>Files:</strong> library files, uploads, downloads and previews are accessible only to verified members of the same university, always. No profile type widens file access, and wider community posts cannot carry file attachments or working file links.</p><p><strong>Community:</strong> choose scope before posting. Default is <strong>My university</strong>. <strong>Nationwide</strong> and <strong>Worldwide</strong> are allowed only for suitable content by profile type: students general discussion, career, open events and study tips; alumni career and mentoring; faculty research and conferences; creators reviewed educational public content; official accounts verified announcements and open events. Course files, class notices, assignments, exam information, section and batch content and personal data stay university-only.</p><p>Nationwide and worldwide posts from new accounts are moderated before publication. Wider scope never exposes email, student ID or private profile fields. Buddy cites only approved documents from your own university and stays read-only.</p><label for="communityScope">Community scope</label> <select id="communityScope" disabled><option selected>My university (default)</option><option>Nationwide</option><option>Worldwide</option></select> <span class="muted">Preview only. Posting is not connected yet.</span></div></section><section class="wrap"><h2>Community preview</h2><div class="cards"><article class="feature-card"><h3>Stories (preview)</h3><p>University, nationwide or worldwide scope by profile and content type.</p></article><article class="feature-card"><h3>Composer (preview)</h3><p>Posting opens after verified accounts and moderation.</p></article><article class="feature-card"><h3>Reactions (preview)</h3><p>Comments, saves and reports planned with safety controls.</p></article></div></section></main>
+  <section class="wrap content-area" id="access-model"><div class="panel"><h2>Files stay in your university. Community scope is your choice.</h2><p><strong>Files:</strong> library files, uploads, downloads and previews are accessible only to verified members of the same university, always. No profile type widens file access, and wider community posts cannot carry file attachments or working file links.</p><p><strong>Community:</strong> choose scope before posting. Default is <strong>My university</strong>. <strong>Nationwide</strong> and <strong>Worldwide</strong> are allowed only for suitable content by profile type: students general discussion, career, open events and study tips; alumni career and mentoring; faculty research and conferences; creators reviewed educational public content; official accounts verified announcements and open events. Course files, class notices, assignments, exam information, section and batch content and personal data stay university-only.</p><p>Nationwide and worldwide posts from new accounts are moderated before publication. Wider scope never exposes email, student ID or private profile fields. Buddy cites only approved documents from your own university and stays read-only.</p><label for="communityScope">Community scope</label> <select id="communityScope" disabled><option selected>My university (default)</option><option>Nationwide</option><option>Worldwide</option></select> <span class="muted">Preview only. Posting is not connected yet.</span></div></section><section class="wrap"><h2>Community preview</h2><div class="cards"><article class="feature-card"><h3>Stories (preview)</h3><p>University, nationwide or worldwide scope by profile and content type.</p></article><article class="feature-card"><h3>Composer (preview)</h3><p>Posting opens after verified accounts and moderation.</p></article><article class="feature-card"><h3>Reactions (preview)</h3><p>Comments, saves and reports planned with safety controls.</p></article></div></section>
+   <section class="wrap ub-social" aria-label="Community preview patterns">
+    <p class="section-kicker">Community preview</p><h2>Your campus feed, by scope</h2>
+    <p class="ub-note">Preview layout only. Posting, reactions and comments open after verified accounts and moderation are connected. Files always stay inside your own university, even on wider-scope posts.</p>
+    <div class="ub-stories" aria-label="Campus highlights preview">
+     <div class="ub-story"><div class="ub-ring">EEE</div>Course help</div>
+     <div class="ub-story"><div class="ub-ring">CSE</div>Study circle</div>
+     <div class="ub-story"><div class="ub-ring">CLUB</div>Clubs</div>
+     <div class="ub-story"><div class="ub-ring">ALUM</div>Mentors</div>
+     <div class="ub-story"><div class="ub-ring">EVNT</div>Events</div>
+    </div>
+    <div class="ub-chips" aria-label="Feed scope preview">
+     <button class="chip" type="button" disabled aria-pressed="true" title="Preview only">My university</button>
+     <button class="chip" type="button" disabled aria-pressed="false" title="Preview only">Nationwide</button>
+     <button class="chip" type="button" disabled aria-pressed="false" title="Preview only">Worldwide</button>
+     <button class="chip" type="button" disabled aria-pressed="false" title="Preview only">Questions</button>
+     <button class="chip" type="button" disabled aria-pressed="false" title="Preview only">Events</button>
+    </div>
+    <div class="ub-grid">
+     <article class="ub-card"><div class="ub-meta"><span class="ub-avatar">Q</span><strong>Course question</strong><span class="ub-badge">My university</span></div>
+      <h3>Ask once, get an accepted answer</h3><p>Questions will sit beside the course library, so answers can point to approved Mid and Final material from your own university.</p>
+      <div class="ub-actions"><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Helpful</button><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Comment</button><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Save</button><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Report</button></div></article>
+     <article class="ub-card"><div class="ub-meta"><span class="ub-avatar">E</span><strong>Campus event</strong><span class="ub-badge">Nationwide eligible</span></div>
+      <h3>Open events can travel further</h3><p>Suitable open events, career posts and study tips may use wider scopes by profile and content type. Class notices and files never do.</p>
+      <div class="ub-actions"><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Interested</button><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Share</button><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Report</button></div></article>
+     <article class="ub-card"><div class="ub-meta"><span class="ub-avatar">S</span><strong>Spaces</strong><span class="ub-badge">Preview</span></div>
+      <h3>Course, batch and club spaces</h3><p>Department, semester, section and club spaces will appear only when verified and configured for your university.</p>
+      <div class="ub-actions"><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Join space</button><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Mute</button><button type="button" disabled aria-disabled="true" title="Not connected in early preview">Block</button></div></article>
+     <article class="ub-card"><div class="ub-meta"><span class="ub-avatar">!</span><strong>Safety first</strong><span class="ub-badge">Moderated</span></div>
+      <h3>Report, review, appeal</h3><p>New wider-scope posts are moderated before publication. Reporting and human review must be enabled before community opens broadly.</p>
+      <div class="ub-actions"><a class="button secondary" href="policies.html">Read community rules</a></div></article>
+    </div>
+   </section>
+  </main>
   <footer class="site-footer">
    <div class="footer wrap">
     <div>
