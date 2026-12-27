@@ -59,7 +59,7 @@
      UniBuddyBuddyState.register('listening','assets/brand/buddy-listening.svg')
    Until a state GIF is registered it falls back to the working GIF. */
 (function () {
-  var WORKING = "url('brand/buddy-icon-v8.svg?v=20261227-smooth24')";
+  var WORKING = "url('brand/buddy-icon-v8.svg?v=20261227-smooth60')";
   var registry = {
     idle: WORKING,
     working: WORKING,
