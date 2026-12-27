@@ -57,8 +57,16 @@
 @media(prefers-reduced-motion:reduce){.ub-slide.is-active img{animation:none}.ub-carousel-track{transition:none}}
 @media(max-width:480px){.ub-slide-copy{bottom:4.8rem}.ub-carousel-ui{bottom:.9rem}}
 
-/* Carousel v20261227-2 cache-busted: glass caption, calmer premium finish */
-.ub-slide-copy{background:rgba(13,15,44,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:1rem 1.15rem 1.1rem}
-.ub-scope{box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.ub-carousel{outline:1px solid rgba(255,255,255,.08)}
-@media(max-width:480px){.ub-slide-copy{padding:.85rem .95rem .95rem;border-radius:16px}}
+/* Carousel controls + caption v3 2026-12-27: compact dock, lighter blur, poster visible */
+.ub-slide::after{background:linear-gradient(90deg,rgba(10,12,38,.46) 0%,rgba(10,12,38,.20) 44%,rgba(10,12,38,0) 72%),linear-gradient(0deg,rgba(10,12,38,.30),transparent 40%)}
+.ub-slide-copy{background:rgba(12,14,44,.36);backdrop-filter:blur(3px) saturate(1.12);-webkit-backdrop-filter:blur(3px) saturate(1.12);border:1px solid rgba(255,255,255,.20);border-radius:20px;padding:1.05rem 1.15rem 1.15rem;box-shadow:0 10px 30px rgba(8,10,34,.22);text-shadow:0 1px 10px rgba(8,10,34,.35)}
+.ub-carousel-ui{left:auto;right:1rem;bottom:1rem;width:auto;gap:.15rem;padding:.32rem .45rem;border-radius:999px;background:rgba(10,12,38,.34);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);box-shadow:0 8px 24px rgba(8,10,34,.25)}
+.ub-carousel-btn{width:34px;height:34px;min-height:34px;flex-basis:34px;border:0;background:transparent;font-size:.92rem;line-height:1;opacity:.92}
+.ub-carousel-btn:hover{background:rgba(255,255,255,.16);transform:none;opacity:1}
+.ub-carousel-btn:active{background:rgba(255,255,255,.24)}
+.ub-dots{gap:.32rem;margin:0 .45rem;align-items:center}
+.ub-dot{width:6px;height:6px;min-height:6px;border-radius:999px;background:rgba(255,255,255,.45)}
+.ub-dot:hover{background:rgba(255,255,255,.75)}
+.ub-dot[aria-current="true"]{width:20px;height:6px;background:#7fe3c3}
+.ub-progress{flex:0 0 44px;height:2px;background:rgba(255,255,255,.25)}
+@media(max-width:480px){.ub-slide-copy{bottom:4.4rem;padding:.9rem .95rem 1rem;border-radius:18px}.ub-carousel-ui{right:.8rem;bottom:.8rem}.ub-progress{display:none}}

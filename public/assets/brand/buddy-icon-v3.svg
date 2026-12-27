@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buddy AI icon">
+ <!-- Buddy v3, from scratch: a flat B monogram. Indigo stem = steady companion,
+      mint upper bowl and coral lower bowl = two sides of a conversation,
+      yellow dot in the upper counter = the student and the idea. No shell, no orb, no orbit, no book. -->
+ <rect x="118" y="62" width="84" height="388" rx="42" fill="#4338ca"/>
+ <path d="M160 62h104a104 104 0 0 1 0 208H160z" fill="#14b8a6"/>
+ <path d="M160 242h118a104 104 0 0 1 0 208H160z" fill="#fb7185"/>
+ <path d="M202 132h62a34 34 0 0 1 0 68h-62z" fill="#ffffff"/>
+ <path d="M202 312h76a34 34 0 0 1 0 68h-76z" fill="#ffffff"/>
+ <circle cx="243" cy="166" r="21" fill="#facc15"/>
+</svg>

@@ -1,30 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buddy AI icon">
- <title>Buddy — study companion AI</title>
- <desc>An open book for study, a chat orb rising from its pages for conversation, an orbit ring for a companion always beside the student, a spark for AI insight, and citation lines with a check dot for sourced, verified answers.</desc>
- <defs>
-  <linearGradient id="buddyShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d5df6"/><stop offset=".52" stop-color="#4338ca"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
-  <linearGradient id="buddyOrb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#dcf8ee"/></linearGradient>
-  <linearGradient id="buddyBook" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffd166"/><stop offset=".5" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffb4a2"/></linearGradient>
- </defs>
- <rect x="8" y="8" width="496" height="496" rx="148" fill="url(#buddyShell)"/>
- <!-- orbit: companion beside the student -->
- <ellipse cx="256" cy="238" rx="190" ry="78" fill="none" stroke="#2dd4bf" stroke-width="16" stroke-linecap="round" stroke-dasharray="760 90" transform="rotate(-18 256 238)" opacity=".95"/>
- <!-- chat orb: conversation -->
- <path d="M256 78c96 0 164 64 164 150 0 80-60 142-144 150l-78 54 19-66c-64-25-106-76-106-138 0-86 62-150 145-150z" fill="url(#buddyOrb)"/>
- <!-- citation lines: sourced answers -->
- <rect x="176" y="196" width="104" height="17" rx="8.5" fill="#c7d2fe"/>
- <rect x="176" y="232" width="72" height="17" rx="8.5" fill="#a7f3d0"/>
- <!-- verified check dot -->
- <circle cx="316" cy="240" r="27" fill="#0e9f8a"/>
- <path d="M302 240l10 10 19-20" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
- <!-- spark: AI insight -->
- <path d="M256 104l15 42 42 15-42 15-15 42-15-42-42-15 42-15z" fill="#fb7185"/>
- <circle cx="256" cy="161" r="14" fill="#facc15"/>
- <!-- open book: study foundation -->
- <path d="M140 348c38-20 78-20 116 4 38-24 78-24 116-4v66c-38-18-78-17-116 5-38-22-78-23-116-5z" fill="url(#buddyBook)"/>
- <path d="M256 352v67" stroke="#e85d75" stroke-width="10" stroke-linecap="round"/>
- <path d="M168 368c24-9 46-9 66 2M278 370c20-11 42-11 66-2" fill="none" stroke="#4338ca" stroke-width="9" stroke-linecap="round" opacity=".55"/>
- <!-- orbit satellites: nationwide and worldwide reach -->
- <circle cx="430" cy="132" r="22" fill="#facc15"/>
- <circle cx="84" cy="344" r="17" fill="#fb7185"/>
+ <!-- Buddy v3, from scratch: a flat B monogram. Indigo stem = steady companion,
+      mint upper bowl and coral lower bowl = two sides of a conversation,
+      yellow dot in the upper counter = the student and the idea. No shell, no orb, no orbit, no book. -->
+ <rect x="118" y="62" width="84" height="388" rx="42" fill="#4338ca"/>
+ <path d="M160 62h104a104 104 0 0 1 0 208H160z" fill="#14b8a6"/>
+ <path d="M160 242h118a104 104 0 0 1 0 208H160z" fill="#fb7185"/>
+ <path d="M202 132h62a34 34 0 0 1 0 68h-62z" fill="#ffffff"/>
+ <path d="M202 312h76a34 34 0 0 1 0 68h-76z" fill="#ffffff"/>
+ <circle cx="243" cy="166" r="21" fill="#facc15"/>
 </svg>
