@@ -146,7 +146,7 @@ button:disabled, .button[aria-disabled="true"] { opacity: .62; cursor: not-allow
 
 /* Mobile fixes discovered by route-wide browser checks. */
 .faculty-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; }
-.faculty-stat { min-width: 0; overflow-wrap: anywhere; }
+.faculty-stat { min-width: 0; overflow-wrap: normal; word-break: keep-all; }
 input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
 @media (max-width: 380px) { .faculty-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .faculty-stat:last-child { grid-column: 1 / -1; } .faculty-stat { padding: 12px; } .faculty-stat strong { font-size: 1.35rem; } }
 
