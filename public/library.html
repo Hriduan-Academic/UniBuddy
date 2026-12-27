@@ -24,7 +24,7 @@
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js">
   </script>
-  <link href="assets/site-polish.css?v=20261227-7" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261227-9" rel="stylesheet"/>
   <script defer src="assets/backend-client.js">
   </script>
   <script defer src="assets/site-ui.js">
@@ -147,16 +147,23 @@
    </a>
   </div>
   <main id="main">
-   <section class="page-intro wrap">
-    <p class="section-kicker">Library · Early preview</p>
-    <h1>Your course library</h1>
-    <p>Drive-style folders for every course: Mid and Final, then Handwritten, Slides, Books, Links and Other. Files stay inside your own university. This preview shows the structure only — no real files, uploads or downloads are connected yet.</p>
-    <a class="ub-img-link" href="courses.html" aria-label="Browse courses and course library"><img width="1000" height="562" alt="University students with backpacks in a course library" class="section-illustration" decoding="async" loading="lazy" src="assets/generated/library.webp"/></a>
+   <section class="page-intro wrap ub-lib-hero">
+    <div class="ub-lib-hero-copy">
+     <p class="section-kicker">Library · Early preview</p>
+     <h1>Your course library</h1>
+     <p>Drive-style folders for every course: Mid and Final, then Handwritten, Slides, Books, Links and Other. Files stay inside your own university. This preview shows the structure only — no real files, uploads or downloads are connected yet.</p>
+     <ul class="ub-lib-points">
+      <li>Mid and Final folders</li>
+      <li>Five resource types</li>
+      <li>Your university only</li>
+     </ul>
+    </div>
+    <a class="ub-img-link ub-lib-hero-media" href="courses.html" aria-label="Browse courses and course library"><img width="1000" height="562" alt="University students with backpacks in a course library" class="ub-lib-hero-img" decoding="async" loading="eager" fetchpriority="high" src="assets/generated/library.webp"/></a>
    </section>
-   <div class="wrap"><figure class="ub-place-figure ub-anim-none"><img src="assets/generated/place-library-folders.svg" alt="Mid and Final course folders with books and plants" width="880" height="680" loading="eager" fetchpriority="high" decoding="async"/></figure>
-</div>
-   <section class="wrap content-area">
-    <div class="panel">
+   <section class="wrap content-area ub-lib-main">
+    <div class="panel ub-lib-panel">
+     <div class="ub-lib-tools">
+      <div class="ub-lib-search">
      <label>Search the library preview
       <input autocomplete="off" id="librarySearch" placeholder="Try handwritten, slides, Mid…" type="search" style="width:100%;border-radius:999px;padding:.7rem 1rem"/>
      </label>
@@ -171,7 +178,10 @@
       <button type="button" class="button secondary" data-lib-type="other" aria-pressed="false">Other</button>
      </div>
      <p aria-live="polite" id="libraryCount" role="status"></p>
-     <div class="course-grid" id="libraryGrid">
+      </div>
+      <figure class="ub-lib-folders"><img src="assets/generated/place-library-folders.svg" alt="Mid and Final course folders with books and plants" width="880" height="680" loading="lazy" decoding="async"/></figure>
+     </div>
+     <div class="course-grid ub-lib-grid" id="libraryGrid">
       <article class="panel" data-lib-card data-tags="mid handwritten"><h2>📁 Mid · Handwritten</h2><p>Own notes and class notes you have permission to share.</p><p><span class="badge">Sharing: your own or permitted material</span></p><a class="button secondary" href="courses.html">Open in Courses <span class="arrow">↗</span></a></article>
       <article class="panel" data-lib-card data-tags="mid slides"><h2>📁 Mid · Slides</h2><p>Lecture slides shared by the teacher or with permission.</p><p><span class="badge">Sharing: your own or permitted material</span></p><a class="button secondary" href="courses.html">Open in Courses <span class="arrow">↗</span></a></article>
       <article class="panel" data-lib-card data-tags="final handwritten"><h2>📁 Final · Handwritten</h2><p>Final-term notes, kept private until review passes.</p><p><span class="badge">Sharing: reviewed before it opens</span></p><a class="button secondary" href="courses.html">Open in Courses <span class="arrow">↗</span></a></article>

@@ -7,9 +7,15 @@
   var pauseBtn=root.querySelector('[data-ub-pause]');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var index=0,timer=null,playing=false,userPaused=reduced;
-  function render(){
-    track.style.transform='translateX(-'+(index*100)+'%)';
-    slides.forEach(function(s,i){s.classList.toggle('is-active',i===index);s.setAttribute('aria-hidden',i===index?'false':'true');var a=s.querySelector('a');if(a)a.tabIndex=i===index?0:-1;});
+  function render(prev){
+    slides.forEach(function(s,i){
+      var leaving=(i===prev&&prev!==index);
+      s.classList.toggle('is-active',i===index);
+      s.classList.toggle('is-leaving',leaving);
+      if(leaving)setTimeout(function(){s.classList.remove('is-leaving');},1500);
+      s.setAttribute('aria-hidden',i===index?'false':'true');
+      var a=s.querySelector('a');if(a)a.tabIndex=i===index?0:-1;
+    });
     dots.forEach(function(d,i){d.setAttribute('aria-current',i===index?'true':'false');});
     if(status)status.textContent='Slide '+(index+1)+' of '+slides.length+': '+slides[index].getAttribute('data-title');
     var bar=root.querySelector('.ub-progress span');
@@ -20,9 +26,9 @@
     stop(); if(userPaused||document.hidden)return;
     playing=true;root.classList.add('is-playing');
     if(pauseBtn){pauseBtn.textContent='❚❚';pauseBtn.setAttribute('aria-label','Pause showcase');}
-    timer=setInterval(function(){index=(index+1)%slides.length;render();},8000);
+    timer=setInterval(function(){go(index+1);},8000);
   }
-  function go(i){index=(i+slides.length)%slides.length;render();if(playing)start();}
+  function go(i){var prev=index;index=(i+slides.length)%slides.length;render(prev);if(playing)start();}
   root.querySelector('[data-ub-prev]').addEventListener('click',function(){go(index-1);});
   root.querySelector('[data-ub-next]').addEventListener('click',function(){go(index+1);});
   dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
@@ -36,5 +42,5 @@
   var startX=null;
   root.addEventListener('pointerdown',function(e){startX=e.clientX;});
   root.addEventListener('pointerup',function(e){if(startX===null)return;var dx=e.clientX-startX;startX=null;if(Math.abs(dx)>45)go(index+(dx<0?1:-1));});
-  render(); start();
+  render(-1); start();
 })();

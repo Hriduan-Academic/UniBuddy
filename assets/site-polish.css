@@ -313,3 +313,41 @@ a:hover .section-illustration{transform:scale(1.015)}
 @keyframes ub-buddy-cine-happy{from{transform:rotate(-7deg) scale(1.05)}to{transform:rotate(7deg) scale(1.11) translateY(-3px)}}
 }
 @media(prefers-reduced-motion:reduce){.floating-ai,.floating-ai::before,.floating-ai::after{animation:none!important}.floating-ai::after{opacity:.45}}
+
+/* Library page premium rearrangement 2026-12-27: compact hero, folders beside search, calm cards */
+.ub-lib-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(1.2rem,3.5vw,2.6rem);align-items:center;padding-top:clamp(1.4rem,4vw,2.6rem);padding-bottom:clamp(1rem,3vw,1.8rem)}
+.ub-lib-hero-copy h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.05;letter-spacing:-.02em;margin:.35rem 0 .7rem}
+.ub-lib-hero-copy p{max-width:36rem;line-height:1.65;opacity:.88}
+.ub-lib-points{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.1rem 0 0;padding:0}
+.ub-lib-points li{padding:.42rem .85rem;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);background:color-mix(in srgb,#6c5ce7 12%,transparent);font-size:.86rem;font-weight:650}
+.ub-lib-hero-media{display:block;border-radius:24px;overflow:hidden;box-shadow:0 20px 46px rgba(23,26,61,.22)}
+.ub-lib-hero-img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 42%;transition:transform .8s cubic-bezier(.22,.8,.24,1)}
+.ub-lib-hero-media:hover .ub-lib-hero-img,.ub-lib-hero-media:focus-visible .ub-lib-hero-img{transform:scale(1.025)}
+.ub-lib-main{padding-bottom:7.5rem}
+.ub-lib-panel{padding:clamp(1rem,3vw,1.6rem)}
+.ub-lib-tools{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:clamp(1rem,3vw,1.8rem);align-items:center;margin-bottom:1.2rem}
+.ub-lib-search label{font-weight:700}
+.ub-lib-search input{margin-top:.45rem;background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;border:1px solid color-mix(in srgb,currentColor 22%,transparent);min-height:48px}
+.ub-lib-search input:focus-visible{outline:3px solid #7fe3c3;outline-offset:2px}
+.ub-lib-search [data-lib-exam],.ub-lib-search [data-lib-type]{min-height:44px}
+.ub-lib-folders{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(23,26,61,.18)}
+.ub-lib-folders img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ub-lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ub-lib-grid .panel{margin:0;padding:1.1rem;border-radius:18px}
+.ub-lib-grid h2{font-size:1.05rem;margin:.1rem 0 .5rem}
+.ub-lib-grid p{line-height:1.55}
+.ub-lib-grid .badge{white-space:normal;line-height:1.4}
+@media(max-width:900px){.ub-lib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+ .ub-lib-hero{grid-template-columns:1fr;gap:1rem;padding-top:1.2rem}
+ .ub-lib-hero-img{aspect-ratio:21/10;max-height:230px}
+ .ub-lib-tools{grid-template-columns:1fr;gap:.9rem}
+ .ub-lib-folders{order:-1}
+ .ub-lib-folders img{aspect-ratio:21/8;max-height:150px}
+}
+@media(max-width:560px){
+ .ub-lib-grid{grid-template-columns:1fr}
+ .ub-lib-hero-img{aspect-ratio:16/9;max-height:210px}
+ .ub-lib-points li{font-size:.8rem;padding:.38rem .7rem}
+}
+@media(prefers-reduced-motion:reduce){.ub-lib-hero-img{transition:none}.ub-lib-hero-media:hover .ub-lib-hero-img{transform:none}}
