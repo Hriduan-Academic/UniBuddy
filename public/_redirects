@@ -21,6 +21,7 @@
 /faculties.html /faculties 301
 /file-viewer.html /file-viewer 301
 /help.html /help 301
+/library.html /library 301
 /login.html /login 301
 /low-data.html /low-data 301
 /messages.html /messages 301
@@ -28,6 +29,7 @@
 /onboarding.html /onboarding 301
 /post.html /post 301
 /prelaunch.html /prelaunch 301
+/privacy.html /privacy 301
 /profile.html /profile 301
 /program.html /program 301
 /report.html /report 301
@@ -70,6 +72,7 @@
 /faculties /faculties.html 200
 /file-viewer /file-viewer.html 200
 /help /help.html 200
+/library /library.html 200
 /login /login.html 200
 /low-data /low-data.html 200
 /messages /messages.html 200
@@ -77,6 +80,7 @@
 /onboarding /onboarding.html 200
 /post /post.html 200
 /prelaunch /prelaunch.html 200
+/privacy /privacy.html 200
 /profile /profile.html 200
 /program /program.html 200
 /report /report.html 200

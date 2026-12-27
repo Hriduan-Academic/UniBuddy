@@ -164,6 +164,11 @@
       "permanent": true
     },
     {
+      "source": "/library.html",
+      "destination": "/library",
+      "permanent": true
+    },
+    {
       "source": "/login.html",
       "destination": "/login",
       "permanent": true
@@ -196,6 +201,11 @@
     {
       "source": "/prelaunch.html",
       "destination": "/prelaunch",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
       "permanent": true
     },
     {
@@ -388,6 +398,10 @@
       "destination": "/help.html"
     },
     {
+      "source": "/library",
+      "destination": "/library.html"
+    },
+    {
       "source": "/login",
       "destination": "/login.html"
     },
@@ -414,6 +428,10 @@
     {
       "source": "/prelaunch",
       "destination": "/prelaunch.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
     },
     {
       "source": "/profile",
