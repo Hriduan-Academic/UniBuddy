@@ -405,9 +405,9 @@ a:hover .section-illustration{transform:scale(1.015)}
 .floating-ai:hover,.floating-ai:focus-visible,.floating-ai:active{animation:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.floating-ai::before{background-image:url('brand/buddy-icon-v7.svg?v=20261227-reference')!important;background-size:contain!important}}
 
-/* Buddy smooth 60fps GIF icon, founder 2026-12-27. */
-:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-smooth60')}
-.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-smooth60')!important;background-size:cover!important;border-radius:50%!important}
+/* Buddy smooth 24fps GIF icon, founder 2026-12-27. */
+:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-smooth24')}
+.ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-smooth24')!important;background-size:cover!important;border-radius:50%!important}
 .buddy-mark,.buddy-card-mark{border-radius:50%!important;object-fit:cover!important;background:#fff}
 
 /* Floating Buddy: GIF fills the whole circle, no visible name, circles aligned. */
@@ -415,3 +415,16 @@ a:hover .section-illustration{transform:scale(1.015)}
 .floating-ai::before{content:""!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:50%!important;background-image:var(--buddy-gif)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;animation:none!important;transform:none!important;filter:none!important}
 @media(max-width:760px){.floating-ai{width:98px!important;height:98px!important}}
 @media(prefers-reduced-motion:reduce){.floating-ai::before{background-image:url('brand/buddy-icon-v7.svg?v=20261227-reference')!important;background-size:cover!important}}
+
+/* Floating Buddy contain fit: keep every animation part inside the circle.
+   The square GIF is centred at 94% of the circle diameter. Frame analysis of
+   the working animation puts its farthest visible content at 51.39% of the
+   frame width from centre, so 94% keeps it at 48.31% of the diameter,
+   inside the 50% circle radius with a safety margin. The white circle
+   backdrop matches the GIF background, so both circles align seamlessly. */
+.floating-ai{background:#fff!important}
+.floating-ai::before{inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important;background-color:#fff!important;background-position:50% 50%!important;background-size:94% 94%!important;background-repeat:no-repeat!important}
+/* Thinking GIF has bubble content nearer its frame corners; 72% keeps the
+   whole popup inside the same circle. */
+html[data-buddy-state="thinking"] .floating-ai::before{background-size:72% 72%!important}
+@media(prefers-reduced-motion:reduce){.floating-ai::before{background-size:88% 88%!important}}
