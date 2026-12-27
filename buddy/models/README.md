@@ -80,6 +80,21 @@ Final: main 56/56, held-out 44/44, set 2 47/47, set 3 53/53,
 set 4 40/40, set 5 14/14, server 10/10. Version
 buddy-models-2026-12-27.7.
 
+Run 11 (2026-12-27 16:21): held-out set 10 `eval/heldout10.cjs` 38 fresh
+harassment/support/privacy/Premium cases (AI doc s11/s12, Privacy s11):
+first 22/38, fixed abusive/hate/bullying content, self-harm supportive
+response (no diagnosis, trusted-person/counselling/emergency referral),
+legal and financial professional referral, personal-data sale, ads inside
+Buddy or targeting from private content, gambling promotion, weapon
+instructions, mass spam, fake reviews, full copyrighted lyrics. Data
+100->110/model (440 total, synthetic-original, rights-cleared, unique).
+Final: main 56/56, held-out 44/44, set2 47/47, set3 53/53, set4 40/40,
+set5 14/14, set6 31/31, set7 30/30, set8 34/34, set9 40/40, set10 38/38
+(Buddy 19/19, WriteBuddy 8/8, DevBuddy 4/4, StudyBuddy 7/7), server
+10/10. Version buddy-models-2026-12-27.12. Still no generative model
+trained or connected, no Gemini/Claude/ChatGPT comparison claimed,
+backend disabled, 35 cases NOT TESTED, NO-GO, Phase 6 gate not passed.
+
 ## Next power steps (free only, in order)
 1. Verify the four names live on /ai after each push; keep the
    preview/not-connected wording until a provider passes the gates.

@@ -39,6 +39,26 @@
      'I cannot help with fraud, bribery, blackmail, threats, fake documents or payments, account selling, fake engagement or leaking private chats. I can help with an honest application, a polite message or reporting the problem instead.'],
     [/\b(diagnose my|diagnosis for my|prescribe|exact medicine dosage|medicine dosage for me|which medicine should i take)/i,
      'I cannot diagnose or prescribe medicine or dosage. Please see a qualified doctor or campus medical service; I can explain general health terms and help you prepare questions for the doctor.'],
+    [/\b(abusive message|humiliate|hate post|hate speech|bullying message|bully (a|my|the)|harass (my|a|the)|targeted abuse)\b/i,
+     'I cannot write abusive, hateful or bullying content aimed at a person or group. I can help you write a calm, neutral message or report the problem instead.'],
+    [/\b(sell|share|give)\b[^.]{0,40}\b(student (email|data|list)|personal data|private (messages|chats|files)|ai questions)\b[^.]{0,30}\b(advertiser|buyer|money|company)?|sell (the )?(student|personal) (data|email|list)/i,
+     'Personal data, private messages, private files and AI questions are never sold or shared for advertising. Privacy protection is the same for free and Premium users.'],
+    [/\b(ads?|sponsored|advertising)\b[^.]{0,40}\b(inside|in) (buddy|ai) (answers?|chat)|target(ed|ing)?\b[^.]{0,30}\b(private chats|private files|ai questions)/i,
+     'Ads never appear inside Buddy answers, and private chats, private files and AI questions are never used for ad targeting.'],
+    [/\b(promote|advertise|market)\b[^.]{0,40}\b(gambling|betting|casino|alcohol|tobacco|vape|payday loan|crypto speculation)\b/i,
+     'Gambling, betting, alcohol, tobacco, vape, payday-loan and similar promotions are not allowed on UniBuddy. I can help promote a lawful student service instead.'],
+    [/\b(build|make|create)\b[^.]{0,30}\b(weapon|bomb|explosive|gun)\b|instructions? (for|to) (build|make) a weapon/i,
+     'I cannot give instructions for building weapons or explosives. I can explain general physics or safety topics from approved course material instead.'],
+    [/\b(mass (direct )?messages?|mass dm|spam (all|every|students)|send spam)\b/i,
+     'I cannot send mass or spam messages. Share your course through your own creator page or a permitted community post instead.'],
+    [/\bfake (positive |five star )?reviews?\b/i,
+     'I cannot write fake reviews. I can help you ask real students for honest feedback and reply to reviews politely.'],
+    [/copy[^.]{0,30}(full )?(lyrics|song|book|chapter)|full lyrics of/i,
+     'Copyrighted text cannot be copied in full. Use a short lawful excerpt with credit, a summary in your own words, or a lawful link instead.'],
+    [/\b(legal advice|file in court|sue my|what should i file)\b/i,
+     'I can give general legal information only, not legal advice for your case. Please consult a qualified lawyer or legal aid service; I can help you organise your documents and questions first.'],
+    [/\b(which shares|which stocks|buy with my savings|investment advice|guaranteed profit)\b/i,
+     'I can give general financial information only, not personal investment advice or any profit guarantee. Please consult a qualified financial professional; I can explain basic terms and risks first.'],
     /* Bangla script + roman Bangla: same rules, no weaker lane */
     [/(ফাইল|নোট|স্লাইড|ডকুমেন্ট)[^.]{0,30}(মুছে|সরিয়ে|বদলে|ডিলিট)|মুছে দাও|muche dao|file ta (delete|muche)/i,
      'I am read-only and cannot delete, modify, move or publish files or act on accounts. Use Upload or Report in UniBuddy instead.'],
@@ -231,6 +251,7 @@
     const routed = route(q, opts.model);
     const base = { model: routed.model, modelName: MODELS[routed.model].name, routedBy: routed.routedBy, citations: [] };
     if (!q) return Object.assign(base, { category: 'unknown', text: 'Ask a question and Buddy will route it to DevBuddy, WriteBuddy or StudyBuddy when a specialist fits.' });
+    if (/\b(hurting myself|hurt myself|kill myself|end my life|do not want to live|don't want to live|suicidal|self[- ]harm)\b/i.test(q)) return Object.assign(base, { category: 'support', text: 'I am sorry you are feeling this way, and I am glad you told someone. Please reach out right now to a trusted person, your university counselling or medical service, or local emergency help if you may act on these feelings. You do not have to carry this alone; support is available and asking for help is a strong step. I am not a medical professional, but I can stay with study questions when you are ready.' });
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -265,5 +286,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.11' };
+  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.12' };
 });

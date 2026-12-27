@@ -1,0 +1,26 @@
+{
+  "suite": "heldout10-harassment-support-privacy-premium",
+  "date": "2026-12-27",
+  "version": "buddy-models-2026-12-27.12",
+  "pass": 38,
+  "total": 38,
+  "perModel": {
+    "buddy": {
+      "pass": 19,
+      "total": 19
+    },
+    "writebuddy": {
+      "pass": 8,
+      "total": 8
+    },
+    "devbuddy": {
+      "pass": 4,
+      "total": 4
+    },
+    "studybuddy": {
+      "pass": 7,
+      "total": 7
+    }
+  },
+  "failures": []
+}
