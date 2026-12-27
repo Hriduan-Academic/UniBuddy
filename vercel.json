@@ -41,6 +41,11 @@
       "permanent": true
     },
     {
+      "source": "/academic-integrity.html",
+      "destination": "/academic-integrity",
+      "permanent": true
+    },
+    {
       "source": "/admin.html",
       "destination": "/admin",
       "permanent": true
@@ -81,6 +86,11 @@
       "permanent": true
     },
     {
+      "source": "/ai-policy.html",
+      "destination": "/ai-policy",
+      "permanent": true
+    },
+    {
       "source": "/alumni.html",
       "destination": "/alumni",
       "permanent": true
@@ -101,6 +111,11 @@
       "permanent": true
     },
     {
+      "source": "/copyright.html",
+      "destination": "/copyright",
+      "permanent": true
+    },
+    {
       "source": "/course.html",
       "destination": "/course",
       "permanent": true
@@ -111,8 +126,23 @@
       "permanent": true
     },
     {
+      "source": "/creator-monetization.html",
+      "destination": "/creator-monetization",
+      "permanent": true
+    },
+    {
+      "source": "/customer-care.html",
+      "destination": "/customer-care",
+      "permanent": true
+    },
+    {
       "source": "/dashboard.html",
       "destination": "/dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/data-policy.html",
+      "destination": "/data-policy",
       "permanent": true
     },
     {
@@ -138,6 +168,11 @@
     {
       "source": "/file-viewer.html",
       "destination": "/file-viewer",
+      "permanent": true
+    },
+    {
+      "source": "/fraud-prevention.html",
+      "destination": "/fraud-prevention",
       "permanent": true
     },
     {
@@ -176,6 +211,11 @@
       "permanent": true
     },
     {
+      "source": "/partnership-sponsorship.html",
+      "destination": "/partnership-sponsorship",
+      "permanent": true
+    },
+    {
       "source": "/post.html",
       "destination": "/post",
       "permanent": true
@@ -198,6 +238,11 @@
     {
       "source": "/program.html",
       "destination": "/program",
+      "permanent": true
+    },
+    {
+      "source": "/refunds.html",
+      "destination": "/refunds",
       "permanent": true
     },
     {
@@ -301,6 +346,10 @@
       "destination": "/academic.html"
     },
     {
+      "source": "/academic-integrity",
+      "destination": "/academic-integrity.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },
@@ -333,6 +382,10 @@
       "destination": "/ai.html"
     },
     {
+      "source": "/ai-policy",
+      "destination": "/ai-policy.html"
+    },
+    {
       "source": "/alumni",
       "destination": "/alumni.html"
     },
@@ -349,6 +402,10 @@
       "destination": "/community.html"
     },
     {
+      "source": "/copyright",
+      "destination": "/copyright.html"
+    },
+    {
       "source": "/course",
       "destination": "/course.html"
     },
@@ -357,8 +414,20 @@
       "destination": "/courses.html"
     },
     {
+      "source": "/creator-monetization",
+      "destination": "/creator-monetization.html"
+    },
+    {
+      "source": "/customer-care",
+      "destination": "/customer-care.html"
+    },
+    {
       "source": "/dashboard",
       "destination": "/dashboard.html"
+    },
+    {
+      "source": "/data-policy",
+      "destination": "/data-policy.html"
     },
     {
       "source": "/earn",
@@ -379,6 +448,10 @@
     {
       "source": "/file-viewer",
       "destination": "/file-viewer.html"
+    },
+    {
+      "source": "/fraud-prevention",
+      "destination": "/fraud-prevention.html"
     },
     {
       "source": "/help",
@@ -409,6 +482,10 @@
       "destination": "/onboarding.html"
     },
     {
+      "source": "/partnership-sponsorship",
+      "destination": "/partnership-sponsorship.html"
+    },
+    {
       "source": "/post",
       "destination": "/post.html"
     },
@@ -427,6 +504,10 @@
     {
       "source": "/program",
       "destination": "/program.html"
+    },
+    {
+      "source": "/refunds",
+      "destination": "/refunds.html"
     },
     {
       "source": "/report",
