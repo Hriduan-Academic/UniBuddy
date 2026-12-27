@@ -21,12 +21,12 @@
   </script>
   <script defer="" src="data/eee-curriculum.js">
   </script>
-  <script defer="" src="assets/phase1-catalogue.js">
+  <script defer="" src="assets/phase1-catalogue.js?v=20261227-1">
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js">
   </script>
-  <link href="assets/site-polish.css?v=20261227-8" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261227-10" rel="stylesheet"/>
   <script defer src="assets/backend-client.js">
   </script>
   <script defer src="assets/site-ui.js">
@@ -163,30 +163,48 @@
    </section>
    <section class="wrap content-area">
     <div class="catalogue-controls panel">
-     <div class="fields">
-      <label>
+     <div class="fields catalogue-fields">
+      <label class="catalogue-search-field">
        Search courses
        <input autocomplete="off" id="courseSearch" placeholder="Try EEE 4209" type="search"/>
       </label>
-      <label>
-       Faculty
-       <select id="facultyFilter">
-        <option value="">
-         All faculties
-        </option>
-       </select>
-      </label>
-      <label>
-       Sort by
-       <select id="sortBy">
-        <option value="title">
-         Title A–Z
-        </option>
-        <option value="code">
-         Course code
-        </option>
-       </select>
-      </label>
+      <div aria-label="Course filters" class="catalogue-filter-row">
+       <label>
+        Faculty
+        <select id="facultyFilter">
+         <option value="">
+          All
+         </option>
+        </select>
+       </label>
+       <label>
+        Department
+        <select id="departmentFilter">
+         <option value="">
+          All
+         </option>
+        </select>
+       </label>
+       <label>
+        Semester
+        <select id="semesterFilter">
+         <option value="">
+          All
+         </option>
+        </select>
+       </label>
+       <label>
+        Sort by
+        <select id="sortBy">
+         <option value="title">
+          Title A–Z
+         </option>
+         <option value="code">
+          Course code
+         </option>
+        </select>
+       </label>
+      </div>
      </div>
     </div>
     <p aria-live="polite" class="result-count" id="courseCount" role="status">

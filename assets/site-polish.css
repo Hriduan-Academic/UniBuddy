@@ -351,3 +351,32 @@ a:hover .section-illustration{transform:scale(1.015)}
  .ub-lib-points li{font-size:.8rem;padding:.38rem .7rem}
 }
 @media(prefers-reduced-motion:reduce){.ub-lib-hero-img{transition:none}.ub-lib-hero-media:hover .ub-lib-hero-img{transform:none}}
+
+/* Courses catalogue controls: search above one four-dropdown row. */
+.catalogue-controls{padding:clamp(1rem,3vw,1.6rem)}
+.catalogue-controls .catalogue-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.catalogue-search-field{min-width:0}
+.catalogue-filter-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-width:0}
+.catalogue-filter-row>label{min-width:0}
+.catalogue-filter-row .ub-select{min-width:0}
+.catalogue-filter-row .ub-select-trigger{min-width:0}
+.catalogue-filter-row .ub-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catalogue-filter-row .ub-select-options{width:max(100%,min(280px,calc(100vw - 32px)))}
+.catalogue-filter-row>label:nth-child(3) .ub-select-options,
+.catalogue-filter-row>label:nth-child(4) .ub-select-options{left:auto;right:0}
+.course-card .course-meta{font-size:13px}
+@media(max-width:680px){
+ .catalogue-controls{padding:16px}
+ .catalogue-controls .catalogue-fields{gap:12px}
+ .catalogue-filter-row{gap:8px}
+ .catalogue-filter-row>label{font-size:12px;gap:6px}
+ .catalogue-filter-row .ub-select-trigger{min-height:46px;padding:9px 8px!important;gap:4px;font-size:12px}
+ .catalogue-filter-row .ub-select-chevron{width:13px;height:13px;flex:0 0 13px}
+ .catalogue-filter-row .ub-select-options{width:max(100%,min(250px,calc(100vw - 24px)))}
+}
+@media(max-width:380px){
+ .catalogue-controls{padding:12px}
+ .catalogue-filter-row{gap:6px}
+ .catalogue-filter-row>label{font-size:11px}
+ .catalogue-filter-row .ub-select-trigger{padding:8px 6px!important;font-size:11px}
+}

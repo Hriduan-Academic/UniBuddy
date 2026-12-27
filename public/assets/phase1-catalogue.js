@@ -1,6 +1,66 @@
 (()=>{'use strict';const cat=window.UniBuddy_CATALOGUE;if(!cat)return;const $=id=>document.getElementById(id);const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e};const anchor=(text,href,cls)=>{let a=node('a',text,cls);a.href=href;return a};const fname=f=>typeof f.faculty==='string'?f.faculty:(f.faculty?.name||'Faculty');let programs=[];cat.faculties.forEach(f=>(f.programs||[]).forEach(p=>programs.push({...p,facultyName:fname(f)})));const eee=programs.find(p=>p.id==='bsc-eee');if(eee&&!(eee.semesters||[]).length&&window.UniBuddy_EEE){const grouped={};window.UniBuddy_EEE.courses.forEach(c=>(grouped[c.semester]??=[]).push(c));eee.semesters=Object.entries(grouped).map(([n,courses])=>({number:n,courses}));eee.electives=window.UniBuddy_EEE.electives||[]}
-let courses=[];programs.forEach(p=>{(p.semesters||[]).forEach((s,si)=>(s.courses||[]).forEach((c,ci)=>courses.push({c,p,key:`s${si}-${ci}`,semester:s.number})));(p.electives||[]).forEach((c,ci)=>{if(Array.isArray(c.courses)){c.courses.forEach((nested,ni)=>courses.push({c:nested,p,key:`e${ci}-${ni}`,semester:c.specialization||'Elective'}))}else if(c.title){courses.push({c,p,key:`e${ci}`,semester:'Elective'})}})});const url=x=>`course.html?program=${encodeURIComponent(x.p.id)}&item=${encodeURIComponent(x.key)}`;function courseCard(x){let el=node('article',undefined,'course-card');el.append(node('span',x.c.code||'Code pending','badge'),node('h2',x.c.title||'Untitled course'),node('p',x.p.name),node('p',x.p.facultyName),anchor('View course ↗',url(x),'card-link'));return el}
-if($('courseGrid')){let page=1;const size=12,q=$('courseSearch'),fac=$('facultyFilter'),sort=$('sortBy');[...new Set(programs.map(p=>p.facultyName))].sort().forEach(n=>{const o=node('option',n);o.value=n;fac.append(o)});const initial=new URLSearchParams(location.search).get('q');if(initial)q.value=initial;function render(){const text=q.value.trim().toLocaleLowerCase();let matches=courses.filter(x=>(!fac.value||x.p.facultyName===fac.value)&&[x.c.code,x.c.title,x.p.name,x.p.facultyName,x.p.department,String(x.semester||'')].join(' ').toLocaleLowerCase().includes(text));matches.sort((a,b)=>{if(sort.value==='code'){const ac=String(a.c.code||'').trim(),bc=String(b.c.code||'').trim();const ap=!ac||ac==='0'||/pending/i.test(ac),bp=!bc||bc==='0'||/pending/i.test(bc);if(ap!==bp)return ap?1:-1;return ac.localeCompare(bc)}return String(a.c.title||'').localeCompare(String(b.c.title||''))});let max=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,max);const grid=$('courseGrid');grid.replaceChildren();matches.slice((page-1)*size,page*size).forEach(x=>grid.append(courseCard(x)));if(!matches.length)grid.append(node('p','No courses match these filters. Try another search.','panel'));$('courseCount').textContent=`${matches.length.toLocaleString()} catalogue records · static sample`;$('pageLabel').textContent=`Page ${page} of ${max}`;$('prevPage').disabled=page===1;$('nextPage').disabled=page===max}for(const e of [q,fac,sort])e.addEventListener(e===q?'input':'change',()=>{page=1;render()});$('prevPage').addEventListener('click',()=>{page--;render();$('courseCount').scrollIntoView({block:'nearest'})});$('nextPage').addEventListener('click',()=>{page++;render();$('courseCount').scrollIntoView({block:'nearest'})});render()}
+let courses=[];programs.forEach(p=>{(p.semesters||[]).forEach((s,si)=>(s.courses||[]).forEach((c,ci)=>courses.push({c,p,key:`s${si}-${ci}`,semester:s.number})));(p.electives||[]).forEach((c,ci)=>{if(Array.isArray(c.courses)){c.courses.forEach((nested,ni)=>courses.push({c:nested,p,key:`e${ci}-${ni}`,semester:c.specialization||'Elective'}))}else if(c.title){courses.push({c,p,key:`e${ci}`,semester:'Elective'})}})});const url=x=>`course.html?program=${encodeURIComponent(x.p.id)}&item=${encodeURIComponent(x.key)}`;function courseCard(x){let el=node('article',undefined,'course-card');const semester=String(x.semester??'').trim();const semesterLabel=/^\d+$/.test(semester)?`Semester ${semester}`:(semester==='Elective'?'Elective':(semester?`Elective · ${semester}`:'Semester not specified'));el.append(node('span',x.c.code||'Code pending','badge'),node('h2',x.c.title||'Untitled course'),node('p',x.p.name),node('p',x.p.facultyName),node('p',`${x.p.department||'Department pending'} · ${semesterLabel}`,'course-meta'),anchor('View course ↗',url(x),'card-link'));return el}
+if($('courseGrid')){
+ let page=1;
+ const size=12,q=$('courseSearch'),fac=$('facultyFilter'),dep=$('departmentFilter'),sem=$('semesterFilter'),sort=$('sortBy');
+ const pendingDepartment='__pending',unspecifiedSemester='__unspecified';
+ const departmentValue=x=>x.p.department||pendingDepartment;
+ const semesterValue=x=>{const raw=String(x.semester??'').trim();if(/^\d+$/.test(raw))return raw;return raw?'Elective':unspecifiedSemester};
+ const addOption=(select,label,value)=>{const option=node('option',label);option.value=value;select.append(option)};
+ [...new Set(programs.map(p=>p.facultyName))].sort().forEach(name=>addOption(fac,name,name));
+ function fillDepartments(){
+  const selected=dep.value;
+  const values=[...new Set(courses.filter(x=>!fac.value||x.p.facultyName===fac.value).map(departmentValue))]
+   .sort((a,b)=>(a===pendingDepartment)-(b===pendingDepartment)||a.localeCompare(b));
+  dep.replaceChildren();
+  addOption(dep,'All','');
+  values.forEach(value=>addOption(dep,value===pendingDepartment?'Department pending':value,value));
+  dep.value=values.includes(selected)?selected:'';
+ }
+ const semesterValues=[...new Set(courses.map(semesterValue))].sort((a,b)=>{
+  const rank=value=>/^\d+$/.test(value)?Number(value):(value==='Elective'?1000:1001);
+  return rank(a)-rank(b);
+ });
+ semesterValues.forEach(value=>addOption(sem,/^\d+$/.test(value)?`Semester ${value}`:(value==='Elective'?'Electives':'Not specified'),value));
+ fillDepartments();
+ const initial=new URLSearchParams(location.search).get('q');
+ if(initial)q.value=initial;
+ function render(){
+  const text=q.value.trim().toLocaleLowerCase();
+  let matches=courses.filter(x=>
+   (!fac.value||x.p.facultyName===fac.value)&&
+   (!dep.value||departmentValue(x)===dep.value)&&
+   (!sem.value||semesterValue(x)===sem.value)&&
+   [x.c.code,x.c.title,x.p.name,x.p.facultyName,x.p.department||'Department pending',String(x.semester||''),/^\d+$/.test(String(x.semester||'').trim())?`Semester ${x.semester}`:'Elective']
+    .join(' ').toLocaleLowerCase().includes(text)
+  );
+  matches.sort((a,b)=>{
+   if(sort.value==='code'){
+    const ac=String(a.c.code||'').trim(),bc=String(b.c.code||'').trim();
+    const ap=!ac||ac==='0'||/pending/i.test(ac),bp=!bc||bc==='0'||/pending/i.test(bc);
+    if(ap!==bp)return ap?1:-1;
+    return ac.localeCompare(bc);
+   }
+   return String(a.c.title||'').localeCompare(String(b.c.title||''));
+  });
+  let max=Math.max(1,Math.ceil(matches.length/size));
+  page=Math.min(page,max);
+  const grid=$('courseGrid');
+  grid.replaceChildren();
+  matches.slice((page-1)*size,page*size).forEach(x=>grid.append(courseCard(x)));
+  if(!matches.length)grid.append(node('p','No courses match these filters. Try another search.','panel'));
+  $('courseCount').textContent=`${matches.length.toLocaleString()} catalogue records · static sample`;
+  $('pageLabel').textContent=`Page ${page} of ${max}`;
+  $('prevPage').disabled=page===1;
+  $('nextPage').disabled=page===max;
+ }
+ q.addEventListener('input',()=>{page=1;render()});
+ fac.addEventListener('change',()=>{fillDepartments();page=1;render()});
+ for(const control of [dep,sem,sort])control.addEventListener('change',()=>{page=1;render()});
+ $('prevPage').addEventListener('click',()=>{page--;render();$('courseCount').scrollIntoView({block:'nearest'})});
+ $('nextPage').addEventListener('click',()=>{page++;render();$('courseCount').scrollIntoView({block:'nearest'})});
+ render();
+}
 if($('facultyList')){const root=$('facultyList');root.replaceChildren();cat.faculties.forEach(f=>{let el=node('article',undefined,'course-card');el.append(node('span','FACULTY','badge'),node('h2',fname(f)),node('p',`${(f.programs||[]).length} programs in the included sample`));(f.programs||[]).forEach(p=>el.append(anchor(p.name+' ↗','program.html?id='+encodeURIComponent(p.id),'card-link')));root.append(el)})}
 function missing(root,type){root.replaceChildren(anchor('← Back to catalogue','courses.html','back-link'));let p=node('div',undefined,'panel');p.append(node('h1',type+' not found'),node('p','This record is not in the included catalogue.'));root.append(p)}
 if($('programDetail')){let root=$('programDetail'),id=new URLSearchParams(location.search).get('id'),p=programs.find(x=>x.id===id);if(!p)missing(root,'Program');else{root.replaceChildren(anchor('← Back to faculties','faculties.html','back-link'));let heading=node('div',undefined,'detail-heading');heading.append(node('span',p.facultyName,'badge'),node('h1',p.name),node('p',`${p.department||'Department pending'} · ${p.level||'Level pending'} · Catalogue record · verify before launch`));root.append(heading);let list=courses.filter(x=>x.p.id===p.id);root.append(node('h2',`Course records (${list.length})`));if(!list.length)root.append(node('p','Course records for this program are not included in the sample.','panel'));else{let grid=node('div',undefined,'course-grid');list.forEach(x=>grid.append(courseCard(x)));root.append(grid)}}}
