@@ -130,3 +130,4 @@
 - Videos: old duplicate reel/poll section with stray reaction, follow and poll controls removed; the reviewed educational preview section remains, playback not connected.
 - Login/signup: duplicate preview status note removed, single early-preview notice remains, forms still disabled. Earn now states no real money is involved in this preview.
 - Status remains early preview, backend disabled, 35 authenticated isolation cases NOT TESTED, NO-GO for real users. Phase 1 gate not passed: image faults, policies summary trim and phone verification remain open.
+- Buddy app workspace v2 (2026-12-27): full app-style sections (rail navigation, model picker, prompt library, study context, composer tools, settings and shortcuts previews) with UniBuddy identity. Preview only: chat closed, backend disabled, nothing sent, 35 authenticated isolation cases NOT TESTED, NO-GO.

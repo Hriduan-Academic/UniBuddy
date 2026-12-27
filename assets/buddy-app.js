@@ -1,0 +1,57 @@
+/* Buddy app workspace preview: local UI only. Nothing is sent, no AI answer is generated. */
+(function(){
+  var shell=document.querySelector('.ub-buddy-shell');
+  document.querySelectorAll('[data-toggle-rail]').forEach(function(b){b.addEventListener('click',function(){
+    if(window.innerWidth<=820){shell.classList.toggle('rail-open');b.setAttribute('aria-expanded',shell.classList.contains('rail-open'));}
+    else{shell.classList.toggle('rail-hidden');b.setAttribute('aria-expanded',!shell.classList.contains('rail-hidden'));}
+  });});
+  function openDialog(id){var d=document.getElementById(id);if(d&&d.showModal)d.showModal();}
+  document.querySelectorAll('[data-open-settings]').forEach(function(b){b.addEventListener('click',function(){openDialog('buddySettings');});});
+  document.querySelectorAll('[data-open-shortcuts]').forEach(function(b){b.addEventListener('click',function(){openDialog('buddyShortcuts');});});
+  var picker=document.getElementById('buddyModelPicker');
+  function selectModel(name){
+    if(picker)picker.value=name;
+    document.querySelectorAll('[data-buddy-model]').forEach(function(c){
+      var on=c.getAttribute('data-buddy-model')===name;c.setAttribute('aria-pressed',on);
+      var st=c.querySelector('.ub-model-state');if(st)st.textContent=on?'Selected for planner':'Use in planner';
+    });
+    var cm=document.getElementById('cascadeModel');if(cm)cm.value=name;
+    var title=document.getElementById('buddy-title');if(title)title.textContent=name;
+  }
+  if(picker)picker.addEventListener('change',function(){selectModel(picker.value);});
+  document.querySelectorAll('[data-buddy-model]').forEach(function(c){c.addEventListener('click',function(){selectModel(c.getAttribute('data-buddy-model'));});});
+  var tabs=document.querySelectorAll('[data-prompt-tab]'),search=document.getElementById('promptSearch'),cat='all';
+  function filterPrompts(){
+    var q=(search&&search.value||'').toLowerCase();
+    document.querySelectorAll('.ai-suggest').forEach(function(card){
+      var cats=(card.getAttribute('data-prompt-cat')||'').split(' ');
+      card.hidden=!((cat==='all'||cats.indexOf(cat)>=0)&&card.textContent.toLowerCase().indexOf(q)>=0);
+    });
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){cat=t.getAttribute('data-prompt-tab');
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);});filterPrompts();});});
+  if(search)search.addEventListener('input',filterPrompts);
+  document.querySelectorAll('.ai-suggest').forEach(function(card){card.addEventListener('click',function(){
+    selectModel(card.getAttribute('data-prompt-model')||'Buddy');
+    var sc=document.getElementById('cascadeScenario');if(sc)sc.value=card.getAttribute('data-prompt-scenario')||'document';
+    var note=document.getElementById('promptPickNote');
+    if(note)note.textContent='Loaded "'+card.querySelector('strong').textContent+'" into the Cascade planner below. Nothing was sent.';
+    var target=document.getElementById('buddy-cascade');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  });});
+  document.querySelectorAll('[data-copy-answer]').forEach(function(b){b.addEventListener('click',function(){
+    var text='Open your course, then the Mid folder, then Handwritten. Files stay inside your own university. [Library Mid and Final folders, p. 2]';
+    if(navigator.clipboard)navigator.clipboard.writeText(text);
+    b.textContent='Copied';
+  });});
+  var style=document.getElementById('answerStyle'),sStyle=document.getElementById('settingsStyle');
+  function syncStyle(v){if(style)style.value=v;if(sStyle)sStyle.value=v;}
+  if(style)style.addEventListener('change',function(){syncStyle(style.value);});
+  if(sStyle)sStyle.addEventListener('change',function(){syncStyle(sStyle.value);});
+  var rm=document.getElementById('reduceMotionToggle'),lt=document.getElementById('largeTextToggle');
+  if(rm)rm.addEventListener('change',function(){document.body.classList.toggle('ub-reduce-motion',rm.checked);});
+  if(lt)lt.addEventListener('change',function(){document.body.classList.toggle('ub-large-buddy',lt.checked);});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(search)search.focus();}
+    if((e.ctrlKey||e.metaKey)&&e.key==='/'){e.preventDefault();openDialog('buddyShortcuts');}
+  });
+})();
