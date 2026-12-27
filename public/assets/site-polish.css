@@ -275,3 +275,18 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.62;cur
 @keyframes ub-buddy-squash{0%{transform:scale(1.12,.82)}55%{transform:scale(.94,1.1)}100%{transform:scale(1,1)}}
 }
 @media(prefers-reduced-motion:reduce){.floating-ai,.floating-ai::before,.floating-ai::after{animation:none!important}.floating-ai::after{opacity:.5}}
+
+/* Image placement + gentle animation audit 2026-12-27 */
+.ub-place-figure{margin:1.2rem auto;max-width:560px;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(30,27,75,.16)}
+.ub-place-figure img{display:block;width:100%;height:auto;aspect-ratio:880/680;object-fit:cover}
+.ub-anim-float img{animation:ubPlaceFloat 7s ease-in-out infinite}
+.ub-anim-sway img{animation:ubPlaceSway 6s ease-in-out infinite;transform-origin:50% 20%}
+.ub-anim-pop{animation:ubPlacePop .9s ease-out both}
+.ub-anim-zoom img{animation:ubPlaceZoom 14s ease-in-out infinite alternate}
+@keyframes ubPlaceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ubPlaceSway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+@keyframes ubPlacePop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes ubPlaceZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+.section-illustration{transition:transform .6s ease}
+a:hover .section-illustration{transform:scale(1.015)}
+@media (prefers-reduced-motion:reduce){.ub-place-figure,.ub-place-figure img,.section-illustration{animation:none!important;transition:none!important}}
