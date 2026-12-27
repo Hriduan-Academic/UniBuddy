@@ -1,1 +1,208 @@
-(()=>{'use strict';const cat=window.UniBuddy_CATALOGUE, universities=window.UniBuddy_UNIVERSITIES||[], q=new URLSearchParams(location.search);const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cl)n.className=cl;return n};const link=(label,url,cl='card-link')=>{const a=el('a',label,cl);a.href=url;return a};const card=(title,detail,href,label)=>{const c=el('article',undefined,'course-card');c.append(el('span','Unverified','record-state'),el('h2',title),el('p',detail));if(href)c.append(link(label+' ↗',href));return c};const U='academic.html';const facultyName=f=>typeof f.faculty==='string'?f.faculty:(f.faculty?.name||'Faculty name unavailable');const facultyKey=(f,i)=>typeof f.faculty==='object'?(f.faculty.id||f.faculty.code||'f'+i):'f'+i;const u=document.getElementById('universityList');if(u){u.replaceChildren();const renderUniversities=query=>{u.replaceChildren();const matches=universities.map((item,i)=>({item,i})).filter(({item})=>item.name.toLocaleLowerCase().includes(query));matches.forEach(({item,i})=>{const c=card(item.name,i===0?'Included catalogue sample · verify records before launch':'Structure only · official catalogue not imported yet',i===0?U:null,i===0?'Browse faculties':null);if(i!==0)c.append(el('span','Official import pending','badge'));u.append(c)});const count=document.getElementById('universityCount');if(count)count.textContent=matches.length?`Showing ${matches.length} of ${universities.length} university structures.`:'No university matches this search.';if(!matches.length)u.append(el('p','No university matches this search. Try another name.','panel'))};renderUniversities('');document.getElementById('universitySearch')?.addEventListener('input',event=>renderUniversities(event.target.value.trim().toLocaleLowerCase()));if(!universities.length)u.append(el('p','No university records are included.'))}const root=document.getElementById('hierarchy');if(!root||!cat)return;root.replaceChildren();const faculty=q.get('faculty'),dept=q.get('department');let path=el('nav',undefined,'hierarchy-path');path.setAttribute('aria-label','Academic hierarchy');path.append(link('Universities','universities.html','back-link'),el('span',' / '),link('AIUB',U,'back-link'));let f=cat.faculties.find((x,i)=>facultyKey(x,i)===faculty);if(f)path.append(el('span',' / '),link(facultyName(f),U+'?faculty='+encodeURIComponent(faculty),'back-link'));if(dept)path.append(el('span',' / '),el('span',dept));root.append(path);let grid=el('div',undefined,'course-grid');root.append(grid);if(!faculty){cat.faculties.forEach((x,i)=>grid.append(card(facultyName(x),'Departments and degrees in sample',U+'?faculty='+encodeURIComponent(facultyKey(x,i)),'Browse departments')))}else if(!f){grid.append(el('p','Faculty not found.'))}else if(!dept){let names=new Set();(f.departments||[]).forEach(d=>{const name=typeof d==='string'?d:d.name;if(name)names.add(name)});(f.programs||[]).forEach(d=>names.add(d.department||'Department not specified'));for(const name of names)grid.append(card(name,'Sample department grouping',U+'?faculty='+encodeURIComponent(faculty)+'&department='+encodeURIComponent(name),'Browse degrees'));if(!names.size)grid.append(el('p','No departments are included.'))}else{let matches=(f.programs||[]).filter(p=>(p.department||'Department not specified')===dept);matches.forEach(p=>grid.append(card(p.name,'Sample degree · source details require confirmation','program.html?id='+encodeURIComponent(p.id),'View degree and courses')));if(!matches.length){grid.append(el('p','No exact department match in sample. Showing faculty programs instead.'));(f.programs||[]).forEach(p=>grid.append(card(p.name,'Sample degree · source details require confirmation','program.html?id='+encodeURIComponent(p.id),'View degree and courses')))}}})();
+(() => {
+  'use strict';
+  const cat = window.UniBuddy_CATALOGUE;
+  const universities = window.UniBuddy_UNIVERSITIES || [];
+  const q = new URLSearchParams(location.search);
+  const el = (tag, text, cl) => {
+    const n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cl) n.className = cl;
+    return n;
+  };
+  const link = (label, url, cl = 'card-link') => {
+    const a = el('a', label, cl);
+    a.href = url;
+    return a;
+  };
+  const card = (title, detail, href, label, badge) => {
+    const c = el('article', undefined, 'course-card');
+    c.append(el('span', badge || 'Unverified', 'record-state'), el('h2', title), el('p', detail));
+    if (href) c.append(link(label + ' ↗', href));
+    return c;
+  };
+  const U = 'academic.html';
+  const facultyName = f => typeof f.faculty === 'string' ? f.faculty : (f.faculty?.name || 'Faculty name unavailable');
+  const facultyKey = (f, i) => typeof f.faculty === 'object' ? (f.faculty.id || f.faculty.code || 'f' + i) : 'f' + i;
+  const uniId = item => item.isolation?.university_id || item.database_section || '';
+  const counts = item => {
+    let departments = 0, programs = 0, courses = 0;
+    (item.faculties || []).forEach(f => {
+      programs += (f.programs || []).length;
+      (f.programs || []).forEach(p => { courses += (p.courses || []).length; });
+      (f.departments || []).forEach(d => {
+        departments += 1;
+        programs += (d.programs || []).length;
+        (d.programs || []).forEach(p => { courses += (p.courses || []).length; });
+      });
+    });
+    return { faculties: (item.faculties || []).length, departments, programs, courses };
+  };
+
+  const u = document.getElementById('universityList');
+  if (u) {
+    const renderUniversities = query => {
+      u.replaceChildren();
+      const matches = universities
+        .map((item, i) => ({ item, i }))
+        .filter(({ item }) => item.name.toLocaleLowerCase().includes(query));
+      matches.forEach(({ item, i }) => {
+        const c = counts(item);
+        const hasData = c.faculties > 0;
+        const detail = i === 0
+          ? 'Included catalogue sample · verify records before launch'
+          : hasData
+            ? `${c.faculties} faculties · ${c.departments} departments · ${c.programs} programs · ${c.courses} courses listed from official university pages · authority verification pending`
+            : 'Structure only · official catalogue not imported yet';
+        const href = i === 0 ? U : (hasData ? `${U}?university=${encodeURIComponent(uniId(item))}` : null);
+        const cardEl = card(item.name, detail, href, hasData || i === 0 ? 'Browse faculties' : null);
+        if (i !== 0) cardEl.append(el('span', hasData ? 'Authority verification pending' : 'Official import pending', 'badge'));
+        u.append(cardEl);
+      });
+      const count = document.getElementById('universityCount');
+      if (count) count.textContent = matches.length
+        ? `Showing ${matches.length} of ${universities.length} university structures.`
+        : 'No university matches this search.';
+      if (!matches.length) u.append(el('p', 'No university matches this search. Try another name.', 'panel'));
+    };
+    renderUniversities('');
+    document.getElementById('universitySearch')?.addEventListener('input', event =>
+      renderUniversities(event.target.value.trim().toLocaleLowerCase()));
+    if (!universities.length) u.append(el('p', 'No university records are included.'));
+  }
+
+  const root = document.getElementById('hierarchy');
+  if (!root) return;
+
+  const uniParam = q.get('university');
+  if (uniParam && uniParam !== 'aiub') {
+    const uni = universities.find(item => uniId(item) === uniParam);
+    root.replaceChildren();
+    const path = el('nav', undefined, 'hierarchy-path');
+    path.setAttribute('aria-label', 'Academic hierarchy');
+    path.append(link('Universities', 'universities.html', 'back-link'));
+    const grid = el('div', undefined, 'course-grid');
+    if (!uni) {
+      root.append(path, el('p', 'University not found in the included structures.', 'panel'));
+      return;
+    }
+    const base = `${U}?university=${encodeURIComponent(uniParam)}`;
+    path.append(el('span', ' / '), link(uni.name, base, 'back-link'));
+    const fi = q.get('faculty'), di = q.get('department'), pi = q.get('program');
+    const faculty = fi !== null ? (uni.faculties || [])[Number(fi)] : null;
+    if (faculty) path.append(el('span', ' / '), link(faculty.name, `${base}&faculty=${fi}`, 'back-link'));
+    const dept = faculty && di !== null && di !== 'none' ? (faculty.departments || [])[Number(di)] : null;
+    if (dept) path.append(el('span', ' / '), link(dept.name, `${base}&faculty=${fi}&department=${di}`, 'back-link'));
+    const programList = dept ? (dept.programs || []) : (faculty ? (faculty.programs || []) : []);
+    const program = pi !== null ? programList[Number(pi)] : null;
+    if (program) path.append(el('span', ' / '), el('span', program.name));
+    root.append(path, grid);
+
+    const sourceNote = sourceUrl => {
+      if (!sourceUrl) return;
+      const p = el('p', 'Listed from the official university website · authority verification pending. ', 'panel');
+      const a = link('Official source ↗', sourceUrl);
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      p.append(a);
+      root.insertBefore(p, grid);
+    };
+
+    if (!faculty) {
+      sourceNote(uni.official_website);
+      (uni.faculties || []).forEach((f, i) => {
+        const dc = (f.departments || []).length;
+        const pc = (f.programs || []).length +
+          (f.departments || []).reduce((n, d) => n + (d.programs || []).length, 0);
+        grid.append(card(f.name,
+          `${dc} departments · ${pc} programs · authority verification pending`,
+          `${base}&faculty=${i}`, 'Browse departments'));
+      });
+      if (!(uni.faculties || []).length) {
+        grid.append(el('p', 'Official catalogue import pending for this university.', 'panel'));
+      }
+    } else if (!dept && pi === null) {
+      sourceNote(faculty.source_url);
+      (faculty.departments || []).forEach((d, i) => {
+        grid.append(card(d.name,
+          `${(d.programs || []).length} programs · authority verification pending`,
+          `${base}&faculty=${fi}&department=${i}`, 'Browse degrees'));
+      });
+      (faculty.programs || []).forEach((p, i) => {
+        grid.append(card(p.name,
+          `${p.level || 'Program'} · ${(p.courses || []).length} courses listed · authority verification pending`,
+          `${base}&faculty=${fi}&department=none&program=${i}`, 'View degree and courses'));
+      });
+      if (!(faculty.departments || []).length && !(faculty.programs || []).length) {
+        grid.append(el('p', 'Departments and programs pending official import for this faculty.', 'panel'));
+      }
+    } else if (!program) {
+      sourceNote(dept ? dept.source_url : faculty.source_url);
+      programList.forEach((p, i) => {
+        const detail = (p.courses || []).length
+          ? `${p.level || 'Program'} · ${p.courses.length} courses listed from official pages · authority verification pending`
+          : `${p.level || 'Program'} · course list pending official curriculum import`;
+        grid.append(card(p.name, detail,
+          `${base}&faculty=${fi}&department=${di}&program=${i}`, 'View degree and courses'));
+      });
+      if (!programList.length) grid.append(el('p', 'Programs pending official import for this department.', 'panel'));
+    } else {
+      sourceNote(program.source_url);
+      (program.courses || []).forEach(course => {
+        const bits = [course.code || 'Code pending'];
+        if (course.semester) bits.push('Semester ' + course.semester);
+        if (course.credits) bits.push(course.credits + ' credits');
+        bits.push('Mid · Final · Handwritten · Slides · Books · Links · Other');
+        grid.append(card(course.title || course.code || 'Course', bits.join(' · '), null, null));
+      });
+      if (!(program.courses || []).length) {
+        grid.append(el('p',
+          'Course list pending official curriculum import. No courses are shown until they are listed from the official university website and verified.',
+          'panel'));
+      }
+    }
+    return;
+  }
+
+  if (!cat) return;
+  root.replaceChildren();
+  const faculty = q.get('faculty'), dept = q.get('department');
+  const path = el('nav', undefined, 'hierarchy-path');
+  path.setAttribute('aria-label', 'Academic hierarchy');
+  path.append(link('Universities', 'universities.html', 'back-link'), el('span', ' / '), link('AIUB', U, 'back-link'));
+  const f = cat.faculties.find((x, i) => facultyKey(x, i) === faculty);
+  if (f) path.append(el('span', ' / '), link(facultyName(f), U + '?faculty=' + encodeURIComponent(faculty), 'back-link'));
+  if (dept) path.append(el('span', ' / '), el('span', dept));
+  root.append(path);
+  const grid = el('div', undefined, 'course-grid');
+  root.append(grid);
+  if (!faculty) {
+    cat.faculties.forEach((x, i) => grid.append(card(facultyName(x),
+      'Departments and degrees in sample',
+      U + '?faculty=' + encodeURIComponent(facultyKey(x, i)), 'Browse departments')));
+  } else if (!f) {
+    grid.append(el('p', 'Faculty not found.'));
+  } else if (!dept) {
+    const names = new Set();
+    (f.departments || []).forEach(d => {
+      const name = typeof d === 'string' ? d : d.name;
+      if (name) names.add(name);
+    });
+    (f.programs || []).forEach(d => names.add(d.department || 'Department not specified'));
+    for (const name of names) {
+      grid.append(card(name, 'Sample department grouping',
+        U + '?faculty=' + encodeURIComponent(faculty) + '&department=' + encodeURIComponent(name),
+        'Browse degrees'));
+    }
+    if (!names.size) grid.append(el('p', 'No departments are included.'));
+  } else {
+    const matches = (f.programs || []).filter(p => (p.department || 'Department not specified') === dept);
+    matches.forEach(p => grid.append(card(p.name,
+      'Sample degree · source details require confirmation',
+      'program.html?id=' + encodeURIComponent(p.id), 'View degree and courses')));
+    if (!matches.length) {
+      grid.append(el('p', 'No exact department match in sample. Showing faculty programs instead.'));
+      (f.programs || []).forEach(p => grid.append(card(p.name,
+        'Sample degree · source details require confirmation',
+        'program.html?id=' + encodeURIComponent(p.id), 'View degree and courses')));
+    }
+  }
+})();
