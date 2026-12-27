@@ -35,6 +35,7 @@
 /notifications.html /notifications 301
 /onboarding.html /onboarding 301
 /partnership-sponsorship.html /partnership-sponsorship 301
+/policies.html /policies 301
 /post.html /post 301
 /prelaunch.html /prelaunch 301
 /privacy.html /privacy 301
@@ -96,6 +97,7 @@
 /notifications /notifications.html 200
 /onboarding /onboarding.html 200
 /partnership-sponsorship /partnership-sponsorship.html 200
+/policies /policies.html 200
 /post /post.html 200
 /prelaunch /prelaunch.html 200
 /privacy /privacy.html 200

@@ -216,6 +216,11 @@
       "permanent": true
     },
     {
+      "source": "/policies.html",
+      "destination": "/policies",
+      "permanent": true
+    },
+    {
       "source": "/post.html",
       "destination": "/post",
       "permanent": true
@@ -484,6 +489,10 @@
     {
       "source": "/partnership-sponsorship",
       "destination": "/partnership-sponsorship.html"
+    },
+    {
+      "source": "/policies",
+      "destination": "/policies.html"
     },
     {
       "source": "/post",
