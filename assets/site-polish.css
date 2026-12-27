@@ -392,3 +392,15 @@ a:hover .section-illustration{transform:scale(1.015)}
 .floating-ai::before{background:url('brand/buddy-icon-v8.svg?v=20261227-gif') center/cover no-repeat!important;border-radius:50%!important;overflow:hidden!important}
 .ai-bubble.buddy::before,.bottom-nav a[href="ai.html"]::before{background-image:url('brand/buddy-icon-v8.svg?v=20261227-gif')!important;background-size:cover!important;border-radius:50%!important}
 .buddy-mark,.buddy-card-mark{border-radius:50%!important;object-fit:cover!important;background:#fff}
+
+/* Buddy GIF-only floating button + realtime AI state GIFs, founder 2026-12-27.
+   All earlier CSS bob/pop/pet/sparkle/orbit/halo/happy/squash effects are removed.
+   The only motion is inside the working Buddy GIF itself. State manager in
+   assets/update.js swaps --buddy-gif per realtime AI operation. */
+:root{--buddy-gif:url('brand/buddy-icon-v8.svg?v=20261227-gif')}
+.floating-ai{animation:none!important;transform:none!important;will-change:auto!important;text-shadow:none!important;box-shadow:0 10px 28px rgb(49 46 129/.35)!important}
+.floating-ai::before{animation:none!important;transform:none!important;filter:none!important;background-image:var(--buddy-gif)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-radius:50%!important;overflow:hidden!important}
+.floating-ai::after{content:none!important;display:none!important;animation:none!important;background:none!important;box-shadow:none!important;filter:none!important}
+.floating-ai:hover::before,.floating-ai:focus-visible::before,.floating-ai:active::before{animation:none!important;transform:none!important}
+.floating-ai:hover,.floating-ai:focus-visible,.floating-ai:active{animation:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.floating-ai::before{background-image:url('brand/buddy-icon-v7.svg?v=20261227-reference')!important;background-size:contain!important}}

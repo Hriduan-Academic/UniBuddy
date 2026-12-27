@@ -48,3 +48,84 @@
     aiChat.append(user, answer); input.value = ''; answer.scrollIntoView({ block: 'nearest' });
   });
 })();
+
+/* Buddy realtime state GIF manager.
+   Only motion on the floating button is the GIF itself; no CSS effects.
+   Drive it from any AI operation:
+     UniBuddyBuddyState.set('thinking')
+     window.dispatchEvent(new CustomEvent('unibuddy:buddy-state',{detail:'thinking'}))
+     window.dispatchEvent(new CustomEvent('unibuddy:ai-operation',{detail:{phase:'speaking'}}))
+   Register a dedicated GIF per state when available:
+     UniBuddyBuddyState.register('listening','assets/brand/buddy-listening.svg')
+   Until a state GIF is registered it falls back to the working GIF. */
+(function () {
+  var WORKING = "url('brand/buddy-icon-v8.svg?v=20261227-gif')";
+  var registry = {
+    idle: WORKING,
+    working: WORKING,
+    thinking: "url('brand/buddy-thinking.svg?v=20261227-thinking')",
+    listening: WORKING,
+    speaking: WORKING,
+    success: WORKING,
+    error: WORKING,
+    sleeping: WORKING,
+    offline: WORKING
+  };
+  var labels = {
+    idle: 'Buddy', working: 'Buddy is working', thinking: 'Buddy is thinking',
+    listening: 'Buddy is listening', speaking: 'Buddy is speaking',
+    success: 'Buddy finished', error: 'Buddy needs attention',
+    sleeping: 'Buddy is resting', offline: 'Buddy is offline'
+  };
+  var current = 'idle';
+  var returnTimer = null;
+  function apply(state) {
+    if (!registry[state]) state = 'idle';
+    current = state;
+    document.documentElement.dataset.buddyState = state;
+    document.documentElement.style.setProperty('--buddy-gif', registry[state]);
+    document.querySelectorAll('.floating-ai').forEach(function (el) {
+      el.dataset.buddyState = state;
+      el.setAttribute('aria-label', labels[state] + ' (preview, not connected to AI)');
+    });
+  }
+  function set(state, options) {
+    options = options || {};
+    if (returnTimer) { clearTimeout(returnTimer); returnTimer = null; }
+    apply(state);
+    var autoReturn = options.autoReturnMs != null ? options.autoReturnMs
+      : (state === 'success' || state === 'error') ? 2400 : 0;
+    if (autoReturn > 0) returnTimer = setTimeout(function () { apply('idle'); }, autoReturn);
+    return current;
+  }
+  function register(state, url) {
+    if (!state || !url) return false;
+    registry[state] = "url('" + String(url).replace(/^assets\//, '') + "')";
+    var img = new Image();
+    img.src = url;
+    if (current === state) apply(state);
+    return true;
+  }
+  window.UniBuddyBuddyState = {
+    set: set,
+    get: function () { return current; },
+    register: register,
+    states: function () { return Object.keys(registry); }
+  };
+  window.addEventListener('unibuddy:buddy-state', function (e) { set(e.detail); });
+  window.addEventListener('unibuddy:ai-operation', function (e) {
+    var phase = e.detail && (e.detail.phase || e.detail.state);
+    if (phase) set(phase, e.detail);
+  });
+  window.addEventListener('offline', function () { set('offline'); });
+  window.addEventListener('online', function () { if (current === 'offline') set('idle'); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && current === 'idle') apply('sleeping');
+    else if (!document.hidden && current === 'sleeping') apply('idle');
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { apply(navigator.onLine === false ? 'offline' : 'idle'); });
+  } else {
+    apply(navigator.onLine === false ? 'offline' : 'idle');
+  }
+})();
