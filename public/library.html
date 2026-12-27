@@ -159,14 +159,14 @@
       <input autocomplete="off" id="librarySearch" placeholder="Try handwritten, slides, Mid…" type="search" style="width:100%;border-radius:999px;padding:.7rem 1rem"/>
      </label>
      <div role="group" aria-label="Filter by assessment and type" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem">
-      <button type="button" class="button secondary" data-lib-chip="all" aria-pressed="true">All</button>
-      <button type="button" class="button secondary" data-lib-chip="mid" aria-pressed="false">Mid</button>
-      <button type="button" class="button secondary" data-lib-chip="final" aria-pressed="false">Final</button>
-      <button type="button" class="button secondary" data-lib-chip="handwritten" aria-pressed="false">Handwritten</button>
-      <button type="button" class="button secondary" data-lib-chip="slides" aria-pressed="false">Slides</button>
-      <button type="button" class="button secondary" data-lib-chip="books" aria-pressed="false">Books</button>
-      <button type="button" class="button secondary" data-lib-chip="links" aria-pressed="false">Links</button>
-      <button type="button" class="button secondary" data-lib-chip="other" aria-pressed="false">Other</button>
+      <button type="button" class="button secondary" data-lib-exam="all" aria-pressed="true">All</button>
+      <button type="button" class="button secondary" data-lib-exam="mid" aria-pressed="false">Mid</button>
+      <button type="button" class="button secondary" data-lib-exam="final" aria-pressed="false">Final</button>
+      <button type="button" class="button secondary" data-lib-type="handwritten" aria-pressed="false">Handwritten</button>
+      <button type="button" class="button secondary" data-lib-type="slides" aria-pressed="false">Slides</button>
+      <button type="button" class="button secondary" data-lib-type="books" aria-pressed="false">Books</button>
+      <button type="button" class="button secondary" data-lib-type="links" aria-pressed="false">Links</button>
+      <button type="button" class="button secondary" data-lib-type="other" aria-pressed="false">Other</button>
      </div>
      <p aria-live="polite" id="libraryCount" role="status"></p>
      <div class="course-grid" id="libraryGrid">
@@ -181,9 +181,9 @@
     </div>
    </section>
    <script>
-   (function(){var q=document.getElementById('librarySearch'),cards=[].slice.call(document.querySelectorAll('[data-lib-card]')),chips=[].slice.call(document.querySelectorAll('[data-lib-chip]')),count=document.getElementById('libraryCount'),active='all';
-   function apply(){var term=(q.value||'').toLowerCase(),shown=0;cards.forEach(function(c){var ok=(active==='all'||c.dataset.tags.split(' ').indexOf(active)>-1)&&(!term||c.textContent.toLowerCase().indexOf(term)>-1);c.hidden=!ok;if(ok)shown++;});count.textContent=shown+' of '+cards.length+' folders shown';}
-   q.addEventListener('input',apply);chips.forEach(function(ch){ch.addEventListener('click',function(){active=ch.dataset.libChip;chips.forEach(function(o){o.setAttribute('aria-pressed',String(o===ch));});apply();});});apply();})();
+   (function(){var q=document.getElementById('librarySearch'),cards=[].slice.call(document.querySelectorAll('[data-lib-card]')),exams=[].slice.call(document.querySelectorAll('[data-lib-exam]')),types=[].slice.call(document.querySelectorAll('[data-lib-type]')),count=document.getElementById('libraryCount'),exam='all',type='all';
+   function apply(){var term=(q.value||'').toLowerCase(),shown=0;cards.forEach(function(c){var tags=c.dataset.tags.split(' '),ok=(exam==='all'||tags.indexOf(exam)>-1)&&(type==='all'||tags.indexOf(type)>-1)&&(!term||c.textContent.toLowerCase().indexOf(term)>-1);c.hidden=!ok;if(ok)shown++;});count.textContent=shown+' of '+cards.length+' folders shown';}
+   q.addEventListener('input',apply);exams.forEach(function(ch){ch.addEventListener('click',function(){exam=ch.dataset.libExam;exams.forEach(function(o){o.setAttribute('aria-pressed',String(o===ch));});apply();});});types.forEach(function(ch){ch.addEventListener('click',function(){type=type===ch.dataset.libType?'all':ch.dataset.libType;types.forEach(function(o){o.setAttribute('aria-pressed',String(o.dataset.libType===type));});apply();});});apply();})();
    </script>
   </main>
   <footer class="site-footer">
