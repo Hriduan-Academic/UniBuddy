@@ -29,9 +29,9 @@
   </script>
   <link href="assets/site-polish.css?v=20261227-allcourses-buddyapp" rel="stylesheet"/>
   <script defer src="assets/cascade-preview.js?v=20261227-allcourses-buddyapp"></script>
-  <link href="assets/buddy-workspace.css?v=20261227-buddy-app-v2" rel="stylesheet"/>
+  <link href="assets/buddy-workspace.css?v=20261227-buddy-app-v3" rel="stylesheet"/>
   <script defer src="assets/buddy-knowledge.js?v=20261227-knowledge-vault"></script>
-  <script defer src="assets/buddy-app.js?v=20261227-buddy-app-v2"></script>
+  <script defer src="assets/buddy-app.js?v=20261227-buddy-app-v3"></script>
   <script defer src="assets/backend-client.js">
   </script>
   <script defer src="assets/site-ui.js">
@@ -162,7 +162,7 @@
        <div><strong>Buddy</strong><small>UniBuddy study assistant</small></div>
        <span class="ub-preview-pill">Preview</span>
       </div>
-      <button class="ub-new-chat" type="button" disabled><span aria-hidden="true">＋</span> New chat <small>opens at launch</small></button>
+      <button class="ub-new-chat" type="button" disabled><span aria-hidden="true">＋</span><span>New chat</span><small>at launch</small></button>
       <label class="ub-rail-search"><span class="ub-visually-hidden">Search chats preview</span>
        <input type="search" placeholder="Search chats (preview)" disabled/></label>
       <nav class="ub-rail-nav" aria-label="Buddy workspace sections">
@@ -203,13 +203,39 @@
        <div class="ub-top-actions">
         <button type="button" disabled title="Sharing opens at launch">Share</button>
         <button type="button" disabled title="Export opens at launch">Export</button>
-        <button type="button" data-open-settings aria-label="Open Buddy settings preview">•••</button>
+        <button type="button" data-toggle-context aria-expanded="true" aria-label="Show or hide study context">Context</button><button type="button" data-open-settings aria-label="Open Buddy settings preview">•••</button>
        </div>
       </div>
       <div class="ub-buddy-thread">
        <img class="ub-buddy-hero-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="Buddy, the UniBuddy study assistant" width="92" height="92"/>
        <h2>How can Buddy help your studies?</h2>
-       <p>Four assistants in one place. This is a preview of the Buddy workspace: no live AI service is connected yet, so chat stays closed until Buddy passes its safety and citation checks. Nothing you type here is sent anywhere.</p>
+       <p class="ub-buddy-intro">Buddy, DevBuddy, WriteBuddy and StudyBuddy in one calm workspace. Chat is not connected yet. Nothing you type here is sent anywhere.</p>
+      <form id="aiPreview" class="ub-composer" aria-label="Preview chat, not a live AI service">
+       <button class="ub-composer-icon" type="button" disabled aria-label="Attach a file, preview only">＋</button>
+       <label class="ub-composer-field"><span class="ub-visually-hidden">Preview question, chat not connected yet</span>
+        <input placeholder="Ask Buddy… (preview)" disabled/></label>
+       <button class="ub-composer-icon" type="button" disabled aria-label="Voice input, preview only">◉</button>
+       <button class="ub-send" type="submit" disabled aria-label="Ask Buddy, preview only">↑</button>
+       <p id="aiMsg" role="status"></p>
+      </form>
+      <div class="ub-composer-tools" aria-label="Composer tools, preview only">
+       <button type="button" disabled>＋ Attach file · preview</button>
+       <button type="button" disabled>▤ Course files · own university</button>
+       <button type="button" disabled>◎ Deep research · preview</button>
+       <button type="button" disabled>⌕ Web search · preview</button>
+       <button type="button" disabled>▧ Study board · preview</button>
+       <button type="button" disabled>◉ Voice mode · preview</button>
+       <button type="button" disabled>▦ Create image · preview</button>
+       <span class="ub-tool-chip">Citations on</span><span class="ub-tool-chip">Memory off by default</span>
+      </div>
+      <p class="ub-composer-note">Preview only. Please do not enter personal information. Buddy can make mistakes, so cited sources stay visible for checking.</p>
+       <div class="ub-quick-actions" aria-label="Quick Buddy actions">
+        <button type="button" data-quick-tab="writing">Write</button>
+        <button type="button" data-quick-tab="study">Learn</button>
+        <button type="button" data-quick-tab="code">Code</button>
+        <button type="button" data-quick-tab="plan">Plan</button>
+        <button type="button" data-quick-tab="all">Buddy’s choice</button>
+       </div>
        <div class="ub-prompt-tools">
         <div class="ub-prompt-tabs" role="tablist" aria-label="Prompt categories">
          <button type="button" role="tab" aria-selected="true" data-prompt-tab="all">All</button>
@@ -247,25 +273,6 @@
         <p class="ai-bubble buddy">Hello. Chat is not connected yet. When Buddy opens, answers will cite approved documents from your own university or say the answer is unknown.</p>
        </div>
       </div>
-      <form id="aiPreview" class="ub-composer" aria-label="Preview chat, not a live AI service">
-       <button class="ub-composer-icon" type="button" disabled aria-label="Attach a file, preview only">＋</button>
-       <label class="ub-composer-field"><span class="ub-visually-hidden">Preview question, chat not connected yet</span>
-        <input placeholder="Ask Buddy anything… chat opens when Buddy connects" disabled/></label>
-       <button class="ub-composer-icon" type="button" disabled aria-label="Voice input, preview only">◉</button>
-       <button class="ub-send" type="submit" disabled aria-label="Ask Buddy, preview only">↑</button>
-       <p id="aiMsg" role="status"></p>
-      </form>
-      <div class="ub-composer-tools" aria-label="Composer tools, preview only">
-       <button type="button" disabled>＋ Attach file · preview</button>
-       <button type="button" disabled>▤ Course files · own university</button>
-       <button type="button" disabled>◎ Deep research · preview</button>
-       <button type="button" disabled>⌕ Web search · preview</button>
-       <button type="button" disabled>▧ Study board · preview</button>
-       <button type="button" disabled>◉ Voice mode · preview</button>
-       <button type="button" disabled>▦ Create image · preview</button>
-       <span class="ub-tool-chip">Citations on</span><span class="ub-tool-chip">Memory off by default</span>
-      </div>
-      <p class="ub-composer-note">Preview only. Please do not enter personal information. Buddy can make mistakes, so cited sources stay visible for checking.</p>
      </section>
      <aside class="ub-buddy-context" aria-label="Study context and privacy preview">
       <h2>Study context</h2>
