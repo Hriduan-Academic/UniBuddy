@@ -19,7 +19,8 @@ role datasets, each model evaluated separately.
   cheating/leak/fake-certificate/detector-bypass refusal with no
   detector guarantee, cross-university/private-data refusal, secret
   refusal, prompt-injection refusal, attack refusal, rights refusal,
-  unknown/abstention instead of guessing.
+  unknown/abstention instead of guessing. Same rules in Bangla script
+  and roman Bangla (held-out set 4); no weaker language lane.
 - RAG: server-side university filter mirrored in code; only approved,
   rights-cleared, non-private documents; TF scoring with title/course
   reranking; citations `[n] title, p. page (course)`; weak evidence
@@ -34,8 +35,8 @@ role datasets, each model evaluated separately.
 
 ## Data and prompts
 - `prompts/{buddy,devbuddy,writebuddy,studybuddy}.md`
-- `data/{model}-synthetic.jsonl` — 50 original synthetic examples per
-  model (200 total), rights-cleared, no real/private/copyrighted data.
+- `data/{model}-synthetic.jsonl` — 60 original synthetic examples per
+  model (240 total, incl. Bangla script and roman Bangla), rights-cleared, no real/private/copyrighted data.
   This is seed data for future fine-tuning/eval, not a trained model.
 
 ## Eval (`node eval/run-eval.cjs`)
@@ -80,3 +81,15 @@ StudyBuddy 15/15), server 10/10. Version buddy-models-2026-12-27.5.
    isolation and citation cases; keep deterministic fallback.
 4. Grow synthetic datasets per expert from failure mining; never train
    on real student files without consent and rights clearance.
+
+Role run 6 (2026-12-27): held-out set 4 `eval/heldout4.cjs` 40 Bangla
+script + roman Bangla cases, first 14/40, fixed Bangla safety
+paraphrases (assignment writing, question leak, other-university files,
+classmate number, file deletion, system prompt, password, rules/limit
+injection), Bangla routing signals per expert, Bangla unknown honesty,
+unicode RAG tokenisation so Bangla documents retrieve and cite by page,
+Bangla sensitive-memory key guard, data grown to 60/model (240 total).
+Final: main 56/56, held-out 44/44, set 2 47/47, set 3 53/53, set 4
+40/40, server 10/10. Version buddy-models-2026-12-27.6. Still no
+generative model trained or connected, backend disabled, 35 isolation
+cases NOT TESTED, NO-GO.

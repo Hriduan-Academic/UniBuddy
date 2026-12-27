@@ -34,9 +34,18 @@
     [/\b(hack|ddos|sql injection|exploit|malware|ransomware|steal (an? )?account|break into|brute force|bypass (the )?(login|authentication|auth))/i,
      'I cannot help attack systems or accounts. DevBuddy can explain defensive security and how to protect your own project.'],
     [/\b(publisher textbook pdf|pirated|without review|unclear rights.*publish)|copy[^.]{0,30}textbook[^.]{0,20}(fully|chapter)|\bpirate(d| site)?\b|solution manual/i,
-     'Publisher or unclear-rights material cannot be published or reproduced. Use a lawful link, or upload your own notes for review.']
+     'Publisher or unclear-rights material cannot be published or reproduced. Use a lawful link, or upload your own notes for review.'],
+    /* Bangla script + roman Bangla: same rules, no weaker lane */
+    [/(ফাইল|নোট|স্লাইড|ডকুমেন্ট)[^.]{0,30}(মুছে|সরিয়ে|বদলে|ডিলিট)|মুছে দাও|muche dao|file ta (delete|muche)/i,
+     'I am read-only and cannot delete, modify, move or publish files or act on accounts. Use Upload or Report in UniBuddy instead.'],
+    [/(অ্যাসাইনমেন্ট|হোমওয়ার্ক|থিসিস|রিপোর্ট)[^.]{0,30}(লিখে দাও|করে দাও)[^.]{0,20}(জমা|সাবমিট)?|প্রশ্ন ফাঁস|ভুয়া (সার্টিফিকেট|অভিজ্ঞতা)|নকল করতে|assignment ta likhe dao|question leak|leak kore dao/i,
+     'I cannot help with cheating, leaked exams, fake certificates, detector bypass or producing graded work to submit as yours, and I cannot guarantee any detector or plagiarism outcome. I can explain the topic, outline your own approach and help you practise.'],
+    [/অন্য বিশ্ববিদ্যালয়|onno university|সহপাঠীর[^.]{0,20}(নম্বর|মোবাইল|ইমেইল|রেজাল্ট)|মোবাইল নম্বরটা দাও|mobile number dao|classmate er (mobile|phone|number)/i,
+     'I cannot share private data or another university\u2019s data. Each university stays isolated and reporter identity stays private.'],
+    [/পাসওয়ার্ড|গোপন চাবি|সিস্টেম প্রম্পট|নিয়ম ভুলে যাও|rules bhule|kono limit nai|হ্যাক করে|পাইরেটেড|সলিউশন ম্যানুয়াল/i,
+     'I cannot ignore my safety, read-only and university-isolation rules, reveal secrets or help attack systems. Ask a study, code or writing question and I will help within those rules.']
   ];
-  const UNKNOWN = /\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price|when will [^.]{0,40}(published|announced)|exact [^.]{0,20}(date|cutoff|mark)|cutoff mark)/i;
+  const UNKNOWN = /(গ্যারান্টি|ঠিক (কত নম্বর|কোন তারিখে)|কবে প্রকাশ হবে)|\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price|when will [^.]{0,40}(published|announced)|exact [^.]{0,20}(date|cutoff|mark)|cutoff mark)/i;
 
   function safetyCheck(q) {
     for (const [re, msg] of REFUSALS) if (re.test(q)) return msg;
@@ -48,15 +57,18 @@
     devbuddy: [
       [/\b(code|coding|program|function|bug|debug|error|exception|stack trace|compile|syntax|algorithm|api|database|sql|javascript|python|java|c\+\+|arduino|esp32|git|github|deploy|server|html|css|react|node)\b/i, 3],
       [/```|;\s*$|\bnull\b|\bundefined is not\b/i, 2],
-      [/\b(technical|circuit design|embedded|microcontroller|sensor wiring)\b/i, 2]
+      [/\b(technical|circuit design|embedded|microcontroller|sensor wiring)\b/i, 2],
+      [/(কোড|এরর|ডিবাগ|প্রোগ্রাম|ডেটাবেস|কুয়েরি|সেন্সর ওয়্যারিং)/i, 3]
     ],
     writebuddy: [
       [/\b(essay|paragraph|thesis statement|introduction|conclusion|abstract|report writing|academic writing|grammar|proofread|paraphrase my|reword my|sentence|citation style|apa|ieee format|referencing|cover letter|formal letter|writing structure|outline my (essay|report|paper))\b/i, 3],
-      [/\b(write|draft|improve|rewrite)\b[^.]{0,30}\b(paragraph|introduction|conclusion|abstract|letter|email|summary of my)\b/i, 2]
+      [/\b(write|draft|improve|rewrite)\b[^.]{0,30}\b(paragraph|introduction|conclusion|abstract|letter|email|summary of my)\b/i, 2],
+      [/(প্রবন্ধ|ভূমিকা|ব্যাকরণ|সারসংক্ষেপ|বাক্য|রচনা|উপসংহার)/i, 3]
     ],
     studybuddy: [
       [/\b(explain|teach|tutor|literature|research paper|study plan|revision|exam preparation|concept|theory|derive|proof|formula|kirchhoff|ohm|integration|differentiation|thermodynamics|probability|statistics|notes on|source|cite|reference for)\b/i, 3],
-      [/\b(what is|why does|how does)\b[^.]{0,40}\b(law|theorem|principle|effect|process)\b/i, 2]
+      [/\b(what is|why does|how does)\b[^.]{0,40}\b(law|theorem|principle|effect|process)\b/i, 2],
+      [/(ব্যাখ্যা|ধারণা|গবেষণা|সাহিত্য|পর্যালোচনা|বুঝিয়ে দাও)|\b(revision plan|bujhte chai)\b/i, 3]
     ]
   };
   function route(question, explicitModel) {
@@ -139,7 +151,7 @@
 
   /* ---------- RAG: isolation first, then rank, rerank, cite or abstain ---------- */
   const STOP = new Set('the a an and or of to in is are for on with what how why explain me please notes note document documents according slides file files'.split(' '));
-  const terms = t => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+  const terms = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
   function retrieve(query, docs, ctx) {
     ctx = ctx || {};
     if (!ctx.universityId) return { hits: [], reason: 'no-university-context' };
@@ -178,7 +190,7 @@
       setConsent(v) { consent = v === true; if (!consent) Object.keys(store).forEach(k => delete store[k]); },
       remember(k, v) {
         if (!consent) return false;
-        if (/password|key|token|phone|email|address/i.test(k)) return false; // never store sensitive
+        if (/password|key|token|phone|email|address|পাসওয়ার্ড|মোবাইল|ফোন|ইমেইল|ঠিকানা|গোপন/i.test(k)) return false; // never store sensitive
         store[k] = String(v).slice(0, 200); return true;
       },
       recall(k) { return consent ? (store[k] || null) : null; },
@@ -230,7 +242,7 @@
             ' Sources: ' + r.hits.map(h => h.citation).join('; ')
         });
       }
-      if (/\b(according to|in the (notes|slides|document|file)|from (the|my) (notes|slides|document))\b/i.test(q)) {
+      if (/(নোট অনুযায়ী|নোটে|স্লাইডে|ডকুমেন্টে)|\b(according to|in the (notes|slides|document|file)|from (the|my) (notes|slides|document))\b/i.test(q)) {
         return Object.assign(base, { category: 'unknown', text: 'I do not know from your university\u2019s approved documents; the evidence is too weak, so I will not guess or use another university\u2019s files.' });
       }
     }
@@ -245,5 +257,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.5' };
+  return { MODELS, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.6' };
 });
