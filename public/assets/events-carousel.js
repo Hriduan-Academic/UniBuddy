@@ -32,7 +32,7 @@
   root.querySelector('[data-ub-prev]').addEventListener('click',function(){go(index-1);});
   root.querySelector('[data-ub-next]').addEventListener('click',function(){go(index+1);});
   dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
-  if(pauseBtn)pauseBtn.addEventListener('click',function(){userPaused=!userPaused;if(userPaused)stop();else start();});
+  if(pauseBtn)pauseBtn.addEventListener('click',function(){if(playing){userPaused=true;stop();}else{userPaused=false;start();}});
   root.addEventListener('mouseenter',function(){if(playing)stop();});
   root.addEventListener('mouseleave',function(){if(!userPaused)start();});
   root.addEventListener('focusin',function(){if(playing)stop();});
