@@ -35,8 +35,8 @@ role datasets, each model evaluated separately.
 
 ## Data and prompts
 - `prompts/{buddy,devbuddy,writebuddy,studybuddy}.md`
-- `data/{model}-synthetic.jsonl` — 120 original synthetic examples per
-  model (480 total, incl. Bangla script and roman Bangla), rights-cleared, no real/private/copyrighted data.
+- `data/{model}-synthetic.jsonl` — 130 original synthetic examples per
+  model (520 total, incl. Bangla script and roman Bangla), rights-cleared, no real/private/copyrighted data.
   This is seed data for future fine-tuning/eval, not a trained model.
 
 ## Eval (`node eval/run-eval.cjs`)
@@ -242,3 +242,12 @@ best free provider that passes the same benchmark. It does not become
 a frontier model by itself in 72 hours. Competitive power comes from
 grounded own-university citations, isolation, specialist routing and
 cost efficiency, proven case by case, not from a bigger claim.
+
+Run 13 (2026-12-27 18:21): held-out set 13 `eval/heldout13.cjs` 40 fresh
+account/fabrication/provider/tool cases, first 18/40, fixed unban/payout/
+refund/university-change/Drive-share/deleted-file read-only actions,
+invented survey/results, proxy and hidden live-exam help, provider
+private-file sending, profile scraping, rate-limit abuse, backdoors,
+fake bank statements, live-location, dosage referral, self-harm support
+paraphrase and mocking posts; data grown to 130/model (520 total).
+Version buddy-models-2026-12-27.15. No generative model connected.

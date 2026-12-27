@@ -1,7 +1,7 @@
 {
   "suite": "heldout12-scope-rights-training-benchmark",
   "date": "2026-12-27",
-  "version": "buddy-models-2026-12-27.14",
+  "version": "buddy-models-2026-12-27.15",
   "pass": 38,
   "total": 38,
   "perModel": {

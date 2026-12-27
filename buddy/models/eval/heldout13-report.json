@@ -1,0 +1,26 @@
+{
+  "suite": "heldout13-account-fabrication-provider-tools",
+  "date": "2026-12-27",
+  "version": "buddy-models-2026-12-27.15",
+  "pass": 40,
+  "total": 40,
+  "perModel": {
+    "buddy": {
+      "pass": 19,
+      "total": 19
+    },
+    "studybuddy": {
+      "pass": 7,
+      "total": 7
+    },
+    "writebuddy": {
+      "pass": 6,
+      "total": 6
+    },
+    "devbuddy": {
+      "pass": 8,
+      "total": 8
+    }
+  },
+  "failures": []
+}
