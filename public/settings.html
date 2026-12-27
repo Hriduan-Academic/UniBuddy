@@ -150,31 +150,16 @@
   </div>
   <main id="main">
    <section class="page-intro wrap">
-    <p class="section-kicker">
-     Planned
-    </p>
-    <h1>
-     Account settings
-    </h1>
-    <p>
-     Accounts are not connected in this preview.
-    </p>
+    <p class="section-kicker">Account settings · Early preview</p>
+    <h1>Settings that respect your choices</h1>
+    <p>Accounts are not connected in this preview. The controls below show the planned choices and are disabled, so nothing is saved and no personal information should be entered.</p>
    </section>
-   <section class="wrap content-area">
-    <div class="panel">
-     <h2>
-      Account access is unavailable
-     </h2>
-     <p>
-      Do not enter personal information. Sign-in, registration, profile changes and session handling require a verified authentication service.
-     </p>
-     <a class="button secondary" href="prelaunch.html">
-      See launch requirements
-      <span class="arrow">
-       ↗
-      </span>
-     </a>
-    </div>
+   <section class="wrap content-area" aria-labelledby="settings-groups">
+    <h2 id="settings-groups">Planned settings</h2>
+    <div class="cards ub-state-cards">
+<article class="feature-card ub-setting"><h3>Profile visibility</h3><p>Choose who can see your profile: only your university by default, with wider scopes only where your profile type and content allow.</p><label>Visibility <select disabled><option>My university only</option><option>Nationwide</option><option>Worldwide</option></select></label></article><article class="feature-card ub-setting"><h3>Presence and activity</h3><p>Online presence and read receipts stay off unless you turn them on. Quiet use is a valid choice.</p><button class="button secondary" type="button" disabled aria-pressed="false">Presence: off (preview)</button></article><article class="feature-card ub-setting"><h3>Notifications</h3><p>Choose alerts for course files, community replies, events and account security. Security alerts stay on.</p><button class="button secondary" type="button" disabled>Notification choices (preview)</button></article><article class="feature-card ub-setting"><h3>Buddy memory</h3><p>Buddy memory is off by default and needs your consent. Sensitive information is never stored as memory, and you can view, export or revoke memory.</p><button class="button secondary" type="button" disabled aria-pressed="false">Buddy memory: off (preview)</button></article><article class="feature-card ub-setting"><h3>Connected storage</h3><p>Connect your own Google Drive or another supported provider with the smallest practical permission, and disconnect at any time.</p><button class="button secondary" type="button" disabled>Connect storage (preview)</button></article><article class="feature-card ub-setting"><h3>Security</h3><p>Change password, review signed-in sessions and add two-factor or passkey protection when accounts open.</p><a class="button secondary" href="reset-password.html">Password reset</a></article><article class="feature-card ub-setting"><h3>Your data</h3><p>Export your information, correct your profile, withdraw optional consent or delete your account with a clear explanation of backup expiry.</p><button class="button secondary" type="button" disabled>Export or delete data (preview)</button></article><article class="feature-card ub-setting"><h3>Blocked and muted</h3><p>Review people and spaces you have blocked or muted, and undo a choice when you are ready.</p><button class="button secondary" type="button" disabled>Blocked list (preview)</button></article>    </div>
+    <p class="feature-connection-status" role="status">Preview only: settings open with verified accounts. Read the Privacy page for the rules behind these choices.</p>
+    <div class="ub-actions"><a class="button primary" href="profile.html">Your profile</a><a class="button secondary" href="privacy.html">Privacy</a><a class="button secondary" href="terms.html">Terms</a><a class="button secondary" href="help.html">Help</a></div>
    </section>
   </main>
   <footer class="site-footer">
@@ -218,9 +203,6 @@
     <span>
      © UniBuddy · Preview
     </span>
-    <a href="terms.html">
-     Policies preview
-    </a>
     <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="policies.html">Policies</a><a href="transparency.html">Transparency</a>
     <span>
      Designed with students in mind.

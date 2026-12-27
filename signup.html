@@ -165,10 +165,10 @@
    <section class="wrap content-area">
     <div class="panel auth-panel">
      <div aria-label="Account access" class="auth-tabs" role="tablist">
-      <button aria-selected="true" class="button secondary" id="modeSignIn" role="tab" type="button">
+      <button aria-selected="false" class="button secondary" id="modeSignIn" role="tab" type="button" disabled>
        Sign in
       </button>
-      <button aria-selected="false" class="button secondary" id="modeSignUp" role="tab" type="button">
+      <button aria-selected="true" class="button secondary active" id="modeSignUp" role="tab" type="button" disabled>
        Create account
       </button>
      </div>
@@ -177,18 +177,17 @@
        <label for="authFullName">
         Full name
        </label>
-       <input autocomplete="name" id="authFullName" maxlength="120" name="name" placeholder="Your name"/>
+       <input autocomplete="name" id="authFullName" maxlength="120" name="name" placeholder="Your name"/ disabled>
       </div>
       <label for="authEmail">
        University or personal email
       </label>
-      <input autocomplete="email" id="authEmail" name="email" placeholder="you@example.edu" required="" type="email"/>
+      <input autocomplete="email" id="authEmail" name="email" placeholder="you@example.edu" required="" type="email"/ disabled>
       <label for="authPassword">
        Password
       </label>
-      <input autocomplete="current-password" id="authPassword" minlength="10" name="password" placeholder="At least 10 characters" required="" type="password"/>
-      <button class="button primary" id="authSubmit" type="submit">
-       Sign in
+      <input autocomplete="current-password" id="authPassword" minlength="10" name="password" placeholder="At least 10 characters" required="" type="password"/ disabled>
+      <button class="button primary" id="authSubmit" type="submit" disabled>Create account (preview)
       </button>
       <p aria-live="polite" class="status-message" id="authNote" role="status">
        Early preview: accounts are not connected yet. Do not enter personal information.
@@ -221,7 +220,7 @@
        <label for="requestedRole">
         Account type to verify
        </label>
-       <select id="requestedRole">
+       <select id="requestedRole" disabled>
         <option value="student">
          Student
         </option>
@@ -240,13 +239,13 @@
        <label for="requestProgram">Degree program</label>
        <select id="requestProgram" required disabled><option value="">Choose department first</option></select>
        <label for="requestAdmissionYear">Admission / joining year</label>
-       <input id="requestAdmissionYear" type="number" min="1900" max="2200" required>
+       <input id="requestAdmissionYear" type="number" min="1900" max="2200" required disabled>
        <label for="requestPassingYear">Passing / probable passing year</label>
-       <input id="requestPassingYear" type="number" min="1900" max="2200" required>
+       <input id="requestPassingYear" type="number" min="1900" max="2200" required disabled>
        <label for="requestNote">
         Optional verification note
        </label>
-       <textarea id="requestNote" maxlength="1000" placeholder="Do not include student ID or sensitive personal data." rows="3"></textarea>
+       <textarea id="requestNote" maxlength="1000" placeholder="Do not include student ID or sensitive personal data." rows="3" disabled></textarea>
        <button class="button primary" disabled="" id="requestAccessSubmit" type="submit">
         Request access
        </button>
@@ -255,6 +254,16 @@
       </form>
      </section>
     </div>
+   </section>
+   <section class="wrap content-area" aria-labelledby="account-journey">
+    <h2 id="account-journey">How accounts will work</h2>
+    <ol class="ub-steps">
+     <li><strong>Verify your university email.</strong> Students and teachers normally use their university email. Alumni may use approved alternative evidence.</li>
+     <li><strong>Set your password and profile.</strong> Account type, university, faculty, department, degree programme and study years.</li>
+     <li><strong>Request university access.</strong> Membership and role are approved by a trusted reviewer. Submitting a form never grants access by itself.</li>
+     <li><strong>Use your own university library.</strong> Course files stay inside your university. Community scope follows My university, Nationwide or Worldwide rules.</li>
+    </ol>
+    <div class="ub-actions"><a class="button secondary" href="verify-email.html">Email verification</a><a class="button secondary" href="reset-password.html">Reset password</a><a class="button secondary" href="privacy.html">Privacy</a><a class="button secondary" href="terms.html">Terms</a></div>
    </section>
   </main>
   <footer class="site-footer">
@@ -298,9 +307,6 @@
     <span>
      © UniBuddy · Preview
     </span>
-    <a href="terms.html">
-     Policies preview
-    </a>
     <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="policies.html">Policies</a><a href="transparency.html">Transparency</a>
     <span>
      Designed with students in mind.
