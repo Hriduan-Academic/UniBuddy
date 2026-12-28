@@ -87,3 +87,6 @@ ok(fs.readFileSync('exam-mode.html','utf8').includes('id="ubxTimer"')&&fs.readFi
 ok(fs.readFileSync('settings.html','utf8').includes('id="ubxSettingsSearch"')&&fs.readFileSync('settings.html','utf8').includes('Buddy memory'),'settings searchable groups');
 ok(fs.readFileSync('profile.html','utf8').includes('Sample profile')&&fs.readFileSync('account.html','utf8').includes('Private account controls'),'profile and account separate');
 ok(fs.readFileSync('assets/study-pages.js','utf8').includes('branchesFor'),'degree-specific branch taxonomy');
+// Uni70 UniBuddy Messages
+ok(fs.readFileSync('messages.html','utf8').includes('Academic messaging, organised calmly')&&fs.readFileSync('messages.html','utf8').includes('Messaging is not connected yet'),'messages own workspace honest');
+ok(fs.readFileSync('assets/messages-studio.js','utf8').includes('Course Rooms')&&fs.readFileSync('assets/messages-studio.js','utf8').includes('Saved Desk'),'messages folders and spaces');

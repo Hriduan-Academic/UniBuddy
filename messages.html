@@ -5,9 +5,7 @@
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
   <meta content="UniBuddy university messages" name="description"/>
-  <title>
-   Messages · UniBuddy
-  </title>
+  <title>UniBuddy Messages · UniBuddy</title>
   <link href="assets/icon.svg" rel="icon"/>
   <link href="manifest.webmanifest" rel="manifest"/>
   <meta content="#172554" name="theme-color"/>
@@ -35,14 +33,13 @@
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
-  <script defer src="assets/feature-pages.js?v=20261227-lane-a">
-  </script>
+  
    <script src="assets/site-meta.js"></script>
-  <link href="assets/messages-preview.css?v=20261228-phase1" rel="stylesheet"/>
-  <script defer src="assets/messages-preview.js?v=20261228-phase1"></script>
+  
+  
    <script defer src="data/universities-static.js?v=20261228-phase1"></script>
    <script defer src="assets/user-context.js?v=20261228-nopreview"></script>
- </head>
+ <link href="assets/messages-studio.css?v=20261229-uni70" rel="stylesheet"/></head>
  <body>
   <a class="skip" href="#main">
    Skip to content
@@ -119,143 +116,21 @@
     </a>
    </nav>
   </header>
-  <main id="main">
-   <section class="page-intro wrap">
-    <p class="section-kicker">
-     Private University Messages
-    </p>
-    <h1>
-     Messages
-    </h1>
-    <p>
-     Direct and group conversations are limited to active members of the same university. Messages and attachments are not enabled in this.
-    </p>
-   </section>
-   <section class="wrap content-area">
-    <aside aria-live="polite" class="feature-connection-status" id="messagesStatus" role="status">
-     Checking secure account and university access…
-    </aside>
-    <div class="ub-msg-app" id="ubMsgApp" aria-label="Messaging, sample conversations only">
-     <div class="ub-msg-list">
-      <div class="ub-msg-search"><label class="ub-visually-hidden" for="ubMsgSearch">Search sample conversations</label><input id="ubMsgSearch" type="search" placeholder="Search conversations "/></div>
-      <div class="ub-msg-threads" role="list">
-       <button class="ub-msg-thread" type="button" aria-current="true" data-name="EEE study group" data-sub="Course group · same university "><span class="ub-msg-avatar" aria-hidden="true">EE</span><span><strong>EEE study group</strong><small>Sample: Mid revision tonight?</small></span><span class="ub-msg-meta">Sample<br/><span class="ub-msg-count">3</span></span></button>
-       <button class="ub-msg-thread" type="button" data-name="Alumni mentor" data-sub="Mentoring · same university "><span class="ub-msg-avatar" aria-hidden="true">AM</span><span><strong>Alumni mentor</strong><small>Sample: Happy to review your plan</small></span><span class="ub-msg-meta">Sample</span></button>
-       <button class="ub-msg-thread" type="button" data-name="Club team" data-sub="Club group · same university "><span class="ub-msg-avatar" aria-hidden="true">CL</span><span><strong>Club team</strong><small>Sample: Event rehearsal on Friday</small></span><span class="ub-msg-meta">Sample<br/><span class="ub-msg-count">1</span></span></button>
-       <button class="ub-msg-thread" type="button" data-name="Course representative" data-sub="Class updates · same university "><span class="ub-msg-avatar" aria-hidden="true">CR</span><span><strong>Course representative</strong><small>Sample: Lab section notice shared</small></span><span class="ub-msg-meta">Sample</span></button>
-      </div>
-      <p class="ub-note" style="padding:12px 16px">Sample conversations only. Real messaging opens after verified accounts, inside your own university.</p>
-     </div>
-     <section class="ub-msg-pane" aria-label="Sample conversation">
-      <div class="ub-msg-head"><button class="ub-msg-back" id="ubMsgBack" type="button" aria-label="Back to conversation list">←</button><span class="ub-msg-avatar" aria-hidden="true">EE</span><div><strong id="ubMsgTitle">EEE study group</strong><br/><small id="ubMsgSub">Course group · same university </small></div></div>
-      <div class="ub-msg-log" aria-label="Sample messages">
-       <span class="ub-msg-day">Sample</span>
-       <div class="ub-msg-bubble">Can we revise the Mid topics together tonight?<small>Sample</small></div>
-       <div class="ub-msg-bubble me">Yes. I will bring my handwritten notes for chapter 3.<small>Sample · not sent</small></div>
-       <div class="ub-msg-bubble">Great, and Buddy can cite the course file if we get stuck.<small>Sample</small></div>
-      </div>
-      <form class="ub-msg-composer" aria-label="Message composer, not connected">
-       <label class="ub-visually-hidden" for="ubMsgInput">Message, not connected yet</label>
-       <input id="ubMsgInput" placeholder="Messaging is not connected yet" disabled/>
-       <button class="ub-msg-send" type="submit" disabled aria-label="Send, not connected yet">➤</button>
-      </form>
-      <p class="ub-note" style="padding:0 16px 12px">no real messages are sent and no personal data is collected here.</p>
-     </section>
-    </div>
-    <div class="messages-layout">
-     <aside class="panel conversation-sidebar">
-      <div class="section-row">
-       <h2>
-        Conversations
-       </h2>
-       <button class="button secondary" disabled="" id="refreshConversations" type="button">
-        Refresh
-       </button>
-      </div>
-      <div aria-label="Your conversations" id="conversationList">
-       <p class="muted">
-        No conversations loaded.
-       </p>
-      </div>
-      <form id="startConversationForm">
-       <h3>
-        Start a direct message
-       </h3>
-       <label for="memberSelect">
-        University member
-       </label>
-       <select disabled="" id="memberSelect" required="">
-        <option value="">
-         Connect your account first
-        </option>
-       </select>
-       <button class="button secondary" disabled="" id="startConversation" type="submit">
-        Start conversation
-       </button>
-       <p aria-live="polite" id="startConversationNote" role="status">
-       </p>
-      </form>
-     </aside>
-     <section aria-label="Current conversation" class="panel conversation-panel">
-      <div class="section-row">
-       <h2 id="conversationTitle">
-        Choose a conversation
-       </h2>
-       <button class="button secondary" disabled="" id="refreshMessages" type="button">
-        Refresh messages
-       </button>
-      </div>
-      <div aria-busy="false" aria-live="polite" class="message-log" id="messageLog">
-       <p class="muted">
-        Your messages appear here after you select a conversation.
-       </p>
-      </div>
-      <form id="messageComposer">
-       <label for="messageText">
-        Message
-       </label>
-       <div class="composer-row">
-        <input disabled="" id="messageText" maxlength="10000" placeholder="Write a message…" required=""/>
-        <button class="button primary" disabled="" id="sendMessage" type="submit">
-         Send
-        </button>
-       </div>
-       <p aria-live="polite" id="messageNote" role="status">
-       </p>
-      </form>
-     </section>
-    </div>
-   </section>
-  <section class="ub-page-banner"><a class="ub-img-link" href="community" aria-label="Open university community"><img decoding="async" width="1000" height="562" src="assets/generated/messages-unique.svg" alt="University students with backpacks messaging on phones in a campus cafe" loading="lazy"></a></section><section class="wrap"><h2>Messages</h2><p><span class="badge">Search</span> <span class="badge">Pinned</span> <span class="badge">Unread</span></p><div class="cards"><article class="feature-card"><h3>Threads </h3><p>One-to-one and group threads after verified accounts.</p></article><article class="feature-card"><h3>Presence opt-in</h3><p>Online status only when a member chooses it.</p></article></div></section>
-   <section class="wrap ub-social" aria-label="Messages patterns">
-    <p class="section-kicker">Messages</p><h2>Conversations that stay on campus</h2>
-    <p class="ub-note">No message can be sent yet. Direct and group conversations will be limited to active verified members, with message requests, block and report controls.</p>
-    <div class="ub-chips" aria-label="Message filters">
-     <button class="chip" type="button" disabled aria-pressed="true" title="Not connected yet">All</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Pinned</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Unread</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Groups</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Requests</button>
-    </div>
-    <div class="ub-chat">
-     <div aria-label="Conversation list">
-      <div class="ub-thread"><span class="ub-avatar">EE</span><div class="ub-grow"><strong>EEE study group</strong><small>Pinned course group</small></div><span class="ub-count">3</span></div>
-      <div class="ub-thread"><span class="ub-avatar">AM</span><div class="ub-grow"><strong>Alumni mentor</strong><small>Mentoring chat</small></div></div>
-      <div class="ub-thread"><span class="ub-avatar">CL</span><div class="ub-grow"><strong>Club team</strong><small>Event planning</small></div><span class="ub-count">1</span></div>
-      <p class="ub-note">Presence is opt-in. Online status shows only when a member chooses it.</p>
-     </div>
-     <div class="ub-card" aria-label="Thread">
-      <div class="ub-meta"><span class="ub-avatar">EE</span><strong>EEE study group</strong><span class="ub-badge">Same university</span></div>
-      <div class="ub-bubbles" style="margin-top:1rem">
-       <div class="ub-bubble">Can we revise the Mid topics together tonight?</div>
-       <div class="ub-bubble me">Yes. I will bring the approved library notes.</div>
-       <div class="ub-bubble">Files stay in our university library, so share the course link here.</div>
-      </div>
-      <div class="ub-actions"><button type="button" disabled aria-disabled="true" title="Not connected yet">Attach file</button><button type="button" disabled aria-disabled="true" title="Not connected yet">Voice note</button><button type="button" disabled aria-disabled="true" title="Not connected yet">Report</button><button type="button" disabled aria-disabled="true" title="Not connected yet">Block</button></div>
-     </div>
-    </div>
-   </section>
-  </main>
+  <main id="main"><div class="ubm" id="ubMsgApp"><section class="ubm-hero"><span class="ubm-kicker">UNIBUDDY MESSAGES</span><h1>Academic messaging, organised calmly</h1>
+<p>Direct chats, Study Circles, Course Rooms, Club Spaces, Campus Notices, Question Board and Saved Desk in one own-brand workspace. Sample data only. Messaging is not connected yet and nothing can be sent.</p>
+<div class="ubm-actions"><button class="ubm-btn primary" data-ubm-action="New message" type="button">New message</button><button class="ubm-btn" data-ubm-action="New Study Circle" type="button">New Study Circle</button><button class="ubm-btn" data-ubm-action="Join Course Room" type="button">Join Course Room</button><button class="ubm-btn" data-ubm-action="Create Club Space" type="button">Create Club Space</button><a class="ubm-btn" href="courses">My Degree Courses</a></div></section>
+<div class="ubm-shell">
+<aside class="ubm-panel"><h2>Folders</h2><div class="ubm-folders" id="ubmFolders"></div>
+<div class="ubm-actions"><button class="ubm-btn" data-ubm-action="Message settings" type="button">Settings</button><button class="ubm-btn" data-ubm-action="Scheduled messages" type="button">Scheduled</button></div>
+<p><small>Shortcuts: Ctrl or Cmd + K search. Slash focuses search. Escape closes focus.</small></p></aside>
+<section class="ubm-panel ubm-list-panel"><h2>Conversations</h2><label>Search people, courses, files and messages<input id="ubmSearch" type="search" placeholder="Search sample conversations"></label><div id="ubmList"></div></section>
+<section class="ubm-panel"><h2 id="ubmTitle"></h2><p id="ubmRole"></p>
+<div class="ubm-actions"><button class="ubm-btn" data-ubm-action="Voice call" type="button">Voice</button><button class="ubm-btn" data-ubm-action="Video call" type="button">Video</button><button class="ubm-btn" data-ubm-action="Pinned items" type="button">Pinned</button><button class="ubm-btn" data-ubm-action="Shared files" type="button">Files</button><button class="ubm-btn" data-ubm-action="Members" type="button">Members</button><button class="ubm-btn" data-ubm-action="Block, mute and report" type="button">Safety</button></div>
+<div class="ubm-thread" id="ubmThread" aria-live="polite"></div>
+<div class="ubm-actions"><button class="ubm-btn" data-ubm-action="Attach photo, file, poll, event, course file, UniScholar paper or citation" type="button">Attach</button><button class="ubm-btn" data-ubm-action="Voice note" type="button">Voice note</button><button class="ubm-btn" data-ubm-action="Poll" type="button">Poll</button><button class="ubm-btn" data-ubm-action="Event" type="button">Event</button><button class="ubm-btn" data-ubm-action="Buddy summary of selected messages" type="button">Buddy help</button></div>
+<div class="ubm-composer"><span aria-hidden="true">✎</span><label>Draft on this device<textarea id="ubmDraft" rows="2" placeholder="Write a draft. Sending opens after accounts and isolation proof."></textarea></label><button class="ubm-btn primary" disabled type="button">Send</button></div>
+<p><small>Files stay inside the same university. Buddy never reads private conversations by default and never sends without your confirmation.</small></p></section>
+</div></div></main>
   <footer class="site-footer">
    <div class="footer wrap">
     <div>
@@ -302,5 +177,5 @@
     Profile
    </a>
   </nav>
- </body>
+ <script defer src="assets/messages-studio.js?v=20261229-uni70"></script></body>
 </html>
