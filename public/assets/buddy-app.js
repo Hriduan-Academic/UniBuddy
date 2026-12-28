@@ -4,18 +4,18 @@
   var scrim=document.querySelector('.ub-rail-scrim');
   var rail=document.querySelector('.ub-buddy-rail');
   var trigger=document.querySelector('[data-toggle-rail]');
-  // Founder 2026-12-28 21:35 uni49: Buddy side menu opens
-  // from the 3-dot trigger itself, not from the header. Portal
-  // rail+scrim to body and anchor the panel to the trigger's
-  // exact viewport position at every width.
+  // Founder correction 2026-12-28 21:42 uni50: side menu
+  // opens from the restored 3-dash trigger itself. The 3-dot
+  // button keeps its previous Buddy settings menu. Portal
+  // rail+scrim to body and anchor panel to 3-dash exactly.
   function anchorRail(){
     if(!rail||!trigger)return;
     var r=trigger.getBoundingClientRect();
-    var right=Math.max(12,window.innerWidth-r.right);
-    var panelRight=window.innerWidth-right;
-    var originX=Math.max(14,panelRight-(r.left+r.width/2));
+    var panelWidth=Math.min(370,window.innerWidth-24);
+    var left=Math.min(Math.max(12,r.left),Math.max(12,window.innerWidth-panelWidth-12));
+    var originX=Math.max(14,(r.left+r.width/2)-left);
     rail.style.setProperty('--ub-rail-top',Math.round(r.bottom+10)+'px');
-    rail.style.setProperty('--ub-rail-right',Math.round(right)+'px');
+    rail.style.setProperty('--ub-rail-left',Math.round(left)+'px');
     rail.style.setProperty('--ub-rail-origin-x',Math.round(originX)+'px');
   }
   function placeRail(){

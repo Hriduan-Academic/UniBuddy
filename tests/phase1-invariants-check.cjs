@@ -54,7 +54,7 @@ for (const priv of ['/login', '/signup', '/messages', '/profile', '/settings', '
 let shellPages = 0;
 for (const f of htmlFiles) {
   const t = read(f);
-  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-uni49'), `${f} shell-v5 cache-bust`); }
+  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-uni50'), `${f} shell-v5 cache-bust`); }
 }
 ok(shellPages >= 50, `shell v5 pages ${shellPages} >= 50`);
 // 7. Clean hrefs exhaustive (no .html links in pages)
@@ -175,8 +175,8 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261228-uni49'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-uni49'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261228-uni50'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-uni50'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');
@@ -190,7 +190,7 @@ ok(read('public/manifest.json') === read('public/manifest.webmanifest'), 'public
 ok(sitemapPaths.length === 24, `sitemap stable 24 URLs, got ${sitemapPaths.length}`);
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
   ok(read(f).includes('rel="manifest"'), `${f} manifest linked`);
-  ok(read(f).includes('update.js?v=20261228-uni49'), `${f} update cache-bust`);
+  ok(read(f).includes('update.js?v=20261228-uni50'), `${f} update cache-bust`);
 }
 ok(read('assets/events-carousel.css').includes('N-09 anti-ghost'), 'carousel anti-ghost rule');
 ok(read('assets/site-polish.css').includes('07:33: floating Buddy'), 'floating Buddy phone size rule');
@@ -270,13 +270,14 @@ ok(polish.includes('.ub-empty-message{grid-column:1/-1!important;justify-self:ce
 ok(read('assets/hierarchy.js').includes('panel ub-empty-message'), 'hierarchy empty message class');
 ok(read('assets/phase1-catalogue.js').includes('panel ub-empty-message'), 'catalogue empty message class');
 
-// 27. Founder 2026-12-28 21:35 uni49: Buddy menu opens from
-// 3-dot trigger anchored to it; UniScholar icon scratch v2.
-ok(read('ai.html').includes('ub-rail-trigger'), 'buddy 3-dot trigger');
-ok(read('ai.html').includes('aria-label="Open Buddy menu">•••'), 'buddy 3-dot opens menu');
-ok(!read('ai.html').includes('data-toggle-rail aria-expanded="true"'), 'no header hamburger rail trigger');
-ok(read('assets/buddy-workspace.css').includes('uni49: Buddy side menu opens from'), 'anchored rail rule');
-ok(read('assets/buddy-workspace.css').includes('transform-origin:calc(100% - var(--ub-rail-origin-x'), 'rail origin at trigger');
+// 27. Founder correction 2026-12-28 21:42 uni50: Buddy side
+// menu opens from restored 3-dash; 3-dot opens settings menu.
+ok(read('ai.html').includes('ub-rail-trigger'), 'buddy 3-dash trigger');
+ok(read('ai.html').includes('aria-label="Open Buddy menu">☰'), 'buddy 3-dash opens side menu');
+ok(read('ai.html').includes('data-open-settings aria-label="Open Buddy settings">•••'), 'buddy 3-dot opens settings');
+ok(!read('ai.html').includes('aria-label="Open Buddy menu">•••'), 'buddy 3-dot does not open side menu');
+ok(read('assets/buddy-workspace.css').includes('uni50: restored 3-dash'), 'anchored rail rule');
+ok(read('assets/buddy-workspace.css').includes('transform-origin:var(--ub-rail-origin-x'), 'rail origin at 3-dash trigger');
 ok(read('assets/buddy-app.js').includes('anchorRail'), 'rail anchor js');
 ok(read('assets/brand/uni-scholar-icon.svg').includes('data-design="unischolar-v2"'), 'unischolar icon v2');
 ok(!read('assets/brand/uni-scholar-icon.svg').includes('M48 15'), 'unischolar icon no old cap');
