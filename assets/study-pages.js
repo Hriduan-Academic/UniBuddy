@@ -75,7 +75,7 @@ if($('ubxCourseGrid')){
    const t=typeOf(prog,c);
    el.innerHTML=`<span class="ubx-badge">${c.code||'Code pending'}</span><span class="ubx-badge teal">${t==='departmental'?'Departmental':t==='non-departmental'?'Non-departmental':'Classification pending'}</span><span class="ubx-badge amber">${branchOf(prog,c)}</span>
    <h3></h3><p class="ubx-meta">${/^\d+$/.test(c.semester)?'Semester '+c.semester:(c.semester||'Semester not specified')}${c.credits?' · '+c.credits+' credits':''}</p>
-   <p class="ubx-meta">Mid and Final material opens after accounts and UniArchive connect.</p>
+   <p class="ubx-meta">Mid and Final material opens after accounts and UniDrive connect.</p>
    <div class="ubx-actions"><a class="ubx-btn primary" href="${c.href}">Open course</a><a class="ubx-btn" href="exam-mode">Exam Mode</a><a class="ubx-btn" href="ai">Ask Buddy</a><button class="ubx-btn ubx-save-course" type="button" aria-pressed="${savedSet().has((c.code||'')+'|'+(c.title||''))}">${savedSet().has((c.code||'')+'|'+(c.title||''))?'Saved':'Save'}</button></div>`;
    el.querySelector('h3').textContent=c.title||c.name||'Course title pending official import';
    el.querySelector('.ubx-save-course').addEventListener('click',ev=>{const key=(c.code||'')+'|'+(c.title||'');const set=savedSet();

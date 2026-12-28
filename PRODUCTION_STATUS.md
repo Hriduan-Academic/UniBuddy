@@ -1,3 +1,9 @@
+## 2026-12-29 Uni83 UniTeach and UniDrive rename
+- Creator renamed UniTeach and Library renamed UniDrive from a different perspective: teaching action and the student's own connected drive, replacing UniForge and UniArchive everywhere with new open-book spark and cloud-folder icons.
+- UniDrive page options never connect to Courses or University pages: hero, private cards, folder cards and the All-in-one strip stay personal only.
+- Honesty kept: sample structure only, accounts, drives, uploads and downloads not connected. Checker retest owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
 ## 2026-12-29 Uni82 UniVerse format names permanent
 - Founder permanent rule 02:06 Asia/Dhaka: Pulse is stories, Sparks is short videos, Waves is long videos, Signals is posts and image posts under one name. Echoes and Frames are removed and must not return.
 - UniVerse hero, format strip, composer, feed badges and empty state use Signals. Permanent rule recorded in docs/UNIVERSE_FORMAT_NAMES.md.
