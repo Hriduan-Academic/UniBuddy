@@ -37,3 +37,7 @@ const search=document.getElementById('uvuSearch');if(search)search.addEventListe
 const rf=document.getElementById('uvuRefresh');if(rf)rf.onclick=()=>{render();toast('Feed refreshed. Learned interests reset on this device.');};
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='n'||e.key==='N'){const d=document.getElementById('uvuDraft');if(d)d.focus();}const fm=['Pulse','Sparks','Waves','Signals'];if(['1','2','3','4'].includes(e.key)){const b=document.querySelector('[data-format="'+fm[+e.key-1]+'"]');if(b)b.click();}});
 })();
+
+// Uni88 UniVerse series, chapters
+(()=>{document.querySelectorAll('[data-spark]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-spark]').forEach(x=>x.classList.toggle('primary',x===b));const n=document.getElementById('uvuSparkNow');if(n)n.textContent=b.dataset.spark+' · Sample Spark, playback not connected.';});
+document.querySelectorAll('[data-wave]').forEach(b=>b.onclick=()=>{const n=document.getElementById('uvuWaveNow');if(n)n.textContent=b.dataset.wave+' · Sample Wave, playback not connected.';});})();

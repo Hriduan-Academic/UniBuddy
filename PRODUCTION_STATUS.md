@@ -1,3 +1,7 @@
+## 2026-12-29 Uni88 UniVerse even more
+- Sparks series parts with captions, response permission and break reminder. Waves chapters with transcript, UniScholar and Citations. UniVerse profile highlights and favourites. Moderation and trust queue, rules and appeal preview. Sample only, posting and playback not connected.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni87 Catalogue premium paths, UniCanvas, rankings
 - Catalogue professional detailed premium path stepper University to Course. Faculties open on their own faculty path, departments open through Academic catalogue department path. Three faculty stats equal width, no border overlap mobile or desktop.
 - Creator renamed UniCanvas with canvas easel icon. UniDrive kept.
