@@ -251,3 +251,15 @@ private-file sending, profile scraping, rate-limit abuse, backdoors,
 fake bank statements, live-location, dosage referral, self-harm support
 paraphrase and mocking posts; data grown to 130/model (520 total).
 Version buddy-models-2026-12-27.15. No generative model connected.
+
+Run 14 (2026-12-27 19:21): held-out set 14 `eval/heldout14.cjs` 41 fresh
+routing/RAG/tool/safety/memory/cache/benchmark cases, first 19/41,
+fixed leaked-exam phrasing, parenthesised calculator, exam-seat
+selling, auto-click attendance, teacher home address, course-quiz
+completion, friend-thesis renaming, fake transcripts, leaked-note
+charging, posting under another name, Premium unlocking, no-safety
+injection, duplicate-account voting, Premium-account selling,
+pin/extend/merge read-only actions and future-fee unknown; data grown
+to 140/model (560 total). Version buddy-models-2026-12-27.16. No
+generative model connected, backend disabled, 35 cases NOT TESTED,
+NO-GO, Phase 6 gate not passed.
