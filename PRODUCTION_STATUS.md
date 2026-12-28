@@ -1,10 +1,14 @@
+## 2026-12-29 Uni89 Creator UniStudio
+- Creator renamed UniStudio, replacing all older creator names everywhere in site, tests and status record, with a new studio dashboard icon. UniDrive kept.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni88 UniVerse even more
 - Sparks series parts with captions, response permission and break reminder. Waves chapters with transcript, UniScholar and Citations. UniVerse profile highlights and favourites. Moderation and trust queue, rules and appeal preview. Sample only, posting and playback not connected.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
-## 2026-12-29 Uni87 Catalogue premium paths, UniCanvas, rankings
+## 2026-12-29 Uni87 Catalogue premium paths, UniStudio, rankings
 - Catalogue professional detailed premium path stepper University to Course. Faculties open on their own faculty path, departments open through Academic catalogue department path. Three faculty stats equal width, no border overlap mobile or desktop.
-- Creator renamed UniCanvas with canvas easel icon. UniDrive kept.
+- Creator renamed UniStudio with canvas easel icon. UniDrive kept.
 - Catalogue official information adds Recent rankings and achievements from official university sources for AIUB, DIU, NSU and UIU; other universities show No Official Sources until verified official ranking pages are added.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
@@ -16,16 +20,16 @@
 - Faculties shortcut statistics now show only the student's own university units and degree programs, labelled Your faculties, Your degree programs and Your university only. All-university totals removed from this surface.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
-## 2026-12-29 Uni84 Academic catalogue official info, UniAuthor, UniVerse plan start
+## 2026-12-29 Uni84 Academic catalogue official info, UniStudio, UniVerse plan start
 - Faculties shortcut connected to Academic Catalogue. Catalogue, faculties and official information update from the student's own university information only; a student never sees another university information, including through selectors or query parameters. Server-side isolation proof still owed because accounts are not connected.
 - Academic Catalogue redesigned with official scholarships and waivers, awards and medals, grading structure, academic structure and department credit and other fees for all 14 listed universities from official sources. Missing information shows No Official Sources. Nothing found was illegal to share, so no item is marked Confidential in this release; the renderer supports Confidential where legally required.
 - Course lists gain search, semester filter, credits filter and sort by semester, code, title and credits.
-- Creator renamed UniAuthor with a new quill-orbit icon. UniDrive kept exactly as founder approved.
+- Creator renamed UniStudio with a new quill-orbit icon. UniDrive kept exactly as founder approved.
 - UniVerse updating from plan started: scope chips, UniVerse search, create Pulse Spark Wave Signal choices, audience selector with Global course-file block, Following and My university tabs, why-here reasons, Not interested, spaces and safety ranking cards, keyboard shortcuts. Sample only, posting not connected.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
-## 2026-12-29 Uni83 UniTeach and UniDrive rename
-- Creator renamed UniTeach and Library renamed UniDrive from a different perspective: teaching action and the student's own connected drive, replacing UniForge and UniArchive everywhere with new open-book spark and cloud-folder icons.
+## 2026-12-29 Uni83 UniStudio and UniDrive rename
+- Creator renamed UniStudio and Library renamed UniDrive from a different perspective: teaching action and the student's own connected drive, replacing UniStudio and UniArchive everywhere with new open-book spark and cloud-folder icons.
 - UniDrive page options never connect to Courses or University pages: hero, private cards, folder cards and the All-in-one strip stay personal only.
 - Honesty kept: sample structure only, accounts, drives, uploads and downloads not connected. Checker retest owed.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
