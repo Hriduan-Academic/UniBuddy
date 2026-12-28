@@ -25,7 +25,15 @@ ok(css.includes('.header-actions .ub-top-buddy,.header-actions .ub-top-creator{d
 ok(css.includes('.header-actions .ub-phone-only{display:grid!important}'),'phone header shortcuts visible');
 const vercel=JSON.parse(fs.readFileSync('vercel.json','utf8'));
 ok(vercel.redirects.some(r=>r.source==='/creator'&&r.destination==='/earn'),'/creator redirects to /earn');
-ok(fs.readFileSync('_redirects','utf8').includes('/creator /earn 302'),'pages /creator redirect');
+ok(fs.readFileSync('_redirects','utf8')==='/creator /earn 302\n','pages _redirects only creator rule, no pretty-url loop');
+ok(fs.readFileSync('public/_redirects','utf8')==='/creator /earn 302\n','public _redirects only creator rule');
+const buildSrc=fs.readFileSync('scripts/build-site.cjs','utf8');
+ok(buildSrc.includes("'/creator /earn 302'")&&!buildSrc.includes('/${name} /${name}.html 200'),'build generator keeps creator, no .html rewrite loop');
+ok(vercel.redirects[0].source==='/creator'&&vercel.redirects[0].destination==='/earn','vercel creator redirect first');
+ok(!vercel.rewrites.some(r=>r.source==='/creator'),'vercel no creator rewrite conflict');
+const creatorStub=fs.readFileSync('creator.html','utf8');
+ok(creatorStub.includes('url=earn')&&creatorStub.includes('noindex'),'github pages creator stub refreshes to earn');
+ok(creatorStub===fs.readFileSync('public/creator.html','utf8'),'creator stub root/public parity');
 ok(!fs.readFileSync('sitemap.xml','utf8').includes('/creator<'),'creator not in sitemap');
 
 

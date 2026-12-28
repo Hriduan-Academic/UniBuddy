@@ -38,7 +38,7 @@ ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parit
 const EXPECTED_VISIBLE = { 360: [8, 29], 390: [8, 29], 430: [8, 29], 1440: [12, 29] };
 ok(Object.keys(EXPECTED_VISIBLE).length === 4, 'visible count pins for 360/390/430/1440');
 let standard = 0, legal = 0;
-for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html'))) {
+for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'creator.html')) { // creator.html is a redirect stub, not a shell page
   const s = fs.readFileSync(f, 'utf8');
   const h = s.match(/<header[\s\S]*?<\/header>/), ft = s.match(/<footer[\s\S]*?<\/footer>/);
   const hc = h ? (h[0].match(/<(?:a|button)\b/g) || []).length : 0;

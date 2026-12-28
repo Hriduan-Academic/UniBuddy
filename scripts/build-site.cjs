@@ -44,12 +44,14 @@ const routeNames = fs.readdirSync(publicDir)
   .filter(name => name.endsWith('.html') && name !== '404.html')
   .map(name => name.slice(0, -5))
   .sort();
+// Cloudflare Pages serves extensionless clean URLs natively and
+// redirects .html URLs to them. Rewriting /ai to /ai.html here makes
+// Pages canonicalise the destination back to /ai, a self-redirect
+// loop on every subroute, so _redirects must carry only the one
+// rule Pages cannot infer. The build must also keep /creator: a
+// hand-edited _redirects is overwritten by this generator.
 const redirectRules = [
-  '/index.html / 301',
-  ...routeNames.filter(name => name !== 'index').map(name => `/${name}.html /${name} 301`),
-  '/ /index.html 200',
-  ...routeNames.filter(name => name !== 'index').map(name => `/${name} /${name}.html 200`),
-  '/* /404.html 404',
+  '/creator /earn 302',
   ''
 ].join('\n');
 fs.writeFileSync(path.join(publicDir, '_redirects'), redirectRules);
@@ -75,12 +77,13 @@ const vercelConfig = {
     headers: securityHeaders.map(([key, value]) => ({ key, value }))
   }],
   redirects: [
+    { source: '/creator', destination: '/earn', permanent: false },
     { source: '/index.html', destination: '/', permanent: true },
-    ...routeNames.filter(name => name !== 'index').map(name => ({ source: `/${name}.html`, destination: `/${name}`, permanent: true }))
+    ...routeNames.filter(name => name !== 'index' && name !== 'creator').map(name => ({ source: `/${name}.html`, destination: `/${name}`, permanent: true }))
   ],
   rewrites: [
     { source: '/', destination: '/index.html' },
-    ...routeNames.filter(name => name !== 'index').map(name => ({ source: `/${name}`, destination: `/${name}.html` }))
+    ...routeNames.filter(name => name !== 'index' && name !== 'creator').map(name => ({ source: `/${name}`, destination: `/${name}.html` }))
   ]
 };
 fs.writeFileSync(path.resolve(__dirname, '../vercel.json'), `${JSON.stringify(vercelConfig, null, 2)}\n`);
