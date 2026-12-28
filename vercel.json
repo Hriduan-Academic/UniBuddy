@@ -191,6 +191,11 @@
       "permanent": true
     },
     {
+      "source": "/integrity.html",
+      "destination": "/integrity",
+      "permanent": true
+    },
+    {
       "source": "/library.html",
       "destination": "/library",
       "permanent": true
@@ -480,6 +485,10 @@
     {
       "source": "/help",
       "destination": "/help.html"
+    },
+    {
+      "source": "/integrity",
+      "destination": "/integrity.html"
     },
     {
       "source": "/library",

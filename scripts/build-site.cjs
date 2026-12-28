@@ -18,7 +18,7 @@ try {
 const origin = base.origin;
 
 // Only substantive, intentionally public pages belong in search results.
-const publicRoutes = ["/", "/welcome", "/courses", "/library", "/scholar", "/cite", "/universities", "/faculties", "/community", "/ai", "/videos", "/alumni", "/events", "/ambassadors", "/help", "/privacy", "/terms", "/policies", "/transparency", "/brand", "/academic", "/shortcuts", "/low-data", "/exam-mode"];
+const publicRoutes = ["/", "/welcome", "/courses", "/library", "/scholar", "/cite", "/integrity", "/universities", "/faculties", "/community", "/ai", "/videos", "/alumni", "/events", "/ambassadors", "/help", "/privacy", "/terms", "/policies", "/transparency", "/brand", "/academic", "/shortcuts", "/low-data", "/exam-mode"];
 const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -86,6 +86,20 @@ const vercelConfig = {
     ...routeNames.filter(name => name !== 'index' && name !== 'creator').map(name => ({ source: `/${name}`, destination: `/${name}.html` }))
   ]
 };
+// Guard: every sitemap route must resolve through a clean-route rewrite
+// to a real page, so a linked public page can never ship as a 404 with a
+// stale sitemap again (uni54 /integrity).
+for (const route of publicRoutes) {
+  const name = route === '/' ? 'index' : route.slice(1);
+  if (!fs.existsSync(path.join(publicDir, `${name}.html`))) {
+    console.error(`Public route ${route} has no public/${name}.html page.`);
+    process.exit(1);
+  }
+  if (!vercelConfig.rewrites.some(rule => rule.source === route)) {
+    console.error(`Public route ${route} has no Vercel clean-route rewrite.`);
+    process.exit(1);
+  }
+}
 fs.writeFileSync(path.resolve(__dirname, '../vercel.json'), `${JSON.stringify(vercelConfig, null, 2)}\n`);
 
 console.log(`Generated ${routeNames.length} clean routes, deployment headers, robots.txt and sitemap.xml for ${origin}.`);

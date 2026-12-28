@@ -35,6 +35,9 @@ const creatorStub=fs.readFileSync('creator.html','utf8');
 ok(creatorStub.includes('url=earn')&&creatorStub.includes('noindex'),'github pages creator stub refreshes to earn');
 ok(creatorStub===fs.readFileSync('public/creator.html','utf8'),'creator stub root/public parity');
 ok(!fs.readFileSync('sitemap.xml','utf8').includes('/creator<'),'creator not in sitemap');
+ok(vercel.rewrites.some(r=>r.source==='/integrity'&&r.destination==='/integrity.html'),'/integrity clean-route rewrite');
+ok(vercel.redirects.some(r=>r.source==='/integrity.html'&&r.destination==='/integrity'),'/integrity.html redirects to clean route');
+ok(buildSrc.includes('"/integrity"'),'build generator publicRoutes includes /integrity so sitemap keeps it');
 
 
 const carCss=fs.readFileSync('assets/events-carousel.css','utf8');
