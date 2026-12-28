@@ -1,5 +1,5 @@
 const fs=require('fs'),glob=require('fs').readdirSync;let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
-const sec2=['Home','Courses','Library','Ask Buddy','Uni Scholar','Community','Messages','Creator'];
+const sec2=['Home','Courses','Library','Ask Buddy','UniScholar','Community','Messages','Creator'];
 const sec3=['Search UniBuddy','Notifications','Switch color theme','Account'];
 for(const dir of ['.','public']){
  for(const file of glob(dir).filter(x=>x.endsWith('.html'))){

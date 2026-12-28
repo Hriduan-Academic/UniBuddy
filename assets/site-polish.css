@@ -1703,7 +1703,7 @@ html[data-theme="dark"] .ub-footer-campus,html[data-theme="dark"] .footer-bottom
 .directory-arrow .ui-icon-arrow-right svg{width:16px;height:16px;stroke-width:2.6}
 .directory-card>.directory-arrow>.ui-icon-arrow-right,.directory-heading>a>span>.ui-icon-arrow-right{width:16px!important;height:16px!important;background:transparent!important;box-shadow:none!important;border:0!important}
 
-/* Founder 2026-12-28 19:57 uni35 Uni Scholar icon buttons like
+/* Founder 2026-12-28 19:57 uni35 UniScholar icon buttons like
    Buddy icon buttons throughout the platform. */
 .ub-scholar-tab-icon{width:30px;height:30px;border-radius:9px;object-fit:contain}
 .ub-scholar-bottom-icon{width:30px;height:30px;border-radius:9px;object-fit:contain}
@@ -1770,24 +1770,24 @@ html[data-theme="dark"] .header-actions .theme-toggle::after{background:none;opa
 }
 @media(prefers-reduced-motion:reduce){.ub-home-catalogue .ub-allinone-links a::before{animation:none!important}}
 
-/* Founder 2026-12-28 20:25 uni39: Uni Scholar icon is always
+/* Founder 2026-12-28 20:25 uni39: UniScholar icon is always
    circular, never square, and fully inside the side menu. */
 .ub-scholar-tab-icon,.ub-scholar-bottom-icon{border-radius:50%!important;object-fit:contain!important;overflow:visible}
 .ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:30px!important;height:30px!important;max-width:100%;max-height:100%;border-radius:50%!important;object-fit:contain!important;overflow:visible}
 .mobile-menu a .ub-menu-icon{overflow:visible}
 .ub-legal-scholar-icon img{border-radius:50%!important;object-fit:contain!important}
 
-/* Founder 2026-12-28 20:31 uni40: updated circular Uni Scholar icon everywhere. */
+/* Founder 2026-12-28 20:31 uni40: updated circular UniScholar icon everywhere. */
 img[src*="uni-scholar-icon"]{aspect-ratio:1;border-radius:50%!important;object-fit:contain!important;overflow:visible;flex:none}
 .ub-scholar-tab-icon,.ub-scholar-bottom-icon{width:32px!important;height:32px!important;filter:drop-shadow(0 5px 10px rgb(89 83 200/.38))}
 .ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:32px!important;height:32px!important;filter:drop-shadow(0 5px 10px rgb(89 83 200/.35))}
 .ub-legal-scholar-icon img{width:100%!important;height:100%!important}
 
-/* Founder 2026-12-28 20:41 uni42: Uni Scholar UI design and colour
+/* Founder 2026-12-28 20:41 uni42: UniScholar UI design and colour
    theme integrated throughout every page, without changing anything
    else. Same indigo-teal-amber palette, lavender-mint-cream hero
    gradient, gradient crown, 26-30px panels, pill gradient buttons,
-   tinted chips and soft shadows as the Uni Scholar page. Colours,
+   tinted chips and soft shadows as the UniScholar page. Colours,
    backgrounds, borders, radii and shadows only: no layout, spacing,
    typography, content or behaviour change. */
 :root{--ub-canvas:#f7f6ff;--ub-surface:#ffffff;--ub-surface-soft:#f4f2ff;--ub-ink:#232344;--ub-muted:#56566d;--ub-line:#e3def5;--ub-accent:#4f46c8;--ub-accent-hover:#312e81;--ub-accent-soft:#eceaff;--ub-focus:#f2a900;--ub-radius:22px;--ub-scholar-grad:linear-gradient(120deg,#312e81,#6c5ce7 42%,#0e9f8a 82%,#14b8a6);--ub-scholar-hero:linear-gradient(125deg,#e6e2ff,#dff7f1 62%,#fff4d6);--ub-scholar-crown:linear-gradient(90deg,#312e81,#6c5ce7,#0e9f8a,#f2a900)}
@@ -1825,7 +1825,7 @@ body .ub-icon-tab[aria-current="page"]{background:var(--ub-scholar-grad);color:#
 @media(max-width:640px){body .page-intro,body .hero,body .ub-hero{border-radius:24px}body .panel,body .feature-card,body .course-card,body .ub-card,body .directory-card,body .post,body .reel{border-radius:22px}}
 @media(prefers-reduced-motion:reduce){body .button.primary,body .btn.primary{transition:none}body .button.primary:hover,body .btn.primary:hover{transform:none}}
 /* Checker 2026-12-28 20:33 strict P3: dock Community clipped at 390,
-   Uni Scholar tight. Weighted columns give the two longest labels
+   UniScholar tight. Weighted columns give the two longest labels
    wider cells, slightly smaller label type, all eight buttons still
    fitted inside the phone width with no clipping. */
 @media(max-width:760px){
@@ -1833,3 +1833,65 @@ body .ub-icon-tab[aria-current="page"]{background:var(--ub-scholar-grad);color:#
  .bottom-nav .ub-bottom-item{font-size:clamp(6.8px,1.92vw,9px);letter-spacing:-.05em;padding-inline:0}
  .bottom-nav .ub-bottom-item span{overflow:visible;text-overflow:clip}
 }
+
+/* Founder 2026-12-28 20:55 uni43: previous transparent carousel
+   buttons restored in mobile and desktop, light and dark. No glass
+   gradient, no solid hover, no pill container behind the controls. */
+.ub-carousel-ui{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ub-carousel-btn,html[data-theme="dark"] .ub-carousel-btn{background:transparent!important;background-image:none!important;border:1.5px solid rgb(255 255 255/.65)!important;color:#fff!important;box-shadow:0 2px 10px rgb(8 10 34/.18)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ub-carousel-btn:hover,html[data-theme="dark"] .ub-carousel-btn:hover{background:rgb(255 255 255/.16)!important;background-image:none!important;border-color:rgb(255 255 255/.9)!important;transform:translateY(-1px)}
+.ub-carousel-btn:focus-visible{outline:3px solid #ffd166!important;outline-offset:3px;background:rgb(255 255 255/.16)!important}
+.ub-carousel-btn:active{background:rgb(255 255 255/.24)!important}
+.ub-carousel-btn .ui-icon-arrow-left,.ub-carousel-btn .ui-icon-arrow-right{background:transparent!important;color:#fff!important;filter:drop-shadow(0 1px 3px rgb(8 10 34/.55))}
+.ub-dot{background:rgb(255 255 255/.38)!important}
+.ub-dot[aria-current="true"]{background:#fff!important}
+.ub-counter{background:transparent!important;border:1px solid rgb(255 255 255/.45)!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:reduce){.ub-carousel-btn:hover{transform:none}}
+
+/* Founder 2026-12-28 20:55 uni43: Buddy page matched to the new
+   UniScholar UI design and structure. Same indigo-teal-amber
+   palette, lavender-mint-cream hero gradient, gradient crown,
+   26-30px panels, pill gradient primary buttons, tinted chips,
+   kicker pills and amber focus as the UniScholar page, in light
+   and dark. Content, honesty wording and behaviour unchanged. */
+.ub-buddy-app{--buddy-bg:#f7f6ff;--buddy-rail:#f1efff;--buddy-context:#e9f8f2;--buddy-surface:#ffffff;--buddy-soft:#f4f2ff;--buddy-ink:#232344;--buddy-muted:#56566d;--buddy-line:#e3def5;--buddy-accent:#4f46c8;--buddy-accent-ink:#ffffff;--buddy-chip:#ffffff}
+html[data-theme="dark"] .ub-buddy-app{--buddy-bg:#1d1d31;--buddy-rail:#23234a;--buddy-context:#17332f;--buddy-surface:#26263d;--buddy-soft:#2d2d42;--buddy-ink:#f5f4f7;--buddy-muted:#d6d3de;--buddy-line:#45458a;--buddy-accent:#8b82ff;--buddy-accent-ink:#171622;--buddy-chip:#2d2d42}
+.ub-buddy-shell{background:linear-gradient(90deg,#312e81,#6c5ce7,#0e9f8a,#f2a900) top/100% 6px no-repeat,var(--buddy-bg);border:1px solid var(--buddy-line);border-radius:30px;box-shadow:0 20px 46px rgb(89 83 200/.16)}
+html[data-theme="dark"] .ub-buddy-shell{box-shadow:0 20px 46px rgb(0 0 0/.42)}
+.ub-buddy-rail{background:linear-gradient(180deg,#e6e2ff,#dff7f1 72%,#fff4d6);border-right:1px solid var(--buddy-line)}
+html[data-theme="dark"] .ub-buddy-rail{background:linear-gradient(180deg,#2b2b63,#173f3a 78%,#3a2f14)}
+.ub-buddy-context{background:linear-gradient(180deg,#dff7f1,#fff4d6);border-left:1px solid var(--buddy-line)}
+html[data-theme="dark"] .ub-buddy-context{background:linear-gradient(180deg,#173f3a,#3a2f14)}
+.ub-buddy-main{background:linear-gradient(125deg,#e6e2ff,#dff7f1 62%,#fff4d6) top/100% 300px no-repeat,var(--buddy-bg)}
+html[data-theme="dark"] .ub-buddy-main{background:linear-gradient(125deg,#2b2b63,#173f3a 68%,#3a2f14) top/100% 300px no-repeat,var(--buddy-bg)}
+.ub-buddy-topbar{background:color-mix(in srgb,var(--buddy-surface) 72%,transparent);border-bottom:1px solid var(--buddy-line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ub-buddy-thread h2{background:linear-gradient(120deg,#312e81,#6c5ce7 42%,#0e9f8a 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] .ub-buddy-thread h2{background:linear-gradient(120deg,#c9c3ff,#8b82ff 42%,#2dd4bf 82%);-webkit-background-clip:text;background-clip:text}
+.ub-buddy-hero-mark{border-radius:50%;background:rgb(255 255 255/.72);box-shadow:0 14px 34px rgb(89 83 200/.28),inset 0 1px 0 #fff;padding:6px}
+html[data-theme="dark"] .ub-buddy-hero-mark{background:rgb(255 255 255/.92)}
+.ub-new-chat,.ub-buddy-app .ub-new-chat:disabled,.ub-send,.ub-buddy-app .ub-send:disabled{background:linear-gradient(120deg,#312e81,#6c5ce7 42%,#0e9f8a 82%,#14b8a6)!important;background-size:180% 100%!important;color:#fff!important;border:1px solid rgb(255 255 255/.45)!important;border-radius:999px!important;box-shadow:0 14px 30px rgb(89 83 200/.38),inset 0 1px 0 rgb(255 255 255/.55)!important}
+.ub-model-card{background:linear-gradient(90deg,#312e81,#6c5ce7,#0e9f8a,#f2a900) top/100% 4px no-repeat,linear-gradient(180deg,var(--buddy-surface),var(--buddy-soft))!important;border:1px solid var(--buddy-line)!important;border-radius:20px!important;box-shadow:0 10px 26px rgb(23 26 61/.08)}
+.ub-buddy-models .ub-model-card[aria-pressed="true"]{border-color:#6c5ce7!important;box-shadow:0 0 0 2px rgb(108 92 231/.35),0 14px 30px rgb(89 83 200/.22)}
+.ub-model-state{display:inline-flex;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,rgb(108 92 231/.14),rgb(14 159 138/.16));border:1px solid rgb(108 92 231/.30);color:#4038a8;font-weight:800}
+html[data-theme="dark"] .ub-model-state{background:#37335c;color:#d3ceff;border-color:#4c4c94}
+.ub-composer{background:var(--buddy-surface);border:1.5px solid rgb(108 92 231/.40);border-radius:999px;box-shadow:0 16px 38px rgb(89 83 200/.22),inset 0 1px 0 rgb(255 255 255/.6)}
+.ub-composer:focus-within{border-color:#6c5ce7;outline:3px solid rgb(108 92 231/.28);outline-offset:2px}
+.ub-composer-icon{background:linear-gradient(135deg,#eceaff,#dcf7ef)!important;border:1px solid rgb(108 92 231/.35)!important;color:#3730a3!important}
+html[data-theme="dark"] .ub-composer-icon{background:linear-gradient(135deg,#37335c,#0d3d33)!important;color:#e8e6ff!important;border-color:#4c4c94!important}
+.ai-suggest{background:linear-gradient(90deg,#312e81,#6c5ce7,#0e9f8a,#f2a900) top/100% 4px no-repeat,linear-gradient(180deg,var(--buddy-surface),var(--buddy-soft))!important;border:1px solid var(--buddy-line)!important;border-radius:22px!important;box-shadow:0 12px 30px rgb(23 26 61/.10)}
+.ai-suggest:hover{border-color:#6c5ce7!important;transform:translateY(-2px)}
+.ub-quick-actions button,.ub-prompt-tabs button,.ub-tool-chip,.ub-composer-tools button,.ub-status-pill{background:linear-gradient(135deg,rgb(108 92 231/.12),rgb(14 159 138/.14))!important;border:1px solid rgb(108 92 231/.32)!important;color:var(--buddy-ink)!important;border-radius:999px!important;font-weight:800}
+html[data-theme="dark"] .ub-quick-actions button,html[data-theme="dark"] .ub-prompt-tabs button,html[data-theme="dark"] .ub-tool-chip,html[data-theme="dark"] .ub-composer-tools button,html[data-theme="dark"] .ub-status-pill{background:#37335c!important;border-color:#4c4c94!important;color:#e8e6ff!important}
+.ub-quick-actions button[aria-pressed="true"],.ub-prompt-tabs button[aria-selected="true"]{background:linear-gradient(120deg,#312e81,#6c5ce7 42%,#0e9f8a 82%)!important;color:#fff!important;border-color:rgb(255 255 255/.45)!important}
+.ub-context-list li,.ub-settings-grid section,.ub-vault-hit{background:linear-gradient(90deg,#312e81,#6c5ce7,#0e9f8a,#f2a900) top/100% 4px no-repeat,var(--buddy-surface);border:1px solid var(--buddy-line);border-radius:20px}
+.ub-msg.user{background:linear-gradient(120deg,#312e81,#6c5ce7 42%,#0e9f8a 82%)!important;color:#fff!important}
+.ub-msg.buddy,.ub-buddy-thread .ai-bubble.buddy{background:var(--buddy-surface);border:1px solid var(--buddy-line);border-radius:20px}
+.ub-rail-nav a,.ub-rail-nav button,.ub-rail-account a,.ub-rail-account button{border-radius:999px}
+.ub-rail-nav a:hover,.ub-rail-account a:hover{background:linear-gradient(135deg,rgb(108 92 231/.14),rgb(14 159 138/.16))}
+.ub-buddy-app input,.ub-buddy-app select{border:1.5px solid var(--buddy-line);border-radius:999px;background:var(--buddy-surface);color:var(--buddy-ink)}
+.ub-buddy-app input:focus,.ub-buddy-app select:focus{outline:3px solid rgb(108 92 231/.35);border-color:#6c5ce7}
+.ub-model-picker .ub-select-trigger{border-radius:999px!important;background:linear-gradient(135deg,#eceaff,#dcf7ef)!important;border:1.5px solid rgb(108 92 231/.40)!important;color:#3730a3!important;font-weight:850}
+html[data-theme="dark"] .ub-model-picker .ub-select-trigger{background:linear-gradient(135deg,#37335c,#0d3d33)!important;color:#e8e6ff!important;border-color:#4c4c94!important}
+.ub-buddy-app :focus-visible,.ub-dialog :focus-visible{outline:3px solid #f2a900;outline-offset:3px}
+@media(max-width:640px){.ub-buddy-shell{border-radius:24px}.ub-composer{border-radius:28px}.ai-suggest{border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.ai-suggest:hover{transform:none}}

@@ -1,5 +1,5 @@
 
-/* Uni Scholar 2026-12-28.
+/* UniScholar 2026-12-28.
    In-platform scholarly search in UniBuddy brand. Lawful free APIs only:
    Crossref (primary, keyless, CORS) merged with OpenAlex when it answers.
    Google Scholar has no official public API and does not allow automated
@@ -162,7 +162,7 @@ function render(){
  const tabLabel={papers:'Papers',journals:'Journals',authors:'Authors'}[state.tab];
  list.dataset.scholarTab=state.tab;
  $('#scholarStatus').dataset.scholarTab=state.tab;
- $('#scholarStatus').textContent=rows.length?`${tabLabel}: ${rows.length} result${rows.length===1?'':'s'} inside Uni Scholar. Open a result for details, save it on this device, or follow its DOI to the publisher.`:`${tabLabel}: no results matched. Try fewer words, a wider year range, or another type.`;
+ $('#scholarStatus').textContent=rows.length?`${tabLabel}: ${rows.length} result${rows.length===1?'':'s'} inside UniScholar. Open a result for details, save it on this device, or follow its DOI to the publisher.`:`${tabLabel}: no results matched. Try fewer words, a wider year range, or another type.`;
  list.innerHTML=rows.map((r,i)=>`<li class="ub-paper">
   <div class="ub-paper-badges"><span class="ub-badge-chip">${esc(r.type||'work')}</span>${r.oa||r.pdf?'<span class="ub-badge-chip oa">Open access</span>':''}${isOwnUni(r)?'<span class="ub-badge-chip uni">Your university</span>':''}${citationLabel(r)?`<span class="ub-badge-chip">${esc(citationLabel(r))}</span>`:''}${versionLabel(r)?`<span class="ub-badge-chip uni">${esc(versionLabel(r))}</span>`:''}${(r.integrity||[]).length?`<span class="ub-badge-chip" style="background:#fde2e2;color:#8c1d1d">${esc(r.integrity.join(', '))} — check publisher record</span>`:''}</div>
   <h3>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}</h3>

@@ -1,5 +1,11 @@
-## 2026-12-28 Uni42 Uni Scholar theme throughout platform
-- Uni Scholar UI design and colour theme integrated throughout all pages without changing anything else: indigo-teal-amber palette, lavender-mint-cream hero gradient, gradient crown, 26-30px panels, pill gradient buttons, tinted chips, soft shadows, light and dark.
+## 2026-12-28 Uni43 transparent carousel, UniScholar icon, Buddy page new UI
+- Previous transparent carousel buttons restored in mobile and desktop, light and dark: no glass gradient, no solid hover, no pill container behind controls.
+- UniScholar icon updated throughout the platform with a cleaner professional circular design, never square or cut off.
+- Buddy page matched to the new UniScholar UI design and structure: indigo-teal-amber palette, hero gradient, gradient crown, pill gradient buttons, tinted chips, light and dark. Content and honesty wording unchanged, chat not connected.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
+## 2026-12-28 Uni42 UniScholar theme throughout platform
+- UniScholar UI design and colour theme integrated throughout all pages without changing anything else: indigo-teal-amber palette, lavender-mint-cream hero gradient, gradient crown, 26-30px panels, pill gradient buttons, tinted chips, soft shadows, light and dark.
 - Colours, backgrounds, borders, radii and shadows only. No layout, spacing, typography, content or behaviour change.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
@@ -9,15 +15,15 @@
 - No button or filter overlaps section border at 360/390/430/980/1440 light/dark.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
-## 2026-12-28 Uni40 Uni Scholar icon and buttons
-- Updated circular professional Uni Scholar icon throughout header, mobile control bar, side menu, footer, footer card and Scholar hero; never square or cut off.
+## 2026-12-28 Uni40 UniScholar icon and buttons
+- Updated circular professional UniScholar icon throughout header, mobile control bar, side menu, footer, footer card and Scholar hero; never square or cut off.
 - Papers, Journals and Authors buttons redesigned premium with descriptors, selected check, readable light/dark states and immediate click reaction.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
-## 2026-12-28 Uni39 buttons, moon mode icon, circular Uni Scholar
+## 2026-12-28 Uni39 buttons, moon mode icon, circular UniScholar
 - Catalogue buttons have exactly centred labels with consistent right chevron chips; Find your space copy and arrows use one precise position system; heading action is a centred pill.
 - Header dark-mode look is a simple full-moon glyph with soft craters and no star; light mode keeps the sun.
-- Uni Scholar icon is circular everywhere, never square, with artwork inset so it is fully visible and never cut off in the side menu.
+- UniScholar icon is circular everywhere, never square, with artwork inset so it is fully visible and never cut off in the side menu.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
 
 ## 2026-12-28 Buddy Scholar tools and connected-model registry

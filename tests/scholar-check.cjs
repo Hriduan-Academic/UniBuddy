@@ -1,11 +1,11 @@
-// Uni Scholar 2026-12-28: lawful APIs, brand, nav, route consistency.
+// UniScholar 2026-12-28: lawful APIs, brand, nav, route consistency.
 const fs=require('node:fs');let n=0;const ok=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1;}n++;};
 const page=fs.readFileSync('scholar.html','utf8'),pub=fs.readFileSync('public/scholar.html','utf8');
 const js=fs.readFileSync('assets/scholar.js','utf8'),css=fs.readFileSync('assets/scholar.css','utf8');
 const ui=fs.readFileSync('assets/site-ui.js','utf8'),index=fs.readFileSync('index.html','utf8');
 ok(page===pub,'scholar root/public parity');
 ok(js===fs.readFileSync('public/assets/scholar.js','utf8')&&css===fs.readFileSync('public/assets/scholar.css','utf8'),'scholar assets parity');
-ok(page.includes('Uni Scholar')&&page.includes('Find the research.')&&page.includes('Cite it with confidence.'),'own brand hero');
+ok(page.includes('UniScholar')&&page.includes('Find the research.')&&page.includes('Cite it with confidence.'),'own brand hero');
 ok(js.includes('api.crossref.org/works')&&js.includes('api.openalex.org/works')&&js.includes('api.crossref.org/journals'),'Crossref + OpenAlex papers and journals');
 ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('search this title on Google Scholar (external site)')&&js.includes('ub-paper-ext'),'Google Scholar only labelled external link');
 ok(page.includes('offers no official public API or embedding')&&page.includes('not affiliated with Google'),'Google Scholar limitation stated plainly');
@@ -13,8 +13,8 @@ ok(page.includes('Crossref and OpenAlex'),'subtle data credit');
 for(const id of ['scholarQuery','scholarFrom','scholarTo','scholarType','scholarSort','scholarOA','scholarUni','scholarResults','scholarSaved'])ok(page.includes(`id="${id}"`),id);
 ok(js.includes('ub-scholar-saved')&&page.includes('Saved on this device')===false&&js.includes('Account sync is not connected yet'),'save on device honest');
 ok(js.includes('My university')||page.includes('My university first'),'own-university relevance');
-ok(index.includes('ub-scholar-tab')&&index.includes('<a href="scholar">Uni Scholar</a>'),'desktop header and footer Scholar');
-ok(ui.includes("'scholar', 'Uni Scholar'")&&ui.includes('scholarimg'),'mobile control bar Scholar with brand icon');
+ok(index.includes('ub-scholar-tab')&&index.includes('<a href="scholar">UniScholar</a>'),'desktop header and footer Scholar');
+ok(ui.includes("'scholar', 'UniScholar'")&&ui.includes('scholarimg'),'mobile control bar Scholar with brand icon');
 ok(fs.readFileSync('sitemap.xml','utf8').includes('/scholar</loc>'),'sitemap scholar');
 ok(!fs.readFileSync('robots.txt','utf8').includes('Disallow: /scholar'),'robots allows scholar');
 ok(fs.readFileSync('scripts/build-site.cjs','utf8').includes('"/scholar"'),'build public route scholar');
@@ -28,7 +28,7 @@ console.log('scholar-equivalent workflows pinned');
 // Scholar integrity and legality (founder 2026-12-28 15:05)
 for(const m of ['abstractLicence','CC0 metadata','is_retracted','update-to','citationLabel','never merged into one number','Preprint — not yet peer reviewed','never a copied PDF','Report it for correction or removal','Provenance: metadata from','retrieved','Canonical DOI','Venue ISSN','Author and venue matching can be uncertain'])
  ok(js.includes(m),'integrity '+m);
-ok(page.includes('How Uni Scholar protects integrity'),'public integrity wording');
+ok(page.includes('How UniScholar protects integrity'),'public integrity wording');
 ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('(external site)'),'no Google Scholar scraping or embedding');
 console.log('scholar integrity pinned');
 // Founder 2026-12-28 15:18: Scholar UI + speed, no information lost
