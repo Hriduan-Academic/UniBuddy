@@ -1726,3 +1726,8 @@ html[data-theme="dark"] .ub-footer-campus,html[data-theme="dark"] .footer-bottom
  .ub-slide-copy{bottom:62px!important;max-height:calc(100% - 72px);overflow:hidden}
  .ub-carousel-ui{bottom:8px!important}
 }
+
+/* Founder 2026-12-28 20:04 uni37 neutral symbols: no one-eyed
+   icon, no crescent, theme switch is a neutral contrast disc. */
+html[data-theme="dark"] .header-actions .theme-toggle::before{background:linear-gradient(90deg,#ffe9a8 0 50%,#23235f 50% 100%);border:2px solid #ffe9a8;box-shadow:0 0 10px 1px rgb(255 233 168/.35);transform:translate(-50%,-50%) rotate(0deg) scale(1)}
+html[data-theme="dark"] .header-actions .theme-toggle::after{background:none;opacity:0}

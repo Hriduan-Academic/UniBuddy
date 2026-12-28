@@ -420,7 +420,7 @@
       wave:'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
       check:'M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3',
       shield:'M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z',
-      eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',
       scale:'M12 3v18M5 21h14M12 6l-5 0M12 6l5 0M7 6l-2.5 6a3.5 3.5 0 0 0 5 0zM17 6l-2.5 6a3.5 3.5 0 0 0 5 0z',
       id:'M12 11.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM5.3 20.2c.8-3.6 3.4-5.4 6.7-5.4s5.9 1.8 6.7 5.4M18.7 3.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z',
       doc:'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
@@ -432,7 +432,7 @@
       ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']]],
       ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Uploads','upload','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','id'],['Settings','settings','gear']]],
       ['Support', [['Search','search','search'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
-      ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','eye']]]
+      ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','layers']]]
     ];
     const menu = document.querySelector('#mobile-menu');
     if (menu && !menu.dataset.ubGrouped) {
@@ -487,7 +487,7 @@
     });
     // Founder 2026-12-28 18:30: every footer button carries its own
     // icon before its name (never the same dot), same as side menu.
-    const footerIcons = {'./':'home',courses:'book',library:'library',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'users',messages:'chat',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save',upload:'upload',earn:'play',notifications:'bell',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'search',privacy:'shield',terms:'doc',policies:'scale',transparency:'eye'};
+    const footerIcons = {'./':'home',courses:'book',library:'library',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'users',messages:'chat',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save',upload:'upload',earn:'play',notifications:'bell',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'search',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
     document.querySelectorAll('.ub-footer-col a, .footer-bottom a').forEach(a => {
       if (a.querySelector('.ub-footer-icon')) return;
       const icon = footerIcons[a.getAttribute('href')];
