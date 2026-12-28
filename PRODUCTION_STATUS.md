@@ -1,3 +1,28 @@
+## 2026-12-29 Uni63 production status record brought current
+- This record now covers Uni59 to Uni62, which were live but missing here. No page, shell, count, route or wording change in this release.
+- Checker 2026-12-29 00:03 +06: Phase 1 PASS on the Uni60 build, 264 loads phone and desktop, light and dark, no known fault open. Uni61 and Uni62 live after that check, checker retest still owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no real login, money or live generative model. Not production-ready.
+
+## 2026-12-29 Uni62 Floating Buddy visible animation
+- The floating Buddy button now has a gentle continuous bob animation on mobile and desktop, over the existing image, so it never reads as stuck. Size, anchor and white circle unchanged; reduced-motion stays still.
+- Live verified on Vercel, Cloudflare Pages and GitHub Pages. Checker retest owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
+## 2026-12-29 Uni61 Create pages update
+- The six creation pages gain a format switcher, Details, Preview, Checklist and Publish steps, tags, series, audience and rights fields, live preview details, completeness percentage, device autosave, starter template and download summary.
+- Honesty kept: drafts stay on the device, uploads and accounts not connected, publishing off. Checker retest owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no real money.
+
+## 2026-12-28 Uni60 Buddy mobile active highlight
+- On the Buddy page the mobile control-bar highlight no longer covers the Buddy icon: the animated icon stays visible on its white disc with a glow ring only, and the UniScholar icon likewise.
+- Checker 2026-12-29 00:03 retested closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
+## 2026-12-28 Uni59 Creator icon tabs
+- Creator page keeps seven icon tabs only: icons only on mobile, icons with names on desktop, the tab bar fixed under the live header edge while scrolling and returning to its own place.
+- Home active glow on the root path fixed. Checker 2026-12-29 00:03 retested closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no real money.
+
 ## 2026-12-28 Uni58 production status record brought current
 - This record now covers Uni50 to Uni57, which were live but missing here. No page, shell, count, route or wording change in this release.
 - Checker 23:03 +06: Phase 1 PASS on the Uni55/Uni56 build, 264 loads phone and desktop, light and dark, no known fault open. Uni57 live after that check, checker retest still owed.
