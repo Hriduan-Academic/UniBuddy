@@ -1710,3 +1710,19 @@ html[data-theme="dark"] .ub-footer-campus,html[data-theme="dark"] .footer-bottom
 .ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:100%;height:100%;border-radius:8px;object-fit:contain}
 .ub-legal-scholar-icon{background:transparent!important;box-shadow:none!important}
 .ub-legal-scholar-icon img{width:100%;height:100%;border-radius:14px;object-fit:contain}
+
+/* Founder 2026-12-28 20:00 uni36: no dead gap below footer,
+   Buddy final position immediately after Premium GIF inside
+   reserve, never exceeding first GIF height. */
+@media(max-width:760px){
+ .ub-legal-stage{grid-template-rows:1fr!important}
+ .footer-bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+ .ub-legal-reserve{min-height:77px}
+}
+
+/* Founder 2026-12-28 20:02 uni36 carousel: controls clear of
+   caption panel, core design and structure unchanged. */
+@media(max-width:760px){
+ .ub-slide-copy{bottom:62px!important;max-height:calc(100% - 72px);overflow:hidden}
+ .ub-carousel-ui{bottom:8px!important}
+}
