@@ -376,39 +376,29 @@
 
 
   function initBuddyPosition() {
+    // Founder 2026-12-28 17:17: exact fixed anchor, never random.
+    // Horizontal position never changes (dx is always 0, right-side
+    // anchor from CSS). Vertical position is the fixed bottom anchor,
+    // rising only along the right edge when the footer legal line
+    // (above Privacy/Terms/Policies/Transparency) approaches, so the
+    // icon stops above that line and never goes below it. No
+    // candidate search, no sideways jumps, size unchanged.
     const fab = document.querySelector('.floating-ai');
     if (!fab) return;
     let ticking = false;
-    const overlaps = (a,b) => Math.min(a.right,b.right)-Math.max(a.left,b.left) > 2 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top) > 2;
     const place = () => {
       ticking = false;
-      fab.style.setProperty('--ub-fab-dx','0px');fab.style.setProperty('--ub-fab-dy','0px');
+      fab.style.setProperty('--ub-fab-dx','0px');
+      fab.style.setProperty('--ub-fab-dy','0px');
       const base = fab.getBoundingClientRect();
       if (!base.width) return;
       const legal = document.querySelector('.footer-bottom');
       const legalTop = legal ? legal.getBoundingClientRect().top : window.innerHeight;
       const maxBottom = Math.min(window.innerHeight - 8, legalTop - 8);
       let dy = Math.min(0, maxBottom - base.bottom);
-      const blockers = [...document.querySelectorAll('a,button,input,select,textarea,[role="button"]')]
-        .filter(el => el !== fab && !el.closest('.site-header,.bottom-nav,.mobile-menu'))
-        .map(el => el.getBoundingClientRect())
-        .filter(r => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth);
-      let chosen = null;
-      const candidates = [];
-      for (let up = 0; up <= 640; up += 12) {
-        for (let left = 0; left <= Math.max(0, base.left - 8); left += 12) {
-          candidates.push({dx:-left,dy:dy-up,cost:up*1.4+left});
-        }
-      }
-      candidates.sort((a,b) => a.cost-b.cost);
-      for (const cand of candidates) {
-        const rect = {left:base.left+cand.dx,right:base.right+cand.dx,top:base.top+cand.dy,bottom:base.bottom+cand.dy};
-        if (rect.left < 8 || rect.top < 72 || rect.bottom > maxBottom) continue;
-        if (!blockers.some(b => overlaps(rect,b))) { chosen = cand; break; }
-      }
-      if (!chosen) chosen = {dx:0,dy:Math.max(dy - 640, 72 - base.top)};
-      fab.style.setProperty('--ub-fab-dx',chosen.dx+'px');fab.style.setProperty('--ub-fab-dy',chosen.dy+'px');
-      fab.dataset.ubClamped = String(chosen.dy < 0 || chosen.dx < 0);
+      dy = Math.max(dy, 72 - base.top);
+      fab.style.setProperty('--ub-fab-dy',dy+'px');
+      fab.dataset.ubClamped = String(dy < 0);
     };
     const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } };
     window.addEventListener('scroll', queue, {passive:true});
@@ -418,6 +408,95 @@
     queue(); setTimeout(queue, 350); setTimeout(queue, 1000);
   }
 
+
+  function initSideMenuAndFooter() {
+    // Founder 2026-12-28 17:18: grouped logical side menu, same
+    // sequence every page, white-circle icons, no duplicates.
+    const paths = {
+      home:'m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+      book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+      library:'M4 3v18M9 3v18M14 4l5 17M2 21h20',
+      spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+      cap:'M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5',
+      cite:'M6 3h9l5 5v13H6zM14 3v6h6M9 13h6M9 17h6',
+      users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+      chat:'M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z',
+      video:'m22 8-6 4 6 4zM2 6h14v12H2z',
+      cal:'M5 4h14v16H5zM5 9h14M8 2v4M16 2v4',
+      heart:'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',
+      play:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8l6 4-6 4z',
+      uni:'M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z',
+      grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+      list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+      exam:'M9 3h6l1 3h3v15H5V6h3zM9 12l2 2 4-4',
+      dash:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+      save:'M19 21l-7-4-7 4V5h14z',
+      upload:'M12 16V4M6 10l6-6 6 6M4 20h16',
+      bell:'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0',
+      user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',
+      search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+      help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',
+      flag:'M4 22V4c4-2 8 2 12 0v10c-4 2-8-2-12 0',
+      keys:'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L19 3m-4 1 3 3',
+      wave:'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+      check:'M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3',
+      shield:'M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z'
+    };
+    const groups = [
+      ['Main', [['Home','./','home'],['Courses','courses','book'],['Library','library','library'],['Ask Buddy','ai','spark'],['Scholar','scholar','cap'],['Citations','cite','cite']]],
+      ['Community', [['Community','community','users'],['Messages','messages','chat'],['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Creator studio','earn','play']]],
+      ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']]],
+      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Uploads','upload','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','user'],['Settings','settings','gear']]],
+      ['Support', [['Search','search','search'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','keys'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','shield']]],
+      ['Legal', [['Privacy','privacy','shield'],['Terms','terms','list'],['Policies','policies','check'],['Transparency','transparency','search']]]
+    ];
+    const menu = document.querySelector('#mobile-menu');
+    if (menu && !menu.dataset.ubGrouped) {
+      menu.dataset.ubGrouped = 'true';
+      const here = location.pathname.replace(/\/$/,'').split('/').pop() || '';
+      const brand = document.createElement('div');
+      brand.className = 'ub-menu-brand';
+      brand.innerHTML = '<img src="assets/brand/unibuddy-icon.svg" alt=""><span><strong>UniBuddy</strong><small>Learn better, together</small></span>';
+      menu.replaceChildren(brand);
+      for (const [title, items] of groups) {
+        const h = document.createElement('div'); h.className = 'ub-menu-group'; h.textContent = title; menu.append(h);
+        for (const [label, href, icon] of items) {
+          const a = document.createElement('a'); a.href = href;
+          if ((href === './' && (here === '' || here === 'index.html')) || href === here) a.setAttribute('aria-current','page');
+          a.innerHTML = '<span class="ub-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg></span><span>' + label + '</span>';
+          menu.append(a);
+        }
+      }
+      document.addEventListener('click', event => {
+        if (!menu.hidden && !menu.contains(event.target) && !event.target.closest('.menu-toggle')) {
+          menu.hidden = true;
+          document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false');
+        }
+      });
+    }
+    // Footer: add missing Home and Creator studio in logical places.
+    const cols = document.querySelectorAll('.ub-footer-col');
+    cols.forEach(col => {
+      const title = col.querySelector('h3')?.textContent.trim();
+      const has = href => [...col.querySelectorAll('a')].some(a => a.getAttribute('href') === href);
+      if (title === 'Study' && !has('./')) {
+        const a = document.createElement('a'); a.href = './'; a.textContent = 'Home';
+        col.querySelector('h3').after(a);
+      }
+      if (title === 'You' && !has('earn')) {
+        const a = document.createElement('a'); a.href = 'earn'; a.textContent = 'Creator studio';
+        const uploads = [...col.querySelectorAll('a')].find(x => x.getAttribute('href') === 'upload');
+        if (uploads) uploads.after(a); else col.append(a);
+      }
+      if (title === 'You' && !has('login')) {
+        const a = document.createElement('a'); a.href = 'login'; a.textContent = 'Account';
+        const profile = [...col.querySelectorAll('a')].find(x => x.getAttribute('href') === 'profile');
+        if (profile) profile.after(a); else col.append(a);
+      }
+    });
+  }
+
   function init() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('img.ub-buddy-tab-icon,img.buddy-card-mark,img.ub-buddy-hero-mark').forEach(img => {
@@ -425,6 +504,7 @@
       });
     }
     buildMobileChrome();
+    initSideMenuAndFooter();
     initBuddyPosition();
     // Floating Buddy position stays fixed during scrolling (founder
     // 2026-12-28 15:54 shake fix): no clearance shift is applied.

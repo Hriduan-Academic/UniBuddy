@@ -1055,3 +1055,69 @@ html body .floating-ai,html.ub-chrome-hidden body .floating-ai,html.ub-chrome-hi
    display rule must never resurrect hidden duplicates. */
 .header-actions .ub-phone-only,.header-actions .ub-top-buddy,.header-actions .ub-top-creator,.header-actions .ub-messages-btn{display:none!important}
 @media(min-width:761px){.header-actions .menu-toggle,.header-inner .menu-toggle{display:none!important}}
+
+/* Founder 2026-12-28 17:17: white-circle shortcut buttons, minimal
+   mobile footer clearance, exact floating Buddy anchor. */
+.ub-icon-nav{gap:6px}
+.ub-icon-tab{width:44px;height:44px;min-height:44px;aspect-ratio:1/1;flex:none;border-radius:50%!important;background:#fff;border:1px solid var(--ub-line,#e8e6ec);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgb(23 26 61/.08);color:var(--ub-ink,#232344)}
+.ub-icon-tab:hover,.ub-icon-tab:focus-visible{background:#fff;color:var(--ub-accent,#5953c8);box-shadow:0 6px 16px rgb(89 83 200/.18)}
+.ub-icon-tab[aria-current="page"]{background:linear-gradient(135deg,var(--ub-accent,#5953c8),#0e9f8a)!important;color:#fff!important;border-color:transparent}
+html[data-theme="dark"] .ub-icon-tab{background:#23233f;border-color:#3a3a5e;box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 4px 12px rgb(0 0 0/.25);color:#e8e6ff}
+html[data-theme="dark"] .ub-icon-tab:hover,html[data-theme="dark"] .ub-icon-tab:focus-visible{background:#2b2b4d;color:#fff}
+@media(max-width:1180px){.ub-icon-tab{width:42px;height:42px;min-height:42px}}
+@media(max-width:1020px){.ub-icon-tab{width:40px;height:40px;min-height:40px}}
+@media(min-width:761px) and (max-width:900px){.ub-icon-tab{width:36px;height:36px;min-height:36px}}
+@media(max-width:760px){
+ /* Same white-circle design for every mobile button: header section 3
+    already circular; control-bar icons get the identical circle. */
+ .bottom-nav{padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important}
+ .bottom-nav .ub-bottom-item{min-height:44px;padding:3px 1px;gap:1px}
+ .bottom-nav .ub-bottom-item svg{width:19px;height:19px;padding:5px;box-sizing:content-box;background:#fff;border:1px solid var(--ub-line,#e8e6ec);border-radius:50%;box-shadow:0 3px 9px rgb(23 26 61/.08)}
+ .bottom-nav .ub-bottom-item .ub-buddy-bottom-icon{width:29px;height:29px;border:1px solid var(--ub-line,#e8e6ec);box-shadow:0 3px 9px rgb(23 26 61/.08)}
+ .bottom-nav .ub-bottom-item[aria-current="page"] svg{background:linear-gradient(135deg,var(--ub-accent,#5953c8),#0e9f8a);border-color:transparent;color:#fff}
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item svg{background:#23233f;border-color:#3a3a5e}
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] svg{background:linear-gradient(135deg,var(--ub-accent,#5953c8),#0e9f8a)}
+ /* Minimal safe clearance only: exact control-bar height, nothing more. */
+ body{padding-bottom:calc(52px + env(safe-area-inset-bottom))!important}
+ .footer-bottom{padding-bottom:10px!important}
+}
+
+/* Founder 2026-12-28 17:18: footer buttons + side menu redesign.
+   Logical grouped sequence, white-circle icon style matching header,
+   no duplicates, nothing missing, light and dark, both views. */
+.ub-footer-col{gap:6px!important}
+.ub-footer-col h3{margin:0 0 4px!important;font-size:12px!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--ub-muted,#626479)}
+.ub-footer-col a{display:inline-flex!important;align-items:center;gap:9px;min-height:40px;padding:6px 14px 6px 8px!important;border:1px solid var(--ub-line,#e8e6ec);border-radius:999px;background:#fff;color:var(--ub-ink,#232344);font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 3px 10px rgb(23 26 61/.05);transition:transform .15s ease,box-shadow .15s ease,color .15s ease}
+.ub-footer-col a::before{content:"";width:24px;height:24px;flex:none;border-radius:50%;background:linear-gradient(145deg,#eceaff,#d9fff4);border:1px solid var(--ub-line,#e8e6ec);box-shadow:inset 0 0 0 6px #fff}
+.ub-footer-col a:hover,.ub-footer-col a:focus-visible{color:var(--ub-accent,#5953c8);transform:translateY(-1px);box-shadow:0 7px 16px rgb(89 83 200/.16);text-decoration:none}
+.footer-bottom a{display:inline-flex;align-items:center;min-height:38px;padding:5px 14px;border:1px solid var(--ub-line,#e8e6ec);border-radius:999px;background:#fff;color:var(--ub-ink,#232344);font-weight:600;text-decoration:none;box-shadow:0 3px 10px rgb(23 26 61/.05)}
+.footer-bottom a:hover,.footer-bottom a:focus-visible{color:var(--ub-accent,#5953c8);text-decoration:none}
+html[data-theme="dark"] .ub-footer-col a,html[data-theme="dark"] .footer-bottom a{background:#23233f;border-color:#3a3a5e;color:#e8e6ff}
+html[data-theme="dark"] .ub-footer-col a::before{background:linear-gradient(145deg,#37335c,#173f3a);border-color:#3a3a5e;box-shadow:inset 0 0 0 6px #23233f}
+@media(max-width:760px){.ub-footer-col a{min-height:38px;font-size:13.5px}.footer-bottom{gap:8px!important}}
+/* Side menu: professional drawer, grouped logical sequence. */
+.mobile-menu:not([hidden]){position:fixed!important;top:0;left:0;z-index:90;width:min(344px,88vw);height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;display:block!important;padding:18px 16px calc(20px + env(safe-area-inset-bottom));background:var(--ub-canvas,#faf9f7);border-right:1px solid var(--ub-line,#e8e6ec);box-shadow:24px 0 60px rgb(23 26 61/.22);animation:ub-drawer .22s ease-out both}
+@keyframes ub-drawer{from{transform:translateX(-16px);opacity:.4}to{transform:none;opacity:1}}
+.ub-menu-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;border-bottom:1px solid var(--ub-line,#e8e6ec);margin-bottom:10px}
+.ub-menu-brand img{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--ub-line,#e8e6ec)}
+.ub-menu-brand strong{font-size:19px;letter-spacing:-.02em;color:var(--ub-ink,#232344)}
+.ub-menu-brand small{display:block;font-size:11px;color:var(--ub-muted,#626479);font-weight:600}
+.ub-menu-group{margin:14px 0 6px;padding-inline:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ub-muted,#626479)}
+.mobile-menu a{display:flex!important;align-items:center;gap:11px;min-height:46px;padding:6px 12px 6px 7px!important;margin:3px 0;border:1px solid transparent;border-radius:999px;color:var(--ub-ink,#232344);font-size:15px;font-weight:650;text-decoration:none}
+.mobile-menu a .ub-menu-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#fff;border:1px solid var(--ub-line,#e8e6ec);box-shadow:0 3px 9px rgb(23 26 61/.08);color:var(--ub-accent,#5953c8)}
+.mobile-menu a .ub-menu-icon svg{width:18px;height:18px}
+.mobile-menu a:hover,.mobile-menu a:focus-visible{background:#fff;border-color:var(--ub-line,#e8e6ec);color:var(--ub-accent,#5953c8)}
+.mobile-menu a[aria-current="page"]{background:linear-gradient(135deg,var(--ub-accent,#5953c8),#0e9f8a);color:#fff;text-decoration:none}
+.mobile-menu a[aria-current="page"] .ub-menu-icon{background:#fff;color:var(--ub-accent,#5953c8)}
+html[data-theme="dark"] .mobile-menu:not([hidden]){background:#17172b;border-color:#3a3a5e}
+html[data-theme="dark"] .mobile-menu a{color:#e8e6ff}
+html[data-theme="dark"] .mobile-menu a .ub-menu-icon{background:#23233f;border-color:#3a3a5e;color:#cfc9ff}
+html[data-theme="dark"] .mobile-menu a:hover,html[data-theme="dark"] .mobile-menu a:focus-visible{background:#23233f;border-color:#3a3a5e;color:#fff}
+html[data-theme="dark"] .ub-menu-brand strong{color:#fff}
+@media(prefers-reduced-motion:reduce){.mobile-menu:not([hidden]){animation:none}.ub-footer-col a{transition:none}}
+@media(max-width:760px){
+ .bottom-nav{padding:3px 2px calc(3px + env(safe-area-inset-bottom))!important}
+ .bottom-nav .ub-bottom-item{min-height:42px;padding:2px 1px;gap:0}
+ .bottom-nav .ub-bottom-item svg{padding:4px}
+ body{padding-bottom:calc(50px + env(safe-area-inset-bottom))!important}
+}
