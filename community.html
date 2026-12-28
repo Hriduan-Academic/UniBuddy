@@ -37,7 +37,7 @@
    <script src="assets/site-meta.js"></script>
   <script defer src="data/universities-static.js?v=20261228-phase1"></script>
    <script defer src="assets/user-context.js?v=20261228-nopreview"></script>
- <link href="assets/universe.css?v=20261229-uni82" rel="stylesheet"/></head>
+ <link href="assets/universe.css?v=20261229-uni94" rel="stylesheet"/></head>
  <body>
   <a class="skip" href="#main">
    Skip to content
@@ -114,7 +114,7 @@
     </a>
    </nav>
   </header>
-  <main id="main"><div class="uvu"><section class="uvu-hero"><img src="assets/brand/universe-icon.svg?v=20261229-uni74" alt="UniVerse circular orbit icon"><div><span class="uvu-kicker">UNIVERSE</span><h1>One global student universe</h1>
+  <main id="main"><div class="uvu"><section class="uvu-hero"><img src="assets/brand/universe-icon.svg?v=20261229-uni74" alt="UniVerse circular orbit icon"><div><span class="uvu-kicker">UniVerse</span><h1>One global student universe</h1>
 <p>UniVerse is the global and international student space of UniBuddy: students from every university and country meet here for Pulse, Sparks, Waves and Signals, plus clubs and events. Sample data only. Posting is not connected yet. Course files always stay inside your own university.</p>
 <div class="uvu-actions"><button class="uvu-btn primary" data-uvu-action="Create Signal" type="button">Create Signal</button><a class="uvu-btn" href="messages">UniChat</a><a class="uvu-btn" href="videos">Sparks and Waves</a><a class="uvu-btn" href="events">Events</a><a class="uvu-btn" href="earn">UniStudio</a></div></div></section>
 <section class="uvu-card uvu-planbar" aria-label="UniVerse scope and search"><label>Search UniVerse<input id="uvuSearch" type="search" placeholder="People, spaces, tags, Sparks, Waves, Signals"></label><div class="uvu-actions" role="group" aria-label="Audience scope"><button class="uvu-btn primary" data-scope="Global" type="button">Global</button><button class="uvu-btn" data-scope="My university" type="button">My university</button><button class="uvu-btn" data-scope="Following" type="button">Following</button><button class="uvu-btn" data-scope="Clubs" type="button">Clubs</button><button class="uvu-btn" data-scope="Courses" type="button">Courses</button></div><div class="uvu-actions" aria-label="Create in UniVerse"><button class="uvu-btn" data-create="Pulse" type="button">+ Pulse</button><button class="uvu-btn" data-create="Spark" type="button">+ Spark</button><button class="uvu-btn" data-create="Wave" type="button">+ Wave</button><button class="uvu-btn" data-create="Signal" type="button">+ Signal</button></div><p class="uvu-sub">Scope is your choice per Signal. Course files always stay inside your own university and can never be attached to a Global Signal.</p></section>
@@ -133,10 +133,10 @@
 <button class="uvu-tab" data-tab="For you" aria-selected="true" type="button">For you</button>
 <button class="uvu-tab" data-tab="Global" aria-selected="false" type="button">Global</button>
 <button class="uvu-tab" data-tab="My university" aria-selected="false" type="button">My university</button><button class="uvu-tab" data-tab="Following" aria-selected="false" type="button">Following</button>
-<button class="uvu-tab" data-tab="Clubs" aria-selected="false" type="button">Clubs</button>
+<button class="uvu-tab" data-tab="Courses" aria-selected="false" type="button">Courses</button> <button class="uvu-tab" data-tab="Clubs" aria-selected="false" type="button">Clubs</button>
 <button class="uvu-tab" data-tab="Waves" aria-selected="false" type="button">Waves</button></div>
 <div class="uvu-grid"><div>
-<section class="uvu-card"><h2>Share a Signal</h2><label>Draft on this device<textarea id="uvuDraft" rows="3" placeholder="Write a Signal draft. Text and image posts are both Signals. Publishing opens after verified accounts and moderation connect."></textarea></label>
+<section class="uvu-card"><h2>Share a Signal</h2><label>Draft on this device<textarea id="uvuDraft" rows="3" placeholder="Write a Signal draft. Text and image posts are both Signals. Publishing opens after verified accounts and moderation connect."></textarea></label><div class="uvu-draft-tools"><span class="uvu-sub" id="uvuDraftCount" aria-live="polite"></span><button class="uvu-btn" id="uvuClearDraft" type="button">Clear draft</button></div>
 <label>Audience<select id="uvuAudience"><option>Global</option><option>My university</option><option>Followers</option><option>Close circle</option><option>Private draft</option></select></label><p id="uvuBoundary" class="uvu-sub" aria-live="polite"></p><div class="uvu-actions"><button class="uvu-btn" data-uvu-action="Add image to Signal" type="button">Add image</button><button class="uvu-btn" data-uvu-action="Add Spark or Wave" type="button">Spark / Wave</button><button class="uvu-btn" data-uvu-action="Add poll" type="button">Poll</button><button class="uvu-btn" id="uvuCourseFile" type="button">Course file</button><button class="uvu-btn" data-uvu-action="UniScholar citation" type="button">Citation</button><button class="uvu-btn" data-uvu-action="Add event" type="button">Event</button><button class="uvu-btn primary" disabled type="button">Post Signal</button></div></section>
 <div id="uvuFeed" aria-live="polite"></div></div>
 <section class="uvu-card uvu-wide"><h2>Sparks series</h2><p class="uvu-sub">Short lessons in parts, captions always available, no infinite autoplay trap.</p><div class="uvu-series" role="group" aria-label="Sample Sparks series"><button class="uvu-btn primary" data-spark="Part 1 · Core idea" type="button">Part 1</button><button class="uvu-btn" data-spark="Part 2 · Worked example" type="button">Part 2</button><button class="uvu-btn" data-spark="Part 3 · Common mistakes" type="button">Part 3</button></div><p id="uvuSparkNow" aria-live="polite">Part 1 · Core idea · Sample Spark, playback not connected.</p><div class="uvu-actions"><button class="uvu-btn" data-uvu-action="Captions" type="button">Captions</button><button class="uvu-btn" data-uvu-action="Side-by-side response with creator permission" type="button">Respond</button><button class="uvu-btn" data-uvu-action="Session break reminder" type="button">Break reminder</button></div></section>
@@ -199,5 +199,5 @@
     Profile
    </a>
   </nav>
- <script defer src="assets/universe.js?v=20261229-uni89"></script></body>
+ <script defer src="assets/universe.js?v=20261229-uni94"></script></body>
 </html>
