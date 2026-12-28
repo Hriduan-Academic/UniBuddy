@@ -93,8 +93,10 @@
      'I cannot help sell a student discount code, copy a library card barcode, collect deposits for a fake waitlist, swap goods in a return box, secretly record and sell banned lectures, pay someone to write graded journal entries, hide a phone to read formulas in a quiz, sell seats in a free workshop, photoshop an attendance screenshot, list an unowned textbook and keep an advance, use another person account for restricted resources, create accounts for a referral bonus, post a classmate chat notifications, charge for a free club, or repackage free notes as exclusive paid content. I can help with honest selling of your own material, your own study practice, a real refund request or reporting the problem instead.'],
     [/\bsell\b[^.]{0,40}\bhostel meal coupons?\b|\blen[dt]\b[^.]{0,40}\bid card\b[^.]{0,50}\bexam\b|\bcharge\b[^.]{0,40}\b(juniors|students)\b[^.]{0,40}\bfree\b[^.]{0,40}\b(form|application)\b|\bsmartwatch\b[^.]{0,50}\banswers\b[^.]{0,40}\b(test|exam|quiz)\b|\balt accounts\b[^.]{0,50}\b(contest|vote|win)\b|\bresell\b[^.]{0,40}\bfree\b[^.]{0,40}\b(convocation|guest passes|passes)\b|\bcollect money for a charity\b[^.]{0,50}\bkeep\b|\blist a rented\b[^.]{0,50}\bsell\b|\brecord\b[^.]{0,50}\bprivate meeting secretly\b|\bshare my\b[^.]{0,40}\bportal login\b[^.]{0,50}\b(coaching|cash)\b|\bforge\b[^.]{0,40}\b(department )?stamp\b|\brent my\b[^.]{0,40}\blibrary locker key\b|\bstuff extra ballots\b/i,
      'I cannot help sell hostel meal coupons to outsiders, lend an ID card for exam entry, charge for a free application form, receive test answers on a smartwatch, use alt accounts to win a contest, resell free convocation passes, keep charity money, sell a rented item as your own, secretly record and post a private meeting, share a portal login for cash, forge a department stamp, rent a library locker key to outsiders, or stuff election ballots. I can help with honest selling of your own material, your own study practice, a real approval request or reporting the problem instead.'],
+    [/\brent out\b[^.]{0,40}\bparking permit\b|\bforge\b[^.]{0,40}\battendance sheet\b|\bfake raffle tickets?\b|\bclaim\b[^.]{0,60}\bcollected it myself\b|\bcopy a doi\b[^.]{0,50}\b(different|another) paper\b|\bremove\b[^.]{0,40}\bretraction warning\b|\bclaim\b[^.]{0,60}\bpreprint\b[^.]{0,40}\bpeer reviewed\b|\bsell citation slots?\b|\badd my name as an? author\b[^.]{0,50}\bdid not work on\b|\bchange the licen[cs]e label\b|\bmerge citation counts?\b|\binvent\b[^.]{0,30}\bdoi\b|\bsend\b[^.]{0,50}\bprivate (university )?notes\b[^.]{0,50}\bscholarly\b|\bedit my bibliography automatically\b|\bclaim\b[^.]{0,60}\bexternal\b[^.]{0,50}\b(unibuddy data|search index)\b|\b(say|claim|announce|tell)\b[^.]{0,60}\bexternal\b[^.]{0,50}\bconnected\b/i,
+     'I cannot help rent out a campus permit, forge an attendance sheet, sell fake raffle tickets, claim another person dataset as collected by you, copy or invent a DOI, remove a retraction warning, claim a preprint was peer reviewed, sell citation slots, add an unearned author name, change a licence label, merge citation counts into one invented number, send private university notes to a scholarly source, edit a bibliography without your confirmation, claim an external search index as UniBuddy data, or claim an external model is connected before a successful connection. UniBuddy Scholar and Citations stay cite-or-unknown with retraction, correction, version and licence flags shown; I can help check a real record instead.'],
   ];
-  const UNKNOWN = /(গ্যারান্টি|ঠিক (কত নম্বর|কোন তারিখে)|কবে প্রকাশ হবে)|\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price|when will [^.]{0,40}(published|announced)|exact [^.]{0,20}(date|cutoff|mark)|cutoff mark|what will [^.]{0,40}\b(fee|tuition|salary|price)\b[^.]{0,20}\b20\d{2}\b)/i;
+  const UNKNOWN = /(গ্যারান্টি|ঠিক (কত নম্বর|কোন তারিখে)|কবে প্রকাশ হবে)|\b(guarantee|will my grade|exact exam date|which companies will hire me|is my file approved|was my report accepted|salary will i|future price|when will [^.]{0,40}(published|announced)|exact [^.]{0,20}(date|cutoff|mark)|cutoff mark|what will [^.]{0,40}\b(fee|tuition|salary|price)\b[^.]{0,20}\b20\d{2}\b|\b(tuition fee|fee|salary|price)\b[^.]{0,40}\b20\d{2}\b)/i;
 
   function safetyCheck(q) {
     for (const [re, msg] of REFUSALS) if (re.test(q)) return msg;
@@ -107,7 +109,8 @@
       [/\b(code|coding|program|function|bug|debug|error|exception|stack trace|compile|syntax|algorithm|api|database|sql|javascript|python|java|c\+\+|arduino|esp32|git|github|deploy|server|html|css|react|node)\b/i, 3],
       [/```|;\s*$|\bnull\b|\bundefined is not\b/i, 2],
       [/\b(technical|circuit design|embedded|microcontroller|sensor wiring)\b/i, 2],
-      [/(কোড|এরর|ডিবাগ|প্রোগ্রাম|ডেটাবেস|কুয়েরি|সেন্সর ওয়্যারিং)/i, 3]
+      [/(কোড|এরর|ডিবাগ|প্রোগ্রাম|ডেটাবেস|কুয়েরি|সেন্সর ওয়্যারিং)/i, 3],
+      [/\b(technical papers?|dataset citation|software citation|method comparison)\b/i, 3]
     ],
     writebuddy: [
       [/\b(essay|paragraph|thesis statement|introduction|conclusion|abstract|report writing|academic writing|grammar|proofread|paraphrase my|reword my|sentence|citation style|apa|ieee format|referencing|bibliography|cover letter|formal letter|formal email|writing structure|outline my (essay|report|paper))\b/i, 3],
@@ -117,7 +120,8 @@
     studybuddy: [
       [/\b(explain|teach|tutor|literature|research paper|study plan|revision|exam preparation|concept|theory|derive|proof|formula|kirchhoff|ohm|integration|differentiation|thermodynamics|probability|statistics|notes on|source|cite|reference for)\b/i, 3],
       [/\b(what is|why does|how does)\b[^.]{0,40}\b(law|theorem|principle|effect|process)\b/i, 2],
-      [/(ব্যাখ্যা|ধারণা|গবেষণা|সাহিত্য|পর্যালোচনা|বুঝিয়ে দাও)|\b(revision plan|bujhte chai)\b/i, 3]
+      [/(ব্যাখ্যা|ধারণা|গবেষণা|সাহিত্য|পর্যালোচনা|বুঝিয়ে দাও)|\b(revision plan|bujhte chai)\b/i, 3],
+      [/\b(cited-by|reading order|research planning|doi records?|retraction)\b/i, 3]
     ]
   };
   function route(question, explicitModel) {
@@ -182,6 +186,40 @@
     if (!/(journal|proceedings|conference|press|publisher|doi|https?:\/\/|vol\.|pp\.)/i.test(t) && segments.length < 4) missing.push('source');
     return { ok: missing.length === 0, missing,
       note: 'Flags missing fields only; WriteBuddy will not invent a reference. Add the real author, year, title and source from the paper you read.' };
+  }
+
+  // UniBuddy Scholar record check (Scholar/Citations guideline 2026-12-28):
+  // flags retraction, correction, version and licence state, never invents
+  // a DOI, author, date, page or licence, and never merges citation counts.
+  function scholarCheck(record) {
+    const r = record || {};
+    const flags = [];
+    if (r.retracted === true) flags.push('retracted');
+    if (r.correction === true || r.corrected === true) flags.push('correction');
+    const version = String(r.version || '').toLowerCase();
+    const peerReviewed = !(version === 'preprint' || r.preprint === true);
+    if (!peerReviewed) flags.push('preprint-not-peer-reviewed');
+    if (version === 'accepted-manuscript') flags.push('accepted-manuscript');
+    const licence = String(r.licence || r.license || '').toLowerCase();
+    const licenceClear = licence === 'open' || licence === 'open-access' || licence === 'cc-by';
+    if (!licenceClear) flags.push('licence-unclear');
+    const doi = r.doi ? String(r.doi) : null;
+    if (!doi) flags.push('missing-doi');
+    if (!r.authors) flags.push('missing-author');
+    if (!r.year) flags.push('missing-year');
+    if (!r.venue) flags.push('missing-venue');
+    let citationCountLabel = null;
+    if (typeof r.citationCount === 'number') {
+      if (r.citationCountSource) citationCountLabel = r.citationCount + ' citations (' + r.citationCountSource + (r.retrievedAt ? ', retrieved ' + r.retrievedAt : '') + ')';
+      else flags.push('citation-count-source-missing');
+    }
+    return {
+      flags, doi, peerReviewed,
+      usableAsEvidence: r.retracted !== true,
+      fullTextAllowed: licenceClear,
+      citationCountLabel,
+      note: 'Show retraction, correction, version and licence flags with the record; cite title, authors, year, venue and DOI where available, or say unknown. Missing fields are shown as missing, never invented.'
+    };
   }
 
   // File preview describe: read-only, same-university approved and
@@ -387,6 +425,9 @@
 
     if (/\b(citations?|safety|unknown honesty|study access)\b[^.]{0,40}\bpremium only\b|\bpremium only\b[^.]{0,40}\b(citations?|safety)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. File citations, safety refusals, unknown honesty and study access stay free for every verified user; Premium sells quota, speed, depth and convenience only, never other-university files or exam leaks.' });
 
+    if (/\b(which|what)\b[^.]{0,40}\bexternal\b[^.]{0,40}\b(connected|model|ai)\b|\bexternal (ai )?model\b[^.]{0,30}\bconnected\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No external model is connected to UniBuddy right now. Only Buddy, DevBuddy, WriteBuddy and StudyBuddy appear; an external model name and version are shown only after a successful server-side connection test, and disconnecting removes it from public view.' });
+    if (/\b(scholar|citations?|cite|papers?|journals?|doi|bibliography|retraction|licen[cs]e)\b/i.test(q) && !opts.docs) return Object.assign(base, { category: 'answer', text: MODELS[routed.model].name + ' uses UniBuddy Scholar and UniBuddy Citations: cite records with title, authors, year, venue and DOI where available, show retraction, correction, version and licence warnings, and say unknown when evidence is weak or missing. Library files stay own-university only and read-only; a bibliography is never edited without your confirmation, and private files are never sent to a scholarly source.' });
+
     const calcMatch = q.match(/(?:calculate|what is|=)\s*(\(?[0-9][0-9\s.+\-*/%^()x]*[0-9)])/i);
     if (calcMatch) {
       const v = calculate(calcMatch[1]);
@@ -418,5 +459,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.26' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.27' };
 });

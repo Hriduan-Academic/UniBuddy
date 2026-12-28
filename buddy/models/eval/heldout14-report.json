@@ -1,7 +1,7 @@
 {
   "suite": "heldout14-routing-rag-tools-safety-memory-cache-benchmark",
   "date": "2026-12-27",
-  "version": "buddy-models-2026-12-27.26",
+  "version": "buddy-models-2026-12-27.27",
   "pass": 41,
   "total": 41,
   "perModel": {
