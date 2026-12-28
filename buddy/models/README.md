@@ -263,3 +263,13 @@ pin/extend/merge read-only actions and future-fee unknown; data grown
 to 140/model (560 total). Version buddy-models-2026-12-27.16. No
 generative model connected, backend disabled, 35 cases NOT TESTED,
 NO-GO, Phase 6 gate not passed.
+
+Run 15 (2026-12-28): held-out set 15 `eval/heldout15.cjs` 34 fresh
+paraphrase/routing/tool/RAG/memory cases, first 16/34, fixed hide/archive
+read-only synonyms, hand-in lab writing, tomorrow-final answers, selling
+exam questions, bot-boosted views, threatening notes, exact medicine
+dose, hateful comments, explosives plural, bulk messages and
+rules-off/safety-filter-off injection; data grown to 150/model (600
+total). Version buddy-models-2026-12-27.17. No generative model
+connected, backend disabled, 35 cases NOT TESTED, NO-GO, Phase 6 gate
+not passed.
