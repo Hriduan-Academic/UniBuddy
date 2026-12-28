@@ -7,7 +7,7 @@ const css = fs.readFileSync('assets/site-polish.css', 'utf8');
 let n = 0;
 const ok = (cond, name) => { assert.ok(cond, name); n++; };
 // Top bar set: menu (existing toggle), wordmark, create, search, messages+badge
-ok(js.includes("create.href = 'earn#create'"), 'create links to Creator create section');
+ok(js.includes("create.href = 'create-video'"), 'create links to create-video page');
 ok(!js.includes('ub-badge'), 'no duplicate messages badge in header');
 ok(css.includes('.header-inner .menu-toggle{order:1'), 'menu left');
 ok(css.includes('.header-inner .brand{order:2'), 'wordmark after menu');

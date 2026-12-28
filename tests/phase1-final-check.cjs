@@ -62,7 +62,7 @@ ok(js.includes('initBuddyPosition'), 'floating Buddy collision clamp');
 ok(css.includes('16:25: no large gap after footer'), 'footer gap fix');
 
 // Uni64 unified Create + direct floating Buddy animation
-ok(js.includes("create.href = 'earn#create'"), 'header Create opens Creator create section');
+ok(js.includes("create.href = 'create-video'"), 'header Create opens create-video page');
 ok(earn.includes('id="create"') && earn.includes('What will you create today?'), 'canonical create section');
 ok(fs.readFileSync('assets/creator-studio.js','utf8').includes('openCreateFromHash'), 'create auto-open from hash');
 ok(fs.readFileSync('upload.html','utf8').includes("location.replace('earn#create')"), 'old upload page redirects to Create');

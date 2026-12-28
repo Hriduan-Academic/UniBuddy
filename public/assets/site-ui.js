@@ -187,12 +187,13 @@
     const menuToggle = actions.querySelector('.menu-toggle');
     const brand = header.querySelector('.brand');
     if (menuToggle && brand) brand.before(menuToggle);
-    // Founder 2026-12-28 16:14: Create lives in header section 3 on
+    // Founder 2026-12-29 00:39: header Create opens the video-lesson
+    // creation page directly, with all its features. Create lives in header section 3 on
     // desktop and mobile, after Search and before Notifications.
     if (!actions.querySelector('.ub-create-btn')) {
       const create = document.createElement('a');
       create.className = 'ub-icon-btn ub-create-btn';
-      create.href = 'earn#create';
+      create.href = 'create-video';
       create.setAttribute('aria-label', 'Create');
       create.title = 'Create';
       create.innerHTML = ubSvg('create');
@@ -271,7 +272,7 @@
     if (fab && !fab.querySelector('.ub-floating-buddy-img')) {
       const buddyImg = document.createElement('img');
       buddyImg.className = 'ub-floating-buddy-img';
-      buddyImg.src = 'assets/brand/buddy-icon-v8.svg?v=20261229-uni64';
+      buddyImg.src = 'assets/brand/buddy-icon-v8.svg?v=20261229-uni65';
       buddyImg.alt = '';
       buddyImg.setAttribute('aria-hidden', 'true');
       buddyImg.decoding = 'async';
