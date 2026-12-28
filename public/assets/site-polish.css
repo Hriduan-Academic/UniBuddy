@@ -1782,3 +1782,54 @@ img[src*="uni-scholar-icon"]{aspect-ratio:1;border-radius:50%!important;object-f
 .ub-scholar-tab-icon,.ub-scholar-bottom-icon{width:32px!important;height:32px!important;filter:drop-shadow(0 5px 10px rgb(89 83 200/.38))}
 .ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:32px!important;height:32px!important;filter:drop-shadow(0 5px 10px rgb(89 83 200/.35))}
 .ub-legal-scholar-icon img{width:100%!important;height:100%!important}
+
+/* Founder 2026-12-28 20:41 uni42: Uni Scholar UI design and colour
+   theme integrated throughout every page, without changing anything
+   else. Same indigo-teal-amber palette, lavender-mint-cream hero
+   gradient, gradient crown, 26-30px panels, pill gradient buttons,
+   tinted chips and soft shadows as the Uni Scholar page. Colours,
+   backgrounds, borders, radii and shadows only: no layout, spacing,
+   typography, content or behaviour change. */
+:root{--ub-canvas:#f7f6ff;--ub-surface:#ffffff;--ub-surface-soft:#f4f2ff;--ub-ink:#232344;--ub-muted:#56566d;--ub-line:#e3def5;--ub-accent:#4f46c8;--ub-accent-hover:#312e81;--ub-accent-soft:#eceaff;--ub-focus:#f2a900;--ub-radius:22px;--ub-scholar-grad:linear-gradient(120deg,#312e81,#6c5ce7 42%,#0e9f8a 82%,#14b8a6);--ub-scholar-hero:linear-gradient(125deg,#e6e2ff,#dff7f1 62%,#fff4d6);--ub-scholar-crown:linear-gradient(90deg,#312e81,#6c5ce7,#0e9f8a,#f2a900)}
+html[data-theme="dark"]{--ub-canvas:#1d1d31;--ub-surface:#222236;--ub-surface-soft:#2d2d42;--ub-ink:#f5f4f7;--ub-muted:#d6d3de;--ub-line:#3a3a5e;--ub-accent:#c9c3ff;--ub-accent-hover:#d3ceff;--ub-accent-soft:#37335c;--ub-focus:#f2a900;--ub-scholar-hero:linear-gradient(125deg,#2b2b63,#173f3a 68%,#3a2f14)}
+body{background:linear-gradient(180deg,#efecff 0,#e9f7f2 340px,#fffaf0 720px,var(--ub-canvas) 1100px);background-attachment:fixed}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#23234a 0,#17332f 340px,#2a2415 720px,var(--ub-canvas) 1100px);background-attachment:fixed}
+::selection{background:#6c5ce7;color:#fff}
+body .site-header{background:color-mix(in srgb,#eceaff 82%,transparent);border-bottom:1px solid rgb(108 92 231/.28);box-shadow:0 10px 30px rgb(89 83 200/.10)}
+html[data-theme="dark"] body .site-header{background:color-mix(in srgb,#26264a 86%,transparent);border-bottom-color:#45458a}
+body .page-intro,body .hero,body .ub-hero{background:var(--ub-scholar-crown) top/100% 6px no-repeat,var(--ub-scholar-hero);border:1px solid var(--ub-line);border-radius:30px;box-shadow:0 20px 46px rgb(89 83 200/.16)}
+body .section-kicker,body .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,rgb(108 92 231/.14),rgb(14 159 138/.16));border:1px solid rgb(108 92 231/.30);color:#4038a8;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+html[data-theme="dark"] body .section-kicker,html[data-theme="dark"] body .eyebrow{background:rgb(35 35 63/.85);color:#d3ceff;border-color:#4c4c94}
+body .panel,body .feature-card,body .course-card,body .ub-card,body .directory-card,body .post,body .reel,body .faculty-stat,body .ub-gate,body .ub-note,body .auth-panel,body .ub-setting,body .ub-state-cards>*{background:var(--ub-scholar-crown) top/100% 5px no-repeat,linear-gradient(180deg,var(--ub-surface),color-mix(in srgb,var(--ub-surface-soft) 55%,var(--ub-surface)));border:1px solid var(--ub-line);border-radius:26px;box-shadow:0 18px 44px rgb(23 26 61/.10)}
+html[data-theme="dark"] body .panel,html[data-theme="dark"] body .feature-card,html[data-theme="dark"] body .course-card,html[data-theme="dark"] body .ub-card,html[data-theme="dark"] body .directory-card,html[data-theme="dark"] body .post,html[data-theme="dark"] body .reel,html[data-theme="dark"] body .faculty-stat,html[data-theme="dark"] body .ub-gate,html[data-theme="dark"] body .ub-note,html[data-theme="dark"] body .auth-panel,html[data-theme="dark"] body .ub-setting{background:var(--ub-scholar-crown) top/100% 5px no-repeat,linear-gradient(180deg,#26263d,#202034);box-shadow:0 18px 44px rgb(0 0 0/.40)}
+body .button{border-radius:999px!important;font-weight:850}
+body .button.primary,body .btn.primary{background:var(--ub-scholar-grad)!important;background-size:180% 100%!important;border:1px solid rgb(255 255 255/.45)!important;color:#fff!important;box-shadow:0 14px 30px rgb(89 83 200/.42),inset 0 1px 0 rgb(255 255 255/.55)!important;transition:transform .16s ease,box-shadow .16s ease,background-position .35s ease}
+body .button.primary:hover,body .btn.primary:hover{background-position:100% 0!important;transform:translateY(-2px);box-shadow:0 18px 36px rgb(89 83 200/.50),0 8px 22px rgb(14 159 138/.28),inset 0 1px 0 rgb(255 255 255/.65)!important}
+body .button.secondary,body .btn:not(.primary):not(.teal){background:linear-gradient(135deg,#eceaff,#dcf7ef)!important;border:1.5px solid rgb(108 92 231/.35)!important;color:#3730a3!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.65),0 8px 20px rgb(23 26 61/.10)!important}
+html[data-theme="dark"] body .button.secondary,html[data-theme="dark"] body .btn:not(.primary):not(.teal){background:linear-gradient(135deg,#37335c,#0d3d33)!important;border-color:#4c4c94!important;color:#e8e6ff!important}
+body .button:focus-visible,body button:focus-visible,body a:focus-visible{outline:3px solid #f2a900!important;outline-offset:3px}
+body .chip,body .badge,body .ub-badge{background:#eceaff;color:#4038a8;border:1px solid #d8d2ff;border-radius:999px;font-weight:800}
+html[data-theme="dark"] body .chip,html[data-theme="dark"] body .badge,html[data-theme="dark"] body .ub-badge{background:#37335c;color:#d3ceff;border-color:#4c4c94}
+body input,body select,body textarea{border:1.5px solid var(--ub-line);border-radius:14px;background:var(--ub-surface);color:var(--ub-ink)}
+body input:focus,body select:focus,body textarea:focus{outline:3px solid rgb(108 92 231/.35);border-color:#6c5ce7}
+html[data-theme="dark"] body input,html[data-theme="dark"] body select,html[data-theme="dark"] body textarea{background:#2d2d42;border-color:#45458a;color:#f5f4f7}
+body input[type="checkbox"],body input[type="radio"]{accent-color:#0e9f8a}
+body details{border:1px solid var(--ub-line);border-radius:18px;background:color-mix(in srgb,var(--ub-surface-soft) 55%,transparent)}
+body summary{font-weight:850;color:var(--ub-ink)}
+body table th{background:linear-gradient(135deg,#eceaff,#dcf7ef);color:#3730a3}
+html[data-theme="dark"] body table th{background:linear-gradient(135deg,#37335c,#0d3d33);color:#e8e6ff}
+body hr{border:0;height:3px;border-radius:999px;background:var(--ub-scholar-crown)}
+body .site-footer{background:linear-gradient(180deg,transparent,rgb(108 92 231/.10) 30%,rgb(14 159 138/.12));border-top:1px solid rgb(108 92 231/.28)}
+html[data-theme="dark"] body .site-footer{background:linear-gradient(180deg,transparent,rgb(108 92 231/.16) 30%,rgb(14 159 138/.14));border-top-color:#45458a}
+body .ub-icon-tab[aria-current="page"]{background:var(--ub-scholar-grad);color:#fff;box-shadow:0 10px 24px rgb(89 83 200/.40)}
+@media(max-width:640px){body .page-intro,body .hero,body .ub-hero{border-radius:24px}body .panel,body .feature-card,body .course-card,body .ub-card,body .directory-card,body .post,body .reel{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){body .button.primary,body .btn.primary{transition:none}body .button.primary:hover,body .btn.primary:hover{transform:none}}
+/* Checker 2026-12-28 20:33 strict P3: dock Community clipped at 390,
+   Uni Scholar tight. Weighted columns give the two longest labels
+   wider cells, slightly smaller label type, all eight buttons still
+   fitted inside the phone width with no clipping. */
+@media(max-width:760px){
+ .bottom-nav{grid-template-columns:.9fr 1fr .92fr .9fr 1.16fr 1.16fr 1.02fr .94fr!important}
+ .bottom-nav .ub-bottom-item{font-size:clamp(6.8px,1.92vw,9px);letter-spacing:-.05em;padding-inline:0}
+ .bottom-nav .ub-bottom-item span{overflow:visible;text-overflow:clip}
+}

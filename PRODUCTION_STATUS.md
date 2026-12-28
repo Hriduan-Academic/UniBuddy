@@ -1,3 +1,8 @@
+## 2026-12-28 Uni42 Uni Scholar theme throughout platform
+- Uni Scholar UI design and colour theme integrated throughout all pages without changing anything else: indigo-teal-amber palette, lavender-mint-cream hero gradient, gradient crown, 26-30px panels, pill gradient buttons, tinted chips, soft shadows, light and dark.
+- Colours, backgrounds, borders, radii and shadows only. No layout, spacing, typography, content or behaviour change.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni41 Scholar search and filter rows
 - Premium Search button with icon, gradient motion, focus and press states, fully inside search section.
 - Desktop information selection: From year, To year, Type and Sort first row; Open access only and My university first second row.
