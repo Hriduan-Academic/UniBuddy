@@ -1483,3 +1483,129 @@ a:hover>.ui-icon-arrow-left,a:focus-visible>.ui-icon-arrow-left{transform:transl
 html[data-theme="dark"] .ui-icon-arrow-up-right,html[data-theme="dark"] .ui-icon-arrow-right,html[data-theme="dark"] .ui-icon-arrow-left{background:linear-gradient(145deg,var(--uni-primary,var(--ub-accent,#5953c8)),var(--uni-secondary,#0e9f8a))!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){.course-card::before{animation:none}.course-card:hover{transform:none}}
 .course-card .record-state,.course-card .badge{align-self:flex-start;width:fit-content;max-width:100%}
+
+/* Founder 2026-12-28 19:30 uni31 layout: All-in-one one row,
+   centred catalogue buttons, full-height upper-footer campus
+   animation, three-column mobile legal zone, no wasted gaps. */
+#all-in-one .ub-allinone-links,.ub-allinone-strip nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex-wrap:nowrap}
+#all-in-one .ub-allinone-links a,.ub-allinone-strip nav a{justify-content:center;text-align:center;min-height:50px;padding:.65rem .8rem;white-space:nowrap}
+.ub-home-catalogue .ub-allinone-links a{justify-content:center!important;text-align:center;border-radius:18px;box-shadow:0 10px 24px rgb(89 83 200/.14),inset 0 1px 0 rgb(255 255 255/.55)}
+.ub-home-catalogue .ub-allinone-links a:nth-child(2){background:linear-gradient(135deg,#0e9f8a,#14b8a6);color:#fff}
+.ub-home-catalogue .ub-allinone-links a:nth-child(3){background:linear-gradient(135deg,#f2a900,#ff6b5e);color:#fff}
+@media(max-width:760px){
+ #all-in-one .ub-allinone-links,.ub-allinone-strip nav{gap:7px}
+ #all-in-one .ub-allinone-links a,.ub-allinone-strip nav a{min-height:46px;padding:.55rem .35rem;font-size:12px;gap:5px}
+ #all-in-one .ub-allinone-links a::before,.ub-allinone-strip nav a::before{width:7px;height:7px}
+ .ub-home-catalogue .ub-allinone-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+ .ub-home-catalogue .ub-allinone-links a{min-height:52px;padding:.55rem .35rem;font-size:12.5px;line-height:1.25;white-space:normal}
+}
+/* Upper footer: brand + campus fills the full button-column height;
+   campus spans a two-column width on desktop. */
+.footer{align-items:stretch!important}
+.footer>div:first-child{display:flex;flex-direction:column;min-width:0}
+.ub-footer-campus{flex:1;width:100%;max-width:none!important;min-height:0;margin-top:12px;align-items:stretch;padding:16px;gap:16px;border-radius:24px}
+.ub-campus-scene{flex:1;width:auto;height:auto;min-height:150px;border-radius:18px}
+.ub-campus-copy{justify-content:center;gap:8px;flex:1.15}
+.ub-campus-copy strong{font-size:19px}
+.ub-campus-copy small{font-size:13px;line-height:1.55}
+.ub-campus-points{display:flex;flex-wrap:wrap;gap:6px}
+.ub-campus-points span{padding:5px 9px;border-radius:999px;background:rgb(255 255 255/.72);border:1px solid color-mix(in srgb,#0e9f8a 28%,transparent);font-size:11.5px;font-weight:750;color:var(--ub-ink,#232344)}
+html[data-theme="dark"] .ub-campus-points span{background:rgb(255 255 255/.10);color:#f2efff}
+.ub-campus-cta{font-size:13px;font-weight:800;color:var(--ub-accent,#5953c8)}
+html[data-theme="dark"] .ub-campus-cta{color:#cfc9ff}
+@media(min-width:761px){
+ .footer{display:grid!important;grid-template-columns:minmax(360px,1.9fr) minmax(0,2.6fr);column-gap:34px}
+ .footer .ub-footer-cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 18px}
+}
+@media(max-width:760px){
+ .footer{flex-direction:column;gap:14px}
+ .ub-footer-campus{flex-direction:row;min-height:132px;padding:12px;gap:12px}
+ .ub-campus-scene{flex:0 0 38%;min-height:108px}
+ .ub-campus-copy strong{font-size:15px}
+ .ub-campus-copy small{font-size:11.5px;line-height:1.45}
+ .ub-campus-points span{padding:3px 7px;font-size:10.5px}
+}
+/* Legal zone three columns. Desktop: copyright, legal in two
+   columns, Scholar and Premium cards same height, Buddy reserve. */
+.footer-bottom{display:block!important;padding-top:16px!important;padding-bottom:16px!important}
+.ub-legal-stage{display:grid;grid-template-columns:190px 164px 164px 1fr 1fr 104px;gap:12px;align-items:stretch}
+.ub-legal-col{display:contents}
+.ub-legal-brand{grid-column:1;justify-content:center}
+.ub-legal-links-a{grid-column:2}.ub-legal-links-b{grid-column:3}
+.ub-legal-links{display:grid;grid-template-columns:1fr;gap:10px;align-content:center}
+.footer-bottom .ub-legal-links a{width:100%}
+.ub-legal-scholar{grid-column:4}.ub-legal-premium{grid-column:5}
+.ub-legal-reserve{grid-column:6;min-height:104px}
+.footer-bottom a.ub-legal-card{min-height:104px;height:100%}
+@media(max-width:1100px) and (min-width:761px){
+ .ub-legal-stage{grid-template-columns:130px 132px 132px 1fr 1fr 104px;gap:9px}
+ .footer-bottom{padding-right:24px!important}
+}
+@media(max-width:760px){
+ .footer-bottom{padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;margin-bottom:calc(-50px - env(safe-area-inset-bottom))!important}
+ .ub-legal-stage{display:grid;grid-template-columns:1fr 1.12fr 1.02fr;gap:9px;align-items:stretch}
+ .ub-legal-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+ .ub-legal-brand{justify-content:flex-start;padding-top:2px;gap:6px}
+ .ub-legal-copy{font-size:10.5px;max-width:100%}
+ .ub-legal-tag{font-size:11px;line-height:1.5;max-width:100%}
+ .ub-legal-links{gap:8px;align-content:start;margin-top:auto}
+ .ub-legal-col-b .ub-legal-links,.ub-legal-col-a .ub-legal-links{margin-top:0}
+ .footer-bottom .ub-legal-links a{width:100%;min-height:40px;font-size:12px;padding:4px 6px;gap:5px;justify-content:flex-start}
+ .footer-bottom a.ub-legal-card{flex-direction:column;justify-content:center;gap:6px;min-height:126px;height:auto;padding:10px 6px;border-radius:19px;text-align:center}
+ .ub-legal-reserve{flex:1;min-height:89px}
+ .ub-legal-card-copy{align-items:center}
+ .ub-legal-card-copy strong{font-size:12.5px}
+ .ub-legal-card-copy small{font-size:10.5px}
+ .ub-legal-scene{width:44px;height:44px}.ub-legal-book,.ub-legal-gem{width:38px;height:38px;border-radius:12px}
+ .ub-legal-book svg,.ub-legal-gem svg{width:21px;height:21px}
+}
+@media(min-width:761px){
+ .ub-legal-brand,.ub-legal-links-a,.ub-legal-links-b,.ub-legal-scholar,.ub-legal-premium,.ub-legal-reserve{grid-row:1}
+ .ub-legal-stage{grid-template-rows:118px}
+ .footer-bottom a.ub-legal-card{height:118px;min-height:118px}
+ .ub-legal-reserve{min-height:118px}
+}
+@media(max-width:760px){
+ .ub-legal-col-a .ub-legal-links{margin-top:auto}
+ .ub-legal-col-b .ub-legal-links{margin-top:0}
+}
+@media(min-width:761px){
+ .ub-footer-campus{flex-direction:column}
+ .ub-campus-scene{flex:1.25;width:100%;min-height:170px;background:radial-gradient(circle at 18% 24%,rgb(255 255 255/.85) 0 18px,transparent 19px),radial-gradient(circle at 82% 18%,rgb(244 185 66/.55) 0 24px,transparent 25px),linear-gradient(180deg,#bfe9ff,#eafff5)}
+ html[data-theme="dark"] .ub-campus-scene{background:radial-gradient(circle at 18% 24%,rgb(255 255 255/.16) 0 18px,transparent 19px),radial-gradient(circle at 82% 18%,rgb(244 185 66/.35) 0 24px,transparent 25px),linear-gradient(180deg,#1d2b52,#173f38)}
+ .ub-campus-book{width:58px;height:58px;border-radius:18px;bottom:34px}
+ .ub-campus-book svg{width:32px;height:32px}
+ .ub-campus-hill{width:190px;height:72px;bottom:-34px}
+ .ub-campus-copy{flex:none}
+}
+
+/* Founder 2026-12-28 19:34 arrows by purpose, premium current
+   design: carousel chevrons, card-open squircle, forward pill,
+   back outline, expand chevron. Same style only for same work. */
+.ub-carousel-ui{overflow:visible!important;gap:6px!important}
+.ub-carousel-btn{width:38px!important;height:38px!important;min-height:38px!important;flex:0 0 38px!important;display:grid!important;place-items:center;padding:0!important;overflow:visible!important;border-radius:50%!important;border:1px solid rgb(255 255 255/.42)!important;background:linear-gradient(145deg,rgb(255 255 255/.24),rgb(255 255 255/.08))!important;color:#fff!important;box-shadow:0 8px 20px rgb(8 10 34/.28),inset 0 1px 0 rgb(255 255 255/.45)!important;backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);transition:transform .18s ease,background .18s ease}
+.ub-carousel-btn:hover,.ub-carousel-btn:focus-visible{transform:translateY(-1px) scale(1.05);background:linear-gradient(145deg,#6c5ce7,#0e9f8a)!important}
+.ub-carousel-btn .ui-icon-arrow-left,.ub-carousel-btn .ui-icon-arrow-right{width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;transform:none!important}
+.ub-carousel-btn .ui-icon-arrow-left svg,.ub-carousel-btn .ui-icon-arrow-right svg{width:18px!important;height:18px!important;stroke-width:2.8}
+@media(max-width:640px){.ub-carousel-btn{width:34px!important;height:34px!important;min-height:34px!important;flex-basis:34px!important}.ub-carousel-ui{gap:5px!important;padding:.3rem .45rem!important}}
+.ui-icon-arrow-up-right{border-radius:11px!important}
+.ui-icon-arrow-right:not(.ub-carousel-btn .ui-icon-arrow-right){width:34px!important;height:26px!important;border-radius:999px!important}
+.ui-icon-arrow-left:not(.ub-carousel-btn .ui-icon-arrow-left){background:transparent!important;border:1.5px solid color-mix(in srgb,var(--uni-primary,var(--ub-accent,#5953c8)) 55%,transparent)!important;color:var(--uni-primary,var(--ub-accent,#5953c8))!important;box-shadow:none!important}
+html[data-theme="dark"] .ui-icon-arrow-left:not(.ub-carousel-btn .ui-icon-arrow-left){color:#cfc9ff!important}
+.directory-arrow{background:linear-gradient(145deg,#6c5ce7,#0e9f8a)!important;color:#fff!important;border-radius:11px!important;box-shadow:0 7px 18px rgb(89 83 200/.30)!important}
+@media(prefers-reduced-motion:reduce){.ub-carousel-btn{transition:none!important}.ub-carousel-btn:hover{transform:none}}
+
+/* Founder 2026-12-28 19:36 arrow positions precise everywhere:
+   label and arrow centred as one group in buttons, card arrows
+   pinned bottom-right, back arrow centred in its own circle. */
+.button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;text-align:center}
+.button .arrow,.button .circle-arrow,.button .ui-icon-arrow-up-right,.button .ui-icon-arrow-right{flex:none!important;margin:0!important;align-self:center}
+.arrow,.circle-arrow{display:inline-grid!important;place-items:center;width:28px;height:28px;flex:none;border-radius:11px;background:linear-gradient(145deg,#6c5ce7,#0e9f8a);color:#fff!important;font-weight:900;box-shadow:0 7px 18px rgb(89 83 200/.28)}
+.button.primary .arrow,.button.primary .circle-arrow{background:rgb(255 255 255/.24);box-shadow:none}
+.card-link{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px}
+.card-link .ui-icon-arrow-up-right,.card-link .arrow{margin-left:auto!important;flex:none}
+.directory-card{position:relative}
+.directory-arrow{position:absolute!important;right:12px!important;bottom:12px!important;display:grid!important;place-items:center;width:28px!important;height:28px!important;margin:0!important}
+.ub-msg-back{display:grid!important;place-items:center;width:38px;height:38px;flex:none;padding:0!important;border-radius:50%!important;border:1.5px solid color-mix(in srgb,var(--ub-accent,#5953c8) 45%,transparent)!important;background:transparent!important;color:var(--ub-accent,#5953c8)!important}
+.ub-msg-back .ui-icon-arrow-left{margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;width:auto!important;height:auto!important}
+@media(max-width:760px){.directory-arrow{right:10px!important;bottom:10px!important;width:26px!important;height:26px!important}}
