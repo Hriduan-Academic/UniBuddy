@@ -697,3 +697,20 @@ select.ub-native-select{min-height:0!important}
  html.ub-chrome-hidden .floating-ai{bottom:calc(20px + env(safe-area-inset-bottom))!important}
  .bottom-nav .ub-bottom-item .ub-buddy-bottom-icon{width:32px;height:32px;background-size:175%;background-position:50% 40%}
 }
+
+/* Founder 2026-12-28 08:04: mobile Buddy = desktop animated icon.
+   One shared animated asset, same relative size (94%) and centred position
+   inside the circle on every Buddy surface; no over-zoom or crop. */
+:root{--ub-buddy-animated:url('brand/buddy-icon-v8.svg?v=20261227-smoothfix');--ub-buddy-static:url('brand/buddy-icon-v7.svg?v=20261227-reference');--ub-buddy-icon-scale:94%;--ub-buddy-icon-position:50% 50%}
+.floating-ai::before{background-image:var(--buddy-gif,var(--ub-buddy-animated))!important;background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;background-position:var(--ub-buddy-icon-position)!important;background-repeat:no-repeat!important;background-color:#fff!important}
+.bottom-nav .ub-bottom-item .ub-buddy-bottom-icon,.ai-bubble.buddy::before{background-image:var(--ub-buddy-animated)!important;background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;background-position:var(--ub-buddy-icon-position)!important;background-repeat:no-repeat!important;background-color:#fff!important;border-radius:50%}
+img.ub-buddy-tab-icon,.buddy-card-mark,.ub-buddy-hero-mark{box-sizing:border-box;border-radius:50%!important;background:#fff;object-fit:contain!important;padding:3%}
+@media(max-width:760px){
+ .floating-ai{width:84px!important;height:84px!important;right:16px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important}
+ .floating-ai::before{inset:0!important;width:100%!important;height:100%!important;background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;background-position:var(--ub-buddy-icon-position)!important}
+ html.ub-chrome-hidden .floating-ai{bottom:calc(20px + env(safe-area-inset-bottom))!important}
+ .bottom-nav .ub-bottom-item .ub-buddy-bottom-icon{width:32px;height:32px;background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;background-position:var(--ub-buddy-icon-position)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .floating-ai::before,.bottom-nav .ub-bottom-item .ub-buddy-bottom-icon,.ai-bubble.buddy::before{background-image:var(--ub-buddy-static)!important;background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;background-position:var(--ub-buddy-icon-position)!important}
+}
