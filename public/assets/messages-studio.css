@@ -236,3 +236,39 @@ html[data-theme=dark] .ubm-composer textarea{background:rgba(148,163,184,.16)}
 @media(max-width:560px){
  .ubm-thread-tools .ubm-tool:nth-child(3),.ubm-thread-tools .ubm-tool:nth-child(4),.ubm-thread-tools .ubm-tool:nth-child(5){display:none}
 }
+
+/* Founder 2026-12-29 01:45 uni75: UniChat height never changes.
+   The whole UniChat block is one fixed-height app shell. List and
+   thread scroll inside it, the composer is pinned inside the
+   thread panel, and opening a chat, switching folders, voting in
+   a poll or typing a draft can never grow or shrink the page. */
+.ubm{display:flex;flex-direction:column;height:calc(100dvh - 88px);min-height:560px;max-height:940px;padding-bottom:14px}
+.ubm-topbar{flex:none}
+.ubm-topbar-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.ubm-topbar-actions::-webkit-scrollbar{display:none}
+.ubm-topbar-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubm-shell{flex:1;min-height:0;margin-top:12px;align-items:stretch}
+.ubm-panel{height:100%;min-height:0}
+.ubm-list-panel{display:flex;flex-direction:column;overflow:hidden}
+.ubm-search-label{flex:none}
+.ubm-folders{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.ubm-folders::-webkit-scrollbar{display:none}
+#ubmList{flex:1;min-height:0;overflow-y:auto;align-content:start;padding-right:2px}
+.ubm-conv{height:68px;min-height:68px;max-height:68px}
+.ubm-shortcuts{flex:none}
+.ubm-thread-panel{display:none;flex-direction:column;overflow:hidden}
+.ubm-thread-head{flex:none}
+.ubm-thread{flex:1;min-height:0;max-height:none;overflow-y:auto;align-content:start;margin:12px 0}
+.ubm-composer{position:static;flex:none}
+.ubm-composer textarea{height:40px;min-height:40px;max-height:40px;overflow-y:auto}
+.ubm-note{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1180px) and (hover:hover) and (pointer:fine){
+ .ubm-thread-panel{display:flex}
+ .ubm-list-panel{position:static;max-height:none}
+}
+@media(max-width:1179px),(hover:none){
+ .ubm.ubm-open .ubm-thread-panel{display:flex}
+}
+@media(max-width:760px){
+ .ubm{height:calc(100dvh - 132px);min-height:520px}
+}

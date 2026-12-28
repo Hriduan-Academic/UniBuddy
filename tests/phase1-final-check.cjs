@@ -103,4 +103,4 @@ ok(fs.readFileSync('community.html','utf8').includes('global and international')
 ok(fs.readFileSync('messages.html','utf8').includes('<h1>UniChat</h1>')&&fs.readFileSync('messages.html','utf8').includes('unichat-icon.svg')&&fs.existsSync('assets/brand/unichat-icon.svg'),'UniChat name and icon');
 ok(fs.readFileSync('index.html','utf8').includes('aria-label="UniChat"')&&fs.readFileSync('assets/site-ui.js','utf8').includes("'UniChat'"),'UniChat header and control bar');
 ok(fs.readFileSync('assets/messages-studio.css','utf8').includes('hover:none')&&fs.readFileSync('assets/messages-studio.css','utf8').includes('ubm-short'),'UniChat single-column phone and short buttons');
-console.log('phase1-final uni74: checks passed');
+console.log('phase1-final uni75: checks passed');

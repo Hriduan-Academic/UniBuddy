@@ -228,8 +228,9 @@
     });
 
     // Mobile control bar = desktop header section 2 shortcuts in exact
-    // desktop sequence: Home, Courses, Library, Buddy, Scholar,
-    // UniVerse, UniChat, Creator. Create is in header section 3.
+    // desktop sequence (founder 2026-12-29 01:43): Home, Creator,
+    // UniChat, UniVerse, Buddy, UniScholar, Library, Courses.
+    // Create is in header section 3.
     const bottom = document.querySelector('.bottom-nav');
     if (bottom && bottom.dataset.ubMobileChrome !== 'true') {
       bottom.dataset.ubMobileChrome = 'true';
@@ -237,13 +238,13 @@
       const isCurrent = route => route === './' ? (path === '/' || path.endsWith('/UniBuddy') || path.endsWith('/UniBuddy/')) : route === 'earn' ? (path.endsWith('/earn') || /\/create-[a-z]+$/.test(path)) : route === 'scholar' ? (path.endsWith('/scholar') || path.endsWith('/cite') || path.endsWith('/integrity')) : path.endsWith('/' + route);
       const items = [
         ['./', 'Home', ubSvg('home')],
-        ['courses', 'Courses', ubSvg('courses')],
-        ['library', 'Library', ubSvg('library')],
+        ['earn', 'Creator', ubSvg('creator')],
+        ['messages', 'UniChat', '<img class="ub-unichat-tab-icon" src="assets/brand/unichat-icon.svg?v=20261229-uni74" alt="" width="30" height="30"/>'],
+        ['community', 'UniVerse', '<img class="ub-universe-tab-icon" src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="" width="30" height="30"/>'],
         ['ai', 'Buddy', '<span class="ub-buddy-bottom-icon" aria-hidden="true" style="background-image:url(assets/brand/buddy-icon-v8.svg);background-repeat:no-repeat;border-radius:50%;display:block"></span>'],
         ['scholar', 'UniScholar', '<img class="ub-scholar-bottom-icon" src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="" width="30" height="30">'],
-        ['community', 'UniVerse', '<img class="ub-universe-tab-icon" src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="" width="30" height="30"/>'],
-        ['messages', 'UniChat', '<img class="ub-unichat-tab-icon" src="assets/brand/unichat-icon.svg?v=20261229-uni74" alt="" width="30" height="30"/>'],
-        ['earn', 'Creator', ubSvg('creator')]
+        ['library', 'Library', ubSvg('library')],
+        ['courses', 'Courses', ubSvg('courses')]
       ];
       bottom.replaceChildren(...items.map(([href, label, iconHtml]) => {
         const a = document.createElement('a');
@@ -462,9 +463,9 @@
       bolt:'M13 2L4 14h6l-1 8 9-12h-6z'
     };
     const groups = [
-      ['Main', [['Home','./','home'],['Courses','courses','book'],['Library','library','library'],['Ask Buddy','ai','buddyimg'],['UniScholar','scholar','scholarimg'],['Citations','cite','cite']]],
-      ['UniVerse', [['UniVerse','community','universeimg'],['UniChat','messages','unichatimg'],['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Creator studio','earn','play']]],
-      ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']]],
+      ['Main', [['Home','./','home'],['Creator studio','earn','play'],['UniChat','messages','unichatimg'],['UniVerse','community','universeimg'],['Ask Buddy','ai','buddyimg'],['UniScholar','scholar','scholarimg'],['Library','library','library'],['Courses','courses','book']]],
+      ['UniVerse', [['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart']]],
+      ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam'],['Citations','cite','cite']]],
       ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','id'],['Settings','settings','gear']]],
       ['Support', [['Search','search','search'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
       ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','layers']]]
@@ -591,6 +592,148 @@
   // Founder 2026-12-28 21:18 uni45: back button on every
   // relevant page (not home, not pages with their own back
   // link such as catalogue hierarchy or messages).
+  // Global search (founder 2026-12-29 01:43): the header Search
+  // button opens one instant search for the whole platform instead
+  // of sending visitors to a separate page first. It searches
+  // UniBuddy destinations by name and keyword, then offers the
+  // same words as a course search, a UniScholar paper search and
+  // a Buddy question. The /search page stays as the no-script and
+  // direct-link fallback; middle-click still opens it.
+  function initGlobalSearch() {
+    const trigger = document.querySelector('.header-search');
+    if (!trigger || document.querySelector('.ub-search-overlay')) return;
+    const ENTRIES = [
+      ['Home', './', 'start dashboard main', 'Your UniBuddy home'],
+      ['Creator studio', 'earn', 'earn monetise videos lessons upload teach', 'Create lessons and grow your campus audience'],
+      ['Create a video lesson', 'create-video', 'upload video teach lesson', 'Start a new video lesson'],
+      ['Create notes', 'create-notes', 'upload handwritten notes', 'Share handwritten notes'],
+      ['Create slides', 'create-slides', 'upload slides presentation', 'Share lecture slides'],
+      ['Create books', 'create-books', 'upload book pdf', 'Share a book'],
+      ['Create links', 'create-links', 'share link resource', 'Share a useful link'],
+      ['Create announcement', 'create-announcement', 'notice post announcement', 'Tell your campus clearly'],
+      ['UniChat', 'messages', 'messages chat inbox direct study circle', 'Chats, Study Circles and Course Rooms'],
+      ['UniVerse', 'community', 'community feed posts global international', 'The global student space'],
+      ['Ask Buddy', 'ai', 'buddy ai assistant help devbuddy writebuddy studybuddy', 'Buddy, DevBuddy, WriteBuddy and StudyBuddy'],
+      ['UniScholar', 'scholar', 'papers journals research articles citations scholar', 'Find research and cite it with confidence'],
+      ['Citations', 'cite', 'cite reference apa mla ieee bibtex doi isbn', 'Build references in 18 styles'],
+      ['Integrity Studio', 'integrity', 'plagiarism paraphrase grammar ai detector humanizer writebuddy', 'Grammar, paraphrase and similarity evidence'],
+      ['Library', 'library', 'personal private documents drive files saved', 'Your personal space and connected drive'],
+      ['My Degree Courses', 'courses', 'courses degree semester departmental branch', 'Only courses from your degree'],
+      ['Academic Catalogue', 'academic', 'catalogue university faculty school college department degree', 'Every listed university and degree'],
+      ['Universities', 'universities', 'university list aiub daffodil brac nsu', 'Browse listed universities'],
+      ['Exam Mode', 'exam-mode', 'exam revision focus timer mid final flashcards', 'Calm revision for Mid and Final'],
+      ['Profile', 'profile', 'profile identity academic semester', 'Your public academic identity'],
+      ['Account', 'account', 'account verification security plan billing data', 'Verification, security and data controls'],
+      ['Settings', 'settings', 'settings theme dark light notifications privacy language', 'Appearance, privacy and preferences'],
+      ['Notifications', 'notifications', 'notifications alerts mentions reminders', 'Mentions, reminders and updates'],
+      ['Saved', 'saved', 'saved bookmarks favourites', 'Material you saved on this device'],
+      ['Videos', 'videos', 'videos lessons watch reels', 'Educational videos'],
+      ['Events', 'events', 'events clubs societies calendar', 'Campus events and clubs'],
+      ['Help', 'help', 'help support report issue faq', 'Help centre and reporting'],
+      ['Shortcuts', 'shortcuts', 'shortcuts keyboard keys', 'Keyboard shortcuts']
+    ];
+    const overlay = document.createElement('div');
+    overlay.className = 'ub-search-overlay'; overlay.hidden = true;
+    overlay.innerHTML = '<div class="ub-search-backdrop" data-close></div>' +
+      '<div class="ub-search-panel" role="dialog" aria-modal="true" aria-label="Search UniBuddy">' +
+      '<div class="ub-search-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>' +
+      '<input class="ub-search-input" type="search" autocomplete="off" placeholder="Search courses, papers, pages and more" aria-label="Search UniBuddy" aria-expanded="true" aria-controls="ub-search-results" role="combobox" aria-autocomplete="list"/>' +
+      '<button type="button" class="ub-search-close" aria-label="Close search">Esc</button></div>' +
+      '<div class="ub-search-results" id="ub-search-results" role="listbox" aria-label="Search results"></div>' +
+      '<p class="ub-search-foot">Searches UniBuddy pages and catalogue shortcuts on this device. Private files, posts, messages and people are not searched.</p></div>';
+    document.body.append(overlay);
+    const input = overlay.querySelector('.ub-search-input');
+    const results = overlay.querySelector('.ub-search-results');
+    let active = 0, rows = [], lastFocus = null;
+    const recent = () => { try { return JSON.parse(localStorage.getItem('ub-recent-search') || '[]'); } catch { return []; } };
+    const saveRecent = q => { try { const list = [q, ...recent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 5); localStorage.setItem('ub-recent-search', JSON.stringify(list)); } catch {} };
+    function build(q) {
+      const query = q.trim().toLowerCase();
+      const scored = ENTRIES.map(([title, href, keys, desc]) => {
+        const hay = (title + ' ' + keys).toLowerCase();
+        let score = 0;
+        if (!query) score = 1;
+        else if (title.toLowerCase().startsWith(query)) score = 4;
+        else if (title.toLowerCase().includes(query)) score = 3;
+        else if (query.split(/\s+/).every(w => hay.includes(w))) score = 2;
+        return { title, href, desc, score };
+      }).filter(r => r.score > 0).sort((a, b) => b.score - a.score);
+      rows = (query ? scored.slice(0, 7) : scored.slice(0, 8)).map(r => ({ ...r, group: query ? 'UniBuddy' : 'Popular' }));
+      if (query) {
+        const enc = encodeURIComponent(q.trim());
+        rows.push(
+          { title: 'Search courses for "' + q.trim() + '"', href: 'courses?q=' + enc, desc: 'Course code, title and degree catalogue', group: 'Search for' },
+          { title: 'Search papers for "' + q.trim() + '"', href: 'scholar?q=' + enc, desc: 'UniScholar papers and journals', group: 'Search for' },
+          { title: 'Ask Buddy about "' + q.trim() + '"', href: 'ai', desc: 'Buddy answers with sources or says unknown', group: 'Search for' }
+        );
+      } else {
+        recent().forEach(r => rows.unshift({ title: r, href: 'courses?q=' + encodeURIComponent(r), desc: 'Recent course search on this device', group: 'Recent' }));
+      }
+      active = 0; render();
+    }
+    function render() {
+      results.replaceChildren();
+      if (!rows.length) {
+        const empty = document.createElement('p'); empty.className = 'ub-search-empty';
+        empty.textContent = 'No UniBuddy page matches. Try a course code, a paper topic or a feature name.';
+        results.append(empty); return;
+      }
+      let lastGroup = '';
+      rows.forEach((r, i) => {
+        if (r.group !== lastGroup) {
+          lastGroup = r.group;
+          const head = document.createElement('p'); head.className = 'ub-search-group'; head.textContent = r.group;
+          results.append(head);
+        }
+        const a = document.createElement('a');
+        a.className = 'ub-search-row' + (i === active ? ' is-active' : '');
+        a.href = r.href; a.setAttribute('role', 'option');
+        a.setAttribute('aria-selected', i === active ? 'true' : 'false');
+        const t = document.createElement('strong'); t.textContent = r.title;
+        const d = document.createElement('span'); d.textContent = r.desc;
+        a.append(t, d);
+        a.addEventListener('mouseenter', () => { active = i; render(); });
+        a.addEventListener('click', () => { if (input.value.trim()) saveRecent(input.value.trim()); });
+        results.append(a);
+      });
+      input.setAttribute('aria-activedescendant', '');
+    }
+    function open() {
+      lastFocus = document.activeElement;
+      overlay.hidden = false; document.documentElement.classList.add('ub-search-open');
+      build(input.value); input.focus(); input.select();
+    }
+    function close() {
+      overlay.hidden = true; document.documentElement.classList.remove('ub-search-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('title', 'Search UniBuddy (Ctrl+K)');
+    trigger.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault(); open();
+    });
+    overlay.querySelector('[data-close]').addEventListener('click', close);
+    overlay.querySelector('.ub-search-close').addEventListener('click', close);
+    input.addEventListener('input', () => build(input.value));
+    input.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        active = (active + (event.key === 'ArrowDown' ? 1 : -1) + rows.length) % Math.max(rows.length, 1);
+        render();
+        results.querySelector('.ub-search-row.is-active')?.scrollIntoView({ block: 'nearest' });
+      } else if (event.key === 'Enter' && rows[active]) {
+        event.preventDefault();
+        if (input.value.trim()) saveRecent(input.value.trim());
+        location.href = rows[active].href;
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault(); overlay.hidden ? open() : close();
+      } else if (event.key === 'Escape' && !overlay.hidden) close();
+    });
+  }
   function initBackButton() {
     const page = (location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html$/, '');
     if (['', 'index', 'academic', 'program', 'course', 'messages'].includes(page)) return;
@@ -610,6 +753,7 @@
     row.appendChild(a); main.prepend(row);
   }
     initBackButton();
+    initGlobalSearch();
     buildMobileChrome();
     initSideMenuAndFooter();
     initBuddyPosition();

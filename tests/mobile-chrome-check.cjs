@@ -39,7 +39,7 @@ if(!(buddyAt>-1&&scholarAt>buddyAt))throw new Error('Scholar right of Buddy orde
 console.log('mobile control bar order Buddy then Scholar pinned');
 
 // Founder 16:05 mobile header sections + exact desktop sequence
-const seq=['Home','Courses','Library','Buddy','UniScholar','UniVerse','UniChat','Creator'];
+const seq=['Home','Creator','UniChat','UniVerse','Buddy','UniScholar','Library','Courses']; // founder 2026-12-29 01:43
 if(uiJs.includes("['upload', 'Create'"))throw new Error('Create still in control bar');
 if(!uiJs.includes('search.after(create)'))throw new Error('Create not after Search in header section 3');
 if(!css.includes('grid-template-columns:repeat(8,minmax(0,1fr))'))throw new Error('control bar eight-button fit');

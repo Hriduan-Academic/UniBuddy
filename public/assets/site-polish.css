@@ -2040,3 +2040,36 @@ body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-unichat-tab-icon{back
  .bottom-nav .ub-bottom-item[aria-current="page"] .ub-unichat-tab-icon{background:#fff!important;border-radius:50%!important;box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important}
  html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] .ub-unichat-tab-icon{box-shadow:0 0 0 3px rgb(165 180 252/.55),0 0 0 5px rgb(20 184 166/.38),0 8px 22px rgb(108 92 231/.60)!important}
 }
+
+/* Founder 2026-12-29 01:43 uni75: header and mobile control bar
+   sequence Home, Creator, UniChat, UniVerse, Buddy, UniScholar,
+   Library, Courses. Weighted dock columns follow the new order so
+   UniVerse and UniScholar keep the widest cells. */
+@media(max-width:760px){
+ .bottom-nav{grid-template-columns:.9fr 1.02fr 1.02fr 1.16fr .9fr 1.16fr 1fr 1fr!important}
+}
+/* Global search overlay: one instant search from the header button,
+   UniBuddy indigo-teal-amber identity, light and dark. */
+.ub-search-overlay{position:fixed;inset:0;z-index:400;display:grid;justify-items:center;align-items:start;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
+.ub-search-overlay[hidden]{display:none!important}
+.ub-search-backdrop{position:absolute;inset:0;background:rgb(10 12 38/.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ub-search-panel{position:relative;width:min(640px,100%);max-height:min(82dvh,720px);display:flex;flex-direction:column;background:var(--ub-surface,#fff);color:var(--ub-ink,#172554);border:1px solid var(--ub-line,#e8e6ec);border-radius:24px;box-shadow:0 24px 70px rgb(10 12 38/.35);overflow:hidden;margin-top:clamp(8px,8vh,72px)}
+.ub-search-panel::before{content:"";height:5px;background:linear-gradient(90deg,#4f46e5,#0d9488,#f59e0b)}
+.ub-search-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ub-line,#e8e6ec)}
+.ub-search-head svg{width:22px;height:22px;flex:none;color:var(--ub-accent,#4f46e5)}
+.ub-search-input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-size:17px;font-weight:600;outline:none}
+.ub-search-input::placeholder{color:var(--ub-muted,#64748b);font-weight:500}
+.ub-search-close{flex:none;border:1px solid var(--ub-line,#e8e6ec);background:var(--ub-surface-soft,#f4f4fb);color:var(--ub-muted,#64748b);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.ub-search-results{overflow-y:auto;padding:8px}
+.ub-search-group{margin:10px 10px 4px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ub-muted,#64748b)}
+.ub-search-row{display:grid;gap:1px;padding:10px 12px;border-radius:14px;text-decoration:none;color:inherit}
+.ub-search-row strong{font-size:15px}
+.ub-search-row span{font-size:13px;color:var(--ub-muted,#64748b)}
+.ub-search-row.is-active{background:linear-gradient(90deg,rgb(79 70 229/.13),rgb(13 148 136/.13))}
+.ub-search-empty{margin:14px 12px;color:var(--ub-muted,#64748b);font-size:14px}
+.ub-search-foot{margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ub-line,#e8e6ec);font-size:12px;color:var(--ub-muted,#64748b)}
+html.ub-search-open{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .ub-search-panel{animation:ub-search-in .18s ease-out}
+ @keyframes ub-search-in{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+}
