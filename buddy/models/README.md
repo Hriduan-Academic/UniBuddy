@@ -323,3 +323,9 @@ held-out sets 1-17 and 26 pass separately; sets 18-25 fail only their
 pinned old version case. Deterministic preview only, no generative
 model trained or connected, backend disabled, 35 cases NOT TESTED,
 NO-GO.
+
+Run 27 (2026-12-28): held-out set 27 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 21/40, data 270/model (1080 total),
+version buddy-models-2026-12-27.29. Deterministic preview only, no
+generative model trained or connected, backend disabled, 35 cases
+NOT TESTED, NO-GO.

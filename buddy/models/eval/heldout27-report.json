@@ -1,0 +1,26 @@
+{
+  "suite": "heldout27-fresh-paraphrase-scholar-routing-tools-rag-memory",
+  "date": "2026-12-28",
+  "version": "buddy-models-2026-12-27.29",
+  "pass": 40,
+  "total": 40,
+  "perModel": {
+    "buddy": {
+      "pass": 18,
+      "total": 18
+    },
+    "writebuddy": {
+      "pass": 9,
+      "total": 9
+    },
+    "studybuddy": {
+      "pass": 9,
+      "total": 9
+    },
+    "devbuddy": {
+      "pass": 4,
+      "total": 4
+    }
+  },
+  "failures": []
+}
