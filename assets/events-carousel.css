@@ -230,3 +230,26 @@ html[data-theme="dark"] .ub-carousel{box-shadow:0 24px 54px rgba(0,0,0,.55)}
  .ub-dot[aria-current="true"]{width:20px}
  .ub-counter{position:static;padding:0 .3rem;background:transparent;border:0;color:#fff;font-size:.72rem;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* Carousel v9 2026-12-28 founder order: mobile exactly like desktop,
+   lighter caption blur. Desktop proportions scaled to phone: wide
+   cinematic frame, copy panel bottom-left at desktop width ratio,
+   compact pill controls bottom-right. Panel blur 14px -> 5px and
+   opacity lowered so the image shows through; readability kept by
+   the left overlay gradient and text shadow, light and dark. */
+.ub-slide-copy{background:linear-gradient(145deg,rgba(18,20,56,.50),rgba(18,20,56,.30));backdrop-filter:blur(5px) saturate(1.15);-webkit-backdrop-filter:blur(5px) saturate(1.15);text-shadow:0 1px 12px rgba(8,10,34,.55)}
+.ub-carousel-ui{background:rgba(12,14,44,.36);backdrop-filter:blur(8px) saturate(1.15);-webkit-backdrop-filter:blur(8px) saturate(1.15)}
+@media(max-width:640px){
+ .ub-carousel{border-radius:24px}
+ .ub-carousel-track{height:clamp(238px,64vw,272px)}
+ .ub-slide::after{background:linear-gradient(90deg,rgba(10,12,38,.68) 0%,rgba(10,12,38,.34) 52%,rgba(10,12,38,.04) 100%),linear-gradient(0deg,rgba(10,12,38,.48),transparent 46%)}
+ .ub-slide-copy{left:12px;bottom:52px;width:min(248px,64%);max-width:64%;padding:11px 13px 12px;border-radius:18px;background:linear-gradient(145deg,rgba(18,20,56,.50),rgba(18,20,56,.30));backdrop-filter:blur(5px) saturate(1.15);-webkit-backdrop-filter:blur(5px) saturate(1.15)}
+ .ub-scope{padding:.24rem .62rem;font-size:.62rem}
+ .ub-slide-copy h3{font-size:1.12rem;line-height:1.12;margin:.45rem 0 .28rem}
+ .ub-slide-copy p{font-size:.82rem;line-height:1.4;margin-bottom:.65rem;-webkit-line-clamp:2}
+ .ub-slide-link{padding:.48rem .95rem;font-size:.85rem}
+ .ub-carousel-ui{right:10px;bottom:10px;padding:.26rem .4rem;gap:.24rem;background:rgba(12,14,44,.38);backdrop-filter:blur(8px) saturate(1.15);-webkit-backdrop-filter:blur(8px) saturate(1.15)}
+ .ub-carousel-btn{width:32px;height:32px;flex-basis:32px;font-size:.9rem}
+ .ub-progress{flex-basis:18px}
+ .ub-dot[aria-current="true"]{width:16px}
+}

@@ -722,7 +722,7 @@ img.ub-buddy-tab-icon,.buddy-card-mark,.ub-buddy-hero-mark{box-sizing:border-box
  .header-actions{flex:none;margin-left:auto}
  .header-actions .ub-phone-only{display:none!important}
  .floating-ai{width:64px!important;height:64px!important;right:14px!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;transition:opacity .2s ease,transform .2s ease,bottom .28s ease}
- html.ub-buddy-clearing .floating-ai{opacity:0!important;pointer-events:none!important;transform:translateY(10px) scale(.92)}
+ html.ub-buddy-clearing .floating-ai{opacity:0!important;pointer-events:none!important;transform:translateY(10px)}
 }
 @media(max-width:430px){
  .header-inner{padding-inline:8px;gap:2px}
@@ -783,9 +783,9 @@ html[data-theme=dark] .faculty-stat{color:#e8e6ff}
    disappears immediately when bars return. Clearance fade still wins.
    Desktop unchanged. Buddy page rule (display:none) still wins. */
 @media(max-width:760px){
- .floating-ai{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px) scale(.92)!important;transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s,bottom .28s ease!important}
+ .floating-ai{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s,bottom .28s ease!important}
  html.ub-chrome-hidden .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:opacity .24s ease,transform .24s ease,visibility 0s,bottom .28s ease!important}
- html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(10px) scale(.92)!important}
+ html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(10px)!important}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
  .floating-ai,html.ub-chrome-hidden .floating-ai{transition:none!important;transform:none!important}
@@ -808,9 +808,25 @@ html[data-theme=dark] .faculty-stat{color:#e8e6ff}
    fading it out. It disappears only when chrome returns. */
 @media(max-width:760px){
  html.ub-chrome-hidden .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
- html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-10px,-6px) scale(.82)!important}
+ html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-10px,-6px)!important}
  .bottom-nav{grid-template-columns:repeat(6,1fr)!important}
  .bottom-nav .ub-bottom-item{font-size:10.5px;padding-inline:1px}
  .bottom-nav .ub-bottom-item svg{width:24px;height:24px}
 }
 @media(max-width:380px){.bottom-nav .ub-bottom-item{font-size:10px}}
+
+/* Founder 2026-12-28 15:18: mobile floating Buddy fixed shrink size.
+   The clearing shrink (84px x .82 = 68.88px) is perfect, so it is now
+   the fixed mobile size everywhere: normal view, during scrolling and
+   after scrolling. Size never changes; no scale transform anywhere.
+   Visibility unchanged: hidden while chrome visible, continuously
+   visible while chrome hidden, disappears only when chrome returns. */
+@media(max-width:760px){
+ .floating-ai{width:68.88px!important;height:68.88px!important;right:16px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s,bottom .28s ease!important}
+ html.ub-chrome-hidden .floating-ai{bottom:calc(20px + env(safe-area-inset-bottom))!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:opacity .24s ease,transform .24s ease,visibility 0s,bottom .28s ease!important}
+ html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-10px,-6px)!important}
+ .floating-ai::before{inset:0!important;width:100%!important;height:100%!important;background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;background-position:var(--ub-buddy-icon-position)!important}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .floating-ai,html.ub-chrome-hidden .floating-ai,html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{transition:none!important;transform:none!important}
+}

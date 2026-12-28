@@ -7,7 +7,7 @@ for(const base of ['assets','public/assets']){
  ok(css.includes("--ub-buddy-animated:url('brand/buddy-icon-v8.svg"),base+' animated asset token');
  ok(css.includes('--ub-buddy-icon-scale:94%'),base+' desktop relative size token');
  ok(css.includes('--ub-buddy-icon-position:50% 50%'),base+' centred position token');
- ok(css.includes('.floating-ai{width:84px!important;height:84px!important;right:16px!important'),base+' mobile floating size/inset');
+ ok(css.includes('.floating-ai{width:68.88px!important;height:68.88px!important;right:16px!important'),base+' mobile floating fixed shrink size/inset');
  ok(css.includes('.bottom-nav .ub-bottom-item .ub-buddy-bottom-icon{width:32px;height:32px;background-size:var(--ub-buddy-icon-scale)'),base+' bottom nav animated token');
  ok(css.includes('img.ub-buddy-tab-icon,.buddy-card-mark,.ub-buddy-hero-mark'),base+' header/Buddy page icons');
  ok(css.includes('.ai-bubble.buddy::before{background-image:var(--ub-buddy-animated)'),base+' chat avatar animated');
@@ -17,7 +17,7 @@ for(const base of ['assets','public/assets']){
 }
 const ai=fs.readFileSync('ai.html','utf8');
 ok((ai.match(/buddy-icon-v8\.svg/g)||[]).length>=6,'Buddy page animated imgs');
-ok(fs.readFileSync('index.html','utf8').includes('site-polish.css?v=20261228-scholar1'),'cache bust');
+ok(fs.readFileSync('index.html','utf8').includes('site-polish.css?v=20261228-scholarfast'),'cache bust');
 ok(!fs.readFileSync('index.html','utf8').includes('<rect x="3" y="5" width="18" height="14"'),'old creator icon gone');
 ok(fs.readFileSync('index.html','utf8').includes('M19.5 2.5l.9 2.3'),'new creator spark badge header');
 ok(fs.readFileSync('assets/site-ui.js','utf8').includes('M19.5 2.5l.9 2.3'),'new creator spark badge bottom nav');

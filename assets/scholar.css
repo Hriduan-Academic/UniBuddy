@@ -47,3 +47,85 @@ html[data-theme="dark"] .ub-scholar-advanced summary{color:#cfc9ff}
 .ub-cite-box{white-space:pre-wrap;background:var(--ub-surface-soft,#f4f2ff);border-radius:14px;padding:.9rem;font-size:.88rem;overflow-wrap:anywhere}
 .ub-subresults{margin-top:.8rem;display:grid;gap:.6rem}
 .ub-subresults .ub-paper{box-shadow:none}
+
+/* Founder 2026-12-28 15:18: Scholar UI redesign, mobile-first.
+   Clean scholarly workflow hierarchy in UniBuddy brand: prominent
+   sticky search, segmented tabs, one-row filter bar on phones,
+   result title then authors then venue/year then actions. Own design,
+   no copied branding or layout. */
+.ub-scholar-hero{padding:1.6rem 0 .9rem;text-align:left}
+.ub-scholar-hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);margin:.25rem 0 .45rem}
+.ub-scholar-lead{max-width:44rem;color:var(--ub-muted,#56566d);line-height:1.55;margin:0}
+.ub-scholar-lead a{color:#4f46c8;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .ub-scholar-lead a{color:#cfc9ff}
+.ub-scholar-panel{border-radius:20px;padding:1rem 1.1rem;box-shadow:0 10px 30px rgba(23,26,61,.08)}
+.ub-scholar-tabs{display:flex;gap:0;margin:0 0 .9rem;background:var(--ub-surface-soft,#f4f2ff);border:1px solid var(--ub-line,#e8e6ec);border-radius:999px;padding:4px;flex-wrap:nowrap}
+.ub-scholar-tab{flex:1;border:0;background:transparent;border-radius:999px;padding:.55rem .6rem;font-size:.95rem}
+.ub-scholar-tab[aria-selected="true"]{box-shadow:0 4px 14px rgba(108,92,231,.35)}
+.ub-scholar-search{position:relative;display:flex;gap:.55rem;flex-wrap:nowrap;align-items:stretch}
+.ub-scholar-search-icon{position:absolute;left:1.05rem;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--ub-muted,#56566d);pointer-events:none}
+.ub-scholar-search input[type="search"]{flex:1 1 auto;min-width:0;padding:.95rem 1.1rem .95rem 2.9rem;font-size:1.02rem;border-width:1.5px;box-shadow:0 6px 20px rgba(23,26,61,.07)}
+.ub-scholar-go{flex:none;padding:.95rem 1.5rem;box-shadow:0 6px 18px rgba(108,92,231,.30)}
+.ub-scholar-advanced{margin-top:.7rem;padding-top:.6rem}
+.ub-scholar-filters{gap:.55rem;margin-top:.8rem}
+.ub-scholar-filters label{font-size:.76rem;letter-spacing:.02em}
+.ub-scholar-filters input,.ub-scholar-filters select{border-radius:999px;padding:.5rem .8rem;font-size:.9rem}
+.ub-scholar-status{margin:.9rem 0 .2rem;font-size:.92rem}
+.ub-scholar-clusters{margin:.5rem 0 .2rem}
+.ub-scholar-results{gap:0;margin-bottom:1.6rem}
+.ub-paper{background:transparent;border:0;border-bottom:1px solid var(--ub-line,#e8e6ec);border-radius:0;box-shadow:none;padding:1.05rem .2rem 1rem}
+.ub-paper h3{font-size:1.13rem;line-height:1.35;margin:.15rem 0 .3rem;font-weight:750}
+.ub-paper h3 a{color:#3d35b8;text-decoration:none}
+.ub-paper h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .ub-paper h3 a{color:#b7b0ff}
+.ub-paper-authors{color:#067a63;font-size:.92rem;line-height:1.45;margin:0}
+html[data-theme="dark"] .ub-paper-authors{color:#7fe3c3}
+.ub-paper-venue{color:var(--ub-muted,#56566d);font-size:.9rem;line-height:1.45;margin:.1rem 0 0}
+.ub-paper-badges{margin-bottom:.25rem}
+.ub-badge-chip{font-size:.66rem;padding:.18rem .55rem}
+.ub-paper-actions{gap:.15rem .9rem;margin-top:.55rem;align-items:center}
+.ub-paper-actions button,.ub-paper-actions a{border:0;background:transparent;color:#4f46c8;border-radius:6px;padding:.3rem .1rem;font-size:.9rem;font-weight:700}
+html[data-theme="dark"] .ub-paper-actions button,html[data-theme="dark"] .ub-paper-actions a{color:#b7b0ff}
+.ub-paper-actions button:hover,.ub-paper-actions a:hover{text-decoration:underline;text-underline-offset:3px}
+.ub-paper-actions .primary{background:transparent;color:#067a63}
+html[data-theme="dark"] .ub-paper-actions .primary{color:#7fe3c3}
+.ub-paper-detail{background:var(--ub-surface,#fff);border:1px solid var(--ub-line,#e8e6ec);border-radius:16px;padding:1rem 1.1rem;margin-top:.8rem}
+.ub-skeleton{border-bottom:1px solid var(--ub-line,#e8e6ec);padding:1.1rem .2rem}
+.ub-skeleton span{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ub-surface-soft,#efedff) 25%,var(--ub-line,#e8e6ec) 50%,var(--ub-surface-soft,#efedff) 75%);background-size:200% 100%;animation:ub-shimmer 1.2s infinite;margin:.45rem 0}
+.ub-skeleton span:first-child{width:82%;height:18px}.ub-skeleton span:nth-child(2){width:55%}.ub-skeleton span:nth-child(3){width:38%}
+@keyframes ub-shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.ub-skeleton span{animation:none}}
+@media(max-width:640px){
+ .ub-scholar-hero{padding:1.1rem 0 .7rem}
+ .ub-scholar-hero h1{font-size:1.55rem;line-height:1.2}
+ .ub-scholar-lead{font-size:.94rem}
+ .ub-scholar-panel{padding:.85rem;border-radius:18px}
+ .ub-scholar-search input[type="search"]{font-size:1rem;padding:.85rem .9rem .85rem 2.7rem}
+ .ub-scholar-go{padding:.85rem 1.05rem}
+ .ub-scholar-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .ub-scholar-filters::-webkit-scrollbar{display:none}
+ .ub-scholar-filters label{flex:0 0 auto}
+ .ub-scholar-filters input{width:5.2rem}
+ .ub-scholar-filters select{max-width:9.5rem}
+ .ub-scholar-check{padding:.5rem .2rem;white-space:nowrap}
+ .ub-scholar-advanced .ub-scholar-filters{flex-wrap:wrap;overflow:visible}
+ .ub-scholar-advanced .ub-scholar-filters label{flex:1 1 44%}
+ .ub-scholar-advanced .ub-scholar-filters input{width:100%}
+ .ub-paper{padding:.95rem .1rem .9rem}
+ .ub-paper h3{font-size:1.05rem}
+ .ub-paper-actions{gap:.1rem .75rem}
+ .ub-paper-actions button,.ub-paper-actions a{font-size:.88rem;padding:.35rem .05rem}
+}
+/* Scholar hero keeps wrap side padding; mobile filters complete grid */
+.ub-scholar-hero{padding-top:1.6rem;padding-bottom:.9rem}
+@media(max-width:640px){
+ .ub-scholar-hero{padding-top:1.1rem;padding-bottom:.7rem}
+ .ub-scholar-filters{display:grid;grid-template-columns:1fr 1fr;overflow:visible;padding-bottom:0}
+ .ub-scholar-filters label{flex:none;min-width:0}
+ .ub-scholar-filters input,.ub-scholar-filters select{width:100%;max-width:none;box-sizing:border-box}
+ .ub-scholar-check{white-space:normal}
+ .ub-scholar-advanced .ub-scholar-filters{display:grid}
+}
+/* Checker 2026-12-28 15:03 P3: Scholar hero phone padding explicit */
+.ub-scholar-hero{padding-left:32px;padding-right:32px}
+@media(max-width:760px){.ub-scholar-hero{padding-left:16px;padding-right:16px}}

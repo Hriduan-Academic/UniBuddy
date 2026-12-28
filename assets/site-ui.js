@@ -240,17 +240,27 @@
   function initChromeScroll(header) {
     const phone = window.matchMedia('(max-width: 760px)');
     const rootEl = document.documentElement;
-    let lastY = window.scrollY;
+    // Deterministic mobile scroll state machine (founder 2026-12-28
+    // 15:22). One explicit state, one transition per sustained
+    // direction, header/control bar/floating Buddy always in sync.
+    // Rules: top always shown; hide after 56px sustained downward
+    // travel past y=160; show after 24px sustained upward travel from
+    // the deepest point; 300ms minimum dwell between transitions,
+    // with a scheduled re-check so a direction change inside the
+    // dwell is never dropped when scrolling stops. Menu open or
+    // keyboard/text-entry focus locks chrome shown. Touch focus on a
+    // header button never locks it. Browser-chrome resize resets
+    // anchors without toggling. Overscroll is clamped.
+    let state = 'shown';
+    let anchorY = Math.max(0, window.scrollY);
+    let extremeY = anchorY;
+    let lastChangeAt = 0;
     let ticking = false;
-    // Floating Buddy mirrors chrome on phone: hidden while bars are
-    // visible, shown only while bars are hidden. Keep focus/AT state
-    // consistent so a hidden Buddy is never tabbable or announced.
+    let retryTimer = 0;
     const syncBuddy = () => {
       const fab = document.querySelector('.floating-ai');
       if (!fab) return;
-      // Founder 2026-12-28 14:44: clearance never hides Buddy mid-scroll;
-      // it only shifts/shrinks via CSS. Hidden only while chrome is shown.
-      const hidden = phone.matches && !rootEl.classList.contains('ub-chrome-hidden');
+      const hidden = phone.matches && state === 'shown';
       if (hidden) {
         fab.setAttribute('aria-hidden', 'true');
         fab.setAttribute('tabindex', '-1');
@@ -260,46 +270,76 @@
         fab.removeAttribute('tabindex');
       }
     };
-    const show = () => { if (rootEl.classList.contains('ub-chrome-hidden')) { rootEl.classList.remove('ub-chrome-hidden'); } syncBuddy(); };
-    const hide = () => { if (!rootEl.classList.contains('ub-chrome-hidden')) { rootEl.classList.add('ub-chrome-hidden'); } syncBuddy(); };
-    // Stable direction state machine (founder 2026-12-28 13:19): chrome
-    // changes state once per sustained direction, never on scroll jitter.
-    // Hysteresis: hide only after 56px sustained downward travel past
-    // y=160; show after 24px sustained upward travel from the deepest
-    // point. Small reversals only move the anchor, they never toggle.
-    let anchorY = lastY, extremeY = lastY, lastChangeAt = 0;
-    const update = () => {
+    const setState = next => {
+      if (state !== next) {
+        state = next;
+        rootEl.classList.toggle('ub-chrome-hidden', state === 'hidden');
+        lastChangeAt = performance.now();
+      }
+      syncBuddy();
+    };
+    const clampedY = () => {
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.min(Math.max(0, window.scrollY), max);
+    };
+    const lockedShown = () => {
+      if (header.querySelector('.menu-toggle')?.getAttribute('aria-expanded') === 'true') return true;
+      const el = document.activeElement;
+      if (!el || el === document.body) return false;
+      if (/INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.isContentEditable) return true;
+      const inChrome = header.contains(el) || document.querySelector('.bottom-nav')?.contains(el);
+      if (!inChrome) return false;
+      try { return el.matches(':focus-visible'); } catch { return false; }
+    };
+    const scheduleRetry = wait => {
+      if (retryTimer) return;
+      retryTimer = window.setTimeout(() => { retryTimer = 0; update(); }, Math.max(16, wait));
+    };
+    function update() {
       ticking = false;
-      const y = Math.max(0, window.scrollY);
-      if (!phone.matches || y <= 8) { show(); anchorY = extremeY = lastY = y; return; }
-      const menuOpen = header.querySelector('.menu-toggle')?.getAttribute('aria-expanded') === 'true';
-      const focused = header.contains(document.activeElement) || document.querySelector('.bottom-nav')?.contains(document.activeElement);
-      if (menuOpen || focused) { show(); anchorY = extremeY = lastY = y; return; }
-      const hiddenNow = rootEl.classList.contains('ub-chrome-hidden');
-      const now = performance.now();
-      if (!hiddenNow) {
-        if (y < anchorY) anchorY = y;              // upward drift resets the down anchor
-        if (y - anchorY >= 56 && y > 160 && now - lastChangeAt >= 300) {
-          hide(); lastChangeAt = now; extremeY = y; anchorY = y;
+      const y = clampedY();
+      if (!phone.matches || y <= 8 || lockedShown()) {
+        setState('shown'); anchorY = extremeY = y; return;
+      }
+      const dwellLeft = 300 - (performance.now() - lastChangeAt);
+      if (state === 'shown') {
+        if (y < anchorY) anchorY = y;
+        if (y - anchorY >= 56 && y > 160) {
+          if (dwellLeft > 0) { scheduleRetry(dwellLeft); return; }
+          setState('hidden'); extremeY = anchorY = y;
         }
       } else {
-        if (y > extremeY) extremeY = y;            // track deepest point while hidden
-        if (extremeY - y >= 24 && now - lastChangeAt >= 300) {
-          show(); lastChangeAt = now; anchorY = y; extremeY = y;
+        if (y > extremeY) extremeY = y;
+        if (extremeY - y >= 24) {
+          if (dwellLeft > 0) { scheduleRetry(dwellLeft); return; }
+          setState('shown'); anchorY = extremeY = y;
         }
       }
-      lastY = y;
+    }
+    const queue = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
     };
     document.addEventListener('ub-buddy-visibility', syncBuddy);
-    window.addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    phone.addEventListener?.('change', show);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('scrollend', queue, { passive: true });
+    // Browser chrome show/hide and rotation change viewport height and
+    // can shift scrollY without user intent: re-anchor, never toggle.
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      const widthChanged = window.innerWidth !== lastWidth;
+      lastWidth = window.innerWidth;
+      anchorY = extremeY = clampedY();
+      if (widthChanged || !phone.matches) setState('shown');
+      else syncBuddy();
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    window.visualViewport?.addEventListener('resize', onResize, { passive: true });
+    phone.addEventListener?.('change', () => { anchorY = extremeY = clampedY(); setState('shown'); });
+    window.addEventListener('pageshow', () => { anchorY = extremeY = clampedY(); if (clampedY() <= 8) setState('shown'); else syncBuddy(); });
+    header.addEventListener('focusin', () => { if (lockedShown()) setState('shown'); });
+    document.querySelector('.bottom-nav')?.addEventListener('focusin', () => { if (lockedShown()) setState('shown'); });
     syncBuddy();
-    header.addEventListener('focusin', show);
-    document.querySelector('.bottom-nav')?.addEventListener('focusin', show);
   }
-
 
   function initBuddyClearance() {
     const fab = document.querySelector('.floating-ai');
@@ -308,7 +348,7 @@
     let ticking = false;
     // Clearance hysteresis: enter only on a real overlap (>18px both
     // axes), leave only when fully clear, and only ever toggle the class
-    // on an actual state change. The class shifts/shrinks Buddy; it
+    // on an actual state change. The class shifts Buddy at fixed size; it
     // never hides it while chrome is hidden (founder 2026-12-28 14:44).
     let clearing = false;
     const setClearing = next => {
@@ -319,7 +359,7 @@
     };
     const check = () => {
       ticking = false;
-      if (!phone.matches) { setClearing(false); return; }
+      if (!phone.matches || !document.documentElement.classList.contains('ub-chrome-hidden')) { setClearing(false); return; }
       const r = fab.getBoundingClientRect();
       let maxOverlap = 0;
       for (const el of document.querySelectorAll('main p, main h1, main h2, main h3, main input, main select, main textarea, main button, main a.button, main .directory-card, main .course-card, main .ub-home-stats > div')) {

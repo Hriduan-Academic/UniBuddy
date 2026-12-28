@@ -6,7 +6,12 @@ ok(css===pub,'root/public carousel css parity');
 ok(css.includes('Carousel v8'),'v8 desktop-like mobile marker');ok(css.includes('height:clamp(308px,86vw,360px)'),'mobile desktop composition height');ok(css.includes('bottom:64px'),'glass panel above floating controls');
 ok(css.includes('background:linear-gradient(145deg,rgba(18,20,56,.66)'),'dark glass copy panel like desktop');ok(css.includes('data-index="3"'),'per-slide accents');
 ok(css.includes('.ub-counter{position:absolute'),'counter chip');ok(js.includes('root.dataset.index=index'),'accent index sync');
-ok(idx.includes('scholar1')&&pidx.includes('scholar1'),'cache bust scholar1');ok(!idx.includes('premium7'),'no premium7');
+ok(idx.includes('scholarfast')&&pidx.includes('scholarfast'),'cache bust scholarfast');ok(!idx.includes('premium7'),'no premium7');
 ok(polish.includes('theme glyph paint fix'),'theme glyph fix');ok(polish.includes('place-items:center'),'theme glyph centred');
 ok(css.includes('prefers-reduced-motion'),'reduced motion');
 console.log(`carousel-v7 ${n-f}/${n}`);process.exit(f?1:0);
+// Founder 2026-12-28 15:24: mobile exactly like desktop, lighter blur
+const css9=require('node:fs').readFileSync('assets/events-carousel.css','utf8');
+if(!css9.includes('Carousel v9')||!css9.includes('backdrop-filter:blur(5px)'))throw new Error('carousel v9 light blur');
+if(css9.split('Carousel v9')[1].includes('blur(14px)'))throw new Error('old heavy blur after v9');
+console.log('carousel v9 desktop-like mobile + light blur pinned');

@@ -15,7 +15,12 @@ function saveList(){localStorage.setItem('ub-scholar-saved',JSON.stringify(state
 function yearOfCrossref(it){const p=it.published||it['published-print']||it['published-online']||it.created;return p?.['date-parts']?.[0]?.[0]||null;}
 function stripJats(s){return s?String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim():'';}
 function abstractFromOpenAlex(inv){if(!inv)return '';const words=[];for(const[w,idx]of Object.entries(inv))for(const i of idx)words[i]=w;return words.join(' ');}
+const inflight=new Map();
 async function fetchJson(url){
+  if(inflight.has(url))return inflight.get(url);
+  const job=fetchJsonInner(url);inflight.set(url,job);
+  try{return await job;}finally{inflight.delete(url);}}
+async function fetchJsonInner(url){
   // Short session cache plus polite reuse: repeated identical searches
   // do not hammer the free scholarly APIs.
   try{const hit=JSON.parse(sessionStorage.getItem('ub-scholar-cache:'+url)||'null');if(hit&&Date.now()-hit.at<600000)return hit.data;}catch{}
@@ -91,6 +96,17 @@ function merge(a,b){const map=new Map();for(const r of[...a,...b]){const k=r.id&
  licence:old.licence||r.licence||'',integrity:[...new Set([...(old.integrity||[]),...(r.integrity||[])])],
  citationCounts:{...(old.citationCounts||(old.citations!==null&&old.citations!==undefined?{[old.source]:old.citations}:{})),...(r.citationCounts||(r.citations!==null&&r.citations!==undefined?{[r.source]:r.citations}:{}))},affiliations:[...new Set([...(old.affiliations||[]),...(r.affiliations||[])])]});}return[...map.values()];}
 function isOwnUni(r){const u=uniName().toLowerCase();const short=u.includes('american international')?'aiub':'';return (r.affiliations||[]).some(a=>a.toLowerCase().includes(u)||(short&&a.toLowerCase().includes(short)));}
+function detailHtml(r,i){return `
+   ${r.abstract&&r.abstractLicence?`<h4>Abstract</h4><p>${esc(r.abstract)}</p><p class="ub-paper-meta">Abstract shown in full as provided, under: ${esc(r.abstractLicence)}. It is never shortened or rewritten by UniBuddy.</p>`:r.abstract?`<h4>Abstract</h4><p>The abstract for this work is held by its publisher and its licence does not clearly allow republication here, so UniBuddy does not copy it. <a href="${esc(r.url)}" target="_blank" rel="noopener">Read it at the publisher</a>.</p>`:'<p>No abstract is available from the data source for this record.</p>'}
+   ${r.pdf?`<p class="ub-paper-meta">Open-access full text licence: ${esc(r.licence||'stated at the source')}. The file stays with its host; UniBuddy links to it and does not copy it.</p>`:r.doi?`<p class="ub-paper-meta">No open-access copy was found in the sources checked. UniBuddy shows metadata and the publisher link only, never a copied PDF.</p>`:''}
+   ${(r.integrity||[]).length?`<p class="ub-paper-meta"><strong>Integrity notice:</strong> the record source flags this work as ${esc(r.integrity.join(', '))}. Check the publisher record before citing it.</p>`:''}
+   ${r.affiliations?.length?`<h4>Affiliations</h4><p>${esc([...new Set(r.affiliations)].slice(0,8).join('; '))}</p>`:''}
+   ${r.versions?.length?`<h4>Versions and full-text locations</h4><p>${r.versions.slice(0,6).map(v=>`<a href="${esc(v.pdf||v.url)}" target="_blank" rel="noopener">${esc(v.name)}${v.pdf?' (PDF)':''}</a>`).join(' · ')}</p>`:''}
+   <div class="ub-subresults" id="sub-${i}"></div>
+   <p class="ub-paper-meta">Provenance: metadata from ${esc(r.source)}, retrieved ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}.${r.doi?` Canonical DOI: <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">https://doi.org/${esc(r.doi)}</a>.`:''}${r.issn?` Venue ISSN: ${esc(r.issn)}.`:''} Citation counts are labelled by source and date because services count differently; they are never merged into one number.</p>
+   <p class="ub-paper-meta">Author and venue matching can be uncertain when names are shared. Check affiliations, ORCID and ISSN before relying on identity. Spotted an error, a retraction we missed, or content that should not be shown? <a href="report">Report it for correction or removal</a>.</p>
+  `;}
+function buildDetail(i){const d=$('#detail-'+i);if(d&&!d.dataset.built){d.innerHTML=detailHtml(state._rows[i],i);d.dataset.built='1';}return d;}
 function render(){
  const list=$('#scholarResults');const f=filters();
  let rows=[...state.results];
@@ -98,12 +114,14 @@ function render(){
  if(f.uniFirst)rows.sort((x,y)=>Number(isOwnUni(y))-Number(isOwnUni(x)));
  if(f.sort==='citations')rows.sort((x,y)=>(y.citations||0)-(x.citations||0));
  if(f.sort==='newest')rows.sort((x,y)=>(y.year||0)-(x.year||0));
+ state._rows=rows;
  renderClusters(rows);
  $('#scholarStatus').textContent=rows.length?`${rows.length} result${rows.length===1?'':'s'} inside UniBuddy Scholar. Open a result for details, save it on this device, or follow its DOI to the publisher.`:'No results matched. Try fewer words, a wider year range, or another type.';
  list.innerHTML=rows.map((r,i)=>`<li class="ub-paper">
   <div class="ub-paper-badges"><span class="ub-badge-chip">${esc(r.type||'work')}</span>${r.oa||r.pdf?'<span class="ub-badge-chip oa">Open access</span>':''}${isOwnUni(r)?'<span class="ub-badge-chip uni">Your university</span>':''}${citationLabel(r)?`<span class="ub-badge-chip">${esc(citationLabel(r))}</span>`:''}${versionLabel(r)?`<span class="ub-badge-chip uni">${esc(versionLabel(r))}</span>`:''}${(r.integrity||[]).length?`<span class="ub-badge-chip" style="background:#fde2e2;color:#8c1d1d">${esc(r.integrity.join(', '))} — check publisher record</span>`:''}</div>
-  <h3>${esc(r.title)}</h3>
-  <p class="ub-paper-meta">${esc(r.authors.slice(0,6).join(', '))}${r.authors.length>6?' and others':''}${r.year?` · ${esc(r.year)}`:''}${r.venue?` · ${esc(r.venue)}`:''}${r.doi?`<br>DOI: ${esc(r.doi)}`:''}</p>
+  <h3>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}</h3>
+  ${r.authors.length?`<p class="ub-paper-authors">${esc(r.authors.slice(0,6).join(', '))}${r.authors.length>6?' and others':''}</p>`:''}
+  <p class="ub-paper-venue">${esc([r.venue,r.year].filter(Boolean).join(' · '))}${r.doi?`${r.venue||r.year?' · ':''}DOI: ${esc(r.doi)}`:''}</p>
   <div class="ub-paper-actions">
    <button type="button" data-detail="${i}">Details</button>
    <button type="button" data-save="${i}">${state.saved.some(s=>s.id===r.id)?'Saved':'Save'}</button>
@@ -116,17 +134,8 @@ function render(){
    ${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${r.doi?'Publisher page (DOI)':'Open'}</a>`:''}
    ${!r.journal?`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.title)}" target="_blank" rel="noopener">Also search on Google Scholar (external)</a>`:''}
   </div>
-  <div class="ub-paper-detail" id="detail-${i}" hidden>
-   ${r.abstract&&r.abstractLicence?`<h4>Abstract</h4><p>${esc(r.abstract)}</p><p class="ub-paper-meta">Abstract shown in full as provided, under: ${esc(r.abstractLicence)}. It is never shortened or rewritten by UniBuddy.</p>`:r.abstract?`<h4>Abstract</h4><p>The abstract for this work is held by its publisher and its licence does not clearly allow republication here, so UniBuddy does not copy it. <a href="${esc(r.url)}" target="_blank" rel="noopener">Read it at the publisher</a>.</p>`:'<p>No abstract is available from the data source for this record.</p>'}
-   ${r.pdf?`<p class="ub-paper-meta">Open-access full text licence: ${esc(r.licence||'stated at the source')}. The file stays with its host; UniBuddy links to it and does not copy it.</p>`:r.doi?`<p class="ub-paper-meta">No open-access copy was found in the sources checked. UniBuddy shows metadata and the publisher link only, never a copied PDF.</p>`:''}
-   ${(r.integrity||[]).length?`<p class="ub-paper-meta"><strong>Integrity notice:</strong> the record source flags this work as ${esc(r.integrity.join(', '))}. Check the publisher record before citing it.</p>`:''}
-   ${r.affiliations?.length?`<h4>Affiliations</h4><p>${esc([...new Set(r.affiliations)].slice(0,8).join('; '))}</p>`:''}
-   ${r.versions?.length?`<h4>Versions and full-text locations</h4><p>${r.versions.slice(0,6).map(v=>`<a href="${esc(v.pdf||v.url)}" target="_blank" rel="noopener">${esc(v.name)}${v.pdf?' (PDF)':''}</a>`).join(' · ')}</p>`:''}
-   <div class="ub-subresults" id="sub-${i}"></div>
-   <p class="ub-paper-meta">Provenance: metadata from ${esc(r.source)}, retrieved ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}.${r.doi?` Canonical DOI: <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">https://doi.org/${esc(r.doi)}</a>.`:''}${r.issn?` Venue ISSN: ${esc(r.issn)}.`:''} Citation counts are labelled by source and date because services count differently; they are never merged into one number.</p>
-   <p class="ub-paper-meta">Author and venue matching can be uncertain when names are shared. Check affiliations, ORCID and ISSN before relying on identity. Spotted an error, a retraction we missed, or content that should not be shown? <a href="report">Report it for correction or removal</a>.</p>
-  </div></li>`).join('');
- list.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{const d=$('#detail-'+b.dataset.detail);d.hidden=!d.hidden;b.textContent=d.hidden?'Details':'Hide details';});
+  <div class="ub-paper-detail" id="detail-${i}" hidden></div></li>`).join('');
+ list.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{const d=buildDetail(+b.dataset.detail);d.hidden=!d.hidden;b.textContent=d.hidden?'Details':'Hide details';});
  list.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.save];const at=state.saved.findIndex(s=>s.id===r.id);if(at>=0)state.saved.splice(at,1);else state.saved.push(r);saveList();render();});
  list.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const r=rows[+b.dataset.share];const text=`${r.title}${r.doi?' — https://doi.org/'+r.doi:''}`;try{if(navigator.share)await navigator.share({title:r.title,text,url:r.url||location.href});else{await navigator.clipboard.writeText(text);b.textContent='Copied';}}catch{}});
  wireExtraActions(rows);
@@ -141,7 +150,8 @@ async function run(ev){
  const q=$('#scholarQuery').value.trim();const f0=filters();
  if(!q&&!f0.doi&&!f0.author&&!f0.title){$('#scholarStatus').textContent='Type a topic, title, author or DOI to search.';return;}
  state.query=q;
- $('#scholarStatus').textContent='Searching scholarly records…';if(state.page===1)$('#scholarResults').innerHTML='';
+ $('#scholarStatus').textContent='Searching scholarly records…';
+ if(state.page===1)$('#scholarResults').innerHTML='<li class="ub-skeleton" aria-hidden="true"><span></span><span></span><span></span></li>'.repeat(3);
  const f=filters();
  try{
   if(state.tab==='journals'){state.results=await searchJournals(q);}
@@ -156,11 +166,16 @@ async function run(ev){
    state.results=merge(fromCr,fromOa);
   }
   else{
-   const settled=await Promise.allSettled([searchCrossref(q,f),searchOpenAlex(q,f)]);
-   const ok=settled.filter(s=>s.status==='fulfilled').map(s=>s.value);
-   if(!ok.length)throw new Error('all sources failed');
-   const merged=merge(ok[0]||[],ok[1]||[]);state.results=state.page>1?merge(state.results,merged):merged;
-   if(settled.some(s=>s.status==='rejected'))$('#scholarStatus').dataset.note='One data source is busy right now, so results come from the other source.';
+   // Progressive: show the first source the moment it answers, then
+   // merge the second in. Same information, far less waiting.
+   const base=state.page>1?state.results:[];
+   const parts=[null,null];let failed=0;
+   await Promise.all([searchCrossref(q,f),searchOpenAlex(q,f)].map((job,idx)=>job.then(v=>{
+     parts[idx]=v;const merged=merge(parts[0]||[],parts[1]||[]);
+     state.results=state.page>1?merge(base,merged):merged;render();
+   }).catch(()=>{failed++;})));
+   if(parts.every(v=>v===null))throw new Error('all sources failed');
+   if(failed)$('#scholarStatus').dataset.note='One data source is busy right now, so results come from the other source.';
   }
   render();
   const more=$('#scholarMore');if(more)more.hidden=!(state.tab==='papers'&&state.results.length>=20);
@@ -198,7 +213,7 @@ function subList(el,rows,label){
 function wireExtraActions(rows){
  const list=$('#scholarResults');
  list.querySelectorAll('[data-cite]').forEach(b=>b.onclick=()=>{
-  const r=rows[+b.dataset.cite];const d=$('#detail-'+b.dataset.cite);d.hidden=false;
+  const r=rows[+b.dataset.cite];const d=buildDetail(+b.dataset.cite);d.hidden=false;
   let box=d.querySelector('.ub-cite-area');
   if(!box){box=document.createElement('div');box.className='ub-cite-area';d.append(box);}
   box.innerHTML=`<h4>Citation export</h4><div class="ub-paper-actions">${['BibTeX','RIS','APA','MLA','IEEE'].map(s=>`<button type="button" data-style="${s}">${s}</button>`).join('')}<button type="button" data-download>Download .bib</button></div><p class="ub-cite-box"></p>`;
@@ -209,26 +224,26 @@ function wireExtraActions(rows){
  });
  const loadSub=async(b,label,fn)=>{const d=$('#detail-'+b.dataset.cited||b.dataset.related||b.dataset.journalWorks||b.dataset.authorWorks);};
  list.querySelectorAll('[data-cited]').forEach(b=>b.onclick=async()=>{
-  const r=rows[+b.dataset.cited];$('#detail-'+b.dataset.cited).hidden=false;const el=$('#sub-'+b.dataset.cited);el.innerHTML='<p>Loading citing papers…</p>';
+  const r=rows[+b.dataset.cited];buildDetail(+b.dataset.cited).hidden=false;const el=$('#sub-'+b.dataset.cited);el.innerHTML='<p>Loading citing papers…</p>';
   try{const id=r.openAlexId.split('/').pop();const d=await fetchJson(`https://api.openalex.org/works?filter=cites:${id}&per-page=10&select=id,title,publication_year,doi,authorships,primary_location`);
    subList(el,(d.results||[]).map(w=>({title:w.title,authors:(w.authorships||[]).map(a=>a.author?.display_name).filter(Boolean),year:w.publication_year,venue:w.primary_location?.source?.display_name||'',doi:(w.doi||'').replace('https://doi.org/',''),url:w.doi||w.id})),'Papers citing this work');
   }catch{el.innerHTML='<p>Cited-by browsing is unavailable right now because its data source is busy. The citation count above still comes from the record source.</p>';}
  });
  list.querySelectorAll('[data-related]').forEach(b=>b.onclick=async()=>{
-  const r=rows[+b.dataset.related];$('#detail-'+b.dataset.related).hidden=false;const el=$('#sub-'+b.dataset.related);el.innerHTML='<p>Loading related papers…</p>';
+  const r=rows[+b.dataset.related];buildDetail(+b.dataset.related).hidden=false;const el=$('#sub-'+b.dataset.related);el.innerHTML='<p>Loading related papers…</p>';
   try{const ids=(r.related||[]).slice(0,5);const got=await Promise.allSettled(ids.map(id=>fetchJson(id.replace('https://openalex.org/','https://api.openalex.org/works/')+'?select=id,title,publication_year,doi,authorships,primary_location')));
    subList(el,got.filter(g=>g.status==='fulfilled').map(g=>g.value).map(w=>({title:w.title,authors:(w.authorships||[]).map(a=>a.author?.display_name).filter(Boolean),year:w.publication_year,venue:w.primary_location?.source?.display_name||'',doi:(w.doi||'').replace('https://doi.org/',''),url:w.doi||w.id})),'Related papers');
   }catch{el.innerHTML='<p>Related papers are unavailable right now because their data source is busy.</p>';}
  });
  list.querySelectorAll('[data-journal-works]').forEach(b=>b.onclick=async()=>{
-  const r=rows[+b.dataset.journalWorks];$('#detail-'+b.dataset.journalWorks).hidden=false;const el=$('#sub-'+b.dataset.journalWorks);el.innerHTML='<p>Loading journal articles…</p>';
+  const r=rows[+b.dataset.journalWorks];buildDetail(+b.dataset.journalWorks).hidden=false;const el=$('#sub-'+b.dataset.journalWorks);el.innerHTML='<p>Loading journal articles…</p>';
   try{const rows2=await searchCrossref('',{...filters(),page:1});subList(el,rows2,'Recent articles from this journal');}
   catch{try{const d=await fetchJson(`https://api.crossref.org/journals/${encodeURIComponent(r.issn)}/works?rows=10&sort=published&order=desc&select=DOI,title,author,published,container-title,is-referenced-by-count,URL,type`);
    subList(el,(d.message.items||[]).map(it=>({title:(it.title||[])[0],authors:(it.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(' ')),year:yearOfCrossref(it),venue:(it['container-title']||[])[0]||'',doi:it.DOI,url:it.URL})),'Recent articles from this journal');
   }catch{el.innerHTML='<p>Journal articles could not be loaded right now.</p>';}}
  });
  list.querySelectorAll('[data-author-works]').forEach(b=>b.onclick=async()=>{
-  const r=rows[+b.dataset.authorWorks];$('#detail-'+b.dataset.authorWorks).hidden=false;const el=$('#sub-'+b.dataset.authorWorks);el.innerHTML='<p>Loading author papers…</p>';
+  const r=rows[+b.dataset.authorWorks];buildDetail(+b.dataset.authorWorks).hidden=false;const el=$('#sub-'+b.dataset.authorWorks);el.innerHTML='<p>Loading author papers…</p>';
   try{const id=r.openAlexId.split('/').pop();const d=await fetchJson(`https://api.openalex.org/works?filter=authorships.author.id:${id}&per-page=10&sort=cited_by_count:desc&select=id,title,publication_year,doi,authorships,primary_location,cited_by_count`);
    subList(el,(d.results||[]).map(w=>({title:w.title,authors:(w.authorships||[]).map(a=>a.author?.display_name).filter(Boolean),year:w.publication_year,venue:w.primary_location?.source?.display_name||'',doi:(w.doi||'').replace('https://doi.org/',''),url:w.doi||w.id})),'Most cited papers by this author');
   }catch{el.innerHTML='<p>Author papers are unavailable right now because their data source is busy.</p>';}

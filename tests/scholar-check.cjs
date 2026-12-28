@@ -31,3 +31,11 @@ for(const m of ['abstractLicence','CC0 metadata','is_retracted','update-to','cit
 ok(page.includes('How UniBuddy Scholar protects integrity'),'public integrity wording');
 ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('(external)'),'no Google Scholar scraping or embedding');
 console.log('scholar integrity pinned');
+// Founder 2026-12-28 15:18: Scholar UI + speed, no information lost
+for(const m of ['preconnect','api.crossref.org','requestIdleCallback','ub-scholar-lead','ub-scholar-search-icon'])
+ ok(page.includes(m),'scholar speed/ui '+m);
+ok(!page.includes('<script defer src="data/universities-static.js'),'heavy data off critical path');
+for(const m of ['Progressive: show the first source','inflight','buildDetail','ub-skeleton','ub-paper-authors','ub-paper-venue'])
+ ok(js.includes(m)||css.includes(m),'scholar fast '+m);
+ok(css.includes('Scholar UI redesign, mobile-first'),'scholar redesign pinned');
+console.log('scholar ui/speed pinned');

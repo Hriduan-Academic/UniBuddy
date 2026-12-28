@@ -11,14 +11,15 @@ ok(js === fs.readFileSync('public/assets/site-ui.js', 'utf8'), 'js root/public p
 ok(css.includes('.header-actions .theme-toggle{font-size:0!important'), 'theme text glyph suppressed');
 ok(css.includes('.header-actions .theme-toggle::before{content:"";display:block;width:18px;height:18px;margin:auto;border:2px solid currentColor;border-radius:50%'), 'theme glyph full circle with margin');
 // Buddy invisible states never focusable, including clearing
-ok(js.includes("const hidden = phone.matches && !rootEl.classList.contains('ub-chrome-hidden')"), 'clearance never hides Buddy mid-scroll');
+ok(js.includes("const hidden = phone.matches && state === 'shown'"), 'clearance never hides Buddy mid-scroll, single state');
 ok(js.includes("document.addEventListener('ub-buddy-visibility', syncBuddy)"), 'clearance change resyncs Buddy');
 ok(js.includes("fab.setAttribute('aria-hidden', 'true')") && js.includes("fab.setAttribute('tabindex', '-1')") && js.includes('fab.blur()'), 'invisible Buddy aria-hidden, untabbable, blurred');
 ok(js.includes("fab.removeAttribute('aria-hidden')") && js.includes("fab.removeAttribute('tabindex')"), 'visible Buddy restored');
 // Scroll state machine hysteresis, no jitter toggling, no interval polling
 ok(js.includes('y - anchorY >= 56 && y > 160'), 'hide hysteresis 56px past 160');
 ok(js.includes('extremeY - y >= 24'), 'show hysteresis 24px from deepest point');
-ok(js.includes('now - lastChangeAt >= 300'), 'minimum state dwell 300ms');
+ok(js.includes('const dwellLeft = 300 - (performance.now() - lastChangeAt)'), 'minimum state dwell 300ms');
+ok(js.includes('scheduleRetry(dwellLeft)'), 'dwell reversal re-checked, never dropped');
 ok(js.includes('requestAnimationFrame(update)'), 'scroll rAF throttle');
 ok(!js.includes('setInterval(queue'), 'no clearance interval polling');
 ok(js.includes('maxOverlap > 18') && js.includes('maxOverlap === 0'), 'clearance enter/exit hysteresis');
