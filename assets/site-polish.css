@@ -1032,3 +1032,17 @@ body{padding-bottom:0!important}
 .floating-ai{will-change:transform}
 html body .floating-ai,html.ub-chrome-hidden body .floating-ai,html.ub-chrome-hidden.ub-buddy-clearing body .floating-ai{transform:translate(var(--ub-fab-dx,0px),var(--ub-fab-dy,0px))!important;transition:opacity .18s ease,visibility 0s!important}
 @media(max-width:760px){html:not(.ub-chrome-hidden) body .floating-ai{transform:translate(var(--ub-fab-dx,0px),calc(var(--ub-fab-dy,0px) + 14px))!important}}
+
+/* Founder 2026-12-28 16:43: header icons exactly similar both views.
+   Round desktop look on mobile too, never oval. Legacy header-login
+   padding/min-height stretched theme/account tall on phones; every
+   header/control icon button is a true circle, symbol centred. */
+.header-actions .ub-icon-btn,.header-actions .theme-toggle,.header-actions .menu-toggle,.header-inner .menu-toggle{aspect-ratio:1/1!important;padding:0!important;min-width:0!important;min-height:0!important;flex:none!important;border-radius:50%!important;display:grid!important;place-items:center!important;box-sizing:border-box!important}
+.header-actions .ub-icon-btn svg,.header-actions .menu-toggle svg,.header-inner .menu-toggle svg{display:block;margin:auto}
+.header-actions .ub-account-btn svg{display:block;margin:auto}
+.bottom-nav .ub-bottom-item svg,.bottom-nav .ub-buddy-bottom-icon{aspect-ratio:1/1;flex:none}
+.ub-icon-nav .ub-icon-tab svg,.ub-icon-nav .ub-buddy-tab-icon{aspect-ratio:1/1;flex:none}
+.header-inner .brand-icon{aspect-ratio:1/1;flex:none}
+
+@media(max-width:760px){.header-actions .ub-phone-only,.header-actions .ub-top-buddy,.header-actions .ub-top-creator,.header-actions .ub-messages-btn{display:none!important}}
+@media(min-width:761px){.header-actions .menu-toggle{display:none!important}}
