@@ -38,6 +38,6 @@ const ws = fs.readFileSync('assets/buddy-workspace.css', 'utf8');
 ok(ws.includes('body:has(.ub-buddy-page) .floating-ai{display:none!important}'), 'Buddy page no floating icon');
 // Cache-bust bumped so phones fetch the new behaviour
 const index = fs.readFileSync('index.html', 'utf8');
-ok(index.includes('site-polish.css?v=20261228-uni28'), 'css cache-bust');
-ok(index.includes('site-ui.js?v=20261228-uni28'), 'js cache-bust');
+ok(index.includes('site-polish.css?v=20261228-uni29'), 'css cache-bust');
+ok(index.includes('site-ui.js?v=20261228-uni29'), 'js cache-bust');
 console.log(`buddy-chrome-visibility: ${n}/${n} checks passed`);

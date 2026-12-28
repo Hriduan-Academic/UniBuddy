@@ -497,17 +497,47 @@
       span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
       a.prepend(span);
     });
-    // Founder 2026-12-28 18:30: fill the reserved dock zone above
-    // floating Buddy with a small Meet Buddy card. It sits inside the
-    // safe zone only, never overlaps legal buttons, and Buddy's fixed
-    // anchor does not move.
+    // Founder 2026-12-28 19:09: legal zone redesign. Copyright
+    // column with tagline under it, legal buttons in their own
+    // column(s), animated Scholar and Buddy Premium cards through
+    // the remaining space, floating Buddy in its own clear place
+    // with nothing behind it. Premium is honest: not connected,
+    // no payment can be taken.
+
+    // Founder 2026-12-28 19:13: third footer animation in the
+    // upper footer, distinct from Scholar and Buddy Premium.
+    const footerBrand = document.querySelector('.footer > div:first-child');
+    if (footerBrand && !footerBrand.querySelector('.ub-footer-campus')) {
+      const campus = document.createElement('a');
+      campus.className = 'ub-footer-campus'; campus.href = 'universities';
+      campus.setAttribute('aria-label','Browse universities, your campus organised');
+      campus.innerHTML = '<span class="ub-campus-scene" aria-hidden="true"><span class="ub-campus-sun"></span><span class="ub-campus-hill h1"></span><span class="ub-campus-hill h2"></span><span class="ub-campus-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-campus-copy"><strong>Your campus, organised</strong><small>14 universities listed</small></span>';
+      footerBrand.append(campus);
+    }
     const strip = document.querySelector('.footer-bottom');
-    if (strip && !strip.querySelector('.ub-footer-buddy-card')) {
-      const card = document.createElement('a');
-      card.className = 'ub-footer-buddy-card'; card.href = 'scholar';
-      card.setAttribute('aria-label','Scholar tools, find papers and cite sources');
-      card.innerHTML = '<span class="ub-buddy-scene ub-scholar-scene" aria-hidden="true"><span class="ub-buddy-orbit"><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 11v4.5c0 1.9 2.7 3.5 6 3.5s6-1.6 6-3.5V11"/><path d="M22 8.5V15"/></svg><span class="ub-buddy-leaf left"></span><span class="ub-buddy-leaf right"></span></span><span class="ub-scholar-copy"><strong>Scholar tools</strong><span class="ub-buddy-tip" aria-hidden="true"><span>Find papers</span><span>Cite sources</span><span>Save reading</span></span><small>Research faster</small></span>';
-      strip.append(card);
+    if (strip && !strip.dataset.ubLegalZone) {
+      strip.dataset.ubLegalZone = 'true';
+      const spans = [...strip.querySelectorAll(':scope > span')];
+      const copy = spans[0];
+      const tag = spans[spans.length - 1];
+      const wanted = ['privacy','terms','policies','transparency'];
+      const links = wanted.map(h => [...strip.querySelectorAll(':scope > a')].find(a => a.getAttribute('href') === h)).filter(Boolean);
+      const brand = document.createElement('div'); brand.className = 'ub-legal-brand';
+      if (copy) { copy.className = 'ub-legal-copy'; brand.append(copy); }
+      if (tag && tag !== copy) { tag.className = 'ub-legal-tag'; brand.append(tag); }
+      const nav = document.createElement('nav'); nav.className = 'ub-legal-links'; nav.setAttribute('aria-label','Legal');
+      links.forEach(a => nav.append(a));
+      const stage = document.createElement('div'); stage.className = 'ub-legal-stage';
+      const scholar = document.createElement('a');
+      scholar.className = 'ub-legal-card ub-legal-scholar'; scholar.href = 'scholar';
+      scholar.setAttribute('aria-label','Scholar tools, find papers and cite sources');
+      scholar.innerHTML = '<span class="ub-legal-scene" aria-hidden="true"><span class="ub-legal-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><i class="ub-legal-spark s3"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-legal-card-copy"><strong>Scholar tools</strong><span class="ub-buddy-tip" aria-hidden="true"><span>Find papers</span><span>Cite sources</span><span>Save reading</span></span><small>Research faster</small></span>';
+      const premium = document.createElement('a');
+      premium.className = 'ub-legal-card ub-legal-premium'; premium.href = 'ai#buddySettings';
+      premium.setAttribute('aria-label','Buddy Premium, coming later, payments are not connected');
+      premium.innerHTML = '<span class="ub-legal-scene" aria-hidden="true"><span class="ub-legal-gem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l2.5-6M12 21l4-12-2.5-6"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><i class="ub-legal-spark s3"></i></span><span class="ub-legal-card-copy"><strong>Buddy Premium</strong><small>Coming later</small><small class="ub-legal-honest">No payments yet</small></span>';
+      stage.append(scholar, premium);
+      strip.replaceChildren(brand, nav, stage);
     }
   }
 
