@@ -26,7 +26,7 @@
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js?v=20261227-shell-v5">
   </script>
-  <link href="assets/site-polish.css?v=20261227-shell-v5" rel="stylesheet"/><link href="assets/social-preview.css" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261228-phase1" rel="stylesheet"/><link href="assets/social-preview.css" rel="stylesheet"/>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
   <script defer src="assets/site-ui.js">
@@ -36,7 +36,11 @@
   <script defer src="assets/feature-pages.js?v=20261227-lane-a">
   </script>
    <script src="assets/site-meta.js"></script>
-</head>
+  <link href="assets/messages-preview.css?v=20261228-phase1" rel="stylesheet"/>
+  <script defer src="assets/messages-preview.js?v=20261228-phase1"></script>
+   <script defer src="data/universities-static.js?v=20261228-phase1"></script>
+   <script defer src="assets/user-context.js?v=20261228-phase1"></script>
+ </head>
  <body>
   <a class="skip" href="#main">
    Skip to content
@@ -52,8 +56,10 @@
       </small>
      </span>
     </a>
-    <nav aria-label="Main navigation" class="desktop-nav ub-icon-nav"><a class="ub-icon-tab" href="./" aria-label="Home" title="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="ub-tab-label">Home</span></a><a class="ub-icon-tab" href="courses" aria-label="Courses" title="Courses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="ub-tab-label">Courses</span></a><a class="ub-icon-tab" href="library" aria-label="Library" title="Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M9 3v18M14 4l5 17"/><path d="M2 21h20"/></svg><span class="ub-tab-label">Library</span></a><a class="ub-icon-tab" href="ai" aria-label="Ask Buddy" title="Ask Buddy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M12 7l.9 2.1L15 10l-2.1.9L12 13l-.9-2.1L9 10l2.1-.9z" fill="currentColor" stroke="none"/></svg><span class="ub-tab-label">Ask Buddy</span></a><a class="ub-icon-tab" href="community" aria-label="Community" title="Community"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.2 4.7 1.9 5.5 4.8"/></svg><span class="ub-tab-label">Community</span></a></nav>
+    <nav aria-label="Main navigation" class="desktop-nav ub-icon-nav"><a class="ub-icon-tab" href="./" aria-label="Home" title="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="ub-tab-label">Home</span></a><a class="ub-icon-tab" href="courses" aria-label="Courses" title="Courses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="ub-tab-label">Courses</span></a><a class="ub-icon-tab" href="library" aria-label="Library" title="Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M9 3v18M14 4l5 17"/><path d="M2 21h20"/></svg><span class="ub-tab-label">Library</span></a><a class="ub-icon-tab" href="ai" aria-label="Ask Buddy" title="Ask Buddy"><img class="ub-buddy-tab-icon" src="assets/brand/buddy-icon-v8.svg" alt="" width="30" height="30"/><span class="ub-tab-label">Ask Buddy</span></a><a class="ub-icon-tab" href="community" aria-label="Community" title="Community"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.2 4.7 1.9 5.5 4.8"/></svg><span class="ub-tab-label">Community</span></a><a class="ub-icon-tab" href="messages" aria-label="Messages" title="Messages"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="ub-tab-label">Messages</span></a><a class="ub-icon-tab" href="earn" aria-label="Creator" title="Creator"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><span class="ub-tab-label">Creator</span></a></nav>
     <div class="header-actions">
+     <a aria-label="Ask Buddy" class="ub-icon-btn ub-phone-only" href="ai" title="Ask Buddy"><img class="ub-buddy-tab-icon" src="assets/brand/buddy-icon-v8.svg" alt="" width="30" height="30"/></a><a aria-label="Messages" class="ub-icon-btn ub-phone-only" href="messages" title="Messages"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+     <a aria-label="Creator" class="ub-icon-btn ub-phone-only ub-creator-phone" href="earn" title="Creator"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
      <a aria-label="Search UniBuddy" class="header-search ub-icon-btn" href="search" title="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a>
      <a aria-label="Notifications" class="ub-icon-btn ub-bell" href="notifications" title="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></a><button aria-label="Switch color theme" class="theme-toggle" title="Switch color theme" type="button">
       ◐
@@ -142,6 +148,33 @@
     <aside aria-live="polite" class="feature-connection-status" id="messagesStatus" role="status">
      Checking secure account and university access…
     </aside>
+    <div class="ub-msg-app" id="ubMsgApp" aria-label="Messaging preview, sample conversations only">
+     <div class="ub-msg-list">
+      <div class="ub-msg-search"><label class="ub-visually-hidden" for="ubMsgSearch">Search sample conversations</label><input id="ubMsgSearch" type="search" placeholder="Search conversations (preview)"/></div>
+      <div class="ub-msg-threads" role="list">
+       <button class="ub-msg-thread" type="button" aria-current="true" data-name="EEE study group" data-sub="Course group · same university · preview"><span class="ub-msg-avatar" aria-hidden="true">EE</span><span><strong>EEE study group</strong><small>Sample: Mid revision tonight?</small></span><span class="ub-msg-meta">Preview<br/><span class="ub-msg-count">3</span></span></button>
+       <button class="ub-msg-thread" type="button" data-name="Alumni mentor" data-sub="Mentoring · same university · preview"><span class="ub-msg-avatar" aria-hidden="true">AM</span><span><strong>Alumni mentor</strong><small>Sample: Happy to review your plan</small></span><span class="ub-msg-meta">Preview</span></button>
+       <button class="ub-msg-thread" type="button" data-name="Club team" data-sub="Club group · same university · preview"><span class="ub-msg-avatar" aria-hidden="true">CL</span><span><strong>Club team</strong><small>Sample: Event rehearsal on Friday</small></span><span class="ub-msg-meta">Preview<br/><span class="ub-msg-count">1</span></span></button>
+       <button class="ub-msg-thread" type="button" data-name="Course representative" data-sub="Class updates · same university · preview"><span class="ub-msg-avatar" aria-hidden="true">CR</span><span><strong>Course representative</strong><small>Sample: Lab section notice shared</small></span><span class="ub-msg-meta">Preview</span></button>
+      </div>
+      <p class="ub-note" style="padding:12px 16px">Sample conversations only. Real messaging opens after verified accounts, inside your own university.</p>
+     </div>
+     <section class="ub-msg-pane" aria-label="Sample conversation preview">
+      <div class="ub-msg-head"><button class="ub-msg-back" id="ubMsgBack" type="button" aria-label="Back to conversation list">←</button><span class="ub-msg-avatar" aria-hidden="true">EE</span><div><strong id="ubMsgTitle">EEE study group</strong><br/><small id="ubMsgSub">Course group · same university · preview</small></div></div>
+      <div class="ub-msg-log" aria-label="Sample messages">
+       <span class="ub-msg-day">Preview sample</span>
+       <div class="ub-msg-bubble">Can we revise the Mid topics together tonight?<small>Sample</small></div>
+       <div class="ub-msg-bubble me">Yes. I will bring my handwritten notes for chapter 3.<small>Sample · not sent</small></div>
+       <div class="ub-msg-bubble">Great, and Buddy can cite the course file if we get stuck.<small>Sample</small></div>
+      </div>
+      <form class="ub-msg-composer" aria-label="Message composer preview, not connected">
+       <label class="ub-visually-hidden" for="ubMsgInput">Message, preview only</label>
+       <input id="ubMsgInput" placeholder="Messaging is not connected yet" disabled/>
+       <button class="ub-msg-send" type="submit" disabled aria-label="Send, preview only">➤</button>
+      </form>
+      <p class="ub-note" style="padding:0 16px 12px">Early preview: no real messages are sent and no personal data is collected here.</p>
+     </section>
+    </div>
     <div class="messages-layout">
      <aside class="panel conversation-sidebar">
       <div class="section-row">

@@ -3,11 +3,7 @@ const path = require('node:path');
 
 const publicDir = path.resolve(__dirname, '../public');
 const rootDir = path.resolve(__dirname, '..');
-const rawSiteUrl = process.env.SITE_URL || process.env.PUBLIC_SITE_URL || '';
-if (!rawSiteUrl) {
-  console.error('Set SITE_URL to the canonical origin before building (use http://localhost:8765 for local tests).');
-  process.exit(1);
-}
+const rawSiteUrl = process.env.SITE_URL || process.env.PUBLIC_SITE_URL || 'https://unibuddy-bd.vercel.app';
 
 const siteUrl = rawSiteUrl || 'http://localhost:8765';
 let base;
@@ -22,7 +18,7 @@ try {
 const origin = base.origin;
 
 // Only substantive, intentionally public pages belong in search results.
-const publicRoutes = ["/", "/welcome", "/courses", "/library", "/universities", "/faculties", "/community", "/ai", "/videos", "/alumni", "/events", "/ambassadors", "/search", "/help", "/privacy", "/terms", "/policies", "/transparency", "/prelaunch", "/brand", "/academic", "/shortcuts", "/low-data", "/exam-mode"];
+const publicRoutes = ["/", "/welcome", "/courses", "/library", "/universities", "/faculties", "/community", "/ai", "/videos", "/alumni", "/events", "/ambassadors", "/help", "/privacy", "/terms", "/policies", "/transparency", "/brand", "/academic", "/shortcuts", "/low-data", "/exam-mode"];
 const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -34,7 +30,7 @@ const sitemap = [
 const robots = [
   'User-agent: *',
   'Allow: /',
-  ...['/admin', '/admin-money', '/login', '/signup', '/reset-password', '/verify-email', '/dashboard', '/messages', '/notifications', '/profile', '/settings', '/saved', '/file-viewer', '/post', '/report', '/upload', '/earn', '/admin.html', '/admin-money.html', '/login.html', '/signup.html', '/reset-password.html', '/verify-email.html', '/dashboard.html', '/messages.html', '/notifications.html', '/profile.html', '/settings.html', '/saved.html', '/file-viewer.html', '/post.html', '/report.html', '/upload.html', '/earn.html'].map(route => `Disallow: ${route}`),
+  ...['/admin', '/admin-money', '/login', '/signup', '/reset-password', '/verify-email', '/dashboard', '/messages', '/notifications', '/profile', '/settings', '/saved', '/file-viewer', '/post', '/report', '/upload', '/earn', '/search', '/prelaunch', '/account', '/storage', '/api/', '/admin.html', '/admin-money.html', '/login.html', '/signup.html', '/reset-password.html', '/verify-email.html', '/dashboard.html', '/messages.html', '/notifications.html', '/profile.html', '/settings.html', '/saved.html', '/file-viewer.html', '/post.html', '/report.html', '/upload.html', '/earn.html', '/search.html', '/prelaunch.html'].map(route => `Disallow: ${route}`),
   `Sitemap: ${origin}/sitemap.xml`,
   ''
 ].join('\n');

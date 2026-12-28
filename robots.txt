@@ -17,6 +17,11 @@ Disallow: /post
 Disallow: /report
 Disallow: /upload
 Disallow: /earn
+Disallow: /search
+Disallow: /prelaunch
+Disallow: /account
+Disallow: /storage
+Disallow: /api/
 Disallow: /admin.html
 Disallow: /admin-money.html
 Disallow: /login.html
@@ -34,4 +39,6 @@ Disallow: /post.html
 Disallow: /report.html
 Disallow: /upload.html
 Disallow: /earn.html
+Disallow: /search.html
+Disallow: /prelaunch.html
 Sitemap: https://unibuddy-bd.vercel.app/sitemap.xml

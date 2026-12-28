@@ -130,6 +130,10 @@
       const showAbove = below < 320 && above > below;
       wrapper.classList.toggle('opens-above', showAbove);
       list.style.maxHeight = `${Math.max(60, Math.min(280, showAbove ? above : below))}px`;
+      list.style.left = '0px';
+      const listRect = list.getBoundingClientRect();
+      const shift = Math.min(0, window.innerWidth - 12 - listRect.right) + Math.max(0, 12 - (listRect.left + Math.min(0, window.innerWidth - 12 - listRect.right)));
+      if (shift) list.style.left = `${shift}px`;
       const selected = list.querySelector('[aria-selected="true"]:not([aria-disabled="true"])');
       focusItem(selected || enabledItems()[0]); requestAnimationFrame(()=>{const r2=trigger.getBoundingClientRect();const nb=document.querySelector('.bottom-nav, .mobile-nav')?.getBoundingClientRect();const vb=nb&&nb.height&&nb.top>0?Math.min(window.innerHeight,nb.top):window.innerHeight;const b2=Math.max(0,vb-r2.bottom-12);const a2=Math.max(0,r2.top-12);const sa=b2<320&&a2>b2;wrapper.classList.toggle('opens-above',sa);list.style.maxHeight=`${Math.max(60,Math.min(280,sa?a2:b2))}px`;});
 

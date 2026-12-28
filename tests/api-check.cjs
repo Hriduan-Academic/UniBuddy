@@ -31,7 +31,7 @@ function boot(configured = true) {
 (async()=>{
   const offline=boot(false);
   assert.equal(offline.api.configured(),false);
-  await assert.rejects(()=>offline.api.auth.signIn({email:'test@example.invalid',password:'not-real'}),/Backend is not configured/);
+  await assert.rejects(()=>offline.api.auth.signIn({email:'test@example.invalid',password:'not-real'}),/not connected yet. Nothing was sent/);
   assert.equal(offline.calls.length,0,'unconfigured client must not send data');
 
   const {api,calls}=boot(true);

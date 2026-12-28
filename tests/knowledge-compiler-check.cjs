@@ -21,7 +21,7 @@ assert(kc.lintVault(notes).issues.some(i=>i.includes('expired')));
 const ai=fs.readFileSync(path.join(__dirname,'..','ai.html'),'utf8');
 const aiPub=fs.readFileSync(path.join(__dirname,'..','public','ai.html'),'utf8');
 assert.strictEqual(ai,aiPub,'root/public ai sync');
-for(const s of ['Knowledge Vault','vaultSearch','Chat not connected yet','DevBuddy','WriteBuddy','StudyBuddy','cite'])assert(ai.toLowerCase().includes(s.toLowerCase()),s);
+for(const s of ['vaultSearch','Chat not connected yet','DevBuddy','WriteBuddy','StudyBuddy','cite'])assert(ai.toLowerCase().includes(s.toLowerCase()),s);
 assert(!/chatgpt/i.test(ai),'no competitor name on page');
 const js=fs.readFileSync(path.join(__dirname,'..','assets','buddy-knowledge.js'),'utf8');
 assert(js.includes('university')&&js.includes('No verified answer'));

@@ -1,0 +1,152 @@
+'use strict';
+/* Phase 1 invariant regression tests (founder order 2026-12-28).
+   Fails the push if any canonical value flips between lanes. */
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+let failures = 0, checks = 0;
+const ok = (cond, msg) => { checks++; if (!cond) { failures++; console.error('FAIL', msg); } };
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const htmlFiles = fs.readdirSync(root).filter(f => f.endsWith('.html'));
+const publicHtml = htmlFiles.filter(f => !f.startsWith('admin'));
+
+// 1. Root/public parity for every page
+for (const f of htmlFiles) {
+  const pub = path.join(root, 'public', f);
+  ok(fs.existsSync(pub) && read(f) === fs.readFileSync(pub, 'utf8'), `root/public parity ${f}`);
+}
+// 2. No public Cascade internals or wording
+const bannedPublic = [/Buddy Cascade/i, /Cascade planner/i, /Layers?\s*0\s*[–-]\s*6/i, /Layer\s+[0-6]\b/i,
+  /semantic cache/i, /token budget/i, /cost cap/i, /failure.review/i, /escalat\w+ to/i, /routing layer/i];
+for (const f of publicHtml) {
+  const t = read(f).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+  for (const re of bannedPublic) ok(!re.test(t), `${f} public internals ${re}`);
+}
+// 3. Canonical model names only
+const badNames = [/Buddy Nano/i, /Buddy Mini/i, /Buddy Standard/i, /Buddy Pro\b/i, /Buddy Think/i,
+  /Buddy Code/i, /Buddy Vision/i, /Buddy Instant/i, /Buddy 1\.1/i];
+for (const f of publicHtml) for (const re of badNames) ok(!re.test(read(f)), `${f} model name ${re}`);
+const ai = read('ai.html');
+for (const n of ['Buddy', 'DevBuddy', 'WriteBuddy', 'StudyBuddy']) ok(ai.includes(n), `ai.html shows ${n}`);
+// 4. Legal pages: one stable date, summary only
+const dates = ['privacy.html', 'terms.html', 'policies.html', 'transparency.html'].map(f => {
+  const m = read(f).match(/Last updated:\s*([^·<]+)/); return m && m[1].trim();
+});
+ok(dates.every(d => d && d === dates[0]), `legal dates identical ${dates}`);
+// 5. Robots/sitemap consistency
+const robots = read('robots.txt'), sitemap = read('sitemap.xml');
+const disallowed = [...robots.matchAll(/^Disallow:\s*(\S+)/gm)].map(m => m[1]);
+const sitemapPaths = [...sitemap.matchAll(/<loc>https?:\/\/[^<]+?(\/[^<]*)<\/loc>/g)].map(m => m[1]);
+for (const p of sitemapPaths) ok(!disallowed.includes(p), `sitemap ${p} not disallowed`);
+for (const priv of ['/login', '/signup', '/messages', '/profile', '/settings', '/upload', '/search', '/prelaunch'])
+  ok(disallowed.includes(priv) && !sitemapPaths.includes(priv), `private ${priv} disallowed, not in sitemap`);
+// 6. Shell v5 markers on shared-shell pages
+let shellPages = 0;
+for (const f of htmlFiles) {
+  const t = read(f);
+  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('shell-v5'), `${f} shell-v5 cache-bust`); }
+}
+ok(shellPages >= 50, `shell v5 pages ${shellPages} >= 50`);
+// 7. Clean hrefs exhaustive (no .html links in pages)
+for (const f of htmlFiles) {
+  const hrefs = [...read(f).matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  for (const h of hrefs) ok(!/\.html($|[?#])/.test(h), `${f} clean href ${h}`);
+}
+// 8. Counts reconcile to canonical catalogue data
+global.window = {};
+for (const f of ['data/catalogue.js', 'data/eee-curriculum.js', 'data/universities-static.js'])
+  eval(read(f)); // eslint-disable-line no-eval
+const cat = window.UniBuddy_CATALOGUE, unis = window.UniBuddy_UNIVERSITIES || [];
+let aiubDept = 0, aiubProg = 0, aiubCourses = 0;
+cat.faculties.forEach(f => {
+  aiubDept += (f.departments || []).length;
+  (f.programs || []).forEach(p => {
+    aiubProg++;
+    (p.semesters || []).forEach(s => { aiubCourses += (s.courses || []).length; });
+    (p.electives || []).forEach(c => { aiubCourses += Array.isArray(c.courses) ? c.courses.length : (c.title ? 1 : 0); });
+    if (p.id === 'bsc-eee' && !(p.semesters || []).length && window.UniBuddy_EEE)
+      aiubCourses += window.UniBuddy_EEE.courses.length + (window.UniBuddy_EEE.electives || []).length;
+  });
+});
+let fac = 0, dept = 0, prog = 0, courses = 0, pending = 0;
+unis.forEach(u => (u.faculties || []).forEach(f => {
+  fac++;
+  (f.departments || []).forEach(d => { dept++; (d.programs || []).forEach(p => { prog++; courses += (p.courses || []).length; if (!(p.courses || []).length) pending++; }); });
+  (f.programs || []).forEach(p => { prog++; courses += (p.courses || []).length; if (!(p.courses || []).length) pending++; });
+}));
+const fmt = n => n.toLocaleString('en-US');
+const home = read('index.html');
+ok(home.includes(`<strong>${unis.length}</strong>`), 'home universities total');
+ok(home.includes(`<strong>${fac + cat.faculties.length}</strong>`), 'home faculties total');
+ok(home.includes(`<strong>${dept + aiubDept}</strong>`), 'home departments total');
+ok(home.includes(`<strong>${prog + aiubProg}</strong>`), 'home programs total');
+ok(home.includes(`<strong>${fmt(courses + aiubCourses)}</strong><span>courses listed across all universities</span>`), 'home total courses scope-labelled');
+ok(home.includes(`<strong>${pending}</strong>`), 'home pending total');
+// Script order: universities data before catalogue renderer on data pages
+for (const f of ['courses.html', 'universities.html', 'academic.html']) {
+  const t = read(f);
+  ok(t.indexOf('universities-static.js') > -1 && t.indexOf('universities-static.js') < t.indexOf('phase1-catalogue.js'),
+    `${f} data script order`);
+}
+// 9. Manifest consistent
+const manifest = JSON.parse(read('manifest.webmanifest'));
+ok(manifest.start_url === '/' && manifest.scope === '/', 'manifest start_url/scope /');
+ok(/early preview/i.test(manifest.description), 'manifest early-preview description');
+// 10. Banned vocabulary + honest labels, no production claims
+for (const f of publicHtml) {
+  const t = read(f);
+  ok(!/\b(angel|devil)\b/i.test(t), `${f} banned vocabulary`);
+  ok(!/production.ready|live AI is (now )?available|payments? (are )?live/i.test(t), `${f} no production claim`);
+}
+ok(/early preview/i.test(home) && /not connected/i.test(home), 'home honest preview label');
+// 11. Images: alt present, no generated image reused across pages
+const seen = new Map();
+for (const f of htmlFiles) {
+  for (const m of read(f).matchAll(/<img[^>]+src="(assets\/generated\/[^"]+)"[^>]*>/g)) {
+    ok(/alt="[^"]+"/.test(m[0]), `${f} img alt ${m[1]}`);
+    if (seen.has(m[1]) && seen.get(m[1]) !== f) ok(false, `image reused ${m[1]} on ${seen.get(m[1])} and ${f}`);
+    seen.set(m[1], f);
+  }
+}
+// 12. Build must not require SITE_URL (Vercel deploy blocker)
+ok(!/process\.exit\(1\)[\s\S]{0,80}SITE_URL|Set SITE_URL/.test(read('scripts/build-site.cjs')),
+  'build defaults SITE_URL');
+
+
+// 13. Founder phone fixes 2026-12-28: carousel, dropdown, messaging, header icons
+ok(read('assets/events-carousel.css').includes('Carousel v5 mobile redesign'), 'mobile carousel v5');
+ok(read('assets/site-ui.js').includes('window.innerWidth - 12'), 'dropdown viewport clamp');
+ok(!ai.includes('<h1 id="buddy-title">Buddy</h1>'), 'no duplicate Buddy label beside dropdown');
+const msgs = read('messages.html');
+ok(msgs.includes('ubMsgApp') && msgs.includes('not connected yet') && msgs.includes('same university'), 'messaging preview honest');
+ok(disallowed.includes('/messages') && !sitemapPaths.includes('/messages'), 'messages private in robots/sitemap');
+for (const f of ['index.html', 'ai.html', 'messages.html']) {
+  ok(read(f).includes('ub-buddy-tab-icon'), `${f} canonical Buddy header icon`);
+  ok(read(f).includes('ub-icon-tab" href="messages"'), `${f} messages header tab`);
+  ok(read(f).includes('ub-phone-only'), `${f} phone header icons`);
+}
+
+
+// 14. Generalised homepage + dynamic preview context (founder 2026-12-28)
+ok(!/AIUB plus 13|Search AIUB/.test(home), 'homepage not AIUB-only framed');
+ok(/first pilot university/.test(home), 'AIUB as pilot example only');
+const ctxJs = read('assets/user-context.js');
+ok(ctxJs.includes('ub-preview-context') && ctxJs.includes('data-ub-context'), 'canonical context model');
+ok(/own university|inside .* only/.test(ctxJs), 'context isolation wording');
+for (const role of ['student', 'teacher', 'alumni']) ok(ctxJs.includes(role), `context role ${role}`);
+for (const f of ['index.html', 'courses.html', 'library.html', 'community.html', 'messages.html', 'ai.html'])
+  ok(read(f).includes('user-context.js'), `${f} context connected`);
+
+
+// 15. Layered composition + creator (founder 2026-12-28 07:14)
+for (const role of ['admin', 'basic']) ok(ctxJs.includes(role), `context role ${role}`);
+ok(ctxJs.includes('ub-skin-accent') && ctxJs.includes('authority-verification pending'), 'university skin fallback labelled');
+ok(ctxJs.includes('ubCtxPlan') && ctxJs.includes('data-plan-section'), 'plan layer');
+const earn = read('earn.html');
+for (const s of ['Overview', 'Content', 'Audience and community', 'Earnings preview', 'Monetisation criteria', 'Creator settings', 'No real money'])
+  ok(earn.includes(s), `creator section ${s}`);
+ok(read('index.html').includes('ub-icon-tab" href="earn"'), 'creator header tab');
+ok(read('index.html').includes('ub-creator-phone'), 'creator phone header icon');
+
+console.log(`phase1-invariants: ${checks - failures}/${checks} checks passed`);
+if (failures) process.exit(1);

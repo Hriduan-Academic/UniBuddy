@@ -48,8 +48,21 @@
       matches.forEach(({ item, i }) => {
         const c = counts(item);
         const hasData = c.faculties > 0;
+        const aiubDetail = () => {
+          let dept = 0, prog = 0, crs = 0;
+          (cat?.faculties || []).forEach(f => {
+            dept += (f.departments || []).length;
+            (f.programs || []).forEach(pr => {
+              prog += 1;
+              (pr.semesters || []).forEach(s => { crs += (s.courses || []).length; });
+              (pr.electives || []).forEach(c => { crs += Array.isArray(c.courses) ? c.courses.length : (c.title ? 1 : 0); });
+              if (pr.id === 'bsc-eee' && !(pr.semesters || []).length && window.UniBuddy_EEE) crs += window.UniBuddy_EEE.courses.length + (window.UniBuddy_EEE.electives || []).length;
+            });
+          });
+          return `${(cat?.faculties || []).length} faculties · ${dept} departments · ${prog} programs · ${crs.toLocaleString()} courses listed from official university pages · authority verification pending`;
+        };
         const detail = i === 0
-          ? '5 faculties · 25 programs · included catalogue · authority verification pending'
+          ? aiubDetail()
           : hasData
             ? `${c.faculties} faculties · ${c.departments} departments · ${c.programs} programs · ${c.courses} courses listed from official university pages · authority verification pending`
             : 'Structure only · official catalogue not imported yet';

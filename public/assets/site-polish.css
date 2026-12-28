@@ -595,3 +595,33 @@ html[data-theme="dark"] .ub-send{color:#171622}
 .ub-select-option:hover,.ub-select-option:focus-visible{background:var(--ub-surface-soft)}
 .ub-select-trigger{border-radius:999px!important}
 select.ub-native-select{min-height:0!important}
+
+/* Floating Buddy phone size 2026-12-28: never covers headings */
+@media(max-width:760px){.floating-ai{width:62px!important;height:62px!important;grid-template-rows:40px auto!important;right:12px!important;bottom:calc(92px + env(safe-area-inset-bottom))!important}.floating-ai::before{width:40px!important;height:40px!important}}
+.ub-icon-tab img.ub-buddy-tab-icon{width:30px;height:30px;border-radius:50%}
+.header-actions .ub-phone-only{display:none}
+@media(max-width:900px){
+ .header-actions .ub-phone-only{display:grid}
+ .header-actions .ub-account-btn{display:none}
+ .header-actions{gap:8px}
+}
+@media(max-width:420px){.brand small{display:none}.brand{font-size:20px}}
+
+@media(max-width:520px){.header-actions .header-search{display:none}}
+
+/* Preview user-context panel 2026-12-28 */
+.ub-context-panel{margin-top:18px;border:1px solid var(--ub-line);border-radius:20px;padding:18px;background:var(--ub-surface)}
+.ub-context-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:12px}
+.ub-context-head span{color:var(--ub-muted);font-size:.92rem}
+.ub-context-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.ub-context-grid label{display:grid;gap:6px;font-weight:650;font-size:.92rem}
+.ub-context-grid select{min-height:46px;border:1px solid var(--ub-line);border-radius:12px;padding:9px 12px;background:var(--ub-surface-soft);color:var(--ub-ink);font:inherit;width:100%}
+.ub-context-summary{color:var(--ub-muted);line-height:1.55}
+.ub-context-panel{border-top:4px solid var(--ub-skin-accent,var(--ub-accent))}
+.ub-icon-tab[aria-current="page"]{color:var(--ub-skin-accent,var(--ub-accent))}
+@media(max-width:520px){
+ .header-actions{gap:6px}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle,.header-actions .menu-toggle{width:38px;height:38px}
+ .brand-icon{width:38px;height:38px}
+ .header-inner{gap:10px;padding-inline:14px}
+}

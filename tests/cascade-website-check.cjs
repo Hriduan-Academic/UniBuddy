@@ -25,8 +25,8 @@ for (const p of ['index.html','ai.html','assets/update.js','assets/site-polish.c
 const ai = read('ai.html');
 assert.match(ai, /id="cascadePlanner"/);
 assert.match(ai, /assets\/cascade-preview\.js\?v=20261227-run22/);
-assert.match(ai, /chat stays closed/);
-assert.match(ai, /placeholder="Ask Buddy anything… chat opens when Buddy connects" disabled/);
+assert.match(ai, /Chat not connected yet/);
+assert.match(ai, /placeholder="Ask Buddy… \(preview\)" disabled/);
 assert.equal((ai.match(/data-buddy-model=/g) || []).length, 4);
 const home = read('index.html');
 assert.match(home, /All-in-one, designed to reduce copies/);
