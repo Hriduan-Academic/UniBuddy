@@ -2033,3 +2033,10 @@ body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-universe-tab-icon{bac
  .bottom-nav .ub-bottom-item[aria-current="page"] .ub-universe-tab-icon{background:#fff!important;border-radius:50%!important;box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important}
  html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] .ub-universe-tab-icon{box-shadow:0 0 0 3px rgb(165 180 252/.55),0 0 0 5px rgb(20 184 166/.38),0 8px 22px rgb(108 92 231/.60)!important}
 }
+/* UniChat active icon: same white-disc glow ring as UniVerse, the
+   highlight never covers or replaces the icon. */
+body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-unichat-tab-icon{background:#fff;border-radius:50%;box-shadow:0 0 0 2px rgb(255 255 255/.9),0 0 0 5px rgb(14 159 138/.35)}
+@media(max-width:760px){
+ .bottom-nav .ub-bottom-item[aria-current="page"] .ub-unichat-tab-icon{background:#fff!important;border-radius:50%!important;box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important}
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] .ub-unichat-tab-icon{box-shadow:0 0 0 3px rgb(165 180 252/.55),0 0 0 5px rgb(20 184 166/.38),0 8px 22px rgb(108 92 231/.60)!important}
+}

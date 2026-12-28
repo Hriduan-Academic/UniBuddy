@@ -87,8 +87,8 @@ ok(fs.readFileSync('exam-mode.html','utf8').includes('id="ubxTimer"')&&fs.readFi
 ok(fs.readFileSync('settings.html','utf8').includes('id="ubxSettingsSearch"')&&fs.readFileSync('settings.html','utf8').includes('Buddy memory'),'settings searchable groups');
 ok(fs.readFileSync('profile.html','utf8').includes('Sample profile')&&fs.readFileSync('account.html','utf8').includes('Private account controls'),'profile and account separate');
 ok(fs.readFileSync('assets/study-pages.js','utf8').includes('branchesFor'),'degree-specific branch taxonomy');
-// Uni70 UniBuddy Messages
-ok(fs.readFileSync('messages.html','utf8').includes('ubm-topbar')&&fs.readFileSync('messages.html','utf8').includes('Messaging is not connected yet'),'messages own workspace honest');
+// Uni70 UniChat workspace
+ok(fs.readFileSync('messages.html','utf8').includes('ubm-topbar')&&fs.readFileSync('messages.html','utf8').includes('UniChat is not connected yet'),'messages own workspace honest');
 ok(fs.readFileSync('assets/messages-studio.js','utf8').includes('Course Rooms')&&fs.readFileSync('assets/messages-studio.js','utf8').includes('Saved Desk'),'messages folders and spaces');
 // Uni71 UniVerse rename
 ok(fs.readFileSync('community.html','utf8').includes('One global student universe')&&fs.readFileSync('index.html','utf8').includes('UniVerse')&&fs.existsSync('assets/brand/universe-icon.svg'),'UniVerse rename and icon');
@@ -99,4 +99,8 @@ ok(fs.readFileSync('assets/messages-studio.css','utf8').includes('ubm-open')&&fs
 ok(fs.readFileSync('library.html','utf8').includes('My Library · Personal space')&&fs.readFileSync('library.html','utf8').includes('Connected drives'),'library personal space and drives');
 ok(fs.readFileSync('assets/site-ui.js','utf8').includes('ub-select-portal'),'dropdown portal never clipped');
 ok(fs.readFileSync('community.html','utf8').includes('global and international')&&fs.readFileSync('community.html','utf8').includes('ub-universe-tab-icon'),'UniVerse global icon on own page');
-console.log('phase1-final uni73: checks passed');
+// Uni74 UniChat rename, Messenger-like compact workspace
+ok(fs.readFileSync('messages.html','utf8').includes('<h1>UniChat</h1>')&&fs.readFileSync('messages.html','utf8').includes('unichat-icon.svg')&&fs.existsSync('assets/brand/unichat-icon.svg'),'UniChat name and icon');
+ok(fs.readFileSync('index.html','utf8').includes('aria-label="UniChat"')&&fs.readFileSync('assets/site-ui.js','utf8').includes("'UniChat'"),'UniChat header and control bar');
+ok(fs.readFileSync('assets/messages-studio.css','utf8').includes('hover:none')&&fs.readFileSync('assets/messages-studio.css','utf8').includes('ubm-short'),'UniChat single-column phone and short buttons');
+console.log('phase1-final uni74: checks passed');
