@@ -137,15 +137,24 @@
     $('nextPage').addEventListener('click', () => { page++; render(); $('courseCount').scrollIntoView({ block: 'nearest' }); });
     render();
   }
-  if ($('facultyList') && cat) {
-    const root = $('facultyList'); root.replaceChildren();
-    cat.faculties.forEach(f => {
-      const el = node('article', undefined, 'course-card');
-      window.UniBuddyUniversityTheme?.apply(el, 'aiub', fname(f));
-      el.append(node('span', 'FACULTY', 'badge'), node('h2', fname(f)), node('p', `${(f.programs || []).length} programs in the included sample`));
-      (f.programs || []).forEach(p => el.append(anchor(p.name + ' ›', 'program?id=' + encodeURIComponent(p.id), 'card-link')));
-      root.append(el);
-    });
+  if ($('facultyList')) {
+    const root = $('facultyList');
+    const units = [];
+    if (cat) cat.faculties.forEach((f,i) => units.push({uniId:'aiub',uni:'AIUB',name:fname(f),type:'Faculty',detail:`${(f.departments||[]).length} departments · ${(f.programs||[]).length} programs`,href:'academic?faculty='+encodeURIComponent(f.faculty?.id||f.faculty?.code||'f'+i)}));
+    universities.forEach(item=>{const id=uniId(item); if(!id||id==='aiub')return;
+      (item.faculties||[]).forEach((f,i)=>{const pc=(f.programs||[]).length+(f.departments||[]).reduce((n,d)=>n+(d.programs||[]).length,0);
+        units.push({uniId:id,uni:item.name,name:f.name,type:/college/i.test(f.name)?'College':/school/i.test(f.name)?'School':/institute/i.test(f.name)?'Institute':'Faculty',detail:`${(f.departments||[]).length} departments · ${pc} programs`,href:`academic?university=${encodeURIComponent(id)}&faculty=${i}`});});});
+    const filter=$('facultyUniversityFilter');
+    let ownId='aiub'; try{ownId=JSON.parse(localStorage.getItem('ub-preview-context')||'{}').universityId||'aiub';}catch{}
+    if(filter){filter.replaceChildren();const own=units.find(u=>u.uniId===ownId);const o=node('option',own?own.uni:'Your university');o.value=ownId;filter.append(o);filter.value=ownId;filter.disabled=true;filter.setAttribute('aria-label','Your university only');}
+    const renderUnits=()=>{root.replaceChildren();
+      const list=units.filter(u=>u.uniId===ownId);
+      list.forEach(u=>{const el=node('article',undefined,'course-card');el.dataset.university=u.uniId;
+        window.UniBuddyUniversityTheme?.apply(el,u.uniId,u.name);
+        el.append(node('span',u.type.toUpperCase(),'badge'),node('h2',u.name),node('p',u.uni),node('p',u.detail+' · authority verification pending'),anchor('Open in Academic catalogue ›',u.href,'card-link'));root.append(el);});
+      const c=$('facultyCount'); if(c)c.textContent=list.length+' faculties, schools and colleges for your university only, connected to the Academic catalogue';
+      if(!list.length)root.append(node('p','No faculty, school or college matches this filter.','panel ub-empty-message'));};
+    filter?.addEventListener('change',renderUnits); renderUnits();
   }
   function missing(root, type) {
     root.replaceChildren(anchor('← Back to catalogue', 'courses', 'back-link'));
@@ -165,7 +174,26 @@
       const list = aiubCourses.filter(x => x.p.id === p.id).map(x => ({ ...x, href: aiubUrl(x), sourceUrl: '' }));
       root.append(node('h2', `Course records (${list.length})`));
       if (!list.length) root.append(node('p', 'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. Authority verification is pending.', 'panel ub-empty-message'));
-      else { const grid = node('div', undefined, 'course-grid'); list.forEach(x => grid.append(courseCard(x))); root.append(grid); }
+      else {
+        const tools=node('div',undefined,'panel ub-course-tools');
+        const mk=(label,options)=>{const l=node('label',label);const sel=document.createElement('select');options.forEach(([v,t])=>{const o=node('option',t);o.value=v;sel.append(o);});l.append(sel);tools.append(l);return sel;};
+        const searchL=node('label','Search courses in this degree');const search=document.createElement('input');search.type='search';search.placeholder='Course code or title';searchL.append(search);tools.append(searchL);
+        const sems=[...new Set(list.map(x=>String(x.semester)))];
+        const sem=mk('Semester',[['','All semesters'],...sems.map(v=>[v,/^\d+$/.test(v)?'Semester '+v:v])]);
+        const sort=mk('Sort courses',[['semester','Semester order'],['code','Course code A-Z'],['title','Course title A-Z'],['credits-desc','Credits high to low'],['credits-asc','Credits low to high']]);
+        const credits=[...new Set(list.map(x=>String(x.c.credits??'')).filter(Boolean))].sort((a,b)=>(Number(a)||999)-(Number(b)||999));
+        const credit=mk('Credits',[['','All credits'],...credits.map(v=>[v,v+' credits'])]);
+        const count=node('p','','result-count');count.setAttribute('aria-live','polite');tools.append(count);
+        const grid=node('div',undefined,'course-grid');root.append(tools,grid);
+        const renderList=()=>{const text=search.value.trim().toLocaleLowerCase();
+          const matches=list.filter(x=>(!sem.value||String(x.semester)===sem.value)&&(!credit.value||String(x.c.credits??'')===credit.value)&&[x.c.code,x.c.title,String(x.semester)].join(' ').toLocaleLowerCase().includes(text));
+          const rank=x=>{const n=Number(String(x.semester).trim());return Number.isFinite(n)&&String(x.semester).trim()?n:999;};
+          matches.sort((a,b)=>sort.value==='code'?String(a.c.code||'').localeCompare(String(b.c.code||'')):sort.value==='title'?String(a.c.title||'').localeCompare(String(b.c.title||'')):sort.value==='credits-desc'?(Number(b.c.credits)||0)-(Number(a.c.credits)||0):sort.value==='credits-asc'?(Number(a.c.credits)||999)-(Number(b.c.credits)||999):rank(a)-rank(b)||String(a.c.code||'').localeCompare(String(b.c.code||'')));
+          grid.replaceChildren();matches.forEach(x=>grid.append(courseCard(x)));
+          if(!matches.length)grid.append(node('p','No courses match these filters in this degree.','panel ub-empty-message'));
+          count.textContent=matches.length+' of '+list.length+' courses in this degree';};
+        search.addEventListener('input',renderList);[sem,sort,credit].forEach(c=>c.addEventListener('change',renderList));renderList();
+      }
     }
   }
   if ($('courseDetail')) {

@@ -68,7 +68,7 @@ ok(fs.readFileSync('assets/creator-studio.js','utf8').includes("createOptions.hi
 
 // uni57 creator active glow
 for(const f of ['earn.html','create-video.html','create-notes.html','create-slides.html','create-books.html','create-links.html','create-announcement.html'])
- ok(fs.readFileSync(f,'utf8').includes('href="earn" aria-label="UniTeach" title="UniTeach" aria-current="page"'),'creator active static '+f);
+ ok(fs.readFileSync(f,'utf8').includes('href="earn" aria-label="UniAuthor" title="UniAuthor" aria-current="page"'),'creator active static '+f);
 ok(css.includes('uni57: active header shortcut glow'),'active glow css');
 ok(js.includes("routeName.startsWith('create-') ? 'earn'"),'creator family active route');
 

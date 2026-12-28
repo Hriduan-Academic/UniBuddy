@@ -1,3 +1,11 @@
+## 2026-12-29 Uni84 Academic catalogue official info, UniAuthor, UniVerse plan start
+- Faculties shortcut connected to Academic Catalogue. Catalogue, faculties and official information update from the student's own university information only; a student never sees another university information, including through selectors or query parameters. Server-side isolation proof still owed because accounts are not connected.
+- Academic Catalogue redesigned with official scholarships and waivers, awards and medals, grading structure, academic structure and department credit and other fees for all 14 listed universities from official sources. Missing information shows No Official Sources. Nothing found was illegal to share, so no item is marked Confidential in this release; the renderer supports Confidential where legally required.
+- Course lists gain search, semester filter, credits filter and sort by semester, code, title and credits.
+- Creator renamed UniAuthor with a new quill-orbit icon. UniDrive kept exactly as founder approved.
+- UniVerse updating from plan started: scope chips, UniVerse search, create Pulse Spark Wave Signal choices, audience selector with Global course-file block, Following and My university tabs, why-here reasons, Not interested, spaces and safety ranking cards, keyboard shortcuts. Sample only, posting not connected.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni83 UniTeach and UniDrive rename
 - Creator renamed UniTeach and Library renamed UniDrive from a different perspective: teaching action and the student's own connected drive, replacing UniForge and UniArchive everywhere with new open-book spark and cloud-folder icons.
 - UniDrive page options never connect to Courses or University pages: hero, private cards, folder cards and the All-in-one strip stay personal only.

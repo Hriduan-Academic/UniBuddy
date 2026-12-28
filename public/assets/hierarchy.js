@@ -55,9 +55,10 @@
   if (u) {
     const renderUniversities = query => {
       u.replaceChildren();
+      let ownId='aiub'; try{ownId=JSON.parse(localStorage.getItem('ub-preview-context')||'{}').universityId||'aiub';}catch{}
       const matches = universities
         .map((item, i) => ({ item, i }))
-        .filter(({ item }) => item.name.toLocaleLowerCase().includes(query));
+        .filter(({ item }) => uniId(item)===ownId && item.name.toLocaleLowerCase().includes(query));
       matches.forEach(({ item, i }) => {
         const c = counts(item);
         const hasData = c.faculties > 0;
@@ -99,16 +100,18 @@
   const root = document.getElementById('hierarchy');
   if (!root) return;
 
-  const uniParam = q.get('university');
+  let ownId='aiub'; try{ownId=JSON.parse(localStorage.getItem('ub-preview-context')||'{}').universityId||'aiub';}catch{}
+  const requestedUni=q.get('university');
+  const uniParam = ownId==='aiub' ? (requestedUni==='aiub'||!requestedUni?null:'__other') : (requestedUni && requestedUni!==ownId ? '__other' : ownId);
   if (uniParam && uniParam !== 'aiub') {
-    const uni = universities.find(item => uniId(item) === uniParam);
+    const uni = uniParam==='__other' ? null : universities.find(item => uniId(item) === uniParam);
     root.replaceChildren();
     const path = el('nav', undefined, 'hierarchy-path');
     path.setAttribute('aria-label', 'Academic hierarchy');
     path.append(link('Universities', 'universities', 'back-link'));
     const grid = el('div', undefined, 'course-grid');
     if (!uni) {
-      root.append(path, el('p', 'University not found in the included structures.', 'panel'));
+      root.append(path, el('p', 'Catalogue information is shown for your university only. Other university information is never shown to a student.', 'panel ub-empty-message'));
       return;
     }
     const base = `${U}?university=${encodeURIComponent(uniParam)}`;
@@ -188,14 +191,30 @@
           .sort((a, b) => (Number(a) || 999) - (Number(b) || 999) || a.localeCompare(b))
           .forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = /^\d+$/.test(v) ? 'Semester ' + v : v; sem.append(o); });
         semLabel.append(sem);
+        const sortLabel = el('label', 'Sort courses');
+        const sort = document.createElement('select');
+        [['semester','Semester order'],['code','Course code A-Z'],['title','Course title A-Z'],['credits-desc','Credits high to low'],['credits-asc','Credits low to high']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sort.append(o);});
+        sortLabel.append(sort);
+        const creditLabel = el('label', 'Credits');
+        const credit = document.createElement('select');
+        const anyC=document.createElement('option');anyC.value='';anyC.textContent='All credits';credit.append(anyC);
+        [...new Set(allCourses.map(c=>String(c.credits??'').trim()).filter(Boolean))].sort((a,b)=>(Number(a)||999)-(Number(b)||999)).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v+' credits';credit.append(o);});
+        creditLabel.append(credit);
         const count = el('p', '', 'result-count'); count.setAttribute('aria-live', 'polite');
-        tools.append(searchLabel, semLabel, count);
+        tools.append(searchLabel, semLabel, sortLabel, creditLabel, count);
         root.insertBefore(tools, grid);
         const renderCourses = () => {
           const text = search.value.trim().toLocaleLowerCase();
           const matches = allCourses.filter(course =>
             (!sem.value || String(course.semester ?? '').trim() === sem.value) &&
+            (!credit.value || String(course.credits ?? '').trim() === credit.value) &&
             [course.code, course.title, String(course.semester || '')].join(' ').toLocaleLowerCase().includes(text));
+          const semRank=c=>{const n=Number(String(c.semester??'').trim());return Number.isFinite(n)&&String(c.semester??'').trim()?n:999;};
+          matches.sort((a,b)=> sort.value==='code' ? String(a.code||'').localeCompare(String(b.code||''))||String(a.title||'').localeCompare(String(b.title||''))
+            : sort.value==='title' ? String(a.title||'').localeCompare(String(b.title||''))
+            : sort.value==='credits-desc' ? (Number(b.credits)||0)-(Number(a.credits)||0)
+            : sort.value==='credits-asc' ? (Number(a.credits)||999)-(Number(b.credits)||999)
+            : semRank(a)-semRank(b)||String(a.code||'').localeCompare(String(b.code||'')));
           grid.replaceChildren();
           matches.forEach(course => {
             const bits = [course.code || 'Code pending'];
@@ -213,7 +232,7 @@
           count.textContent = matches.length + ' of ' + allCourses.length + ' courses listed from official pages · authority verification pending';
         };
         search.addEventListener('input', renderCourses);
-        sem.addEventListener('change', renderCourses);
+        sem.addEventListener('change', renderCourses); sort.addEventListener('change', renderCourses); credit.addEventListener('change', renderCourses);
         renderCourses();
       } else {
         grid.append(el('p',

@@ -29,7 +29,7 @@ ok(js.includes('if (next === clearing) return;'), 'clearance toggles only on sta
 const earn = fs.readFileSync('earn.html', 'utf8');
 ok(!earn.includes('place-creator-studio'), 'earn dollar-coin image removed');
 ok(earn.includes('assets/generated/earn-unique.svg'), 'earn compliant creator scene');
-ok(earn.includes('<figcaption>UniTeach. No real money is involved here.</figcaption>'), 'earn caption present');
+ok(earn.includes('<figcaption>UniAuthor. No real money is involved here.</figcaption>'), 'earn caption present');
 ok(css.includes('.ub-place-figure figcaption{padding:12px 16px 14px'), 'caption padded, never clipped');
 ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parity');
 // Header/footer count pins. DOM totals (checker method): standard shell

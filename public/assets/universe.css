@@ -37,3 +37,5 @@ html[data-theme=dark] .uvu-badge{background:#312e81;color:#e0e7ff}
 .uvu-format strong{display:block;font-size:1.08rem}.uvu-format span{opacity:.72;font-weight:650}
 html[data-theme=dark] .uvu-format{background:linear-gradient(145deg,#1e1b4b,#134e4a);color:#f8fafc}
 .uvu-format:focus-visible,.uvu-story:focus-visible,.uvu-tab:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+
+.uvu-planbar label{display:block;font-weight:750}.uvu-planbar input,.uvu-card select{width:100%;box-sizing:border-box;margin-top:6px;padding:11px;border-radius:14px;border:1px solid rgba(100,116,139,.45);background:inherit;color:inherit;font:inherit;min-height:44px}.uvu-btn:disabled{opacity:.45;cursor:not-allowed}
