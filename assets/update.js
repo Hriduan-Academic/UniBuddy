@@ -131,19 +131,48 @@
 })();
 
 
-/* Shared all-in-one efficiency strip, 2026-12-27.
-   One source of truth so the bonus message stays consistent across the
-   service pages. Home and Ask Buddy already carry full sections, so they
-   are skipped. Auth, admin and policy pages are intentionally excluded. */
+/* Shared all-in-one efficiency strip, founder 2026-12-28 16:20.
+   Courses page design is the one format everywhere this section
+   belongs. Same structure and styling, page-relevant copy and links.
+   Auth, admin and policy pages are intentionally excluded. */
 (function () {
-  var pages = ['welcome','library','courses','community','messages','videos','alumni','saved','upload','dashboard','help','universities','faculties','events','earn','search','profile','settings','academic','course','program','exam-mode','low-data','notifications','shortcuts'];
+  var pages = ['index','ai','scholar','cite','welcome','library','courses','community','messages','videos','alumni','saved','upload','dashboard','help','universities','faculties','events','earn','search','profile','settings','academic','course','program','exam-mode','low-data','notifications','shortcuts','ambassadors','brand','file-viewer','video-player','post','request-board','reputation','report','onboarding'];
+  var content = {
+    index:['Courses, library, community, messages, videos, alumni, storage and Buddy share one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps. Accounts, uploads, downloads and live AI are not connected yet.',[['ai','Ask Buddy'],['library','Library'],['courses','Courses']]],
+    ai:['Buddy is designed to work from the same account and file index as your courses and library, so one approved upload can support cited answers without extra copies. Chat and live AI are not connected yet.',[['scholar','Scholar'],['library','Library'],['courses','Courses']]],
+    scholar:['Papers, citations, courses and library files belong in one study space. Save a paper once, cite it in any style and keep it beside your course work instead of copies in many apps.',[['cite','Citations'],['library','Library'],['courses','Courses']]],
+    cite:['One source record can serve every reference list. Create the citation once, reuse it across assignments and keep the source beside your courses and library.',[['scholar','Scholar'],['library','Library'],['courses','Courses']]],
+    library:['Library files, course resources and Buddy citations are designed around one index, so one upload can be found, read and cited without copies in many apps.',[['courses','Courses'],['scholar','Scholar'],['ai','Ask Buddy']]],
+    courses:['Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.',[['ai','Ask Buddy'],['library','Library'],['courses','Courses']]],
+    community:['Community posts, course files, messages and library resources share one account, so useful material is linked once instead of copied between groups and apps.',[['messages','Messages'],['library','Library'],['courses','Courses']]],
+    messages:['Messages, shared files, courses and library resources belong to one account and one index, so a shared document stays one record instead of copies in every chat.',[['community','Community'],['library','Library'],['courses','Courses']]],
+    earn:['Creator content, course resources and library files share one account and one index, so published work is managed once instead of copies across platforms.',[['videos','Videos'],['library','Library'],['courses','Courses']]]
+  };
+  var fallback=['Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.',[['ai','Ask Buddy'],['library','Library'],['courses','Courses']]];
   function pageName() {
     var last = (location.pathname.split('/').pop() || '').replace(/\.html$/i, '');
     return last || 'index';
   }
+  function stripHtml(page) {
+    var item = content[page] || fallback;
+    return '<div><p class="section-kicker">One account, one index</p>' +
+      '<h2 id="ubAllInOneTitle">All-in-one, designed to reduce copies.</h2>' +
+      '<p>' + item[0] + '</p></div>' +
+      '<nav aria-label="All-in-one shortcuts">' + item[1].map(function (link) {
+        return '<a href="' + link[0] + '">' + link[1] + '</a>';
+      }).join('') + '</nav>';
+  }
   function addStrip() {
-    if (pages.indexOf(pageName()) === -1) return;
-    if (document.getElementById('all-in-one') || document.getElementById('ubAllInOneStrip')) return;
+    var page = pageName();
+    if (pages.indexOf(page) === -1) return;
+    var existing = document.getElementById('all-in-one') || document.getElementById('ubAllInOneStrip');
+    if (existing) {
+      existing.className = 'wrap ub-allinone-strip';
+      existing.id = 'ubAllInOneStrip';
+      existing.setAttribute('aria-labelledby', 'ubAllInOneTitle');
+      existing.innerHTML = stripHtml(page);
+      return;
+    }
     var main = document.querySelector('main');
     var footer = document.querySelector('footer.site-footer, footer');
     if (!main && !footer) return;
@@ -151,10 +180,7 @@
     section.className = 'wrap ub-allinone-strip';
     section.id = 'ubAllInOneStrip';
     section.setAttribute('aria-labelledby', 'ubAllInOneTitle');
-    section.innerHTML = '<div><p class="section-kicker">One account, one index</p>' +
-      '<h2 id="ubAllInOneTitle">All-in-one, designed to reduce copies.</h2>' +
-      '<p>Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.</p></div>' +
-      '<nav aria-label="All-in-one shortcuts"><a href="ai">Ask Buddy</a><a href="library">Library</a><a href="courses">Courses</a></nav>';
+    section.innerHTML = stripHtml(page);
     if (main) main.appendChild(section);
     else footer.parentNode.insertBefore(section, footer);
   }

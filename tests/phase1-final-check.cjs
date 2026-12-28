@@ -5,6 +5,7 @@ const assert = require('node:assert');
 let n = 0; const ok = (c, name) => { assert.ok(c, name); n++; };
 const css = fs.readFileSync('assets/site-polish.css', 'utf8');
 const js = fs.readFileSync('assets/site-ui.js', 'utf8');
+const updateJs = fs.readFileSync('assets/update.js', 'utf8');
 ok(css === fs.readFileSync('public/assets/site-polish.css', 'utf8'), 'css root/public parity');
 ok(js === fs.readFileSync('public/assets/site-ui.js', 'utf8'), 'js root/public parity');
 // Theme glyph fully painted CSS circle, text glyph suppressed
@@ -54,3 +55,6 @@ ok(js.includes("create.className = 'ub-icon-btn ub-create-btn'"), 'JS create but
  ok(!js.includes("['upload', 'Create'"), 'Create removed from mobile control bar');
  ok(css.includes('grid-template-columns:repeat(8,minmax(0,1fr))'), 'mobile control bar fits eight buttons');
 console.log(`phase1-final: ${n}/${n} checks passed`);
+ok(updateJs.includes('Courses page design is the one format'), 'all-in-one Courses design everywhere');
+ok(css.includes('16:20: attractive professional theme switch'), 'theme account redesign');
+console.log('brand15 pins');

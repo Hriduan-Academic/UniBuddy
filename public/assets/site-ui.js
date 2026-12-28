@@ -188,7 +188,7 @@
     const brand = header.querySelector('.brand');
     if (menuToggle && brand) brand.before(menuToggle);
     // Founder 2026-12-28 16:14: Create lives in header section 3 on
-    // desktop and mobile, after Search, Notifications, Mode, Account.
+    // desktop and mobile, after Search and before Notifications.
     if (!actions.querySelector('.ub-create-btn')) {
       const create = document.createElement('a');
       create.className = 'ub-icon-btn ub-create-btn';
@@ -196,8 +196,8 @@
       create.setAttribute('aria-label', 'Create or upload');
       create.title = 'Create';
       create.innerHTML = ubSvg('create');
-      const account = actions.querySelector('.ub-account-btn');
-      if (account) account.after(create); else actions.append(create);
+      const search = actions.querySelector('.header-search');
+      if (search) search.after(create); else actions.prepend(create);
     }
     // Preview badge on the phone messages icon. Sample only, no real unread.
     const messages = actions.querySelector('a[href="messages"]');
