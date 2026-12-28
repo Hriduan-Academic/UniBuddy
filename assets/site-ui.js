@@ -386,7 +386,8 @@
       });
     }
     buildMobileChrome();
-    initBuddyClearance();
+    // Floating Buddy position stays fixed during scrolling (founder
+    // 2026-12-28 15:54 shake fix): no clearance shift is applied.
     runIcons();
     document.querySelectorAll('select').forEach(enhanceSelect);
     document.addEventListener('click', event => document.querySelectorAll('.ub-select.is-open').forEach(wrapper => {

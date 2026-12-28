@@ -253,3 +253,41 @@ html[data-theme="dark"] .ub-carousel{box-shadow:0 24px 54px rgba(0,0,0,.55)}
  .ub-progress{flex-basis:18px}
  .ub-dot[aria-current="true"]{width:16px}
 }
+
+/* Carousel v10 2026-12-28 founder verdict: mobile still did not match
+   desktop. Measured desktop at 1440: frame 1136x488 (h/w .430),
+   panel 448 wide (.394 of frame) left 49 bottom 75, controls 292 wide
+   (.257) right/bottom 17, image object-position 50% 42%, blur 5px.
+   Literal scale to a 358px phone frame gives a 154px frame, 141px
+   panel, 11.6px title and 4.9px body, which is unreadable, so v10
+   keeps the desktop composition and ratios as close as readable
+   minimum type allows: wide frame, panel on the left half only,
+   image clearly visible on the right, compact controls bottom-right.
+   No stacked or enlarged panel. */
+@media(max-width:640px){
+ .ub-carousel{border-radius:22px}
+ .ub-carousel-track{height:clamp(230px,58vw,256px)}
+ .ub-slide img{object-position:64% 42%}
+ .ub-slide::after{background:linear-gradient(90deg,rgba(10,12,38,.48) 0%,rgba(10,12,38,.20) 48%,rgba(10,12,38,.02) 78%),linear-gradient(0deg,rgba(10,12,38,.36),transparent 44%)}
+ .ub-slide-copy{left:12px;bottom:42px;width:54%;max-width:54%;padding:10px 11px 11px;border-radius:17px;background:linear-gradient(145deg,rgba(18,20,56,.27),rgba(18,20,56,.15));backdrop-filter:blur(5px) saturate(1.15);-webkit-backdrop-filter:blur(5px) saturate(1.15)}
+ .ub-scope{padding:.22rem .58rem;font-size:.56rem;letter-spacing:.05em}
+ .ub-scope::before{width:5px;height:5px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+ .ub-slide-copy h3{font-size:.95rem;line-height:1.1;margin:.38rem 0 .24rem}
+ .ub-slide-copy p{font-size:.68rem;line-height:1.36;margin-bottom:.52rem;-webkit-line-clamp:2}
+ .ub-slide-link{padding:.42rem .84rem;font-size:.76rem;gap:.4rem}
+ .ub-carousel-ui{right:9px;bottom:8px;padding:.22rem .34rem;gap:.18rem}
+ .ub-carousel-btn{width:25px;height:25px;min-height:25px;flex-basis:25px;font-size:.76rem}
+ .ub-dots{gap:.26rem;margin:0 .14rem}
+ .ub-dot{width:5px;height:5px;min-height:5px}
+ .ub-dot[aria-current="true"]{width:14px}
+ .ub-counter{font-size:.66rem;padding:0 .2rem;min-width:2.2em}
+ .ub-progress{flex-basis:10px;height:3px;margin:0 1px}
+}
+
+@media(max-width:380px){
+ .ub-carousel-track{height:218px}
+ .ub-slide-copy{width:56%;max-width:56%;bottom:40px;padding:9px 10px 10px}
+ .ub-slide-copy h3{font-size:.90rem}
+ .ub-slide-copy p{font-size:.65rem}
+}
+@media(max-width:640px){html[data-theme="dark"] .ub-slide-copy{background:linear-gradient(145deg,rgba(18,20,56,.27),rgba(18,20,56,.15))}}

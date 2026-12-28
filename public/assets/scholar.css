@@ -143,3 +143,62 @@ html[data-theme="dark"] .ub-badge-chip.oa{background:#0d3d33;color:#8ff0d2}
 html[data-theme="dark"] .ub-scholar-clusters button{color:#f5f4f7;background:#2d2d31}
 html[data-theme="dark"] .ub-scholar-tab{color:#f5f4f7}
 html[data-theme="dark"] .ub-paper-detail{color:#f5f4f7}
+
+/* Founder 2026-12-28 15:54: Scholar professional productive redesign.
+   Dense but calm research workspace in UniBuddy brand: compact hero,
+   sticky command panel, clear filter grid, scannable result rows with
+   action pills, saved/alerts/integrity as calm panels. No information
+   removed; every control and record field stays. */
+.ub-scholar-hero{padding-top:1.35rem;padding-bottom:.65rem}
+.ub-scholar-hero h1{font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.14}
+.ub-scholar-lead{font-size:.98rem;line-height:1.55}
+.ub-scholar-panel{border-radius:22px;padding:1rem 1.1rem 1.05rem;background:linear-gradient(180deg,var(--ub-surface,#fff),color-mix(in srgb,var(--ub-surface-soft,#f4f2ff) 55%,var(--ub-surface,#fff)));border:1px solid var(--ub-line,#e8e6ec);box-shadow:0 14px 36px rgb(23 26 61/.09)}
+html[data-theme="dark"] .ub-scholar-panel{background:linear-gradient(180deg,#23233a,#1d1d31);box-shadow:0 14px 36px rgb(0 0 0/.4)}
+.ub-scholar-tabs{margin-bottom:.8rem}
+.ub-scholar-tab{font-size:.94rem;padding:.58rem .6rem}
+.ub-scholar-search input[type="search"]{border-radius:16px;padding-top:.92rem;padding-bottom:.92rem}
+.ub-scholar-go{border-radius:16px}
+.ub-scholar-advanced summary{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:999px;background:var(--ub-surface-soft,#f4f2ff);border:1px solid var(--ub-line,#e8e6ec);font-size:.9rem}
+.ub-scholar-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;align-items:end}
+.ub-scholar-filters label{min-width:0}
+.ub-scholar-filters input,.ub-scholar-filters select{width:100%;box-sizing:border-box;border-radius:12px;padding:.58rem .75rem}
+.ub-scholar-check{align-self:center;padding:.58rem .8rem;border:1px solid var(--ub-line,#e8e6ec);border-radius:999px;background:var(--ub-surface,#fff);font-size:.86rem!important;color:var(--ub-ink,#232344)!important;cursor:pointer}
+html[data-theme="dark"] .ub-scholar-check{background:#2d2d31;color:#f5f4f7!important}
+.ub-scholar-check input{width:auto;accent-color:#5953c8}
+.ub-scholar-status{margin:1rem 0 .35rem;padding:.7rem .95rem;border-radius:14px;background:var(--ub-surface-soft,#f4f2ff);border:1px solid var(--ub-line,#e8e6ec);font-size:.92rem;line-height:1.5}
+html[data-theme="dark"] .ub-scholar-status{background:#23233a}
+.ub-scholar-clusters{gap:.45rem;margin:.65rem 0 .9rem}
+.ub-scholar-clusters button{padding:.42rem .85rem;font-size:.84rem;box-shadow:0 3px 10px rgb(23 26 61/.06)}
+.ub-scholar-results{gap:.75rem}
+.ub-paper{background:var(--ub-surface,#fff);border:1px solid var(--ub-line,#e8e6ec);border-left:4px solid #6c5ce7;border-radius:18px;padding:1rem 1.1rem .95rem;box-shadow:0 6px 20px rgb(23 26 61/.05)}
+html[data-theme="dark"] .ub-paper{background:#222236;box-shadow:0 6px 20px rgb(0 0 0/.3)}
+.ub-paper h3{font-size:1.08rem;margin:.2rem 0 .32rem}
+.ub-paper-actions{gap:.45rem;margin-top:.7rem}
+.ub-paper-actions button,.ub-paper-actions a{border:1px solid var(--ub-line,#e8e6ec);background:var(--ub-surface-soft,#f4f2ff);border-radius:999px;padding:.42rem .85rem;font-size:.86rem;text-decoration:none}
+.ub-paper-actions button:hover,.ub-paper-actions a:hover{background:var(--ub-accent-soft,#efedff);text-decoration:none}
+html[data-theme="dark"] .ub-paper-actions button,html[data-theme="dark"] .ub-paper-actions a{background:#2d2d42}
+.ub-paper-actions .primary{background:linear-gradient(135deg,#6c5ce7,#0e9f8a);color:#fff!important;border-color:transparent}
+.ub-scholar-alerts h2,.ub-scholar-panel h2{font-size:1.18rem;margin:.1rem 0 .45rem;letter-spacing:-.01em}
+.ub-scholar-saved{margin-top:1rem}
+#scholarMore{margin:.4rem 0 1.2rem}
+@media(min-width:901px){
+ .ub-scholar-panel:first-of-type{position:sticky;top:96px;z-index:20}
+}
+@media(max-width:900px){.ub-scholar-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .ub-scholar-hero{padding-top:1rem;padding-bottom:.55rem}
+ .ub-scholar-hero h1{font-size:1.48rem}
+ .ub-scholar-lead{font-size:.93rem}
+ .ub-scholar-panel{padding:.85rem;border-radius:19px}
+ .ub-scholar-search{gap:.5rem}
+ .ub-scholar-go{padding-inline:1rem}
+ .ub-scholar-filters{grid-template-columns:1fr 1fr;gap:.55rem}
+ .ub-scholar-check{justify-content:flex-start}
+ .ub-paper{padding:.92rem .95rem .88rem;border-radius:16px}
+ .ub-paper h3{font-size:1.02rem}
+ .ub-paper-actions{gap:.4rem}
+ .ub-paper-actions button,.ub-paper-actions a{padding:.4rem .75rem;font-size:.84rem}
+}
+html[data-theme="dark"] .ub-scholar-panel{background:linear-gradient(180deg,#26263d,#202034)}
+html[data-theme="dark"] .ub-scholar-search input[type="search"],html[data-theme="dark"] .ub-scholar-filters input,html[data-theme="dark"] .ub-scholar-filters select{background:#2d2d42;color:#f5f4f7;border-color:#45458a}
+html[data-theme="dark"] .ub-scholar-tabs{background:#2d2d42}
