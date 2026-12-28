@@ -48,6 +48,7 @@
   };
   function courseCard(x) {
     const el = node('article', undefined, 'course-card');
+    window.UniBuddyUniversityTheme?.apply(el, x.p.universityId);
     const top = node('div', undefined, 'course-card-top');
     top.append(node('span', x.c.code || 'Code pending', 'badge'), node('span', x.p.university, 'course-university'));
     el.append(top, node('h2', x.c.title || 'Untitled course'), node('p', x.p.name), node('p', x.p.facultyName),
@@ -140,6 +141,7 @@
     const root = $('facultyList'); root.replaceChildren();
     cat.faculties.forEach(f => {
       const el = node('article', undefined, 'course-card');
+      window.UniBuddyUniversityTheme?.apply(el, 'aiub');
       el.append(node('span', 'FACULTY', 'badge'), node('h2', fname(f)), node('p', `${(f.programs || []).length} programs in the included sample`));
       (f.programs || []).forEach(p => el.append(anchor(p.name + ' ↗', 'program?id=' + encodeURIComponent(p.id), 'card-link')));
       root.append(el);

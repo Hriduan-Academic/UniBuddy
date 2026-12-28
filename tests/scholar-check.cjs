@@ -29,7 +29,7 @@ console.log('scholar-equivalent workflows pinned');
 for(const m of ['abstractLicence','CC0 metadata','is_retracted','update-to','citationLabel','never merged into one number','Preprint — not yet peer reviewed','never a copied PDF','Report it for correction or removal','Provenance: metadata from','retrieved','Canonical DOI','Venue ISSN','Author and venue matching can be uncertain'])
  ok(js.includes(m),'integrity '+m);
 ok(page.includes('How UniBuddy Scholar protects integrity'),'public integrity wording');
-ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('(external)'),'no Google Scholar scraping or embedding');
+ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('(external site)'),'no Google Scholar scraping or embedding');
 console.log('scholar integrity pinned');
 // Founder 2026-12-28 15:18: Scholar UI + speed, no information lost
 for(const m of ['preconnect','api.crossref.org','requestIdleCallback','ub-scholar-lead','ub-scholar-search-icon'])

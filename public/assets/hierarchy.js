@@ -14,9 +14,11 @@
     a.href = url;
     return a;
   };
-  const card = (title, detail, href, label, badge) => {
+  const card = (title, detail, href, label, badge, uni) => {
     const c = el('article', undefined, 'course-card');
+    window.UniBuddyUniversityTheme?.apply(c, uni);
     c.append(el('span', badge || 'Unverified', 'record-state'), el('h2', title), el('p', detail));
+    if (uni && window.UniBuddyUniversityTheme) c.append(window.UniBuddyUniversityTheme.note(uni));
     if (href) c.append(link(label + ' ↗', href));
     return c;
   };
@@ -67,7 +69,7 @@
             ? `${c.faculties} faculties · ${c.departments} departments · ${c.programs} programs · ${c.courses} courses listed from official university pages · authority verification pending`
             : 'Structure only · official catalogue not imported yet';
         const href = i === 0 ? U : (hasData ? `${U}?university=${encodeURIComponent(uniId(item))}` : null);
-        const cardEl = card(item.name, detail, href, hasData || i === 0 ? 'Browse faculties' : null);
+        const cardEl = card(item.name, detail, href, hasData || i === 0 ? 'Browse faculties' : null, undefined, uniId(item) || 'aiub');
         cardEl.append(el('span', (hasData || i === 0) ? 'Authority verification pending' : 'Official import pending', 'badge'));
         u.append(cardEl);
       });
@@ -129,7 +131,7 @@
           (f.departments || []).reduce((n, d) => n + (d.programs || []).reduce((m, p) => m + (p.courses || []).length, 0), 0);
         grid.append(card(f.name,
           `${dc} departments · ${pc} programs · ${cc} courses listed · authority verification pending`,
-          `${base}&faculty=${i}`, 'Browse departments'));
+          `${base}&faculty=${i}`, 'Browse departments', undefined, uniParam));
       });
       if (!(uni.faculties || []).length) {
         grid.append(el('p', 'Official catalogue import pending for this university.', 'panel'));
@@ -139,12 +141,12 @@
       (faculty.departments || []).forEach((d, i) => {
         grid.append(card(d.name,
           `${(d.programs || []).length} programs · ${(d.programs || []).reduce((n, p) => n + (p.courses || []).length, 0)} courses listed · authority verification pending`,
-          `${base}&faculty=${fi}&department=${i}`, 'Browse degrees'));
+          `${base}&faculty=${fi}&department=${i}`, 'Browse degrees', undefined, uniParam));
       });
       (faculty.programs || []).forEach((p, i) => {
         grid.append(card(p.name,
           `${p.level || 'Program'} · department mapping pending · ${(p.courses || []).length} courses listed · authority verification pending`,
-          `${base}&faculty=${fi}&department=none&program=${i}`, 'View degree and courses'));
+          `${base}&faculty=${fi}&department=none&program=${i}`, 'View degree and courses', undefined, uniParam));
       });
       if (!(faculty.departments || []).length && !(faculty.programs || []).length) {
         grid.append(el('p', 'Departments and programs pending official import for this faculty.', 'panel'));
@@ -156,7 +158,7 @@
           ? `${p.level || 'Program'} · ${p.courses.length} courses listed from official pages · authority verification pending`
           : `${p.level || 'Program'} · course list pending official curriculum import`;
         grid.append(card(p.name, detail,
-          `${base}&faculty=${fi}&department=${di}&program=${i}`, 'View degree and courses'));
+          `${base}&faculty=${fi}&department=${di}&program=${i}`, 'View degree and courses', undefined, uniParam));
       });
       if (!programList.length) grid.append(el('p', 'Programs pending official import for this department.', 'panel'));
     } else {
@@ -189,7 +191,7 @@
             if (course.semester) bits.push(/^\d+$/.test(String(course.semester).trim()) ? 'Semester ' + course.semester : String(course.semester));
             if (course.credits) bits.push(course.credits + ' credits');
             bits.push('Mid · Final · Handwritten · Slides · Books · Links · Other');
-            const c = card(course.title || course.code || 'Course', bits.join(' · '), null, null);
+            const c = card(course.title || course.code || 'Course', bits.join(' · '), null, null, undefined, uniParam);
             if (course.source_url) {
               const src = link('Official source ↗', course.source_url);
               src.target = '_blank'; src.rel = 'noopener noreferrer'; c.append(src);
@@ -226,7 +228,7 @@
   if (!faculty) {
     cat.faculties.forEach((x, i) => grid.append(card(facultyName(x),
       'Departments and degrees in sample',
-      U + '?faculty=' + encodeURIComponent(facultyKey(x, i)), 'Browse departments')));
+      U + '?faculty=' + encodeURIComponent(facultyKey(x, i)), 'Browse departments', undefined, 'aiub')));
   } else if (!f) {
     grid.append(el('p', 'Faculty not found.'));
   } else if (!dept) {
@@ -239,19 +241,19 @@
     for (const name of names) {
       grid.append(card(name, 'Sample department grouping',
         U + '?faculty=' + encodeURIComponent(faculty) + '&department=' + encodeURIComponent(name),
-        'Browse degrees'));
+        'Browse degrees', undefined, 'aiub'));
     }
     if (!names.size) grid.append(el('p', 'No departments are included.'));
   } else {
     const matches = (f.programs || []).filter(p => (p.department || 'Department not specified') === dept);
     matches.forEach(p => grid.append(card(p.name,
       'Sample degree · source details require confirmation',
-      'program?id=' + encodeURIComponent(p.id), 'View degree and courses')));
+      'program?id=' + encodeURIComponent(p.id), 'View degree and courses', undefined, 'aiub')));
     if (!matches.length) {
       grid.append(el('p', 'No exact department match in sample. Showing faculty programs instead.'));
       (f.programs || []).forEach(p => grid.append(card(p.name,
         'Sample degree · source details require confirmation',
-        'program?id=' + encodeURIComponent(p.id), 'View degree and courses')));
+        'program?id=' + encodeURIComponent(p.id), 'View degree and courses', undefined, 'aiub')));
     }
   }
 })();

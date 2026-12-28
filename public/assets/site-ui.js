@@ -506,7 +506,7 @@
       const card = document.createElement('a');
       card.className = 'ub-footer-buddy-card'; card.href = 'ai';
       card.setAttribute('aria-label','Meet Buddy, your study companion');
-      card.innerHTML = '<span class="ub-footer-buddy-spark" aria-hidden="true"><img src="assets/brand/buddy-icon-v8.svg" alt=""></span><strong>Meet Buddy</strong><small>Study companion</small>';
+      card.innerHTML = '<span class="ub-buddy-scene" aria-hidden="true"><span class="ub-buddy-orbit"><i></i></span><img src="assets/brand/buddy-icon-v8.svg" alt=""><span class="ub-buddy-leaf left"></span><span class="ub-buddy-leaf right"></span></span><strong>Meet Buddy</strong><span class="ub-buddy-tip" aria-hidden="true"><span>Find courses</span><span>Cite sources</span><span>Study together</span></span><small>Study companion</small>';
       strip.append(card);
     }
   }

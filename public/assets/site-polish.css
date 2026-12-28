@@ -1233,3 +1233,46 @@ html[data-theme="dark"] .ub-footer-buddy-card small{color:#b9b4d9}
 .ub-footer-icon img{width:20px;height:20px;border-radius:50%;display:block}
 .ub-footer-buddy-spark img{width:27px;height:27px;border-radius:50%;display:block}
 .ub-footer-buddy-spark{background:#fff}
+
+/* Uni24 2026-12-28: university identity lists, arrow chips, footer Buddy animation */
+.course-card{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 28%,var(--ub-line));background:linear-gradient(160deg,color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 5%,var(--ub-surface)),var(--ub-surface) 46%);box-shadow:0 10px 28px color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 10%,transparent)}
+.course-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--uni-primary,var(--ub-accent)),var(--uni-secondary,#0e9f8a))}
+.course-card::after{content:"";position:absolute;right:-34px;top:-34px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--uni-secondary,#0e9f8a) 18%,transparent),transparent 68%);pointer-events:none}
+.course-card>*{position:relative;z-index:1}
+.course-card .record-state,.course-card .badge{border:1px solid color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 30%,transparent);background:color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 10%,var(--ub-surface));color:var(--ub-ink)}
+.course-card .course-university{color:var(--uni-primary,var(--ub-accent))}
+html[data-theme="dark"] .course-card{background:linear-gradient(160deg,color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 14%,var(--ub-surface)),var(--ub-surface) 52%)}
+html[data-theme="dark"] .course-card .course-university{color:color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 55%,#fff)}
+.ub-uni-color-note{font-size:11px!important;font-weight:750;letter-spacing:.01em;color:var(--ub-muted)!important}
+.ub-uni-swatch{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:linear-gradient(135deg,var(--uni-primary,var(--ub-accent)) 50%,var(--uni-secondary,#0e9f8a) 50%);box-shadow:0 0 0 2px var(--ub-surface),0 0 0 3px color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 35%,transparent);vertical-align:-1px}
+/* One precise arrow language: soft white circle, centred glyph, gentle move */
+.ui-icon-arrow-up-right,.ui-icon-arrow-right,.ui-icon-arrow-left,.ui-icon-arrow-up-left,.ui-icon-arrow-down-right,.ui-icon-arrow-down-left{display:inline-grid!important;place-items:center;width:23px;height:23px;flex:none;margin-inline-start:7px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:50%;background:color-mix(in srgb,#fff 88%,transparent);color:var(--uni-primary,var(--ub-accent));box-shadow:0 3px 9px rgb(35 35 68/.10);vertical-align:-6px;transition:transform .18s ease,background .18s ease}
+.ui-icon-arrow-left{margin-inline:0 7px}
+.ui-icon-arrow-up-right svg,.ui-icon-arrow-right svg,.ui-icon-arrow-left svg,.ui-icon-arrow-up-left svg,.ui-icon-arrow-down-right svg,.ui-icon-arrow-down-left svg{width:13px;height:13px}
+a:hover>.ui-icon-arrow-up-right,a:focus-visible>.ui-icon-arrow-up-right{transform:translate(1px,-1px)}
+a:hover>.ui-icon-arrow-right,a:focus-visible>.ui-icon-arrow-right{transform:translateX(2px)}
+a:hover>.ui-icon-arrow-left,a:focus-visible>.ui-icon-arrow-left{transform:translateX(-2px)}
+.button .ui-icon-arrow-up-right,.button .ui-icon-arrow-right{background:rgb(255 255 255/.22);color:currentColor;border-color:rgb(255 255 255/.35);box-shadow:none}
+.card-link{justify-content:space-between;gap:12px}
+.card-link .ui-icon{margin-left:auto}
+html[data-theme="dark"] .ui-icon-arrow-up-right,html[data-theme="dark"] .ui-icon-arrow-right,html[data-theme="dark"] .ui-icon-arrow-left{background:rgb(255 255 255/.10);color:#e6e2ff}
+/* Footer Buddy learning animation: calm, informative, reserved-zone only */
+.ub-footer-buddy-card{overflow:hidden;isolation:isolate}
+.ub-footer-buddy-card::before{content:"";position:absolute;inset:auto -22px -30px;height:72px;border-radius:50%;background:radial-gradient(circle,rgb(14 159 138/.24),transparent 68%);z-index:-1}
+.ub-buddy-scene{position:relative;width:58px;height:48px;display:grid;place-items:center}
+.ub-buddy-scene img{width:42px;height:42px;border-radius:50%;animation:ubBuddyFloat 3.6s ease-in-out infinite}
+.ub-buddy-orbit{position:absolute;inset:2px;border:1.5px dashed color-mix(in srgb,var(--ub-accent) 42%,transparent);border-radius:50%;animation:ubOrbit 9s linear infinite}
+.ub-buddy-orbit i{position:absolute;width:7px;height:7px;border-radius:50%;background:#0e9f8a;top:3px;left:8px;box-shadow:18px 34px 0 #e9a13b}
+.ub-buddy-leaf{position:absolute;bottom:4px;width:13px;height:7px;border-radius:100% 0 100% 0;background:#35b58a;transform-origin:bottom right;animation:ubLeaf 3.2s ease-in-out infinite}
+.ub-buddy-leaf.left{left:4px}.ub-buddy-leaf.right{right:4px;transform:scaleX(-1);animation-delay:.7s}
+.ub-buddy-tip{position:relative;height:15px;width:100%;overflow:hidden;font-size:10px;font-weight:800;color:var(--ub-accent)}
+.ub-buddy-tip span{position:absolute;inset:0;opacity:0;animation:ubTip 9s ease-in-out infinite}
+.ub-buddy-tip span:nth-child(2){animation-delay:3s}.ub-buddy-tip span:nth-child(3){animation-delay:6s}
+@keyframes ubBuddyFloat{50%{transform:translateY(-3px)}}
+@keyframes ubOrbit{to{transform:rotate(360deg)}}
+@keyframes ubLeaf{50%{rotate:-7deg}}
+@keyframes ubTip{0%,4%{opacity:0;transform:translateY(5px)}10%,28%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-5px)}}
+@media(max-width:760px){.ub-buddy-scene{width:48px;height:40px}.ub-buddy-scene img{width:34px;height:34px}.ub-buddy-tip{font-size:8.5px;height:13px}}
+@media(prefers-reduced-motion:reduce){.ub-buddy-scene img,.ub-buddy-orbit,.ub-buddy-leaf,.ub-buddy-tip span{animation:none!important}.ub-buddy-tip span:first-child{opacity:1}}
+.footer-bottom a.ub-footer-buddy-card{width:104px!important;right:16px!important;border-radius:22px!important;flex:none!important}
+@media(max-width:760px){.footer-bottom a.ub-footer-buddy-card{width:84px!important;right:8px!important;border-radius:19px!important;padding:8px 4px!important}.ub-footer-buddy-card strong{font-size:11px;white-space:nowrap}.ub-footer-buddy-card small{font-size:8.5px;white-space:nowrap}}
