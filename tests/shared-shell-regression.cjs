@@ -23,7 +23,7 @@ const routes=fs.readdirSync(path.resolve(__dirname,'../public')).filter(f=>f.end
     return {label:el.getAttribute('aria-label'),text:el.textContent.trim(),display:c.display,position:c.position,z:parseInt(c.zIndex,10),r:{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height},navTop:nr?.top??null,highlightPadding:highlight?getComputedStyle(highlight).paddingLeft:null,wordPadding:word?getComputedStyle(word).paddingLeft:null,headerSrc:hi?.src,footerSrc:fi?.src,wordmark:word?.childNodes[0]?.textContent.trim()+highlight?.textContent.trim()};
    });
    checks++;
-   if(state.error||state.label!=='Buddy (preview, not connected to AI)'||state.text!=='Buddy'||state.display==='none'||state.position!=='fixed'||state.z<91||state.r.left<0||state.r.right>width||state.r.top<0||state.r.bottom>844||state.r.width<44||state.r.height<44||(state.navTop!==null&&state.r.bottom>state.navTop)||state.highlightPadding!=='0px'||state.wordPadding!=='0px'||state.wordmark!=='UniBuddy'||!state.headerSrc||state.headerSrc!==state.footerSrc) failures.push(`${theme}/${width}/${route}: ${JSON.stringify(state)}`);
+   if(state.error||state.label!=='Buddy (not connected to AI)'||state.text!=='Buddy'||state.display==='none'||state.position!=='fixed'||state.z<91||state.r.left<0||state.r.right>width||state.r.top<0||state.r.bottom>844||state.r.width<44||state.r.height<44||(state.navTop!==null&&state.r.bottom>state.navTop)||state.highlightPadding!=='0px'||state.wordPadding!=='0px'||state.wordmark!=='UniBuddy'||!state.headerSrc||state.headerSrc!==state.footerSrc) failures.push(`${theme}/${width}/${route}: ${JSON.stringify(state)}`);
   }
   await context.close();
  }

@@ -51,7 +51,7 @@
   }
 
   async function resolveMembership(statusId) {
-    if (!api?.configured()) { setStatus(statusId, 'Backend is not configured. No posts or messages are saved or sent from this preview.', 'warning'); addLink($(statusId), 'login', 'Account setup'); return null; }
+    if (!api?.configured()) { setStatus(statusId, 'Backend is not configured. No posts or messages are saved or sent here.', 'warning'); addLink($(statusId), 'login', 'Account setup'); return null; }
     if (!api.auth.currentUser()) { setStatus(statusId, 'Sign in with an approved university account to continue.'); addLink($(statusId), 'login', 'Sign in'); return null; }
     try {
       const memberships = await api.memberships.active();

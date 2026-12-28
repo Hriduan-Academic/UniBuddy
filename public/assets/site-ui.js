@@ -188,7 +188,7 @@
       const create = document.createElement('a');
       create.className = 'ub-icon-btn ub-phone-only ub-create-btn';
       create.href = 'upload';
-      create.setAttribute('aria-label', 'Create or upload (preview)');
+      create.setAttribute('aria-label', 'Create or upload');
       create.title = 'Create';
       create.innerHTML = ubSvg('create');
       actions.prepend(create);
@@ -197,7 +197,7 @@
     const messages = actions.querySelector('a[href="messages"]');
     if (messages && !messages.querySelector('.ub-badge')) {
       messages.classList.add('ub-messages-btn');
-      messages.setAttribute('aria-label', 'Messages (preview, sample badge)');
+      messages.setAttribute('aria-label', 'Messages (sample badge)');
       const badge = document.createElement('span');
       badge.className = 'ub-badge';
       badge.setAttribute('aria-hidden', 'true');

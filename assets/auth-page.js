@@ -11,7 +11,7 @@
   const disable = form => form?.querySelectorAll('input,select,textarea,button').forEach(el => { el.disabled = true; });
   const showPreview = () => {
     const note = $('authNote') || $('resetRequestNote');
-    status(note, 'Early preview: backend is disabled or not configured. Do not enter personal information. No data was sent.', 'warning');
+    status(note, 'Accounts are not connected yet. Do not enter personal information. No data was sent.', 'warning');
     disable($('authForm'));
     disable($('membershipRequestForm'));
     disable($('resetRequestForm'));

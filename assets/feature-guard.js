@@ -8,15 +8,15 @@
     'admin-review': 'Review actions are disabled until a trusted reviewer workflow and audit log are deployed.',
     'admin-reports': 'Moderation actions are disabled until an authorized review queue is configured.',
     'admin-security': 'Security controls are informational only; no production admin actions are connected.',
-    'admin-users': 'User administration is disabled. No account changes are made from this preview.',
-    admin: 'Administrative controls are not connected. Do not use this preview for real accounts or moderation.',
-    videos: 'Video playback, uploads, and live rooms require a configured media service. These preview cards are not playable content.',
-    'video-player': 'No video is connected to this preview. Playback, comments, and recommendations are unavailable.',
+    'admin-users': 'User administration is disabled. No account changes are made here.',
+    admin: 'Administrative controls are not connected. Do not use this page for real accounts or moderation.',
+    videos: 'Video playback, uploads, and live rooms require a configured media service. These sample cards are not playable content.',
+    'video-player': 'No video is connected yet. Playback, comments, and recommendations are unavailable.',
     alumni: 'Alumni identity and mentoring requests require verified accounts and a trusted university membership.',
     ambassadors: 'Ambassador applications are not connected to a review queue. No application is submitted.',
-    'request-board': 'Requests are preview content only; submissions are not saved or sent.',
+    'request-board': 'Requests are samples only; submissions are not saved or sent.',
     reputation: 'Reputation and badges are sample UI only; no score is calculated or awarded.',
-    profile: 'Profile edits and private account data are not connected in this preview.',
+    profile: 'Profile edits and private account data are not connected yet.',
     notifications: 'Notifications are not connected to a live account; read states are not saved.'
   };
   const message = notices[route];

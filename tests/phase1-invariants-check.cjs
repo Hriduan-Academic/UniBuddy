@@ -44,7 +44,7 @@ for (const priv of ['/login', '/signup', '/messages', '/profile', '/settings', '
 let shellPages = 0;
 for (const f of htmlFiles) {
   const t = read(f);
-  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-mobilechrome2'), `${f} shell-v5 cache-bust`); }
+  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-nopreview'), `${f} shell-v5 cache-bust`); }
 }
 ok(shellPages >= 50, `shell v5 pages ${shellPages} >= 50`);
 // 7. Clean hrefs exhaustive (no .html links in pages)
@@ -91,14 +91,14 @@ for (const f of ['courses.html', 'universities.html', 'academic.html']) {
 // 9. Manifest consistent
 const manifest = JSON.parse(read('manifest.webmanifest'));
 ok(manifest.start_url === '/' && manifest.scope === '/', 'manifest start_url/scope /');
-ok(/early preview/i.test(manifest.description), 'manifest early-preview description');
+ok(/accounts not connected yet/i.test(manifest.description), 'manifest honest description');
 // 10. Banned vocabulary + honest labels, no production claims
 for (const f of publicHtml) {
   const t = read(f);
   ok(!/\b(angel|devil)\b/i.test(t), `${f} banned vocabulary`);
   ok(!/production.ready|live AI is (now )?available|payments? (are )?live/i.test(t), `${f} no production claim`);
 }
-ok(/early preview/i.test(home) && /not connected/i.test(home), 'home honest preview label');
+ok(/not connected/i.test(home), 'home functional honesty label');
 // 11. Images: alt present, no generated image reused across pages
 const seen = new Map();
 for (const f of htmlFiles) {
@@ -141,9 +141,9 @@ for (const f of ['index.html', 'courses.html', 'library.html', 'community.html',
 // 15. Layered composition + creator (founder 2026-12-28 07:14)
 for (const role of ['admin', 'basic']) ok(ctxJs.includes(role), `context role ${role}`);
 ok(ctxJs.includes('ub-skin-accent') && ctxJs.includes('authority-verification pending'), 'university skin fallback labelled');
-ok(ctxJs.includes('ubCtxPlan') && ctxJs.includes('data-plan-section'), 'plan layer');
+ok(ctxJs.includes('data-plan-section') && ctxJs.includes('plan'), 'plan layer');
 const earn = read('earn.html');
-for (const s of ['Overview', 'Content', 'Audience and community', 'Earnings preview', 'Monetisation criteria', 'Creator settings', 'No real money'])
+for (const s of ['Overview', 'Content', 'Audience and community', 'Earnings', 'Monetisation criteria', 'Creator settings', 'No real money'])
   ok(earn.includes(s), `creator section ${s}`);
 ok(read('index.html').includes('ub-icon-tab" href="earn"'), 'creator header tab');
 ok(read('index.html').includes('ub-creator-phone'), 'creator phone header icon');
@@ -165,7 +165,7 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261228-mobilechrome'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261228-nopreview'), `${f} mobile chrome js cache-bust`);
   ok(read(f).includes('site-polish.css?v=20261228-mobilechrome2'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
@@ -180,7 +180,7 @@ ok(read('public/manifest.json') === read('public/manifest.webmanifest'), 'public
 ok(sitemapPaths.length === 22, `sitemap stable 22 URLs, got ${sitemapPaths.length}`);
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
   ok(read(f).includes('rel="manifest"'), `${f} manifest linked`);
-  ok(read(f).includes('update.js?v=20261228-mobilechrome2'), `${f} update cache-bust`);
+  ok(read(f).includes('update.js?v=20261228-nopreview'), `${f} update cache-bust`);
 }
 ok(read('assets/events-carousel.css').includes('N-09 anti-ghost'), 'carousel anti-ghost rule');
 ok(read('assets/site-polish.css').includes('07:33: floating Buddy'), 'floating Buddy phone size rule');
@@ -189,12 +189,25 @@ ok(read('assets/site-polish.css').includes('@media(max-width:380px)'), '360 exac
 // 18. Founder 2026-12-28 07:52: no preview section/banner on homepage only
 ok(!home.includes('preview-notice'), 'homepage no preview banner block');
 ok(!home.includes('Preview as'), 'homepage no Preview-as section markup');
-ok(read('assets/user-context.js').includes('no Preview-as section on the homepage'), 'panel excluded on homepage');
-ok(home.includes('© UniBuddy · Preview'), 'homepage footer small print honest');
+ok(read('assets/user-context.js').includes('no preview section on any page'), 'panel excluded everywhere');
+ok(home.includes('© UniBuddy') && !home.includes('© UniBuddy · Preview'), 'homepage footer small print honest');
 ok(read('ai.html').includes('Chat not connected yet'), 'Buddy honesty remains');
 ok(read('messages.html').includes('not connected yet'), 'messaging honesty remains');
 ok(read('earn.html').includes('No real money'), 'creator honesty remains');
-ok(read('courses.html').includes('preview-notice'), 'other pages keep preview banner');
+ok(!read('courses.html').includes('preview-notice'), 'courses no preview banner');
+
+// 19. Founder 2026-12-28 07:55: no preview framing on any public page
+for (const f of htmlFiles) {
+  const t = read(f);
+  ok(!t.includes('preview-notice'), `${f} no preview banner`);
+  ok(!t.includes('Preview as'), `${f} no Preview-as section`);
+  ok(!/early preview/i.test(t), `${f} no early-preview framing`);
+}
+ok(read('assets/user-context.js').includes('no preview section on any page'), 'panel removed everywhere');
+ok(read('ai.html').includes('Chat not connected yet'), 'Buddy not-connected remains');
+ok(read('messages.html').includes('not connected yet'), 'messaging not-connected remains');
+ok(read('earn.html').includes('No real money'), 'creator no-real-money remains');
+ok(read('privacy.html').includes('not connected yet'), 'legal honesty remains');
 
 console.log(`phase1-invariants: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

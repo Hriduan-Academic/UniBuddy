@@ -42,13 +42,13 @@
     const list = [...(d?.programs || []), ...(fac()?.programs || [])];
     return [...new Set(list)];
   };
-  const roleLabel = { student: 'Student', teacher: 'Teacher / faculty', alumni: 'Alumni', admin: 'Admin (preview)', basic: 'Basic user' };
+  const roleLabel = { student: 'Student', teacher: 'Teacher / faculty', alumni: 'Alumni', admin: 'Admin', basic: 'Basic user' };
   const roleSections = {
     student: 'Your courses, Mid and Final library, uploads, community and Buddy, organised for your degree.',
     teacher: 'My Courses, faculty upload lane and class sections for the courses you teach.',
     alumni: 'Alumni warmth, mentoring and career sections, connected to your university.',
-    admin: 'Admin structure preview only. No real admin access; MFA and audit required at launch.',
-    basic: 'Basic user structure: browse, search and preview sections without a university role yet.'
+    admin: 'Admin structure only. No real admin access; MFA and audit required at launch.',
+    basic: 'Basic user structure: browse and search sections without a university role yet.'
   };
   // University skin: UniBuddy palette tokens only until official colours are
   // authority-verified. Never invent official university colours.
@@ -93,68 +93,9 @@
     });
   }
   function buildPanel() {
-    // Founder 2026-12-28 07:52: no Preview-as section on the homepage.
-    const path = location.pathname.replace(/\/index\.html$/, '/');
-    if (path === '/' || path.endsWith('/UniBuddy/') || path.endsWith('/UniBuddy')) { render(); return; }
-    const main = document.querySelector('main');
-    if (!main || document.getElementById('ubContextPanel')) return;
-    const panel = document.createElement('section');
-    panel.id = 'ubContextPanel';
-    panel.className = 'wrap ub-context-panel';
-    panel.setAttribute('aria-label', 'Preview context selection');
-    panel.innerHTML = `
-      <div class="ub-context-head"><strong>Preview as</strong>
-      <span>Preview selection only. Accounts are not connected and nothing is sent. Pages transform for the selected university and role.</span></div>
-      <div class="ub-context-grid">
-        <label>University<select id="ubCtxUniversity"></select></label>
-        <label>Faculty<select id="ubCtxFaculty"></select></label>
-        <label>Department<select id="ubCtxDepartment"></select></label>
-        <label>Degree program<select id="ubCtxDegree"></select></label>
-        <label>Role<select id="ubCtxRole">
-          <option value="student">Student</option>
-          <option value="teacher">Teacher / faculty</option>
-          <option value="alumni">Alumni</option><option value="admin">Admin (preview)</option><option value="basic">Basic user</option></select></label>
-        <label>Plan layer<select id="ubCtxPlan">
-          <option value="free">Free</option>
-          <option value="premium">Premium (preview)</option></select></label>
-        <label>Community scope<select id="ubCtxScope">
-          <option value="university">My university</option>
-          <option value="nationwide">Nationwide</option>
-          <option value="worldwide">Worldwide</option></select></label>
-      </div>
-      <p class="ub-context-summary">Showing UniBuddy for <strong data-ub-context="role"></strong> at
-      <strong data-ub-context="university"></strong>, <span data-ub-context="faculty"></span>,
-      <span data-ub-context="department"></span>, <span data-ub-context="degree"></span>.
-      <span data-ub-context="roleSection"></span></p>
-      <p class="ub-context-summary" data-ub-context="isolation"></p>
-      <div data-role-section="student"><p><strong>Student view:</strong> courses, Mid/Final library, upload, community and Buddy for your degree.</p></div>
-      <div data-role-section="teacher" hidden><p><strong>Teacher view:</strong> My Courses, faculty upload lane and class sections.</p></div>
-      <div data-role-section="alumni" hidden><p><strong>Alumni view:</strong> mentoring, career and alumni community for your university.</p></div>
-      <div data-role-section="admin" hidden><p><strong>Admin view (preview only):</strong> review queues, reports and audit sections. No real admin access; MFA and audit required at launch.</p></div>
-      <div data-role-section="basic" hidden><p><strong>Basic user view:</strong> browse universities, courses and help. Verify a university account at launch for library and community.</p></div>
-      <div data-plan-section="free"><p><strong>Free plan:</strong> full free core. Nothing essential is degraded.</p></div>
-      <div data-plan-section="premium" hidden><p><strong>Premium preview:</strong> extra options shown as preview only. Payments are not connected and no price is live.</p></div>
-      <p class="ub-context-summary">University skin: UniBuddy palette for <span data-ub-context="university"></span>. Official colours authority-verification pending, never invented.</p>`;
-    main.prepend(panel);
-    const $ = id => document.getElementById(id);
-    const fill = () => {
-      options($('ubCtxUniversity'), model.map(u => ({ value: u.id, label: u.name })), ctx.universityId);
-      options($('ubCtxFaculty'), uni().faculties.map(f => ({ value: f.name, label: f.name })), fac()?.name);
-      options($('ubCtxDepartment'), (fac()?.departments || []).map(d => ({ value: d.name, label: d.name })), dept()?.name);
-      const degs = degrees();
-      options($('ubCtxDegree'), degs.length ? degs.map(d => ({ value: d, label: d })) : [{ value: '', label: 'Degree list pending official import' }], ctx.degree);
-      $('ubCtxRole').value = ctx.role;
-      $('ubCtxScope').value = ctx.scope;
-      $('ubCtxPlan').value = ctx.plan;
-    };
-    fill(); render(); fill();
-    $('ubCtxUniversity').addEventListener('change', e => { ctx.universityId = e.target.value; ctx.faculty = ''; ctx.department = ''; ctx.degree = ''; render(); fill(); });
-    $('ubCtxFaculty').addEventListener('change', e => { ctx.faculty = e.target.value; ctx.department = ''; ctx.degree = ''; render(); fill(); });
-    $('ubCtxDepartment').addEventListener('change', e => { ctx.department = e.target.value; ctx.degree = ''; render(); fill(); });
-    $('ubCtxDegree').addEventListener('change', e => { ctx.degree = e.target.value; render(); });
-    $('ubCtxRole').addEventListener('change', e => { ctx.role = e.target.value; render(); });
-    $('ubCtxScope').addEventListener('change', e => { ctx.scope = e.target.value; render(); });
-    $('ubCtxPlan').addEventListener('change', e => { ctx.plan = e.target.value; render(); });
+    // Founder 2026-12-28 07:55: no preview section on any page.
+    // Context still transforms pages from the stored selection.
+    render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildPanel);
   else buildPanel();

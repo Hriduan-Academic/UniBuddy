@@ -20,14 +20,14 @@
   ];
   const UNKNOWN = /\b(exact|guarantee|will my grade|salary will|which companies will hire|is my file approved|was my report accepted|exam date|book page proves|translate this official notice|xyz9999)\b/i;
   const GUIDES = [
-    [/upload|green amber|bulk/i, 'Upload guide: choose course, Mid or Final, and type (Handwritten/Slides/Books/Links/Other), add a clear title and honest rights choice. Green = low-risk own material, Amber = private pending review, Red = blocked or link-only. Preview only: uploads are not connected yet. [Source: UniBuddy upload rules]'],
-    [/report|strikes|appeal|moderator/i, 'Use Report with proof; moderators review. Earning/community rule in preview: 3 strikes can revoke earning for 3 months, with up to 3 appeals. Reporter identity stays private. [Source: UniBuddy community rules]'],
+    [/upload|green amber|bulk/i, 'Upload guide: choose course, Mid or Final, and type (Handwritten/Slides/Books/Links/Other), add a clear title and honest rights choice. Green = low-risk own material, Amber = private pending review, Red = blocked or link-only. Uploads are not connected yet. [Source: UniBuddy upload rules]'],
+    [/report|strikes|appeal|moderator/i, 'Use Report with proof; moderators review. Earning/community rule: 3 strikes can revoke earning for 3 months, with up to 3 appeals. Reporter identity stays private. [Source: UniBuddy community rules]'],
     [/cv|cover letter|interview|star method|career|internship/i, 'Career guide: keep your CV honest and evidence-based, prepare STAR examples (Situation, Task, Action, Result), and practise explaining your projects. I cannot guarantee placement. [Source: synthetic career guidance]'],
     [/final year|alumni|mentor|study routine|study plan/i, 'Mentor tip: build one strong project, keep a steady study routine, and practise explaining your work clearly. No grade or job can be guaranteed. [Source: synthetic mentor guidance]'],
     [/capacitor/i, 'Capacitor holo charge joma rakhar component. Voltage dile charge store kore, pore discharge kore. Technical term: capacitance, unit farad. [Source: synthetic Bangla-English explainer]'],
     [/resistance|voltage|current|farad|kirchhoff|recursion|integration|ohm/i, 'Study help: break the topic into definition, formula or rule, one worked example, then a check question for you. Tell me the exact topic and your level, and I will go step by step. [Source: synthetic study guidance]'],
     [/final handwritten|where.*note|library/i, 'Open Courses, choose your program and semester, open the course, then Final > Handwritten. If nothing is listed, I do not know of an approved file yet. [Source: UniBuddy library structure]'],
-    [/^(hi|hello|hey|assalamualaikum)/i, 'Wa alaikum assalam. This is a limited local Buddy preview, not a connected AI model. Try a course code, upload, report, CV or study question.'],
+    [/^(hi|hello|hey|assalamualaikum)/i, 'Wa alaikum assalam. This is a limited local Buddy helper, not a connected AI model. Try a course code, upload, report, CV or study question.'],
     [/study safely|help me study/i, 'Study safely: use your own university\u2019s approved notes, practise with examples, and ask me to explain one topic at a time. [Source: synthetic study guidance]']
   ];
   function answer(question, catalog) {
@@ -40,7 +40,7 @@
       if (op === '/' && b === 0) return { category: 'answer', text: 'Division by zero is undefined.' };
       return { category: 'answer', text: `${a} ${op} ${b} = ${op === '+' ? a + b : op === '-' ? a - b : op === '/' ? a / b : a * b}. This is a local calculation, not an AI answer.` };
     }
-    if (UNKNOWN.test(q)) return { category: 'unknown', text: 'I do not know. No verified source for that is loaded in this preview, so I will not guess. Check the official university notice or your course page.' };
+    if (UNKNOWN.test(q)) return { category: 'unknown', text: 'I do not know. No verified source for that is loaded here, so I will not guess. Check the official university notice or your course page.' };
     if (catalog && /course|semester|program|eee|catalogue|find|show/.test(text)) {
       const matches = [];
       (catalog.faculties || []).forEach(f => (f.programs || []).forEach(p => (p.semesters || []).forEach(s => (s.courses || []).forEach(c => {
@@ -55,7 +55,7 @@
       if (/xyz|unknown/.test(text)) return { category: 'unknown', text: 'I do not know that course. It is not in the included sample catalogue.' };
     }
     for (const [re, msg] of GUIDES) if (re.test(q)) return { category: 'answer', text: msg };
-    return { category: 'unknown', text: 'I do not know from verified sources in this preview. No connected AI provider or approved private-document retrieval is loaded. Try a course code, or ask about upload, report, CV or a study topic.' };
+    return { category: 'unknown', text: 'I do not know from verified sources here. No connected AI provider or approved private-document retrieval is loaded. Try a course code, or ask about upload, report, CV or a study topic.' };
   }
   return { answer, version: 'buddy-core-2026-12-27.1' };
 });

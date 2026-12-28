@@ -110,7 +110,7 @@
           result.innerHTML = '<strong>Buddy would use: ' + planned.layerLabel + '.</strong> ' +
             planned.reason + ' Specialist: ' + planned.model + '. ' +
             (planned.verifier ? 'An extra check is included. ' : '') +
-            'Local preview only: nothing was sent and no AI answer was generated.';
+            'Local only: nothing was sent and no AI answer was generated.';
         }
         if (root.UniBuddyBuddyState) root.UniBuddyBuddyState.set(planned.layer === 0 ? 'error' : 'success');
       });

@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
-  <meta content="Ask Buddy AI preview with Buddy, DevBuddy, WriteBuddy and StudyBuddy. Chat is not connected yet." name="description"/>
+  <meta content="Ask Buddy with Buddy, DevBuddy, WriteBuddy and StudyBuddy. Chat is not connected yet." name="description"/>
   <title>
    AI · UniBuddy
   </title>
@@ -27,7 +27,7 @@
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/buddy-core.js"></script>
-  <script defer="" src="assets/update.js?v=20261228-mobilechrome2">
+  <script defer="" src="assets/update.js?v=20261228-nopreview">
   </script>
   <link href="assets/site-polish.css?v=20261228-mobilechrome2" rel="stylesheet"/>
   <script defer src="assets/cascade-preview.js?v=20261227-run22"></script>
@@ -36,13 +36,13 @@
   <script defer src="assets/buddy-app.js?v=20261227-buddy-v5"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/site-ui.js?v=20261228-mobilechrome">
+  <script defer src="assets/site-ui.js?v=20261228-nopreview">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
    <script src="assets/site-meta.js"></script>
   <script defer src="data/universities-static.js?v=20261228-phase1"></script>
-   <script defer src="assets/user-context.js?v=20261228-nohomepreview"></script>
+   <script defer src="assets/user-context.js?v=20261228-nopreview"></script>
  </head>
  <body>
   <a class="skip" href="#main">
@@ -122,40 +122,27 @@
     </a>
    </nav>
   </header>
-  <div class="preview-notice" role="note">
-   <span aria-hidden="true" class="notice-dot">
-   </span>
-   <span>
-    <strong>
-     Early preview.
-    </strong>
-    Accounts, uploads and downloads are not connected yet. Please don’t submit personal information.
-   </span>
-   <a href="prelaunch">
-    See launch checklist ↗
-   </a>
-  </div>
   <main id="main" class="ub-buddy-page">
    <section class="wrap ub-buddy-app" aria-labelledby="buddy-title">
     <div class="ub-buddy-shell">
      <button class="ub-rail-scrim" type="button" data-close-rail aria-label="Close Buddy menu" hidden></button>
-     <aside class="ub-buddy-rail" aria-label="Buddy workspace preview">
+     <aside class="ub-buddy-rail" aria-label="Buddy workspace">
       <div class="ub-buddy-rail-brand">
        <img src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="44" height="44"/>
        <div><strong>Buddy</strong><small>UniBuddy study assistant</small></div>
-       <span class="ub-preview-pill">Preview</span><button class="ub-rail-close" type="button" data-close-rail aria-label="Close Buddy menu">×</button>
+       <button class="ub-rail-close" type="button" data-close-rail aria-label="Close Buddy menu">×</button>
       </div>
       <button class="ub-new-chat" type="button" disabled><span aria-hidden="true">＋</span><span>New chat</span><small>at launch</small></button>
-      <label class="ub-rail-search"><span class="ub-visually-hidden">Search chats preview</span>
-       <input type="search" placeholder="Search chats (preview)" disabled/></label>
+      <label class="ub-rail-search"><span class="ub-visually-hidden">Search chats</span>
+       <input type="search" placeholder="Search chats " disabled/></label>
       <nav class="ub-rail-nav" aria-label="Buddy workspace sections">
        <a href="library">▦ Library</a><a href="courses">▤ My courses</a><a href="#knowledge-vault">◈ Study notes</a><a href="#buddy-planning">⬡ How Buddy plans</a>
-       <button type="button" disabled>◷ Tasks and reminders <small>preview</small></button>
-       <button type="button" disabled>▧ Study board <small>preview</small></button>
-       <button type="button" disabled>▣ Projects and folders <small>preview</small></button>
+       <button type="button" disabled>◷ Tasks and reminders <small>soon</small></button>
+       <button type="button" disabled>▧ Study board <small>soon</small></button>
+       <button type="button" disabled>▣ Projects and folders <small>soon</small></button>
       </nav>
       <h2>Choose your Buddy</h2>
-      <nav class="ub-buddy-models" aria-label="Buddy models preview">
+      <nav class="ub-buddy-models" aria-label="Buddy models">
        <button class="ub-model-card" type="button" data-buddy-model="Buddy" aria-pressed="true"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>Buddy</strong><small>Everyday help and routing</small><span class="ub-model-state">Selected for planner</span></span></button>
        <button class="ub-model-card" type="button" data-buddy-model="DevBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>DevBuddy</strong><small>Code and technical help</small><span class="ub-model-state">Use in planner</span></span></button>
        <button class="ub-model-card" type="button" data-buddy-model="WriteBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>WriteBuddy</strong><small>Academic writing, with integrity</small><span class="ub-model-state">Use in planner</span></span></button>
@@ -163,20 +150,20 @@
       </nav>
       <h2>Recent chats</h2>
       <div class="ub-history-group"><h3>Today</h3><ul class="ub-chat-history">
-       <li><button type="button" disabled>Course planning <small>Preview sample</small></button></li>
-       <li><button type="button" disabled>Mid revision plan <small>Preview sample</small></button></li></ul></div>
+       <li><button type="button" disabled>Course planning <small>Sample</small></button></li>
+       <li><button type="button" disabled>Mid revision plan <small>Sample</small></button></li></ul></div>
       <div class="ub-history-group"><h3>Previous 7 days</h3><ul class="ub-chat-history">
-       <li><button type="button" disabled>Explain a chapter <small>Preview sample</small></button></li>
-       <li><button type="button" disabled>Debug my lab code <small>Preview sample</small></button></li></ul></div>
+       <li><button type="button" disabled>Explain a chapter <small>Sample</small></button></li>
+       <li><button type="button" disabled>Debug my lab code <small>Sample</small></button></li></ul></div>
       <div class="ub-rail-account">
-       <button type="button" data-open-settings>⚙ Buddy settings <small>preview</small></button>
+       <button type="button" data-open-settings>⚙ Buddy settings <small>soon</small></button>
        <a href="help">? Help and support</a>
        <button type="button" data-open-shortcuts>⌘ Keyboard shortcuts</button>
        <p><strong>Your account</strong><small>Sign-in opens at launch</small></p>
       </div>
       <p class="ub-rail-note">Buddy will cite approved documents from your own university or say the answer is unknown. Buddy stays read-only and never changes your files.</p>
      </aside>
-     <section class="ub-buddy-main" aria-label="Ask Buddy chat preview">
+     <section class="ub-buddy-main" aria-label="Ask Buddy chat">
       <div class="ub-buddy-topbar">
        <button class="ub-icon-btn" type="button" data-toggle-rail aria-expanded="true" aria-label="Show or hide Buddy sidebar">☰</button>
        <h1 id="buddy-title" class="ub-visually-hidden">Ask Buddy AI</h1>
@@ -186,25 +173,25 @@
        <div class="ub-top-actions">
         <button type="button" disabled title="Sharing opens at launch">Share</button>
         <button type="button" disabled title="Export opens at launch">Export</button>
-        <button type="button" data-toggle-context aria-expanded="true" aria-label="Show or hide study context">Context</button><button type="button" data-open-settings aria-label="Open Buddy settings preview">•••</button>
+        <button type="button" data-toggle-context aria-expanded="true" aria-label="Show or hide study context">Context</button><button type="button" data-open-settings aria-label="Open Buddy settings">•••</button>
        </div>
       </div>
       <div class="ub-buddy-thread">
        <img class="ub-buddy-hero-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="Buddy, the UniBuddy study assistant" width="92" height="92"/>
        <h2>How can Buddy help your studies?</h2>
        <p class="ub-buddy-intro">Chat is not connected yet. Nothing you type here is sent anywhere.</p>
-      <form id="aiPreview" class="ub-composer" aria-label="Preview chat, not a live AI service">
-       <button class="ub-composer-icon" type="button" disabled aria-label="Attach a file, preview only">＋</button>
-       <label class="ub-composer-field"><span class="ub-visually-hidden">Preview question, chat not connected yet</span>
-        <input placeholder="Ask Buddy… (preview)" disabled/></label>
-       <button class="ub-composer-icon" type="button" disabled aria-label="Voice input, preview only">◉</button>
-       <button class="ub-send" type="submit" disabled aria-label="Ask Buddy, preview only">↑</button>
+      <form id="aiPreview" class="ub-composer" aria-label="Chat not connected yet">
+       <button class="ub-composer-icon" type="button" disabled aria-label="Attach a file, not connected yet">＋</button>
+       <label class="ub-composer-field"><span class="ub-visually-hidden">Question, chat not connected yet</span>
+        <input placeholder="Ask Buddy… " disabled/></label>
+       <button class="ub-composer-icon" type="button" disabled aria-label="Voice input, not connected yet">◉</button>
+       <button class="ub-send" type="submit" disabled aria-label="Ask Buddy, not connected yet">↑</button>
        <p id="aiMsg" role="status"></p>
       </form>
       <div class="ub-composer-tools" aria-label="Buddy trust settings">
        <span class="ub-tool-chip">▤ Course files · own university</span><span class="ub-tool-chip">Citations on</span><span class="ub-tool-chip">Memory off by default</span>
       </div>
-      <p class="ub-composer-note">Preview only. Please do not enter personal information. Buddy can make mistakes, so cited sources stay visible for checking.</p>
+      <p class="ub-composer-note">Not connected yet. Please do not enter personal information. Buddy can make mistakes, so cited sources stay visible for checking.</p>
        <div class="ub-quick-actions" aria-label="Quick Buddy actions">
         <button type="button" disabled aria-disabled="true" data-quick-tab="writing">Write</button>
         <button type="button" disabled aria-disabled="true" data-quick-tab="study">Learn</button>
@@ -212,7 +199,7 @@
         <button type="button" disabled aria-disabled="true" data-quick-tab="plan">Plan</button>
         <button type="button" disabled aria-disabled="true" data-quick-tab="all">Buddy’s choice</button>
        </div>
-       <div class="ub-suggestion-grid" aria-label="Example Buddy tasks, preview only">
+       <div class="ub-suggestion-grid" aria-label="Example Buddy tasks, not connected yet">
         <button class="ai-suggest" type="button" disabled aria-disabled="true" data-prompt-cat="study plan" data-prompt-model="Buddy" data-prompt-scenario="document"><strong>Find a course</strong><span>Search your university catalogue</span></button>
         <button class="ai-suggest" type="button" disabled aria-disabled="true" data-prompt-cat="study" data-prompt-model="StudyBuddy" data-prompt-scenario="document"><strong>Explain a chapter</strong><span>With cited course documents</span></button>
         <button class="ai-suggest" type="button" disabled aria-disabled="true" data-prompt-cat="code" data-prompt-model="DevBuddy" data-prompt-scenario="code"><strong>Debug my code</strong><span>DevBuddy technical help</span></button>
@@ -222,18 +209,18 @@
         <button class="ai-suggest" type="button" disabled aria-disabled="true" data-prompt-cat="code" data-prompt-model="DevBuddy" data-prompt-scenario="calculate"><strong>Solve step by step</strong><span>Maths and engineering working</span></button>
         <button class="ai-suggest" type="button" disabled aria-disabled="true" data-prompt-cat="writing plan" data-prompt-model="WriteBuddy" data-prompt-scenario="writing"><strong>Draft with integrity</strong><span>Outline, paraphrase and citation help</span></button>
        </div>
-       <p id="promptPickNote" class="ub-prompt-note" role="status">Examples open when Buddy launches. Nothing is sent in this preview.</p>
-       <div class="ub-thread-sample" aria-label="Example cited conversation, preview only">
+       <p id="promptPickNote" class="ub-prompt-note" role="status">Examples open when Buddy launches. Nothing is sent here.</p>
+       <div class="ub-thread-sample" aria-label="Example cited conversation, not connected yet">
         <p class="ub-msg user">Where are the Mid notes for my course?</p>
         <div class="ub-msg buddy"><p>Open your course, then the Mid folder, then Handwritten. Files stay inside your own university. <span class="ub-cite-chip">[Library Mid and Final folders, p. 2]</span></p>
-        <div class="ub-msg-actions" aria-label="Answer actions preview"><button type="button" data-copy-answer>Copy</button><a href="#knowledge-vault">View sources</a></div></div>
+        <div class="ub-msg-actions" aria-label="Answer actions"><button type="button" data-copy-answer>Copy</button><a href="#knowledge-vault">View sources</a></div></div>
        </div>
        <div aria-live="polite" class="ai-chat" id="aiChat">
         <p class="ai-bubble buddy">Hello. Chat is not connected yet. When Buddy opens, answers will cite approved documents from your own university or say the answer is unknown.</p>
        </div>
       </div>
      </section>
-     <aside class="ub-buddy-context" aria-label="Study context and privacy preview">
+     <aside class="ub-buddy-context" aria-label="Study context and privacy">
       <h2>Study context</h2>
       <label>Course context<select disabled><option>Choose at launch</option></select></label>
       <label>Answer style<select id="answerStyle"><option>Simple and clear</option><option>Step by step</option><option>Exam focused</option><option>Bangla and English</option></select></label>
@@ -242,24 +229,24 @@
        <li><strong>Citations</strong><span>File and page shown, or unknown</span></li>
        <li><strong>Memory</strong><span>Off by default, consent first</span></li>
        <li><strong>Files</strong><span>Read-only. Buddy never edits or deletes</span></li>
-       <li><strong>Privacy</strong><span>Nothing typed here is sent in preview</span></li>
+       <li><strong>Privacy</strong><span>Nothing typed here is sent</span></li>
       </ul>
       <a class="button" href="#buddy-planning">See how Buddy plans</a>
-      <button class="button" type="button" data-open-settings>Personalisation preview</button>
+      <button class="button" type="button" data-open-settings>Personalisation</button>
      </aside>
     </div>
    </section>
    <dialog id="buddySettings" class="ub-dialog" aria-labelledby="buddySettingsTitle">
-    <form method="dialog"><button class="ub-dialog-close" aria-label="Close settings preview">×</button></form>
-    <h2 id="buddySettingsTitle">Buddy settings preview</h2>
+    <form method="dialog"><button class="ub-dialog-close" aria-label="Close settings">×</button></form>
+    <h2 id="buddySettingsTitle">Buddy settings</h2>
     <p>These controls show the planned workspace. Accounts are not connected, so nothing here saves to a profile yet.</p>
     <div class="ub-settings-grid">
      <section><h3>Personalisation</h3><label>Answer style<select id="settingsStyle"><option>Simple and clear</option><option>Step by step</option><option>Exam focused</option><option>Bangla and English</option></select></label>
      <label><input type="checkbox" disabled/> Remember my preferences <small>consent at launch</small></label></section>
      <section><h3>Memory and data</h3><label><input type="checkbox" disabled/> Buddy memory <small>off by default</small></label>
-     <button type="button" disabled>Export my chats · preview</button><button type="button" disabled>Delete my chats · preview</button></section>
-     <section><h3>Notifications</h3><label><input type="checkbox" disabled/> Study reminders <small>preview</small></label>
-     <label><input type="checkbox" disabled/> Task updates <small>preview</small></label></section>
+     <button type="button" disabled>Export my chats </button><button type="button" disabled>Delete my chats </button></section>
+     <section><h3>Notifications</h3><label><input type="checkbox" disabled/> Study reminders <small>soon</small></label>
+     <label><input type="checkbox" disabled/> Task updates <small>soon</small></label></section>
      <section><h3>Accessibility</h3><label><input type="checkbox" id="reduceMotionToggle"/> Reduce motion on this page</label>
      <label><input type="checkbox" id="largeTextToggle"/> Larger Buddy text on this page</label></section>
     </div>
@@ -292,7 +279,7 @@
       </select></label>
      <button class="button primary" type="submit">See the plan</button>
     </form>
-    <p id="cascadePlannerNote" class="muted">Local preview planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
+    <p id="cascadePlannerNote" class="muted">Local planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
     <ol class="ub-cascade-layers" id="cascadeLayers" aria-label="How Buddy plans an answer">
      <li data-layer="0"><strong>Safety check</strong><span>Private or unsafe requests stop here</span></li>
      <li data-layer="1"><strong>Quick tools</strong><span>Exact answers for simple tasks</span></li>
@@ -303,22 +290,22 @@
     </ol>
     <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario to see how Buddy would plan it.</div>
     <p><strong>Designed to work together:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to share one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so one copy can serve each place instead of separate copies in separate places.</p>
-    <p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
+    <p class="muted">Not connected yet. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
    </div></section>
    <section class="wrap content-area" id="knowledge-vault"><div class="panel ub-vault-panel">
-    <h2>Buddy study notes (preview): designed to check a small index first</h2>
-    <p>The preview study notes below show how Buddy is designed to answer from your own university material. Approved documents are organised into linked notes with sources. Buddy is designed to check a small index first, then open only relevant notes, so answers stay grounded in cited material. Every note belongs to one university: search is isolated, expired or private notes are excluded, and Buddy cites the note title, page and course or says the answer is unknown. Buddy stays read-only and never changes your files.</p>
+    <h2>Buddy study notes : designed to check a small index first</h2>
+    <p>The study notes below show how Buddy is designed to answer from your own university material. Approved documents are organised into linked notes with sources. Buddy is designed to check a small index first, then open only relevant notes, so answers stay grounded in cited material. Every note belongs to one university: search is isolated, expired or private notes are excluded, and Buddy cites the note title, page and course or says the answer is unknown. Buddy stays read-only and never changes your files.</p>
     <form id="vaultSearch" class="ub-vault-form" aria-describedby="vaultNote">
-     <label class="ub-visually-hidden" for="vaultQuery">Search the preview study notes</label>
+     <label class="ub-visually-hidden" for="vaultQuery">Search the study notes</label>
      <input id="vaultQuery" type="search" placeholder="Try: Buddy steps, Mid folders, upload rights" autocomplete="off"/>
      <label class="ub-visually-hidden" for="vaultUniversity">University study notes</label>
-     <select id="vaultUniversity"><option value="aiub" selected>My university (preview)</option><option value="other">Another university</option></select>
+     <select id="vaultUniversity"><option value="aiub" selected>My university </option><option value="other">Another university</option></select>
      <button class="button primary" type="submit">Search study notes</button>
     </form>
-    <p id="vaultNote" class="muted">Local preview with synthetic notes only. Nothing is sent anywhere and no personal information is needed. Choosing another university shows isolation: your university notes never appear there.</p>
-    <div id="vaultResult" role="status" aria-live="polite">Search the preview study notes to see cited notes.</div>
+    <p id="vaultNote" class="muted">Local notes with synthetic examples only. Nothing is sent anywhere and no personal information is needed. Choosing another university shows isolation: your university notes never appear there.</p>
+    <div id="vaultResult" role="status" aria-live="polite">Search the study notes to see cited notes.</div>
    </div></section>
-   <section class="wrap content-area" id="access-model"><div class="panel"><h2>Files stay in your university. Community scope is your choice.</h2><p><strong>Files:</strong> library files, uploads, downloads and previews are accessible only to verified members of the same university, always. No profile type widens file access, and wider community posts cannot carry file attachments or working file links.</p><p><strong>Community:</strong> choose scope before posting. Default is <strong>My university</strong>. <strong>Nationwide</strong> and <strong>Worldwide</strong> are allowed only for suitable content by profile type: students general discussion, career, open events and study tips; alumni career and mentoring; faculty research and conferences; creators reviewed educational public content; official accounts verified announcements and open events. Course files, class notices, assignments, exam information, section and batch content and personal data stay university-only.</p><p>Nationwide and worldwide posts from new accounts are moderated before publication. Wider scope never exposes email, student ID or private profile fields. Buddy cites only approved documents from your own university and stays read-only.</p><label for="communityScope">Community scope</label> <select id="communityScope" disabled><option selected>My university (default)</option><option>Nationwide</option><option>Worldwide</option></select> <span class="muted">Preview only. Posting is not connected yet.</span></div></section>
+   <section class="wrap content-area" id="access-model"><div class="panel"><h2>Files stay in your university. Community scope is your choice.</h2><p><strong>Files:</strong> library files, uploads, downloads and previews are accessible only to verified members of the same university, always. No profile type widens file access, and wider community posts cannot carry file attachments or working file links.</p><p><strong>Community:</strong> choose scope before posting. Default is <strong>My university</strong>. <strong>Nationwide</strong> and <strong>Worldwide</strong> are allowed only for suitable content by profile type: students general discussion, career, open events and study tips; alumni career and mentoring; faculty research and conferences; creators reviewed educational public content; official accounts verified announcements and open events. Course files, class notices, assignments, exam information, section and batch content and personal data stay university-only.</p><p>Nationwide and worldwide posts from new accounts are moderated before publication. Wider scope never exposes email, student ID or private profile fields. Buddy cites only approved documents from your own university and stays read-only.</p><label for="communityScope">Community scope</label> <select id="communityScope" disabled><option selected>My university (default)</option><option>Nationwide</option><option>Worldwide</option></select> <span class="muted">Posting is not connected yet.</span></div></section>
   </main>
   <footer class="site-footer">
    <div class="footer wrap">
@@ -340,7 +327,7 @@
    </div>
    <div class="footer-bottom wrap">
     <span>
-     © UniBuddy · Preview
+     © UniBuddy
     </span>
     <a href="privacy">Privacy</a><a href="terms">Terms</a><a href="policies">Policies</a><a href="transparency">Transparency</a>
     <span>
@@ -348,7 +335,7 @@
     </span>
    </div>
   </footer>
-  <a aria-label="Buddy (preview, not connected to AI)" class="floating-ai" href="ai">Buddy</a>
+  <a aria-label="Buddy (not connected to AI)" class="floating-ai" href="ai">Buddy</a>
   <nav aria-label="Bottom navigation" class="bottom-nav">
    <a href="./">
     Home

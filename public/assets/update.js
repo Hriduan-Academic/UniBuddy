@@ -9,9 +9,9 @@
       if (status) status.textContent = message;
     });
   };
-  bindPreview('uploadPreview', 'uploadMsg', 'Preview only: uploads are not connected. Nothing was stored or sent.');
-  bindPreview('authorityPreview', 'authorityMsg', 'Preview only: verification requests are not connected. Nothing was sent.');
-  bindPreview('reportPreview', 'reportMsg', 'Preview only: reports are not connected to a moderation queue. Nothing was sent.');
+  bindPreview('uploadPreview', 'uploadMsg', 'Uploads are not connected yet. Nothing was stored or sent.');
+  bindPreview('authorityPreview', 'authorityMsg', 'Verification requests are not connected yet. Nothing was sent.');
+  bindPreview('reportPreview', 'reportMsg', 'Reports are not connected to a moderation queue. Nothing was sent.');
 
   document.querySelectorAll('.ai-suggest').forEach(button => button.addEventListener('click', () => {
     location.href = `courses?q=${encodeURIComponent(button.textContent.replace('Find ', '').replace('Show ', '').trim())}`;
@@ -37,7 +37,7 @@
   const catalog = window.UniBuddy_CATALOGUE;
   function localAnswer(question) {
     if (window.BuddyCore) return window.BuddyCore.answer(question, catalog).text;
-    return 'This preview has no connected AI provider or approved private-document retrieval. Try a course code to search the included sample catalogue.';
+    return 'Chat is not connected yet: no AI provider or approved private-document retrieval. Try a course code to search the included sample catalogue.';
   }
   aiForm?.addEventListener('submit', event => {
     event.preventDefault();
@@ -86,7 +86,7 @@
     document.documentElement.style.setProperty('--buddy-gif', registry[state]);
     document.querySelectorAll('.floating-ai').forEach(function (el) {
       el.dataset.buddyState = state;
-      el.setAttribute('aria-label', labels[state] + ' (preview, not connected to AI)');
+      el.setAttribute('aria-label', labels[state] + ' (not connected to AI)');
     });
   }
   function set(state, options) {

@@ -27,7 +27,7 @@
     window.dispatchEvent(new CustomEvent('ub:auth-change', { detail: { user: session?.user || null } }));
   };
   const projectUrl = () => {
-    if (!configIsReady()) throw new UniBuddyError('This preview is not connected yet. Nothing was sent.', 0, 'not_configured');
+    if (!configIsReady()) throw new UniBuddyError('This service is not connected yet. Nothing was sent.', 0, 'not_configured');
     return config.supabaseUrl.replace(/\/+$/, '');
   };
   const parseResponse = async response => {
