@@ -24,7 +24,7 @@ async function fetchJson(url){
   try{sessionStorage.setItem('ub-scholar-cache:'+url,JSON.stringify({at:Date.now(),data}));}catch{}
   return data;}
 async function searchCrossref(q,f){
- const params=new URLSearchParams({query:f.phrase?`"${f.phrase}" ${q}`:q,rows:'20',offset:String(((f.page||1)-1)*20),select:'DOI,title,author,published,published-print,published-online,created,container-title,is-referenced-by-count,URL,type,abstract,publisher,ISSN,license'});
+ const params=new URLSearchParams({query:f.phrase?`"${f.phrase}" ${q}`:q,rows:'20',offset:String(((f.page||1)-1)*20),select:'DOI,title,author,published,published-print,published-online,created,container-title,is-referenced-by-count,URL,type,abstract,publisher,ISSN,license,update-to,relation'});
  if(f.type)params.set('filter',`type:${f.type}`);
  if(f.from||f.to){const parts=[];if(f.from)parts.push(`from-pub-date:${f.from}-01-01`);if(f.to)parts.push(`until-pub-date:${f.to}-12-31`);params.append('filter',parts.join(','));}
  if(f.author)params.set('query.author',f.author);
@@ -39,11 +39,14 @@ async function searchCrossref(q,f){
   affiliations:(it.author||[]).flatMap(a=>(a.affiliation||[]).map(x=>x.name)).filter(Boolean),
   year:yearOfCrossref(it),venue:(it['container-title']||[])[0]||it.publisher||'',
   citations:it['is-referenced-by-count']??null,doi:it.DOI||'',type:it.type||'',
-  abstract:stripJats(it.abstract),oa:false,pdf:'',url:it.URL||(it.DOI?`https://doi.org/${it.DOI}`:''),
+  abstract:stripJats(it.abstract),abstractLicence:(it.license||[]).map(l=>l.URL).find(u=>/creativecommons/i.test(u||''))||'',
+  licence:(it.license||[]).map(l=>l.URL).filter(Boolean)[0]||'',
+  integrity:(it['update-to']||[]).map(u=>u.type).filter(Boolean),
+  issn:(it.ISSN||[])[0]||'',oa:false,pdf:'',url:it.DOI?`https://doi.org/${it.DOI}`:(it.URL||''),
   source:'Crossref'}));
 }
 async function searchOpenAlex(q,f){
- const params=new URLSearchParams({search:[q,f.phrase?`"${f.phrase}"`:'',f.author||'',f.title||'',f.venue||''].filter(Boolean).join(' '),'per-page':'20',page:String(f.page||1),select:'id,title,publication_year,cited_by_count,doi,authorships,primary_location,open_access,type,abstract_inverted_index,best_oa_location,locations,related_works,cited_by_api_url'});
+ const params=new URLSearchParams({search:[q,f.phrase?`"${f.phrase}"`:'',f.author||'',f.title||'',f.venue||''].filter(Boolean).join(' '),'per-page':'20',page:String(f.page||1),select:'id,title,publication_year,cited_by_count,doi,authorships,primary_location,open_access,type,abstract_inverted_index,best_oa_location,locations,related_works,cited_by_api_url,is_retracted,open_access'});
  const filters=[];if(f.from)filters.push(`from_publication_date:${f.from}-01-01`);if(f.to)filters.push(`to_publication_date:${f.to}-12-31`);
  if(f.oa)filters.push('is_oa:true');if(filters.length)params.set('filter',filters.join(','));
  if(f.sort==='newest')params.set('sort','publication_date:desc');
@@ -55,7 +58,11 @@ async function searchOpenAlex(q,f){
   affiliations:(w.authorships||[]).flatMap(a=>(a.institutions||[]).map(i=>i.display_name)).filter(Boolean),
   year:w.publication_year||null,venue:w.primary_location?.source?.display_name||'',
   citations:w.cited_by_count??null,doi:(w.doi||'').replace('https://doi.org/',''),type:w.type||'',
-  abstract:abstractFromOpenAlex(w.abstract_inverted_index),oa:!!w.open_access?.is_oa,
+  abstract:abstractFromOpenAlex(w.abstract_inverted_index),abstractLicence:'CC0 metadata (OpenAlex)',
+  licence:w.best_oa_location?.license||w.open_access?.oa_status||'',
+  integrity:w.is_retracted?['retracted']:[],
+  version:w.primary_location?.version||'',issn:w.primary_location?.source?.issn_l||'',
+  oa:!!w.open_access?.is_oa,
   pdf:w.best_oa_location?.pdf_url||'',url:w.doi||w.id,source:'OpenAlex',openAlexId:w.id,related:w.related_works||[],versions:(w.locations||[]).map(l=>({name:l.source?.display_name||'Version',url:l.landing_page_url||l.pdf_url||'',pdf:l.pdf_url||''})).filter(v=>v.url)}));
 }
 async function searchJournals(q){
@@ -66,7 +73,23 @@ async function searchJournals(q){
   abstract:`${(j.counts?.['total-dois']??'').toLocaleString?.()||j.counts?.['total-dois']||''} indexed articles. ISSN: ${(j.ISSN||[]).join(', ')||'not listed'}.`,
   oa:false,pdf:'',url:'',source:'Crossref',journal:true,issn:(j.ISSN||[])[0]||''}));
 }
-function merge(a,b){const map=new Map();for(const r of[...a,...b]){const k=r.id&&r.id!=='doi:'?r.id:r.title.toLowerCase();const old=map.get(k);if(!old)map.set(k,r);else map.set(k,{...old,...Object.fromEntries(Object.entries(r).filter(([,v])=>v!==''&&v!==null&&(!Array.isArray(v)||v.length))),source:old.source===r.source?old.source:old.source+' + '+r.source,oa:old.oa||r.oa,pdf:old.pdf||r.pdf,abstract:old.abstract||r.abstract,affiliations:[...new Set([...(old.affiliations||[]),...(r.affiliations||[])])]});}return[...map.values()];}
+function citationLabel(r){
+ const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ if(r.citationCounts&&Object.keys(r.citationCounts).length)
+  return Object.entries(r.citationCounts).map(([src,n])=>`${n} citations (${src}, ${today})`).join(' · ');
+ return r.citations!==null&&r.citations!==undefined?`${r.citations} citations (${r.source}, ${today})`:'';
+}
+function versionLabel(r){
+ if(r.type==='posted-content'||r.version==='submittedVersion')return 'Preprint — not yet peer reviewed';
+ if(r.version==='acceptedVersion')return 'Accepted manuscript';
+ if(r.version==='publishedVersion'||r.type==='journal-article')return 'Published version';
+ return '';
+}
+function merge(a,b){const map=new Map();for(const r of[...a,...b]){const k=r.id&&r.id!=='doi:'?r.id:r.title.toLowerCase();const old=map.get(k);if(!old)map.set(k,r);else map.set(k,{...old,...Object.fromEntries(Object.entries(r).filter(([,v])=>v!==''&&v!==null&&(!Array.isArray(v)||v.length))),source:old.source===r.source?old.source:old.source+' + '+r.source,oa:old.oa||r.oa,pdf:old.pdf||r.pdf,
+ abstract:(r.abstractLicence?r.abstract:old.abstract)||old.abstract||'',
+ abstractLicence:(r.abstractLicence?r.abstractLicence:old.abstractLicence)||'',
+ licence:old.licence||r.licence||'',integrity:[...new Set([...(old.integrity||[]),...(r.integrity||[])])],
+ citationCounts:{...(old.citationCounts||(old.citations!==null&&old.citations!==undefined?{[old.source]:old.citations}:{})),...(r.citationCounts||(r.citations!==null&&r.citations!==undefined?{[r.source]:r.citations}:{}))},affiliations:[...new Set([...(old.affiliations||[]),...(r.affiliations||[])])]});}return[...map.values()];}
 function isOwnUni(r){const u=uniName().toLowerCase();const short=u.includes('american international')?'aiub':'';return (r.affiliations||[]).some(a=>a.toLowerCase().includes(u)||(short&&a.toLowerCase().includes(short)));}
 function render(){
  const list=$('#scholarResults');const f=filters();
@@ -78,7 +101,7 @@ function render(){
  renderClusters(rows);
  $('#scholarStatus').textContent=rows.length?`${rows.length} result${rows.length===1?'':'s'} inside UniBuddy Scholar. Open a result for details, save it on this device, or follow its DOI to the publisher.`:'No results matched. Try fewer words, a wider year range, or another type.';
  list.innerHTML=rows.map((r,i)=>`<li class="ub-paper">
-  <div class="ub-paper-badges"><span class="ub-badge-chip">${esc(r.type||'work')}</span>${r.oa||r.pdf?'<span class="ub-badge-chip oa">Open access</span>':''}${isOwnUni(r)?'<span class="ub-badge-chip uni">Your university</span>':''}${r.citations!==null?`<span class="ub-badge-chip">${esc(r.citations)} citations</span>`:''}</div>
+  <div class="ub-paper-badges"><span class="ub-badge-chip">${esc(r.type||'work')}</span>${r.oa||r.pdf?'<span class="ub-badge-chip oa">Open access</span>':''}${isOwnUni(r)?'<span class="ub-badge-chip uni">Your university</span>':''}${citationLabel(r)?`<span class="ub-badge-chip">${esc(citationLabel(r))}</span>`:''}${versionLabel(r)?`<span class="ub-badge-chip uni">${esc(versionLabel(r))}</span>`:''}${(r.integrity||[]).length?`<span class="ub-badge-chip" style="background:#fde2e2;color:#8c1d1d">${esc(r.integrity.join(', '))} — check publisher record</span>`:''}</div>
   <h3>${esc(r.title)}</h3>
   <p class="ub-paper-meta">${esc(r.authors.slice(0,6).join(', '))}${r.authors.length>6?' and others':''}${r.year?` · ${esc(r.year)}`:''}${r.venue?` · ${esc(r.venue)}`:''}${r.doi?`<br>DOI: ${esc(r.doi)}`:''}</p>
   <div class="ub-paper-actions">
@@ -94,11 +117,14 @@ function render(){
    ${!r.journal?`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.title)}" target="_blank" rel="noopener">Also search on Google Scholar (external)</a>`:''}
   </div>
   <div class="ub-paper-detail" id="detail-${i}" hidden>
-   ${r.abstract?`<h4>Abstract</h4><p>${esc(r.abstract)}</p>`:'<p>No abstract is available from the data source for this record.</p>'}
+   ${r.abstract&&r.abstractLicence?`<h4>Abstract</h4><p>${esc(r.abstract)}</p><p class="ub-paper-meta">Abstract shown in full as provided, under: ${esc(r.abstractLicence)}. It is never shortened or rewritten by UniBuddy.</p>`:r.abstract?`<h4>Abstract</h4><p>The abstract for this work is held by its publisher and its licence does not clearly allow republication here, so UniBuddy does not copy it. <a href="${esc(r.url)}" target="_blank" rel="noopener">Read it at the publisher</a>.</p>`:'<p>No abstract is available from the data source for this record.</p>'}
+   ${r.pdf?`<p class="ub-paper-meta">Open-access full text licence: ${esc(r.licence||'stated at the source')}. The file stays with its host; UniBuddy links to it and does not copy it.</p>`:r.doi?`<p class="ub-paper-meta">No open-access copy was found in the sources checked. UniBuddy shows metadata and the publisher link only, never a copied PDF.</p>`:''}
+   ${(r.integrity||[]).length?`<p class="ub-paper-meta"><strong>Integrity notice:</strong> the record source flags this work as ${esc(r.integrity.join(', '))}. Check the publisher record before citing it.</p>`:''}
    ${r.affiliations?.length?`<h4>Affiliations</h4><p>${esc([...new Set(r.affiliations)].slice(0,8).join('; '))}</p>`:''}
    ${r.versions?.length?`<h4>Versions and full-text locations</h4><p>${r.versions.slice(0,6).map(v=>`<a href="${esc(v.pdf||v.url)}" target="_blank" rel="noopener">${esc(v.name)}${v.pdf?' (PDF)':''}</a>`).join(' · ')}</p>`:''}
    <div class="ub-subresults" id="sub-${i}"></div>
-   <p class="ub-paper-meta">Record source: ${esc(r.source)}. Citation counts come from that source and can differ between services.</p>
+   <p class="ub-paper-meta">Provenance: metadata from ${esc(r.source)}, retrieved ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}.${r.doi?` Canonical DOI: <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">https://doi.org/${esc(r.doi)}</a>.`:''}${r.issn?` Venue ISSN: ${esc(r.issn)}.`:''} Citation counts are labelled by source and date because services count differently; they are never merged into one number.</p>
+   <p class="ub-paper-meta">Author and venue matching can be uncertain when names are shared. Check affiliations, ORCID and ISSN before relying on identity. Spotted an error, a retraction we missed, or content that should not be shown? <a href="report">Report it for correction or removal</a>.</p>
   </div></li>`).join('');
  list.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{const d=$('#detail-'+b.dataset.detail);d.hidden=!d.hidden;b.textContent=d.hidden?'Details':'Hide details';});
  list.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.save];const at=state.saved.findIndex(s=>s.id===r.id);if(at>=0)state.saved.splice(at,1);else state.saved.push(r);saveList();render();});

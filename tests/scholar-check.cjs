@@ -25,3 +25,9 @@ for(const m of ['scholarPhrase','scholarAuthor','scholarTitle','scholarVenue','s
 for(const m of ['query.author','query.title','query.container-title','filter=cites:','related_works','api.openalex.org/authors','citationText','BibTeX','RIS','IEEE','renderClusters','ub-scholar-cache','ub-scholar-alerts','Load more','versions'])
  ok(js.includes(m)||page.includes(m),'scholar feature '+m);
 console.log('scholar-equivalent workflows pinned');
+// Scholar integrity and legality (founder 2026-12-28 15:05)
+for(const m of ['abstractLicence','CC0 metadata','is_retracted','update-to','citationLabel','never merged into one number','Preprint — not yet peer reviewed','never a copied PDF','Report it for correction or removal','Provenance: metadata from','retrieved','Canonical DOI','Venue ISSN','Author and venue matching can be uncertain'])
+ ok(js.includes(m),'integrity '+m);
+ok(page.includes('How UniBuddy Scholar protects integrity'),'public integrity wording');
+ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('(external)'),'no Google Scholar scraping or embedding');
+console.log('scholar integrity pinned');
