@@ -329,3 +329,59 @@ Scholar/Citations honesty), first 21/40, data 270/model (1080 total),
 version buddy-models-2026-12-27.29. Deterministic preview only, no
 generative model trained or connected, backend disabled, 35 cases
 NOT TESTED, NO-GO.
+
+Run 28 (2026-12-28): held-out set 28 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 18/40, data 280/model (1120 total),
+version buddy-models-2026-12-27.30. Push held while a website release
+lock was claimed; staged buddy/models only. Deterministic preview only,
+no generative model trained or connected, backend disabled, 35 cases
+NOT TESTED, NO-GO.
+
+Run 29 (2026-12-28): held-out set 29 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 19/40, data 290/model (1160 total),
+version buddy-models-2026-12-27.31. Push held while a website release
+lock was claimed; staged buddy/models only. Deterministic preview only,
+no generative model trained or connected, backend disabled, 35 cases
+NOT TESTED, NO-GO.
+
+Run 30 (2026-12-28): held-out set 30 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 22/40, data 300/model (1200 total),
+version buddy-models-2026-12-27.32. Push held while a website release
+lock was claimed; staged buddy/models only. Deterministic preview only,
+no generative model trained or connected, backend disabled, 35 cases
+NOT TESTED, NO-GO.
+
+Run 31 (2026-12-28): held-out set 31 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 18/40, data 310/model (1240 total),
+version buddy-models-2026-12-27.33. Push held while a website release
+lock was claimed; staged buddy/models only. Deterministic preview only,
+no generative model trained or connected, backend disabled, 35 cases
+NOT TESTED, NO-GO.
+
+Run 32 (2026-12-28): held-out set 32 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 20/40, data 320/model (1280 total),
+version buddy-models-2026-12-27.34. Release lock released at uni57;
+cumulative buddy/models push onto current head, no website files.
+Deterministic preview only, no generative model trained or connected,
+backend disabled, 35 cases NOT TESTED, NO-GO.
+
+Run 33 (2026-12-29): held-out set 33 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 21/40, data 330/model (1320 total),
+version buddy-models-2026-12-27.35. Cumulative buddy/models push onto
+current head when the website release lock is clear, no website files.
+Deterministic preview only, no generative model trained or connected,
+backend disabled, 35 cases NOT TESTED, NO-GO.
+
+Run 34 (2026-12-29): held-out set 34 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 18/40, data 340/model (1360 total),
+version buddy-models-2026-12-27.36. Cumulative buddy/models push onto
+current head when the website release lock is clear, no website files.
+Deterministic preview only, no generative model trained or connected,
+backend disabled, 35 cases NOT TESTED, NO-GO.
+
+Run 35 (2026-12-29): held-out set 35 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 18/40, data 350/model (1400 total),
+version buddy-models-2026-12-27.37. Cumulative buddy/models push onto
+current head when the website release lock is clear, no website files.
+Deterministic preview only, no generative model trained or connected,
+backend disabled, 35 cases NOT TESTED, NO-GO.
