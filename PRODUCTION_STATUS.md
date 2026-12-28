@@ -1,3 +1,7 @@
+## 2026-12-29 Uni92 Previous faculties page shortcut reconnected
+- Previous faculties page reconnected as an explicit Faculties shortcut from homepage catalogue section and Academic catalogue, beside Academic catalogue button. Faculty list exact catalogue path kept.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni91 UniVerse premium polish
 - UniVerse professional premium stylish modern productive efficient consistent easy polish: format colour identity Pulse amber, Sparks coral, Waves indigo, Signals teal in light and dark, premium cards and hero, clear selected tabs, comfortable touch targets, reduced-motion respect. Sample only, posting not connected.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
