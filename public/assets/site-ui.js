@@ -272,7 +272,7 @@
     if (fab && !fab.querySelector('.ub-floating-buddy-img')) {
       const buddyImg = document.createElement('img');
       buddyImg.className = 'ub-floating-buddy-img';
-      buddyImg.src = 'assets/brand/buddy-icon-v8.svg?v=20261229-uni65';
+      buddyImg.src = 'assets/brand/buddy-icon-v8.svg?v=20261229-uni66';
       buddyImg.alt = '';
       buddyImg.setAttribute('aria-hidden', 'true');
       buddyImg.decoding = 'async';

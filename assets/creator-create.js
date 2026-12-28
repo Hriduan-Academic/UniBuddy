@@ -1,4 +1,4 @@
-/* UniBuddy creator creation pages uni61: device-only drafts, autosave, nothing sent. */
+/* UniBuddy creator creation pages uni66: visibility rules, device-only drafts, autosave, nothing sent. */
 (function () {
   var root = document.querySelector('[data-create-type]');
   if (!root) return;
@@ -26,8 +26,16 @@
     if (meta) {
       var typeName = meta.textContent.split(' · ')[0];
       meta.textContent = typeName + (course && course.value.trim() ? ' · ' + course.value.trim() : '') +
-        ' · ' + (term ? term.value : 'Mid') + ' · ' + (vis ? vis.value : 'My university') + ' · Draft';
+        ' · ' + (term ? term.value : 'Mid') + ' · ' + (vis ? vis.value : 'University') + ' · Draft';
     }
+    var help = document.querySelector('[data-visibility-help]');
+    if (help && vis) help.textContent = {
+      Public: 'Public can be seen beyond your university after publishing connects.',
+      Private: 'Private is only for you.',
+      Unlisted: 'Unlisted is reachable only with its link after publishing connects.',
+      Scheduled: 'Scheduled uses the planned date below after publishing connects.',
+      University: 'University keeps this inside your own university.'
+    }[vis.value] || '';
     var desc = fieldByLabel('Description'), pd = document.getElementById('uccPreviewDesc');
     if (pd) pd.textContent = desc && desc.value.trim() ? desc.value.trim() :
       'Students will see the title, course, term part and description first. Make the first line useful.';
@@ -49,7 +57,7 @@
   try {
     var saved = JSON.parse(localStorage.getItem(key) || 'null');
     if (saved) {
-      fields.forEach(function (f, i) { if (saved.values && saved.values[i] != null) f.value = saved.values[i]; });
+      fields.forEach(function (f, i) { if (saved.values && saved.values[i] != null) f.value = saved.values[i]; if (f.tagName === 'SELECT' && f.selectedIndex < 0) f.value = f.hasAttribute('data-visibility') ? 'University' : f.options[0].value; });
       checks.forEach(function (c, i) { c.checked = !!(saved.checks && saved.checks[i]); });
       say('Draft restored from this device. Nothing was sent.');
     }
@@ -93,7 +101,7 @@
   var clear = document.getElementById('uccClear');
   if (clear) clear.addEventListener('click', function () {
     try { localStorage.removeItem(key); } catch (e) {}
-    fields.forEach(function (f) { f.value = f.tagName === 'SELECT' ? f.options[0].value : ''; });
+    fields.forEach(function (f) { if (f.tagName === 'SELECT') { var d = f.querySelector('option[selected]'); f.value = d ? d.value : f.options[0].value; } else f.value = ''; });
     checks.forEach(function (c) { c.checked = false; });
     preview(); progress(); say('Draft cleared from this device.');
   });

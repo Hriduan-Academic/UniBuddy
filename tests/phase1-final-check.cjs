@@ -68,3 +68,14 @@ ok(fs.readFileSync('assets/creator-studio.js','utf8').includes('openCreateFromHa
 ok(fs.readFileSync('upload.html','utf8').includes("location.replace('earn#create')"), 'old upload page redirects to Create');
 ok(css.includes('@keyframes ub-buddy-direct-float') && css.includes('translate:0 -9px'), 'floating Buddy direct translate animation');
 ok(js.includes('ub-floating-buddy-img'), 'floating Buddy direct img layer');
+
+// Uni66 visibility rules + Posts and Announcement rename
+for (const f of ['create-video.html','create-announcement.html']) {
+  const s = fs.readFileSync(f,'utf8');
+  ok(s.includes('<option>Public</option><option>Private</option><option>Unlisted</option><option>Scheduled</option><option selected>University</option>'), f+' visibility includes Public');
+}
+for (const f of ['create-notes.html','create-slides.html','create-books.html','create-links.html']) {
+  const s = fs.readFileSync(f,'utf8');
+  ok(s.includes('<option>Private</option><option>Unlisted</option><option>Scheduled</option><option selected>University</option>') && !s.includes('<option>Public</option>'), f+' visibility has no Public');
+}
+ok(earn.includes('Posts and Announcement') && fs.readFileSync('create-announcement.html','utf8').includes('Posts and Announcement details'), 'Announcement renamed Posts and Announcement');
