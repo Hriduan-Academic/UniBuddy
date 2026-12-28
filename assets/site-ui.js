@@ -158,7 +158,111 @@
     syncValue();
   }
 
+
+  /* Mobile chrome 2026-12-28: social-pattern icon bars in UniBuddy brand.
+     Top: menu, wordmark, create, search, messages. Bottom: Home, Courses,
+     Buddy, Creator, Account. Bars hide on downward scroll and return on
+     upward scroll, always visible at page top. */
+  const UB_SVG = {
+    home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    courses: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    creator: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>',
+    account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.9-3.8 4.1-6 8-6s7.1 2.2 8 6"/>',
+    create: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>'
+  };
+  const ubSvg = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${UB_SVG[name]}</svg>`;
+
+  function buildMobileChrome() {
+    const header = document.querySelector('.site-header');
+    const actions = header?.querySelector('.header-actions');
+    if (!header || !actions || header.dataset.ubMobileChrome === 'true') return;
+    header.dataset.ubMobileChrome = 'true';
+    document.documentElement.classList.add('ub-mobile-chrome');
+
+    // Menu button sits left of the wordmark, social-app pattern.
+    const menuToggle = actions.querySelector('.menu-toggle');
+    const brand = header.querySelector('.brand');
+    if (menuToggle && brand) brand.before(menuToggle);
+    // Create (+) shortcut, first in the action row on phone.
+    if (!actions.querySelector('.ub-create-btn')) {
+      const create = document.createElement('a');
+      create.className = 'ub-icon-btn ub-phone-only ub-create-btn';
+      create.href = 'upload';
+      create.setAttribute('aria-label', 'Create or upload (preview)');
+      create.title = 'Create';
+      create.innerHTML = ubSvg('create');
+      actions.prepend(create);
+    }
+    // Preview badge on the phone messages icon. Sample only, no real unread.
+    const messages = actions.querySelector('a[href="messages"]');
+    if (messages && !messages.querySelector('.ub-badge')) {
+      messages.classList.add('ub-messages-btn');
+      messages.setAttribute('aria-label', 'Messages (preview, sample badge)');
+      const badge = document.createElement('span');
+      badge.className = 'ub-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = '3';
+      messages.append(badge);
+    }
+    // Tag phone-only Buddy/Creator header icons so CSS can yield their space
+    // to the social-pattern set; both stay reachable in the bottom bar.
+    actions.querySelector('a[href="ai"]')?.classList.add('ub-top-buddy');
+    actions.querySelector('a[href="earn"]')?.classList.add('ub-top-creator');
+
+    // Bottom bar: Home, Courses, Buddy (canonical icon), Creator, Account.
+    const bottom = document.querySelector('.bottom-nav');
+    if (bottom && bottom.dataset.ubMobileChrome !== 'true') {
+      bottom.dataset.ubMobileChrome = 'true';
+      const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      const isCurrent = route => route === './' ? (path === '/' || path.endsWith('/UniBuddy') || path.endsWith('/UniBuddy/')) : path.endsWith('/' + route);
+      const items = [
+        ['./', 'Home', ubSvg('home')],
+        ['courses', 'Courses', ubSvg('courses')],
+        ['ai', 'Buddy', '<img class="ub-buddy-bottom-icon" src="assets/brand/buddy-icon-v8.svg" alt="" width="26" height="26"/>'],
+        ['earn', 'Creator', ubSvg('creator')],
+        ['profile', 'Account', ubSvg('account')]
+      ];
+      bottom.replaceChildren(...items.map(([href, label, iconHtml]) => {
+        const a = document.createElement('a');
+        a.href = href;
+        a.className = 'ub-bottom-item';
+        a.setAttribute('aria-label', label);
+        if (isCurrent(href)) a.setAttribute('aria-current', 'page');
+        a.innerHTML = `${iconHtml}<span>${label}</span>`;
+        return a;
+      }));
+    }
+    initChromeScroll(header);
+  }
+
+  function initChromeScroll(header) {
+    const phone = window.matchMedia('(max-width: 760px)');
+    const rootEl = document.documentElement;
+    let lastY = window.scrollY;
+    let ticking = false;
+    const show = () => rootEl.classList.remove('ub-chrome-hidden');
+    const update = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      if (!phone.matches || y <= 8) { show(); lastY = y; return; }
+      const menuOpen = header.querySelector('.menu-toggle')?.getAttribute('aria-expanded') === 'true';
+      const focused = header.contains(document.activeElement) || document.querySelector('.bottom-nav')?.contains(document.activeElement);
+      if (menuOpen || focused) { show(); lastY = y; return; }
+      const delta = y - lastY;
+      if (delta > 6 && y > 120) rootEl.classList.add('ub-chrome-hidden');
+      else if (delta < -6) show();
+      if (Math.abs(delta) > 6) lastY = y;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    phone.addEventListener?.('change', show);
+    header.addEventListener('focusin', show);
+    document.querySelector('.bottom-nav')?.addEventListener('focusin', show);
+  }
+
   function init() {
+    buildMobileChrome();
     runIcons();
     document.querySelectorAll('select').forEach(enhanceSelect);
     document.addEventListener('click', event => document.querySelectorAll('.ub-select.is-open').forEach(wrapper => {

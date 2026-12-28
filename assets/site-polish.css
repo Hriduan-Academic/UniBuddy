@@ -557,7 +557,7 @@ html[data-theme="dark"] .ub-send{color:#171622}
 .header-search:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
 @media(max-width:680px){.header-search{padding:.45rem .55rem}.header-search span{display:none}}
 
-/* Shell v5 2026-12-27: Facebook-pattern icon tab header, many-shortcut footer.
+/* Shell v5 2026-12-27: social-pattern icon tab header, many-shortcut footer.
    Header keeps only a few icon shortcuts; footer carries the full map. */
 .ub-icon-nav{display:flex;align-items:stretch;gap:4px;margin-inline:auto}
 .ub-icon-tab{position:relative;display:grid;place-items:center;width:76px;min-height:52px;border-radius:12px;color:var(--ub-muted);text-decoration:none}
@@ -624,4 +624,53 @@ select.ub-native-select{min-height:0!important}
  .header-actions .ub-icon-btn,.header-actions .theme-toggle,.header-actions .menu-toggle{width:38px;height:38px}
  .brand-icon{width:38px;height:38px}
  .header-inner{gap:10px;padding-inline:14px}
+}
+
+
+/* Mobile chrome 2026-12-28: social-pattern icon bars, UniBuddy brand.
+   Top menu/wordmark/create/search/messages, bottom Home/Courses/Buddy/
+   Creator/Account. Hide on downward scroll, return on upward scroll. */
+.ub-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border-radius:999px;background:#e0245e;color:#fff;font-size:11px;font-weight:800;line-height:1;border:2px solid var(--ub-canvas,#fff)}
+.header-actions .ub-messages-btn{position:relative}
+@media(max-width:760px){
+ .site-header{transition:transform .28s ease;will-change:transform;padding-top:env(safe-area-inset-top)}
+ .header-inner{height:60px;gap:8px;padding-inline:12px}
+ .header-inner .menu-toggle{order:1;display:grid!important;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:transparent;border:0;color:var(--ub-ink)}
+ .header-inner .brand{order:2;gap:0;font-size:23px;letter-spacing:-.8px;margin-right:auto}
+ .header-inner .brand-icon{display:none}
+ .header-inner .brand small{display:none}
+ .header-inner .desktop-nav{display:none}
+ .header-actions{order:3;gap:4px;margin-left:0}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:42px;height:42px;background:transparent;border:0}
+ .header-actions .ub-icon-btn svg{width:25px;height:25px}
+ .header-actions .ub-create-btn{display:grid}
+ .header-actions .header-search{display:grid}
+ .header-actions .ub-top-buddy,.header-actions .ub-top-creator,.header-actions .ub-bell,.header-actions .ub-account-btn{display:none!important}
+ .bottom-nav{transition:transform .28s ease;will-change:transform;left:0!important;right:0!important;bottom:0!important;max-width:none!important;border-radius:0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;background:var(--ub-canvas)!important}
+ .bottom-nav .ub-bottom-item{display:grid;place-items:center;gap:2px;min-height:48px;padding:5px 2px;border-radius:14px;color:var(--ub-muted);font-size:11px;font-weight:700;text-decoration:none}
+ .bottom-nav .ub-bottom-item svg{width:25px;height:25px}
+ .bottom-nav .ub-bottom-item .ub-buddy-bottom-icon{width:27px;height:27px;border-radius:50%}
+ .bottom-nav .ub-bottom-item[aria-current="page"]{color:var(--ub-accent);background:var(--ub-accent-soft)}
+ .floating-ai{transition:bottom .28s ease}
+ html.ub-chrome-hidden .site-header{transform:translateY(calc(-100% - env(safe-area-inset-top)))}
+ html.ub-chrome-hidden .bottom-nav{transform:translateY(calc(100% + env(safe-area-inset-bottom)))}
+ html.ub-chrome-hidden .floating-ai{bottom:calc(18px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header,.bottom-nav,.floating-ai{transition:none!important}
+}
+@media(max-width:430px){
+ .header-inner{padding-inline:8px;gap:4px}
+ .header-inner .brand{font-size:21px}
+ .header-inner .menu-toggle{width:40px;height:40px}
+ .header-actions{gap:1px}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:40px;height:40px}
+ .header-actions .ub-icon-btn svg{width:24px;height:24px}
+}
+
+@media(max-width:760px){
+ .header-actions .ub-create-btn{order:1}
+ .header-actions .header-search{order:2}
+ .header-actions .ub-messages-btn{order:3}
+ .header-actions .theme-toggle{order:4}
 }
