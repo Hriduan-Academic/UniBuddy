@@ -773,3 +773,6 @@ html[data-theme=dark] .faculty-stat{color:#e8e6ff}
 
 @media(max-width:760px){.header-inner{padding-inline:8px}}
 @media(max-width:380px){.header-inner .brand{font-size:17px}}
+
+/* theme glyph paint fix 2026-12-28 checker P2: glyph fully painted, never half-clipped */
+.header-actions .theme-toggle{display:grid;place-items:center;padding:0;line-height:1;font-size:19px;overflow:visible;flex:none}

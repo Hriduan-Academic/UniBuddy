@@ -1,0 +1,12 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const css=fs.readFileSync('assets/events-carousel.css','utf8'),pub=fs.readFileSync('public/assets/events-carousel.css','utf8');
+const js=fs.readFileSync('assets/events-carousel.js','utf8'),idx=fs.readFileSync('index.html','utf8'),pidx=fs.readFileSync('public/index.html','utf8');
+const polish=fs.readFileSync('assets/site-polish.css','utf8');
+ok(css===pub,'root/public carousel css parity');
+ok(css.includes('Carousel v7'),'v7 marker');ok(css.includes('aspect-ratio:16/10'),'taller mobile image');
+ok(css.includes('margin:-38px 8px 0'),'glass panel overlap');ok(css.includes('data-index="3"'),'per-slide accents');
+ok(css.includes('.ub-counter{position:absolute'),'counter chip');ok(js.includes('root.dataset.index=index'),'accent index sync');
+ok(idx.includes('premium7')&&pidx.includes('premium7'),'cache bust premium7');ok(!idx.includes('premium6'),'no premium6');
+ok(polish.includes('theme glyph paint fix'),'theme glyph fix');ok(polish.includes('place-items:center'),'theme glyph centred');
+ok(css.includes('prefers-reduced-motion'),'reduced motion');
+console.log(`carousel-v7 ${n-f}/${n}`);process.exit(f?1:0);

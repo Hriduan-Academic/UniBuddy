@@ -18,6 +18,7 @@
       var a=s.querySelector('a');if(a)a.tabIndex=i===index?0:-1;
     });
     dots.forEach(function(d,i){d.setAttribute('aria-current',i===index?'true':'false');});
+    root.dataset.index=index;
     if(counter)counter.textContent=(index+1)+' / '+slides.length;
     if(status)status.textContent='Slide '+(index+1)+' of '+slides.length+': '+slides[index].getAttribute('data-title');
     var bar=root.querySelector('.ub-progress span');
