@@ -58,3 +58,5 @@ console.log(`phase1-final: ${n}/${n} checks passed`);
 ok(updateJs.includes('Courses page design is the one format'), 'all-in-one Courses design everywhere');
 ok(css.includes('16:20: attractive professional theme switch'), 'theme account redesign');
 console.log('brand15 pins');
+ok(js.includes('initBuddyPosition'), 'floating Buddy collision clamp');
+ok(css.includes('16:25: no large gap after footer'), 'footer gap fix');

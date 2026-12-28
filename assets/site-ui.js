@@ -389,6 +389,50 @@
     queue(); setTimeout(queue, 600);
   }
 
+
+  function initBuddyPosition() {
+    const fab = document.querySelector('.floating-ai');
+    if (!fab) return;
+    let ticking = false;
+    const overlaps = (a,b) => Math.min(a.right,b.right)-Math.max(a.left,b.left) > 2 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top) > 2;
+    const place = () => {
+      ticking = false;
+      fab.style.setProperty('--ub-fab-dx','0px');fab.style.setProperty('--ub-fab-dy','0px');
+      const base = fab.getBoundingClientRect();
+      if (!base.width) return;
+      const legal = document.querySelector('.footer-bottom');
+      const legalTop = legal ? legal.getBoundingClientRect().top : window.innerHeight;
+      const maxBottom = Math.min(window.innerHeight - 8, legalTop - 8);
+      let dy = Math.min(0, maxBottom - base.bottom);
+      const blockers = [...document.querySelectorAll('a,button,input,select,textarea,[role="button"]')]
+        .filter(el => el !== fab && !el.closest('.site-header,.bottom-nav,.mobile-menu'))
+        .map(el => el.getBoundingClientRect())
+        .filter(r => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth);
+      let chosen = null;
+      const candidates = [];
+      for (let up = 0; up <= 640; up += 12) {
+        for (let left = 0; left <= Math.max(0, base.left - 8); left += 12) {
+          candidates.push({dx:-left,dy:dy-up,cost:up*1.4+left});
+        }
+      }
+      candidates.sort((a,b) => a.cost-b.cost);
+      for (const cand of candidates) {
+        const rect = {left:base.left+cand.dx,right:base.right+cand.dx,top:base.top+cand.dy,bottom:base.bottom+cand.dy};
+        if (rect.left < 8 || rect.top < 72 || rect.bottom > maxBottom) continue;
+        if (!blockers.some(b => overlaps(rect,b))) { chosen = cand; break; }
+      }
+      if (!chosen) chosen = {dx:0,dy:Math.max(dy - 640, 72 - base.top)};
+      fab.style.setProperty('--ub-fab-dx',chosen.dx+'px');fab.style.setProperty('--ub-fab-dy',chosen.dy+'px');
+      fab.dataset.ubClamped = String(chosen.dy < 0 || chosen.dx < 0);
+    };
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } };
+    window.addEventListener('scroll', queue, {passive:true});
+    window.addEventListener('resize', queue, {passive:true});
+    window.visualViewport?.addEventListener('resize', queue, {passive:true});
+    document.addEventListener('ub-buddy-visibility', queue);
+    queue(); setTimeout(queue, 350); setTimeout(queue, 1000);
+  }
+
   function init() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('img.ub-buddy-tab-icon,img.buddy-card-mark,img.ub-buddy-hero-mark').forEach(img => {
@@ -396,6 +440,7 @@
       });
     }
     buildMobileChrome();
+    initBuddyPosition();
     // Floating Buddy position stays fixed during scrolling (founder
     // 2026-12-28 15:54 shake fix): no clearance shift is applied.
     runIcons();

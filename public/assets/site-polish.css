@@ -1021,3 +1021,14 @@ html[data-theme="dark"] .header-actions .theme-toggle::before{background:radial-
 html[data-theme="dark"] .header-actions .ub-account-btn{background:linear-gradient(145deg,#6d67e8,#0f766e)!important;color:#fff!important}
 
 .header-actions .header-search{order:1}.header-actions .ub-create-btn{order:2}.header-actions .ub-bell{order:3}.header-actions .theme-toggle{order:4}.header-actions .ub-account-btn{order:5}.header-actions .menu-toggle{order:6}
+
+
+/* Founder 2026-12-28 16:25: no large gap after footer; floating
+   Buddy clamps above footer legal line and avoids every button. */
+body{padding-bottom:0!important}
+.site-footer{padding-bottom:0!important;margin-bottom:0!important}
+.footer-bottom{margin-bottom:0!important}
+@media(max-width:760px){body{padding-bottom:calc(62px + env(safe-area-inset-bottom))!important}}
+.floating-ai{will-change:transform}
+html body .floating-ai,html.ub-chrome-hidden body .floating-ai,html.ub-chrome-hidden.ub-buddy-clearing body .floating-ai{transform:translate(var(--ub-fab-dx,0px),var(--ub-fab-dy,0px))!important;transition:opacity .18s ease,visibility 0s!important}
+@media(max-width:760px){html:not(.ub-chrome-hidden) body .floating-ai{transform:translate(var(--ub-fab-dx,0px),calc(var(--ub-fab-dy,0px) + 14px))!important}}
