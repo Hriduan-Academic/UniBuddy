@@ -776,3 +776,17 @@ html[data-theme=dark] .faculty-stat{color:#e8e6ff}
 
 /* theme glyph paint fix 2026-12-28 checker P2: glyph fully painted, never half-clipped */
 .header-actions .theme-toggle{display:grid;place-items:center;padding:0;line-height:1;font-size:19px;overflow:visible;flex:none}
+
+/* Founder 2026-12-28 12:52: mobile floating Buddy only when chrome hidden.
+   Hidden in normal view (header/bottom bar visible, page top, upward
+   scroll); appears smoothly only when bars disappear on downward scroll;
+   disappears immediately when bars return. Clearance fade still wins.
+   Desktop unchanged. Buddy page rule (display:none) still wins. */
+@media(max-width:760px){
+ .floating-ai{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px) scale(.92)!important;transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s,bottom .28s ease!important}
+ html.ub-chrome-hidden .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:opacity .24s ease,transform .24s ease,visibility 0s,bottom .28s ease!important}
+ html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(10px) scale(.92)!important}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .floating-ai,html.ub-chrome-hidden .floating-ai{transition:none!important;transform:none!important}
+}

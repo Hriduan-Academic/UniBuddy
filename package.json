@@ -11,7 +11,7 @@
     "test:browser": "node tests/browser-check.cjs",
     "test:dropdown": "node tests/dropdown-regression.cjs",
     "test:hierarchy": "node tests/hierarchy-check.cjs",
-    "test": "npm run test:api && npm run test:account && npm run test:schema && npm run test:migration-findings && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:courses-filters && npm run test:hierarchy && npm run test:account-browser && npm run test:buddy && npm run test:access && npm run test:cascade && npm run test:all-university && npm run test:knowledge && npm run test:buddy-app && npm run test:phase1 && npm run test:mobile-chrome && npm run test:buddy-icon && npm run test:phase1-pass",
+    "test": "npm run test:api && npm run test:account && npm run test:schema && npm run test:migration-findings && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:courses-filters && npm run test:hierarchy && npm run test:account-browser && npm run test:buddy && npm run test:access && npm run test:cascade && npm run test:all-university && npm run test:knowledge && npm run test:buddy-app && npm run test:phase1 && npm run test:mobile-chrome && npm run test:buddy-icon && npm run test:phase1-pass && npm run test:buddy-chrome",
     "test:schema": "node tests/schema-check.cjs",
     "test:assets": "python3 tests/asset-check.py",
     "test:account": "node tests/account-foundation-check.cjs",
@@ -28,7 +28,8 @@
     "test:phase1": "node tests/phase1-invariants-check.cjs",
     "test:mobile-chrome": "node tests/mobile-chrome-check.cjs",
     "test:buddy-icon": "node tests/buddy-icon-mobile-check.cjs",
-    "test:phase1-pass": "node tests/phase1-pass-check.cjs"
+    "test:phase1-pass": "node tests/phase1-pass-check.cjs",
+    "test:buddy-chrome": "node tests/buddy-chrome-visibility-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

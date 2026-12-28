@@ -240,7 +240,24 @@
     const rootEl = document.documentElement;
     let lastY = window.scrollY;
     let ticking = false;
-    const show = () => rootEl.classList.remove('ub-chrome-hidden');
+    // Floating Buddy mirrors chrome on phone: hidden while bars are
+    // visible, shown only while bars are hidden. Keep focus/AT state
+    // consistent so a hidden Buddy is never tabbable or announced.
+    const syncBuddy = () => {
+      const fab = document.querySelector('.floating-ai');
+      if (!fab) return;
+      const hidden = phone.matches && !rootEl.classList.contains('ub-chrome-hidden');
+      if (hidden) {
+        fab.setAttribute('aria-hidden', 'true');
+        fab.setAttribute('tabindex', '-1');
+        if (document.activeElement === fab) fab.blur();
+      } else {
+        fab.removeAttribute('aria-hidden');
+        fab.removeAttribute('tabindex');
+      }
+    };
+    const show = () => { rootEl.classList.remove('ub-chrome-hidden'); syncBuddy(); };
+    const hide = () => { rootEl.classList.add('ub-chrome-hidden'); syncBuddy(); };
     const update = () => {
       ticking = false;
       const y = Math.max(0, window.scrollY);
@@ -249,7 +266,7 @@
       const focused = header.contains(document.activeElement) || document.querySelector('.bottom-nav')?.contains(document.activeElement);
       if (menuOpen || focused) { show(); lastY = y; return; }
       const delta = y - lastY;
-      if (delta > 6 && y > 120) rootEl.classList.add('ub-chrome-hidden');
+      if (delta > 6 && y > 120) hide();
       else if (delta < -6) show();
       if (Math.abs(delta) > 6) lastY = y;
     };
@@ -257,6 +274,7 @@
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
     phone.addEventListener?.('change', show);
+    syncBuddy();
     header.addEventListener('focusin', show);
     document.querySelector('.bottom-nav')?.addEventListener('focusin', show);
   }
@@ -272,7 +290,7 @@
       if (!phone.matches) { document.documentElement.classList.remove('ub-buddy-clearing'); return; }
       const r = fab.getBoundingClientRect();
       let hit = false;
-      for (const el of document.querySelectorAll('main p, main h1, main h2, main h3, main input, main select, main textarea, main button, main a.button, main .directory-card, main .course-card')) {
+      for (const el of document.querySelectorAll('main p, main h1, main h2, main h3, main input, main select, main textarea, main button, main a.button, main .directory-card, main .course-card, main .ub-home-stats > div')) {
         const b = el.getBoundingClientRect();
         if (!b.width || !b.height) continue;
         if (Math.min(r.right,b.right)-Math.max(r.left,b.left) > 6 && Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top) > 6) { hit = true; break; }
