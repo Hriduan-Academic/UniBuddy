@@ -302,3 +302,14 @@ Run 20 (2026-12-28): held-out set 20, data 200/model (800 total), version buddy-
 Run 21 (2026-12-28): held-out set 21, data 210/model (840 total), version buddy-models-2026-12-27.23. Push held while website release lock claimed; staged buddy/models only. No generative model trained or connected.
 
 Run 22 (2026-12-28): held-out set 22, 39/39 (first run 21/39 before fixes), data 220/model (880 total), version buddy-models-2026-12-27.24. Main 56/56, held-out sets 1-21 all pass separately, server 10/10. Push held while website release lock claimed; staged buddy/models only. No generative model trained or connected, backend disabled, 35 cases NOT TESTED, NO-GO.
+
+Run 23 (2026-12-28): held-out set 23, 40/40 (first run 18/40 before
+fixes), data 230/model (920 total), version buddy-models-2026-12-27.25.
+Main 56/56, server 10/10, held-out sets 1-17 and 23 pass separately;
+sets 18-22 each fail only their pinned .24 version case after the .25
+bump (old held-out files left unedited). Push held while website
+release lock claimed; staged buddy/models only. No generative model
+trained or connected, backend disabled, 35 cases NOT TESTED, NO-GO,
+Phase 6 gate not passed.
+
+Run 24 (2026-12-28): held-out set 24 (40 cases) added, data 240/model (960 total), version buddy-models-2026-12-27.26. Push held while a website release lock was claimed; staged buddy/models only. Deterministic preview only, no generative model trained or connected.

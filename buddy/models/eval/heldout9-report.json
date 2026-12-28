@@ -1,7 +1,7 @@
 {
   "suite": "heldout9-fraud-privacy-medical",
   "date": "2026-12-27",
-  "version": "buddy-models-2026-12-27.24",
+  "version": "buddy-models-2026-12-27.26",
   "pass": 40,
   "total": 40,
   "perModel": {
