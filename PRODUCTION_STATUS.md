@@ -1,3 +1,7 @@
+## 2026-12-28 Uni47 footer column order
+- Footer headings and buttons order Study, You, Community, Support on mobile and desktop.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni46 Buddy chat side menu precise place
 - Buddy chat side menu opens as a full-height left drawer above header and control bar on mobile and tablet; desktop rail stays in the shell grid.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.

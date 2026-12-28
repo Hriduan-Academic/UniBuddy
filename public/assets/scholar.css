@@ -305,7 +305,7 @@ html[data-theme="dark"] .ub-scholar-credit{background:#23233a;color:#d6d3de}
 html[data-theme="dark"] .ub-scholar-hero{background:linear-gradient(125deg,#2b2b63,#173f3a 68%,#3a2f14)}
 .ub-scholar-hero .section-kicker{padding:8px 16px 8px 8px;background:rgb(255 255 255/.72);box-shadow:0 8px 20px rgb(89 83 200/.20)}
 html[data-theme="dark"] .ub-scholar-hero .section-kicker{background:rgb(35 35 63/.85)}
-.ub-scholar-hero .section-kicker::before{width:36px;height:36px;border-radius:50%;background:url(brand/uni-scholar-icon.svg?v=20261228-uni46) center/contain no-repeat;box-shadow:0 8px 18px rgb(89 83 200/.45)}
+.ub-scholar-hero .section-kicker::before{width:36px;height:36px;border-radius:50%;background:url(brand/uni-scholar-icon.svg?v=20261228-uni47) center/contain no-repeat;box-shadow:0 8px 18px rgb(89 83 200/.45)}
 .ub-scholar-hero h1{font-size:clamp(2rem,5.2vw,3.1rem);letter-spacing:-.035em}
 .ub-scholar-panel{border-radius:28px;padding:1.25rem;box-shadow:0 22px 50px rgb(23 26 61/.13)}
 .ub-scholar-tabs{gap:8px;padding:7px;border-radius:26px;background:linear-gradient(135deg,rgb(108 92 231/.12),rgb(14 159 138/.12));border-color:rgb(108 92 231/.28)}
