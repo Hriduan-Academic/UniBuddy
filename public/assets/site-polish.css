@@ -2073,3 +2073,8 @@ html.ub-search-open{overflow:hidden}
  .ub-search-panel{animation:ub-search-in .18s ease-out}
  @keyframes ub-search-in{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
 }
+/* uni77 founder 2026-12-29 01:50: UniStudio/UniVault rename, new circular brand icons */
+body .ub-icon-nav .ub-icon-tab img.ub-home-tab-icon,body .ub-icon-nav .ub-icon-tab img.ub-unistudio-tab-icon,body .ub-icon-nav .ub-icon-tab img.ub-univault-tab-icon,body .ub-icon-nav .ub-icon-tab img.ub-courses-tab-icon{width:30px;height:30px;border-radius:50%;display:block}
+body .header-actions .ub-icon-btn img.ub-search-btn-icon,body .header-actions .ub-icon-btn img.ub-create-btn-icon,body .header-actions .ub-icon-btn img.ub-notifications-btn-icon{width:26px;height:26px;border-radius:50%;display:block}
+body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-home-tab-icon,body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-unistudio-tab-icon,body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-univault-tab-icon,body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-courses-tab-icon{background:#fff;box-shadow:0 0 0 2px rgb(255 255 255/.9),0 0 0 5px rgb(14 159 138/.35)}
+.bottom-nav .ub-bottom-item[aria-current="page"] img.ub-home-tab-icon,.bottom-nav .ub-bottom-item[aria-current="page"] img.ub-unistudio-tab-icon,.bottom-nav .ub-bottom-item[aria-current="page"] img.ub-univault-tab-icon,.bottom-nav .ub-bottom-item[aria-current="page"] img.ub-courses-tab-icon{background:#fff!important;border-radius:50%!important;box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important}

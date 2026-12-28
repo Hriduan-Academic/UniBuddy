@@ -29,7 +29,7 @@ ok(js.includes('if (next === clearing) return;'), 'clearance toggles only on sta
 const earn = fs.readFileSync('earn.html', 'utf8');
 ok(!earn.includes('place-creator-studio'), 'earn dollar-coin image removed');
 ok(earn.includes('assets/generated/earn-unique.svg'), 'earn compliant creator scene');
-ok(earn.includes('<figcaption>Creator studio. No real money is involved here.</figcaption>'), 'earn caption present');
+ok(earn.includes('<figcaption>UniStudio. No real money is involved here.</figcaption>'), 'earn caption present');
 ok(css.includes('.ub-place-figure figcaption{padding:12px 16px 14px'), 'caption padded, never clipped');
 ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parity');
 // Header/footer count pins. DOM totals (checker method): standard shell
@@ -96,11 +96,11 @@ ok(fs.readFileSync('community.html','utf8').includes('One global student univers
 // Uni72 messages redesign, degree course titles, library personal space
 ok(fs.readFileSync('assets/study-pages.js','utf8').includes('normCourse')&&!fs.readFileSync('assets/study-pages.js','utf8').includes('Untitled course'),'degree courses normalised titles');
 ok(fs.readFileSync('assets/messages-studio.css','utf8').includes('ubm-open')&&fs.readFileSync('messages.html','utf8').includes('ubm-back'),'messages app workspace list-thread');
-ok(fs.readFileSync('library.html','utf8').includes('My Library · Personal space')&&fs.readFileSync('library.html','utf8').includes('Connected drives'),'library personal space and drives');
+ok(fs.readFileSync('library.html','utf8').includes('UniVault · Personal space')&&fs.readFileSync('library.html','utf8').includes('Connected drives'),'library personal space and drives');
 ok(fs.readFileSync('assets/site-ui.js','utf8').includes('ub-select-portal'),'dropdown portal never clipped');
 ok(fs.readFileSync('community.html','utf8').includes('global and international')&&fs.readFileSync('community.html','utf8').includes('ub-universe-tab-icon'),'UniVerse global icon on own page');
 // Uni74 UniChat rename, Messenger-like compact workspace
 ok(fs.readFileSync('messages.html','utf8').includes('<h1>UniChat</h1>')&&fs.readFileSync('messages.html','utf8').includes('unichat-icon.svg')&&fs.existsSync('assets/brand/unichat-icon.svg'),'UniChat name and icon');
 ok(fs.readFileSync('index.html','utf8').includes('aria-label="UniChat"')&&fs.readFileSync('assets/site-ui.js','utf8').includes("'UniChat'"),'UniChat header and control bar');
 ok(fs.readFileSync('assets/messages-studio.css','utf8').includes('hover:none')&&fs.readFileSync('assets/messages-studio.css','utf8').includes('ubm-short'),'UniChat single-column phone and short buttons');
-console.log('phase1-final uni75: checks passed');
+console.log('phase1-final uni77: checks passed');
