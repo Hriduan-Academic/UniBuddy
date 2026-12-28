@@ -315,3 +315,11 @@ Phase 6 gate not passed.
 Run 24 (2026-12-28): held-out set 24 (40 cases) added, data 240/model (960 total), version buddy-models-2026-12-27.26. Push held while a website release lock was claimed; staged buddy/models only. Deterministic preview only, no generative model trained or connected.
 
 Run 25 (2026-12-28): held-out set 25 (42 cases, Scholar/Citations honesty), data 250/model (1000 total), version buddy-models-2026-12-27.27. Push held while a website release lock was claimed; staged buddy/models only. Deterministic preview only, no generative model trained or connected, backend disabled, 35 cases NOT TESTED, NO-GO.
+
+Run 26 (2026-12-28): held-out set 26 (40 cases, fresh paraphrases plus
+Scholar/Citations honesty), first 18/40, data 260/model (1040 total),
+version buddy-models-2026-12-27.28. Main 56/56, server 10/10,
+held-out sets 1-17 and 26 pass separately; sets 18-25 fail only their
+pinned old version case. Deterministic preview only, no generative
+model trained or connected, backend disabled, 35 cases NOT TESTED,
+NO-GO.
