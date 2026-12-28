@@ -88,7 +88,7 @@
       if (count) count.textContent = matches.length
         ? `Showing ${matches.length} of ${universities.length} university structures.`
         : 'No university matches this search.';
-      if (!matches.length) u.append(el('p', 'No university matches this search. Try another name.', 'panel'));
+      if (!matches.length) u.append(el('p', 'No university matches this search. Try another name.', 'panel ub-empty-message'));
     };
     renderUniversities('');
     document.getElementById('universitySearch')?.addEventListener('input', event =>
@@ -145,7 +145,7 @@
           `${base}&faculty=${i}`, 'Browse departments', unitType(f.name), uniParam, f.name));
       });
       if (!(uni.faculties || []).length) {
-        grid.append(el('p', 'Official catalogue import pending for this university.', 'panel'));
+        grid.append(el('p', 'Official catalogue import pending for this university.', 'panel ub-empty-message'));
       }
     } else if (!dept && pi === null) {
       sourceNote(faculty.source_url);
@@ -160,7 +160,7 @@
           `${base}&faculty=${fi}&department=none&program=${i}`, 'View degree and courses', 'Degree', uniParam, faculty.name));
       });
       if (!(faculty.departments || []).length && !(faculty.programs || []).length) {
-        grid.append(el('p', 'Departments and programs pending official import for this ' + unitType(faculty.name).toLocaleLowerCase() + '.', 'panel'));
+        grid.append(el('p', 'Departments and programs pending official import for this ' + unitType(faculty.name).toLocaleLowerCase() + '.', 'panel ub-empty-message'));
       }
     } else if (!program) {
       sourceNote(dept ? dept.source_url : faculty.source_url);
@@ -171,7 +171,7 @@
         grid.append(card(p.name, detail,
           `${base}&faculty=${fi}&department=${di}&program=${i}`, 'View degree and courses', 'Degree', uniParam, faculty.name));
       });
-      if (!programList.length) grid.append(el('p', 'Programs pending official import for this department.', 'panel'));
+      if (!programList.length) grid.append(el('p', 'Programs pending official import for this department.', 'panel ub-empty-message'));
     } else {
       sourceNote(program.courses_source_url || program.source_url);
       const allCourses = program.courses || [];
@@ -209,7 +209,7 @@
             }
             grid.append(c);
           });
-          if (!matches.length) grid.append(el('p', 'No courses match this search in this degree.', 'panel'));
+          if (!matches.length) grid.append(el('p', 'No courses match this search in this degree.', 'panel ub-empty-message'));
           count.textContent = matches.length + ' of ' + allCourses.length + ' courses listed from official pages · authority verification pending';
         };
         search.addEventListener('input', renderCourses);
@@ -218,7 +218,7 @@
       } else {
         grid.append(el('p',
           'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. Authority verification is pending.',
-          'panel'));
+          'panel ub-empty-message'));
       }
     }
     return;

@@ -1,3 +1,7 @@
+## 2026-12-28 Uni48 empty pending message centred
+- Empty and pending catalogue pages show the pending message centred with a better look wherever it appears, including Daffodil programs with no course list yet.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni47 footer column order
 - Footer headings and buttons order Study, You, Community, Support on mobile and desktop.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.

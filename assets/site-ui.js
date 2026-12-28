@@ -214,7 +214,7 @@
         ['courses', 'Courses', ubSvg('courses')],
         ['library', 'Library', ubSvg('library')],
         ['ai', 'Buddy', '<span class="ub-buddy-bottom-icon" aria-hidden="true" style="background-image:url(assets/brand/buddy-icon-v8.svg);background-repeat:no-repeat;border-radius:50%;display:block"></span>'],
-        ['scholar', 'UniScholar', '<img class="ub-scholar-bottom-icon" src="assets/brand/uni-scholar-icon.svg?v=20261228-uni47" alt="" width="30" height="30">'],
+        ['scholar', 'UniScholar', '<img class="ub-scholar-bottom-icon" src="assets/brand/uni-scholar-icon.svg?v=20261228-uni48" alt="" width="30" height="30">'],
         ['community', 'Community', ubSvg('community')],
         ['messages', 'Messages', ubSvg('messages')],
         ['earn', 'Creator', ubSvg('creator')]
@@ -447,7 +447,7 @@
         for (const [label, href, icon] of items) {
           const a = document.createElement('a'); a.href = href;
           if ((href === './' && (here === '' || here === 'index.html')) || href === here) a.setAttribute('aria-current','page');
-          const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni47" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+          const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni48" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
           a.innerHTML = '<span class="ub-menu-icon" aria-hidden="true">' + glyph + '</span><span>' + label + '</span>';
           menu.append(a);
         }
@@ -494,7 +494,7 @@
       if (!icon || (icon !== 'buddyimg' && icon !== 'scholarimg' && !paths[icon])) return;
       const span = document.createElement('span');
       span.className = 'ub-footer-icon'; span.setAttribute('aria-hidden','true');
-      span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni47" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+      span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni48" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
       a.prepend(span);
     });
     // Founder 2026-12-28 19:09: legal zone redesign. Copyright
@@ -531,7 +531,7 @@
       const scholar = document.createElement('a');
       scholar.className = 'ub-legal-card ub-legal-scholar'; scholar.href = 'scholar';
       scholar.setAttribute('aria-label','UniScholar, find papers and cite sources');
-      scholar.innerHTML = '<span class="ub-legal-scene" aria-hidden="true"><span class="ub-anim-orbit o1"></span><span class="ub-anim-orbit o2"></span><span class="ub-legal-book ub-legal-scholar-icon"><img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni47" alt=""><svg hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><i class="ub-legal-spark s3"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-legal-card-copy"><strong>UniScholar</strong><span class="ub-buddy-tip" aria-hidden="true"><span>Find papers</span><span>Cite sources</span><span>Save reading</span></span><small>Research faster</small></span>';
+      scholar.innerHTML = '<span class="ub-legal-scene" aria-hidden="true"><span class="ub-anim-orbit o1"></span><span class="ub-anim-orbit o2"></span><span class="ub-legal-book ub-legal-scholar-icon"><img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni48" alt=""><svg hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><i class="ub-legal-spark s3"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-legal-card-copy"><strong>UniScholar</strong><span class="ub-buddy-tip" aria-hidden="true"><span>Find papers</span><span>Cite sources</span><span>Save reading</span></span><small>Research faster</small></span>';
       const premium = document.createElement('a');
       premium.className = 'ub-legal-card ub-legal-premium'; premium.href = 'ai#buddySettings';
       premium.setAttribute('aria-label','Buddy Premium, coming later, payments are not connected');
@@ -551,7 +551,7 @@
         img.src = img.src.replace('buddy-icon-v8.svg', 'buddy-icon-v7.svg');
       });
     }
-    document.querySelectorAll('a.ub-scholar-tab svg').forEach(svg=>{const img=document.createElement('img');img.className='ub-scholar-tab-icon';img.src='assets/brand/uni-scholar-icon.svg?v=20261228-uni47';img.alt='';img.width=30;img.height=30;svg.replaceWith(img);});
+    document.querySelectorAll('a.ub-scholar-tab svg').forEach(svg=>{const img=document.createElement('img');img.className='ub-scholar-tab-icon';img.src='assets/brand/uni-scholar-icon.svg?v=20261228-uni48';img.alt='';img.width=30;img.height=30;svg.replaceWith(img);});
 
   // Founder 2026-12-28 21:18 uni45: back button on every
   // relevant page (not home, not pages with their own back

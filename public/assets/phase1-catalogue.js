@@ -164,7 +164,7 @@
       root.append(heading);
       const list = aiubCourses.filter(x => x.p.id === p.id).map(x => ({ ...x, href: aiubUrl(x), sourceUrl: '' }));
       root.append(node('h2', `Course records (${list.length})`));
-      if (!list.length) root.append(node('p', 'Course records for this program are not included in the sample.', 'panel'));
+      if (!list.length) root.append(node('p', 'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. Authority verification is pending.', 'panel ub-empty-message'));
       else { const grid = node('div', undefined, 'course-grid'); list.forEach(x => grid.append(courseCard(x))); root.append(grid); }
     }
   }
