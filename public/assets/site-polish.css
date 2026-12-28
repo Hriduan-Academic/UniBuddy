@@ -830,3 +830,16 @@ html[data-theme=dark] .faculty-stat{color:#e8e6ff}
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
  .floating-ai,html.ub-chrome-hidden .floating-ai,html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{transition:none!important;transform:none!important}
 }
+
+/* Founder 2026-12-28 15:29: dark-mode text visibility, WCAG audit.
+   Every audited route checked in dark; these were the failures. */
+html .ub-ring{color:#171622!important}
+html .ub-cite-chip{color:#0b3b34!important;background:rgba(45,212,191,.32)!important}
+html[data-theme="dark"] .ub-cite-chip{color:#a7f3e8!important;background:rgba(13,148,136,.38)!important}
+html[data-theme="dark"] .ub-badge{color:#d3ceff!important;background:#37335c!important}
+html[data-theme="dark"] .header-actions .ub-badge{background:#e0245e!important;color:#fff!important}
+html[data-theme="dark"] .ub-msg-avatar{color:#171622!important}
+html[data-theme="dark"] .status-message.warning{color:#ffcf87!important}
+html[data-theme="dark"] .ub-paper-meta,html[data-theme="dark"] .ub-paper-venue{color:#d6d3de!important}
+html .ub-story:nth-child(1) .ub-ring,html .ub-story:nth-child(5) .ub-ring{color:#fff!important}
+html[data-theme="dark"] .ub-cite-chip{background:rgba(6,60,52,.92)!important;color:#a7f3e8!important}

@@ -44,7 +44,7 @@ ok(carCss.includes('Carousel v6 premium')&&carCss.includes('object-fit:contain')
 ok(carCss.includes('.ub-counter')&&home.includes('data-ub-counter'),'carousel counter');
 ok(carCss.includes('.ub-slide.is-leaving{opacity:0!important'),'carousel anti-ghost exactly one slide');
 ok(carJs.includes('pointercancel')&&carJs.includes('data-ub-counter'),'carousel swipe + counter js');
-ok(home.includes('events-carousel.css?v=20261228-scholarfast'),'carousel cache version');
+ok(home.includes('events-carousel.css?v=20261228-darkfix'),'carousel cache version');
 for(const p of ['assets/events-carousel.css','assets/events-carousel.js','index.html'])
  ok(fs.readFileSync(p,'utf8')===fs.readFileSync('public/'+p,'utf8'),'root/public parity '+p);
 

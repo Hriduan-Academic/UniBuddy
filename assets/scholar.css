@@ -129,3 +129,17 @@ html[data-theme="dark"] .ub-paper-actions .primary{color:#7fe3c3}
 /* Checker 2026-12-28 15:03 P3: Scholar hero phone padding explicit */
 .ub-scholar-hero{padding-left:32px;padding-right:32px}
 @media(max-width:760px){.ub-scholar-hero{padding-left:16px;padding-right:16px}}
+/* Founder 2026-12-28 15:29: Scholar dark text fully visible */
+html[data-theme="dark"] .ub-scholar-hero h1 .ub-grad{background:linear-gradient(90deg,#b3acff,#2dd4bf);-webkit-background-clip:text;background-clip:text}
+html[data-theme="dark"] .ub-scholar-lead,html[data-theme="dark"] .ub-scholar-status,html[data-theme="dark"] .ub-scholar-credit,html[data-theme="dark"] .ub-scholar-filters label{color:#d6d3de}
+html[data-theme="dark"] .ub-paper-authors{color:#8ff0d2}
+html[data-theme="dark"] .ub-paper-venue,html[data-theme="dark"] .ub-paper-meta{color:#d6d3de}
+html[data-theme="dark"] .ub-paper h3 a{color:#c9c3ff}
+html[data-theme="dark"] .ub-paper-actions button,html[data-theme="dark"] .ub-paper-actions a{color:#c9c3ff}
+html[data-theme="dark"] .ub-paper-actions .primary{color:#8ff0d2}
+html[data-theme="dark"] .ub-badge-chip.uni{background:#4a3a12;color:#ffe1a1}
+html[data-theme="dark"] .ub-badge-chip{background:#37335c;color:#d3ceff}
+html[data-theme="dark"] .ub-badge-chip.oa{background:#0d3d33;color:#8ff0d2}
+html[data-theme="dark"] .ub-scholar-clusters button{color:#f5f4f7;background:#2d2d31}
+html[data-theme="dark"] .ub-scholar-tab{color:#f5f4f7}
+html[data-theme="dark"] .ub-paper-detail{color:#f5f4f7}

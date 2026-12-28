@@ -39,3 +39,8 @@ for(const m of ['Progressive: show the first source','inflight','buildDetail','u
  ok(js.includes(m)||css.includes(m),'scholar fast '+m);
 ok(css.includes('Scholar UI redesign, mobile-first'),'scholar redesign pinned');
 console.log('scholar ui/speed pinned');
+// Founder 2026-12-28 15:29: desktop header Buddy then Scholar; dark Scholar text
+const idx9=require('node:fs').readFileSync('index.html','utf8');
+if(!(idx9.indexOf('ub-icon-tab" href="ai"')<idx9.indexOf('ub-scholar-tab')))throw new Error('desktop Buddy then Scholar order');
+if(!css.includes('Scholar dark text fully visible'))throw new Error('scholar dark contrast pin');
+console.log('desktop order + scholar dark pinned');
