@@ -175,8 +175,8 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261228-phase1final'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-phase1final'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261228-scholar1'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-scholar1'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');
@@ -187,7 +187,7 @@ ok(read('assets/update.js').includes('>Ask Buddy</a>'), 'strip link Ask Buddy');
 ok(!read('public/assets/update.js').includes('Buddy Cascade'), 'public no residual Cascade');
 ok(read('manifest.json') === read('manifest.webmanifest'), 'manifest.json identical, no 404');
 ok(read('public/manifest.json') === read('public/manifest.webmanifest'), 'public manifest.json identical');
-ok(sitemapPaths.length === 22, `sitemap stable 22 URLs, got ${sitemapPaths.length}`);
+ok(sitemapPaths.length === 24, `sitemap stable 24 URLs, got ${sitemapPaths.length}`);
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
   ok(read(f).includes('rel="manifest"'), `${f} manifest linked`);
   ok(read(f).includes('update.js?v=20261228-nopreview'), `${f} update cache-bust`);

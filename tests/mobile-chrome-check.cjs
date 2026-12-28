@@ -14,7 +14,7 @@ ok(css.includes('.header-inner .menu-toggle{order:1'), 'menu left');
 ok(css.includes('.header-inner .brand{order:2'), 'wordmark after menu');
 ok(css.includes('.header-actions{order:3'), 'actions right');
 // Bottom bar set keeps Buddy + Creator reachable on phone
-for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'ai', 'Buddy'", "'earn', 'Creator'", "'profile', 'Account'"])
+for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'ai', 'Buddy'", "'scholar', 'Scholar'", "'earn', 'Creator'", "'profile', 'Account'"])
   ok(js.includes(route), `bottom route ${route}`);
 ok(js.includes('aria-current'), 'active state');
 // Scroll logic: top always visible, down hides past threshold, up shows

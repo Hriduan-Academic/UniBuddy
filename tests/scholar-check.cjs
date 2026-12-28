@@ -1,0 +1,27 @@
+// UniBuddy Scholar 2026-12-28: lawful APIs, brand, nav, route consistency.
+const fs=require('node:fs');let n=0;const ok=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1;}n++;};
+const page=fs.readFileSync('scholar.html','utf8'),pub=fs.readFileSync('public/scholar.html','utf8');
+const js=fs.readFileSync('assets/scholar.js','utf8'),css=fs.readFileSync('assets/scholar.css','utf8');
+const ui=fs.readFileSync('assets/site-ui.js','utf8'),index=fs.readFileSync('index.html','utf8');
+ok(page===pub,'scholar root/public parity');
+ok(js===fs.readFileSync('public/assets/scholar.js','utf8')&&css===fs.readFileSync('public/assets/scholar.css','utf8'),'scholar assets parity');
+ok(page.includes('UniBuddy Scholar')&&page.includes('without leaving UniBuddy'),'own brand hero');
+ok(js.includes('api.crossref.org/works')&&js.includes('api.openalex.org/works')&&js.includes('api.crossref.org/journals'),'Crossref + OpenAlex papers and journals');
+ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('Also search on Google Scholar (external)'),'Google Scholar only labelled external link');
+ok(page.includes('does not offer an official public API or embedding'),'Google Scholar limitation stated plainly');
+ok(page.includes('Crossref and OpenAlex'),'subtle data credit');
+for(const id of ['scholarQuery','scholarFrom','scholarTo','scholarType','scholarSort','scholarOA','scholarUni','scholarResults','scholarSaved'])ok(page.includes(`id="${id}"`),id);
+ok(js.includes('ub-scholar-saved')&&page.includes('Saved on this device')===false&&js.includes('Account sync is not connected yet'),'save on device honest');
+ok(js.includes('My university')||page.includes('My university first'),'own-university relevance');
+ok(index.includes('ub-scholar-tab')&&index.includes('<a href="scholar">Scholar</a>'),'desktop header and footer Scholar');
+ok(ui.includes("'scholar', 'Scholar'")&&ui.includes('scholar:'),'mobile control bar Scholar with brand icon');
+ok(fs.readFileSync('sitemap.xml','utf8').includes('/scholar</loc>'),'sitemap scholar');
+ok(!fs.readFileSync('robots.txt','utf8').includes('Disallow: /scholar'),'robots allows scholar');
+ok(fs.readFileSync('scripts/build-site.cjs','utf8').includes('"/scholar"'),'build public route scholar');
+console.log(`scholar: ${n}/${n} checks`);
+// Scholar-equivalent workflows (founder 2026-12-28 14:51)
+for(const m of ['scholarPhrase','scholarAuthor','scholarTitle','scholarVenue','scholarDoi','data-scholar-tab="authors"','scholarMore','scholarAlert','Advanced search'])
+ ok(page.includes(m),'advanced workflow '+m);
+for(const m of ['query.author','query.title','query.container-title','filter=cites:','related_works','api.openalex.org/authors','citationText','BibTeX','RIS','IEEE','renderClusters','ub-scholar-cache','ub-scholar-alerts','Load more','versions'])
+ ok(js.includes(m)||page.includes(m),'scholar feature '+m);
+console.log('scholar-equivalent workflows pinned');

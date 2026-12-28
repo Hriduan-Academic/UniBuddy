@@ -168,7 +168,8 @@
     courses: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     creator: '<rect x="2.5" y="6" width="15" height="12" rx="4"/><path d="m9 9.5 4.5 2.5L9 14.5z" fill="currentColor" stroke="none"/><path d="M19.5 2.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="currentColor" stroke="none"/>',
     account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.9-3.8 4.1-6 8-6s7.1 2.2 8 6"/>',
-    create: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>'
+    create: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+    scholar: '<path d="m12 3.5 10 4.5-10 4.5L2 8z"/><path d="M6 10.5v4.7c0 1.8 2.7 3.3 6 3.3s6-1.5 6-3.3v-4.7"/><path d="M22 8v6"/><path d="M18.6 2.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>'
   };
   const ubSvg = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${UB_SVG[name]}</svg>`;
 
@@ -209,7 +210,7 @@
     actions.querySelector('a[href="ai"]')?.classList.add('ub-top-buddy');
     actions.querySelector('a[href="earn"]')?.classList.add('ub-top-creator');
 
-    // Bottom bar: Home, Courses, Buddy (canonical icon), Creator, Account.
+    // Bottom bar: Home, Courses, Buddy (canonical icon), Scholar, Creator, Account.
     const bottom = document.querySelector('.bottom-nav');
     if (bottom && bottom.dataset.ubMobileChrome !== 'true') {
       bottom.dataset.ubMobileChrome = 'true';
@@ -219,6 +220,7 @@
         ['./', 'Home', ubSvg('home')],
         ['courses', 'Courses', ubSvg('courses')],
         ['ai', 'Buddy', '<span class="ub-buddy-bottom-icon" aria-hidden="true" style="background-image:url(assets/brand/buddy-icon-v8.svg);background-repeat:no-repeat;border-radius:50%;display:block"></span>'],
+        ['scholar', 'Scholar', ubSvg('scholar')],
         ['earn', 'Creator', ubSvg('creator')],
         ['profile', 'Account', ubSvg('account')]
       ];
@@ -246,7 +248,9 @@
     const syncBuddy = () => {
       const fab = document.querySelector('.floating-ai');
       if (!fab) return;
-      const hidden = phone.matches && (!rootEl.classList.contains('ub-chrome-hidden') || rootEl.classList.contains('ub-buddy-clearing'));
+      // Founder 2026-12-28 14:44: clearance never hides Buddy mid-scroll;
+      // it only shifts/shrinks via CSS. Hidden only while chrome is shown.
+      const hidden = phone.matches && !rootEl.classList.contains('ub-chrome-hidden');
       if (hidden) {
         fab.setAttribute('aria-hidden', 'true');
         fab.setAttribute('tabindex', '-1');
@@ -304,8 +308,8 @@
     let ticking = false;
     // Clearance hysteresis: enter only on a real overlap (>18px both
     // axes), leave only when fully clear, and only ever toggle the class
-    // on an actual state change. No interval polling, so the fade can
-    // never flicker at a boundary during momentum scrolling.
+    // on an actual state change. The class shifts/shrinks Buddy; it
+    // never hides it while chrome is hidden (founder 2026-12-28 14:44).
     let clearing = false;
     const setClearing = next => {
       if (next === clearing) return;

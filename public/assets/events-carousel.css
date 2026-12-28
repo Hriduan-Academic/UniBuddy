@@ -204,3 +204,29 @@ html[data-theme="dark"] .ub-carousel{box-shadow:0 24px 54px rgba(0,0,0,.55)}
 @media(max-width:640px){.ub-carousel-ui{justify-content:flex-start;padding-right:66px;gap:.35rem}.ub-carousel-btn{width:37px;height:37px;flex-basis:37px}.ub-dots{margin-left:auto}.ub-dot[aria-current="true"]{width:22px}.ub-counter{padding:.26rem .55rem;font-size:.72rem}}
 @media(max-width:640px){.ub-counter{position:absolute;top:22px;right:22px;z-index:4;background:rgba(12,14,44,.55);color:#fff;border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
 @media(max-width:640px){.ub-carousel-ui{position:static}}
+
+/* Carousel v8 2026-12-28 founder order: mobile looks like desktop.
+   Same composition scaled: full-bleed cinematic image, dark glass copy
+   panel bottom-left, floating pill controls bottom-right with progress
+   and counter inside. No stacked card downgrade. */
+@media(max-width:640px){
+ .ub-carousel{padding:0;border-radius:26px;background:#171a3d;border:1px solid rgba(108,92,231,.30);box-shadow:0 24px 54px rgba(23,26,61,.30),0 3px 10px rgba(23,26,61,.14)}
+ .ub-carousel-track{height:clamp(308px,86vw,360px);aspect-ratio:auto;min-height:0}
+ .ub-slide{position:absolute;inset:0;display:block;background:#171a3d}
+ .ub-slide.is-active{position:absolute}
+ .ub-slide::after{display:block;background:linear-gradient(90deg,rgba(10,12,38,.72) 0%,rgba(10,12,38,.38) 55%,rgba(10,12,38,.05) 100%),linear-gradient(0deg,rgba(10,12,38,.55),transparent 48%)}
+ .ub-slide img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 40%;margin:0;border-radius:0;box-shadow:none}
+ .ub-slide-copy{position:absolute;left:12px;right:auto;bottom:64px;width:min(276px,calc(100% - 56px));max-width:calc(100% - 24px);margin:0;padding:14px 16px 15px;background:linear-gradient(145deg,rgba(18,20,56,.66),rgba(18,20,56,.44));backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid rgba(255,255,255,.26);border-radius:20px;box-shadow:0 16px 38px rgba(8,10,34,.34);text-shadow:0 1px 10px rgba(8,10,34,.35);color:#fff}
+ .ub-scope{padding:.3rem .75rem;font-size:.68rem}
+ .ub-slide-copy h3{font-size:1.34rem;line-height:1.1;margin:.55rem 0 .32rem;color:#fff}
+ .ub-slide-copy p{font-size:.9rem;line-height:1.45;color:rgba(255,255,255,.92);margin-bottom:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .ub-slide-link{padding:.58rem 1.15rem;font-size:.92rem}
+ .ub-carousel-ui{position:absolute;left:auto;right:12px;bottom:12px;width:auto;margin:0;padding:.32rem .45rem;flex-wrap:nowrap;gap:.3rem;background:rgba(12,14,44,.46);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-radius:999px;box-shadow:0 12px 30px rgba(8,10,34,.30)}
+ .ub-progress{position:static;order:0;flex:0 0 22px;height:3px;margin:0 2px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+ .ub-carousel-btn{width:36px;height:36px;flex-basis:36px;background:transparent;border:0;color:#fff;box-shadow:none}
+ .ub-carousel-btn:hover{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+ .ub-dots{flex:none;justify-content:center;margin:0 .2rem;gap:.32rem}
+ .ub-dot{width:6px;height:6px;min-height:6px;background:rgba(255,255,255,.45)}
+ .ub-dot[aria-current="true"]{width:20px}
+ .ub-counter{position:static;padding:0 .3rem;background:transparent;border:0;color:#fff;font-size:.72rem;backdrop-filter:none;-webkit-backdrop-filter:none}
+}

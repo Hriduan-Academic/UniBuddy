@@ -801,3 +801,16 @@ html[data-theme=dark] .faculty-stat{color:#e8e6ff}
 .ub-place-figure{max-width:min(560px,100%);box-sizing:border-box}
 .ub-place-figure figcaption{padding:12px 16px 14px;font-size:14px;line-height:1.5;color:var(--muted);background:var(--surface);box-sizing:border-box;overflow-wrap:anywhere}
 .ub-place-figure img{aspect-ratio:auto}
+
+/* Founder 2026-12-28 14:44: floating Buddy never disappears mid-scroll.
+   While header/control bar are hidden Buddy stays continuously visible.
+   Overlap clearance now shifts and shrinks Buddy slightly instead of
+   fading it out. It disappears only when chrome returns. */
+@media(max-width:760px){
+ html.ub-chrome-hidden .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ html.ub-chrome-hidden.ub-buddy-clearing .floating-ai{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-10px,-6px) scale(.82)!important}
+ .bottom-nav{grid-template-columns:repeat(6,1fr)!important}
+ .bottom-nav .ub-bottom-item{font-size:10.5px;padding-inline:1px}
+ .bottom-nav .ub-bottom-item svg{width:24px;height:24px}
+}
+@media(max-width:380px){.bottom-nav .ub-bottom-item{font-size:10px}}
