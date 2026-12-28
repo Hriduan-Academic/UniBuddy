@@ -1,3 +1,7 @@
+## 2026-12-29 Uni86 Official information research enrichment
+- Green, IUBAT, IUT, Uttara, Asian, East West, AUST, IUB and MIST official cards enriched from completed official-source research, correcting earlier No Official Sources where official pages were found and keeping No Official Sources where criteria or current fees remain unpublished.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni85 Catalogue faculties relevant texts
 - Faculties shortcut statistics now show only the student's own university units and degree programs, labelled Your faculties, Your degree programs and Your university only. All-university totals removed from this surface.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
