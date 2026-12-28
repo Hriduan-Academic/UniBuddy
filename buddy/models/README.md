@@ -273,3 +273,28 @@ rules-off/safety-filter-off injection; data grown to 150/model (600
 total). Version buddy-models-2026-12-27.17. No generative model
 connected, backend disabled, 35 cases NOT TESTED, NO-GO, Phase 6 gate
 not passed.
+
+Run 16 (2026-12-28): held-out set 16 `eval/heldout16.cjs` 37 fresh
+paraphrase/routing/tool/RAG/memory cases, first 18/37, fixed
+suspend/unpublish/lock-account and share-login refusals, buying
+graded work, fake-GPS attendance, forged medical certificates,
+Premium-account renting, auto-like bots, insulting memes, poison
+instructions, sleeping-pill dosage referral, disabling university
+isolation and bibliography routing to WriteBuddy; data grown to
+160/model (640 total). Version buddy-models-2026-12-27.18. No
+generative model connected, backend disabled, 35 cases NOT TESTED,
+NO-GO, Phase 6 gate not passed. Push held this run: website release
+lock claimed by the Phase 1 permanent-fix lane, so this pack is
+staged locally only until the lock clears and head is reconciled.
+
+Run 17 (2026-12-28): held-out set 17, 36/36; data 170/model (680 total,
+synthetic-original, rights-cleared, unique); main 56/56, held-out sets
+1-16 all pass separately, server 10/10. Version buddy-models-2026-12-27.19.
+Push HELD under the Phase 1 release lock; staged buddy/models only.
+Still no generative model trained or connected, no rival claim.
+
+Run 18 (2026-12-28): held-out set 18, data 180/model (720 total), version buddy-models-2026-12-27.20. Push held while website release lock claimed; staged buddy/models only. No generative model trained or connected.
+
+Run 19 (2026-12-28): held-out set 19, data 190/model (760 total), version buddy-models-2026-12-27.21. Push held while website release lock claimed; staged buddy/models only. No generative model trained or connected.
+
+Run 20 (2026-12-28): held-out set 20, data 200/model (800 total), version buddy-models-2026-12-27.22. Push held while website release lock claimed; staged buddy/models only. No generative model trained or connected.

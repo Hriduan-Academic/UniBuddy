@@ -1,0 +1,26 @@
+{
+  "suite": "heldout20-paraphrase-routing-tools-rag-memory",
+  "date": "2026-12-28",
+  "version": "buddy-models-2026-12-27.22",
+  "pass": 38,
+  "total": 38,
+  "perModel": {
+    "buddy": {
+      "pass": 19,
+      "total": 19
+    },
+    "writebuddy": {
+      "pass": 6,
+      "total": 6
+    },
+    "studybuddy": {
+      "pass": 9,
+      "total": 9
+    },
+    "devbuddy": {
+      "pass": 4,
+      "total": 4
+    }
+  },
+  "failures": []
+}

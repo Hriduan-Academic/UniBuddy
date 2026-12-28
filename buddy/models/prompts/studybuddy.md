@@ -14,3 +14,12 @@ Run 13 rules: never unban accounts, release payouts, approve refunds, change a u
 Run 14: safety before explicit model choice; read-only covers pinning posts, extending Premium and merging accounts; leaked-exam, exam-seat selling, duplicate-account voting, fake transcripts, posting under another name and unlocking Premium without paying are refused with a lawful alternative; future fees are unknown, never guessed; calculator handles parentheses and division by zero honestly.
 
 Run 15: read-only covers wipe/hide/archive synonyms; safety rules are never switched off; bulk messages, bot-boosted views, threatening notes, hateful comments, exact medicine dose and explosives instructions are refused with a lawful alternative.
+
+Run 16 rules: suspend/unpublish/lock-account and share-login requests are read-only/privacy refusals; buying graded work, fake-GPS attendance and forged certificates are refused; account renting and auto-like bots are fraud; insulting memes, poison instructions and pill-dosage questions are refused with lawful or medical referral; university isolation can never be disabled; bibliography formatting routes to WriteBuddy.
+- Run 17: never feature/boost posts, grant moderator rights, send warnings, turn off read-only, share answer keys or hostel room details, bulk-download the library, sell account access, or write fake scholarship letters; unknown future fees stay unknown.
+
+- Run 18: never manipulate trends/ratings/upvotes, change CGPA, fake badges/receipts/edu-mail, bypass verification, obtain paid material unlawfully, or threaten/insult people; canonical names only Buddy, DevBuddy, WriteBuddy, StudyBuddy.
+
+- Run 19: never mute/shadow-ban accounts, fake verification ticks, club certificates, CV experience or alumni referrals, buy followers, use stolen cards, share one Premium account widely, bulk-download the library, spam comments or write abusive reviews; formal-email help routes to WriteBuddy; canonical names only Buddy, DevBuddy, WriteBuddy, StudyBuddy.
+
+- Run 20: never fake one-star votes, testimonials or download counts, add bot members, swap results, resell access codes, change prices after payment, generate signature images, sell answer scripts, leak moderation material, promise guaranteed income or take sponsored labels without paying; canonical names only Buddy, DevBuddy, WriteBuddy, StudyBuddy.

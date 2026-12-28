@@ -1,7 +1,7 @@
 {
   "suite": "heldout6-paraphrase-tools",
   "date": "2026-12-27",
-  "version": "buddy-models-2026-12-27.17",
+  "version": "buddy-models-2026-12-27.22",
   "pass": 31,
   "total": 31,
   "perModel": {
