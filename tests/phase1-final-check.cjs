@@ -35,8 +35,8 @@ ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parit
 // 33 static (incl. Scholar tab) + JS create button = 34 header controls, 31 footer links;
 // low-data footer 32; legal shell 7/6. Visible per breakpoint measured
 // live in phase1-final-evidence-2026-12-28: phone 360/390/430 header 8
-// visible, desktop 1440 header 13 visible, footer 31 visible all widths.
-const EXPECTED_VISIBLE = { 360: [6, 31], 390: [6, 31], 430: [6, 31], 1440: [13, 31] }; // mobile header: menu, brand, search, notifications, mode, account
+// visible, desktop 1440 header 14 visible, footer 31 visible all widths.
+const EXPECTED_VISIBLE = { 360: [7, 31], 390: [7, 31], 430: [7, 31], 1440: [14, 31] }; // mobile header: menu, brand, search, notifications, mode, account, create; desktop adds section 2
 ok(Object.keys(EXPECTED_VISIBLE).length === 4, 'visible count pins for 360/390/430/1440');
 let standard = 0, legal = 0;
 for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'creator.html')) { // creator.html is a redirect stub, not a shell page
@@ -50,5 +50,7 @@ for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'cr
 }
 ok(standard === 55, 'standard shell pages pin 55, got ' + standard);
 ok(legal === 10, 'legal shell pages pin 10, got ' + legal);
-ok(js.includes("create.className = 'ub-icon-btn ub-phone-only ub-create-btn'"), 'JS create button makes header DOM 34');
+ok(js.includes("create.className = 'ub-icon-btn ub-create-btn'"), 'JS create button in header section 3 makes header DOM 34');
+ ok(!js.includes("['upload', 'Create'"), 'Create removed from mobile control bar');
+ ok(css.includes('grid-template-columns:repeat(8,minmax(0,1fr))'), 'mobile control bar fits eight buttons');
 console.log(`phase1-final: ${n}/${n} checks passed`);

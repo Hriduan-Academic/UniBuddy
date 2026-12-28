@@ -187,15 +187,17 @@
     const menuToggle = actions.querySelector('.menu-toggle');
     const brand = header.querySelector('.brand');
     if (menuToggle && brand) brand.before(menuToggle);
-    // Create (+) shortcut, first in the action row on phone.
+    // Founder 2026-12-28 16:14: Create lives in header section 3 on
+    // desktop and mobile, after Search, Notifications, Mode, Account.
     if (!actions.querySelector('.ub-create-btn')) {
       const create = document.createElement('a');
-      create.className = 'ub-icon-btn ub-phone-only ub-create-btn';
+      create.className = 'ub-icon-btn ub-create-btn';
       create.href = 'upload';
       create.setAttribute('aria-label', 'Create or upload');
       create.title = 'Create';
       create.innerHTML = ubSvg('create');
-      actions.prepend(create);
+      const account = actions.querySelector('.ub-account-btn');
+      if (account) account.after(create); else actions.append(create);
     }
     // Preview badge on the phone messages icon. Sample only, no real unread.
     const messages = actions.querySelector('a[href="messages"]');
@@ -216,7 +218,7 @@
 
     // Mobile control bar = desktop header section 2 shortcuts in exact
     // desktop sequence: Home, Courses, Library, Buddy, Scholar,
-    // Community, Messages, Creator. Create stays last, no button removed.
+    // Community, Messages, Creator. Create is in header section 3.
     const bottom = document.querySelector('.bottom-nav');
     if (bottom && bottom.dataset.ubMobileChrome !== 'true') {
       bottom.dataset.ubMobileChrome = 'true';
@@ -230,8 +232,7 @@
         ['scholar', 'Scholar', ubSvg('scholar')],
         ['community', 'Community', ubSvg('community')],
         ['messages', 'Messages', ubSvg('messages')],
-        ['earn', 'Creator', ubSvg('creator')],
-        ['upload', 'Create', ubSvg('create')]
+        ['earn', 'Creator', ubSvg('creator')]
       ];
       bottom.replaceChildren(...items.map(([href, label, iconHtml]) => {
         const a = document.createElement('a');

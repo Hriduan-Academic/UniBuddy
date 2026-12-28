@@ -14,7 +14,7 @@ ok(css.includes('.header-inner .menu-toggle{order:1'), 'menu left');
 ok(css.includes('.header-inner .brand{order:2'), 'wordmark after menu');
 ok(css.includes('.header-actions{order:3'), 'actions right');
 // Bottom bar set keeps Buddy + Creator reachable on phone
-for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'library', 'Library'", "'ai', 'Buddy'", "'scholar', 'Scholar'", "'community', 'Community'", "'messages', 'Messages'", "'earn', 'Creator'", "'upload', 'Create'"])
+for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'library', 'Library'", "'ai', 'Buddy'", "'scholar', 'Scholar'", "'community', 'Community'", "'messages', 'Messages'", "'earn', 'Creator'"])
   ok(js.includes(route), `bottom route ${route}`);
 ok(js.includes('aria-current'), 'active state');
 // Scroll logic: top always visible, down hides past threshold, up shows
@@ -40,7 +40,10 @@ if(!(buddyAt>-1&&scholarAt>buddyAt))throw new Error('Scholar right of Buddy orde
 console.log('mobile control bar order Buddy then Scholar pinned');
 
 // Founder 16:05 mobile header sections + exact desktop sequence
-const seq=['Home','Courses','Library','Buddy','Scholar','Community','Messages','Creator','Create'];
+const seq=['Home','Courses','Library','Buddy','Scholar','Community','Messages','Creator'];
+if(uiJs.includes("['upload', 'Create'"))throw new Error('Create still in control bar');
+if(!uiJs.includes('account.after(create)'))throw new Error('Create not after Account in header section 3');
+if(!css.includes('grid-template-columns:repeat(8,minmax(0,1fr))'))throw new Error('control bar eight-button fit');
 let at=-1; for(const label of seq){const i=uiJs.indexOf(`'${label}'`,at+1); if(!(i>at))throw new Error('control sequence '+label); at=i;}
-for(const m of ['.header-actions .header-search{order:1','.header-actions .ub-bell{order:2','.header-actions .theme-toggle{order:3','.header-actions .ub-account-btn{order:4','.header-inner .brand-icon{display:grid!important','ub-account-spark']) if(!css.includes(m))throw new Error('mobile header/account pin '+m);
+for(const m of ['.header-actions .header-search{order:1','.header-actions .ub-bell{order:2','.header-actions .theme-toggle{order:3','.header-actions .ub-account-btn{order:4','.header-actions .ub-create-btn{order:5','.header-inner .brand-icon{display:grid!important','ub-account-spark']) if(!css.includes(m))throw new Error('mobile header/account pin '+m);
 console.log('mobile header sections and exact sequence pinned');
