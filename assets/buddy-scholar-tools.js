@@ -1,5 +1,5 @@
-/* UniBuddy Buddy Scholar tools, 2026-12-28.
-   Every Buddy model can call UniBuddy Scholar and Citations as read-only
+/* UniBuddy Buddy Uni Scholar, 2026-12-28.
+   Every Buddy model can call Uni Scholar and Citations as read-only
    tools. Public scholarly metadata only: no private or own-university
    files are sent to scholarly APIs, and own-university document answers
    stay isolated and cited separately. Answers cite a source or say the
@@ -60,7 +60,7 @@
   function formatAnswer(records, instruction) {
     var list = (records || []).filter(function (r) { return r && r.title; });
     if (!list.length) {
-      return { status: 'unknown', text: 'Unknown. UniBuddy Scholar found no matching source, so Buddy will not invent one.', citations: [] };
+      return { status: 'unknown', text: 'Unknown. Uni Scholar found no matching source, so Buddy will not invent one.', citations: [] };
     }
     var lines = list.slice(0, 5).map(function (r, i) {
       var flags = r.integrityFlags && r.integrityFlags.length ? ' Integrity flag: ' + r.integrityFlags.join(', ') + '.' : '';
@@ -79,7 +79,7 @@
   }
 
   function citationFor(record, style) {
-    var r = normaliseWork(record, (record && record.source) || 'UniBuddy Scholar', record && record.retrievedAt);
+    var r = normaliseWork(record, (record && record.source) || 'Uni Scholar', record && record.retrievedAt);
     var s = STYLES.indexOf(style) >= 0 ? style : 'APA 7';
     var authors = r.authors.join(', ');
     var missing = [];

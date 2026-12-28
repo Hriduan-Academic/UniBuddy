@@ -282,3 +282,18 @@ html[data-theme="dark"] .ub-scholar-credit{background:#23233a;color:#d6d3de}
 @media(max-width:640px){.ub-scholar-tabs{border-radius:22px}.ub-scholar-mode{padding:.55rem .35rem;font-size:.92rem}.ub-scholar-search{border-radius:26px}.ub-scholar-go{flex:1 1 100%}.ub-scholar-advanced summary small{display:none}.ub-scholar-filters{grid-template-columns:1fr 1fr}.ub-scholar-check{grid-column:span 1}}
 @media(prefers-reduced-motion:reduce){.ub-scholar-mode,.ub-scholar-advanced summary::after{transition:none}}
 @media(max-width:640px){.ub-scholar-search input[type="search"]{flex:1 1 calc(100% - 3rem)}.ub-scholar-search-icon{top:31px}}
+
+/* Founder 2026-12-28 19:57 uni35 Uni Scholar: professional icon,
+   stylish slogan, richer button colours and designs. */
+.ub-scholar-hero .section-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:999px;background:linear-gradient(135deg,rgb(108 92 231/.14),rgb(14 159 138/.16));border:1px solid rgb(108 92 231/.30);font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.ub-scholar-hero .section-kicker::before{content:"";width:26px;height:26px;border-radius:8px;background:url(brand/uni-scholar-icon.svg) center/cover no-repeat;box-shadow:0 5px 12px rgb(89 83 200/.35)}
+.ub-scholar-hero h1{font-weight:900;line-height:1.08}
+.ub-scholar-hero h1 .ub-grad{background:linear-gradient(92deg,#4f46c8,#6c5ce7 35%,#0e9f8a 75%,#f2a900);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ub-scholar-mode{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.ub-scholar-mode:hover{transform:translateY(-1px)}
+.ub-scholar-mode[data-scholar-tab="papers"][aria-selected="true"]{background:linear-gradient(135deg,#4f46c8,#6c5ce7);box-shadow:0 8px 20px rgb(89 83 200/.40)}
+.ub-scholar-mode[data-scholar-tab="journals"][aria-selected="true"]{background:linear-gradient(135deg,#0b7d6c,#14b8a6);box-shadow:0 8px 20px rgb(14 159 138/.40)}
+.ub-scholar-mode[data-scholar-tab="authors"][aria-selected="true"]{background:linear-gradient(135deg,#e8890c,#ff6b5e);box-shadow:0 8px 20px rgb(242 140 40/.42)}
+.ub-scholar-go{background:linear-gradient(135deg,#4f46c8,#6c5ce7 55%,#0e9f8a);box-shadow:0 10px 24px rgb(89 83 200/.42),inset 0 1px 0 rgb(255 255 255/.5);transition:transform .16s ease,box-shadow .16s ease}
+.ub-scholar-go:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgb(89 83 200/.50),inset 0 1px 0 rgb(255 255 255/.6)}
+@media(prefers-reduced-motion:reduce){.ub-scholar-mode,.ub-scholar-go{transition:none}.ub-scholar-mode:hover,.ub-scholar-go:hover{transform:none}}

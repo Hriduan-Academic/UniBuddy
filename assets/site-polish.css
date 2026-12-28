@@ -1702,3 +1702,11 @@ html[data-theme="dark"] .ub-footer-campus,html[data-theme="dark"] .footer-bottom
 .directory-arrow .ui-icon-arrow-right,.directory-heading>a span .ui-icon-arrow-right{width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;transform:none!important}
 .directory-arrow .ui-icon-arrow-right svg{width:16px;height:16px;stroke-width:2.6}
 .directory-card>.directory-arrow>.ui-icon-arrow-right,.directory-heading>a>span>.ui-icon-arrow-right{width:16px!important;height:16px!important;background:transparent!important;box-shadow:none!important;border:0!important}
+
+/* Founder 2026-12-28 19:57 uni35 Uni Scholar icon buttons like
+   Buddy icon buttons throughout the platform. */
+.ub-scholar-tab-icon{width:30px;height:30px;border-radius:9px;object-fit:contain}
+.ub-scholar-bottom-icon{width:30px;height:30px;border-radius:9px;object-fit:contain}
+.ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:100%;height:100%;border-radius:8px;object-fit:contain}
+.ub-legal-scholar-icon{background:transparent!important;box-shadow:none!important}
+.ub-legal-scholar-icon img{width:100%;height:100%;border-radius:14px;object-fit:contain}

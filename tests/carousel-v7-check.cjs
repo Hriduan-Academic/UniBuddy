@@ -6,7 +6,7 @@ ok(css===pub,'root/public carousel css parity');
 ok(css.includes('Carousel v8'),'v8 desktop-like mobile marker');ok(css.includes('height:clamp(308px,86vw,360px)'),'mobile desktop composition height');ok(css.includes('bottom:64px'),'glass panel above floating controls');
 ok(css.includes('background:linear-gradient(145deg,rgba(18,20,56,.66)'),'dark glass copy panel like desktop');ok(css.includes('data-index="3"'),'per-slide accents');
 ok(css.includes('.ub-counter{position:absolute'),'counter chip');ok(js.includes('root.dataset.index=index'),'accent index sync');
-ok(idx.includes('uni34')&&pidx.includes('uni34'),'cache bust uni34');ok(!idx.includes('premium7'),'no premium7');
+ok(idx.includes('uni35')&&pidx.includes('uni35'),'cache bust uni35');ok(!idx.includes('premium7'),'no premium7');
 ok(polish.includes('theme glyph paint fix'),'theme glyph fix');ok(polish.includes('place-items:center'),'theme glyph centred');
 ok(css.includes('prefers-reduced-motion'),'reduced motion');
 console.log(`carousel-v7 ${n-f}/${n}`);process.exit(f?1:0);

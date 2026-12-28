@@ -13,7 +13,7 @@ ok(css.includes('.header-inner .menu-toggle{order:1'), 'menu left');
 ok(css.includes('.header-inner .brand{order:2'), 'wordmark after menu');
 ok(css.includes('.header-actions{order:3'), 'actions right');
 // Bottom bar set keeps Buddy + Creator reachable on phone
-for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'library', 'Library'", "'ai', 'Buddy'", "'scholar', 'Scholar'", "'community', 'Community'", "'messages', 'Messages'", "'earn', 'Creator'"])
+for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'library', 'Library'", "'ai', 'Buddy'", "'scholar', 'Uni Scholar'", "'community', 'Community'", "'messages', 'Messages'", "'earn', 'Creator'"])
   ok(js.includes(route), `bottom route ${route}`);
 ok(js.includes('aria-current'), 'active state');
 // Scroll logic: top always visible, down hides past threshold, up shows
@@ -34,12 +34,12 @@ ok(css.includes('@media(max-width:430px)'), 'small phone sizing, no clipping');
 console.log(`mobile-chrome: ${n}/${n} checks passed`);
 // Founder 2026-12-28 15:21: Scholar immediately right of Buddy on mobile control bar; desktop floating Buddy unchanged
 const uiJs=require('node:fs').readFileSync('assets/site-ui.js','utf8');
-const buddyAt=uiJs.indexOf("['ai', 'Buddy'"),scholarAt=uiJs.indexOf("['scholar', 'Scholar'");
+const buddyAt=uiJs.indexOf("['ai', 'Buddy'"),scholarAt=uiJs.indexOf("['scholar', 'Uni Scholar'");
 if(!(buddyAt>-1&&scholarAt>buddyAt))throw new Error('Scholar right of Buddy order');
 console.log('mobile control bar order Buddy then Scholar pinned');
 
 // Founder 16:05 mobile header sections + exact desktop sequence
-const seq=['Home','Courses','Library','Buddy','Scholar','Community','Messages','Creator'];
+const seq=['Home','Courses','Library','Buddy','Uni Scholar','Community','Messages','Creator'];
 if(uiJs.includes("['upload', 'Create'"))throw new Error('Create still in control bar');
 if(!uiJs.includes('search.after(create)'))throw new Error('Create not after Search in header section 3');
 if(!css.includes('grid-template-columns:repeat(8,minmax(0,1fr))'))throw new Error('control bar eight-button fit');
