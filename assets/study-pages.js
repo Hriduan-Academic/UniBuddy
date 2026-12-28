@@ -65,7 +65,7 @@ if($('ubxCourseGrid')){
   branch.replaceChildren(new Option('All branches',''));names.forEach(n=>branch.append(new Option(`${n} (${prog.courses.filter(c=>branchOf(prog,c)===n).length})`,n)));}
  function render(){const text=q.value.trim().toLowerCase();
   let list=prog.courses.filter(c=>(!type.value||typeOf(prog,c)===type.value)&&(!sem.value||String(c.semester??'').trim()===sem.value)
-   &&(!branch.value||branchOf(prog,c)===branch.value)&&(!savedOnly||savedSet().has((c.code||'')+'|'+(c.title||'')))&&((c.code||'')+' '+(c.title||'')).toLowerCase().includes(text));
+   &&(!branch.value||branchOf(prog,c)===branch.value)&&(!savedOnly||savedSet().has((c.code||'')+'|'+(c.title||'')))&&text.split(/\s+/).filter(Boolean).every(w=>((c.code||'')+' '+(c.title||'')).toLowerCase().includes(w)));
   list.sort((a,b)=>sort.value==='code'?String(a.code||'').localeCompare(String(b.code||'')):sort.value==='semester'
    ?((/^\d+$/.test(a.semester)?+a.semester:999)-(/^\d+$/.test(b.semester)?+b.semester:999))||String(a.code||'').localeCompare(String(b.code||''))
    :String(a.title||'').localeCompare(String(b.title||'')));
@@ -98,6 +98,7 @@ if($('ubxCourseGrid')){
   if(q.value.trim())chips.push('Search: '+q.value.trim());
   $('ubxActiveFilters').innerHTML=chips.map(c=>'<span class="ubx-chip static"></span>').join('');
   [...$('ubxActiveFilters').children].forEach((el,i)=>el.textContent=chips[i]);}
+ const initialQuery=new URLSearchParams(location.search).get('q');if(initialQuery)q.value=initialQuery;
  const sel=degreeSelectors($('ubxUniversity'),$('ubxDegree'),p=>{prog=p;page=1;fillFilters();render()});
  prog=sel.current();fillFilters();render();
  [type,sem,branch,sort].forEach(el=>el.addEventListener('change',()=>{page=1;render()}));

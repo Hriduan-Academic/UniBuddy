@@ -708,11 +708,17 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
     document.querySelectorAll('.header-search').forEach(el => { el.setAttribute('aria-haspopup', 'dialog'); el.setAttribute('title', 'Search UniBuddy (Ctrl+K)'); });
+    const openFromTrigger = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (event.button !== undefined && event.button !== 0)) return;
+      event.preventDefault(); event.stopPropagation(); open();
+    };
+    // Direct listener on the button itself, plus delegated capture as
+    // backup if the header is rebuilt. Search must never depend on
+    // one registration path surviving.
+    document.querySelectorAll('.header-search').forEach(el => el.addEventListener('click', openFromTrigger));
     document.addEventListener('click', event => {
       const el = event.target.closest ? event.target.closest('.header-search') : null;
-      if (!el) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault(); event.stopPropagation(); open();
+      if (el) openFromTrigger(event);
     }, true);
     overlay.querySelector('[data-close]').addEventListener('click', close);
     overlay.querySelector('.ub-search-close').addEventListener('click', close);
@@ -753,11 +759,13 @@
     });
     row.appendChild(a); main.prepend(row);
   }
-    initBackButton();
-    initGlobalSearch();
-    buildMobileChrome();
-    initSideMenuAndFooter();
-    initBuddyPosition();
+    // Search first and isolated: a failure in any other shell
+    // feature must never leave the Search button dead.
+    try { initGlobalSearch(); } catch (error) { /* search page link remains */ }
+    try { initBackButton(); } catch (error) {}
+    try { buildMobileChrome(); } catch (error) {}
+    try { initSideMenuAndFooter(); } catch (error) {}
+    try { initBuddyPosition(); } catch (error) {}
     // Floating Buddy position stays fixed during scrolling (founder
     // 2026-12-28 15:54 shake fix): no clearance shift is applied.
     runIcons();
