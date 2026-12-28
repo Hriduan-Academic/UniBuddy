@@ -3,33 +3,42 @@
   var shell=document.querySelector('.ub-buddy-shell');
   var scrim=document.querySelector('.ub-rail-scrim');
   var rail=document.querySelector('.ub-buddy-rail');
-  var railHome=rail?rail.parentNode:null;
-  // Founder 2026-12-28 21:22 uni46: chat side menu must open in
-  // its precise place: full-height left drawer above header and
-  // control bar. Portal rail+scrim to body at drawer widths so
-  // no ancestor transform or overflow can offset it.
+  var trigger=document.querySelector('[data-toggle-rail]');
+  // Founder 2026-12-28 21:35 uni49: Buddy side menu opens
+  // from the 3-dot trigger itself, not from the header. Portal
+  // rail+scrim to body and anchor the panel to the trigger's
+  // exact viewport position at every width.
+  function anchorRail(){
+    if(!rail||!trigger)return;
+    var r=trigger.getBoundingClientRect();
+    var right=Math.max(12,window.innerWidth-r.right);
+    var panelRight=window.innerWidth-right;
+    var originX=Math.max(14,panelRight-(r.left+r.width/2));
+    rail.style.setProperty('--ub-rail-top',Math.round(r.bottom+10)+'px');
+    rail.style.setProperty('--ub-rail-right',Math.round(right)+'px');
+    rail.style.setProperty('--ub-rail-origin-x',Math.round(originX)+'px');
+  }
   function placeRail(){
     if(!rail)return;
-    if(window.innerWidth<=1100){document.body.appendChild(scrim);document.body.appendChild(rail);}
-    else if(rail.parentNode!==railHome){railHome.insertBefore(scrim,railHome.firstChild);railHome.insertBefore(rail,scrim.nextSibling);setRail(false);}
+    document.body.appendChild(scrim);document.body.appendChild(rail);anchorRail();
   }
-  function setRail(open){
+  function setRail(open,returnFocus){
+    var was=shell.classList.contains('rail-open');
     shell.classList.toggle('rail-open',open);
     document.body.classList.toggle('ub-rail-open',open);
     if(scrim)scrim.hidden=!open;
-    placeRail();window.addEventListener('resize',placeRail);
-  document.querySelectorAll('[data-toggle-rail]').forEach(function(b){b.setAttribute('aria-expanded',open);});
+    if(open)anchorRail();
+    document.querySelectorAll('[data-toggle-rail]').forEach(function(b){b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close Buddy menu':'Open Buddy menu');});
     document.body.style.overflow=open?'hidden':'';
+    if(!open&&was&&returnFocus&&trigger)trigger.focus();
   }
+  placeRail();window.addEventListener('resize',anchorRail);
   document.querySelectorAll('[data-toggle-rail]').forEach(function(b){
-    if(window.innerWidth<=1100)b.setAttribute('aria-expanded','false');
-    b.addEventListener('click',function(){
-      if(window.innerWidth<=1100){setRail(!shell.classList.contains('rail-open'));}
-      else{shell.classList.toggle('rail-hidden');b.setAttribute('aria-expanded',!shell.classList.contains('rail-hidden'));}
-    });});
-  document.querySelectorAll('[data-close-rail]').forEach(function(b){b.addEventListener('click',function(){setRail(false);});});
+    b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(){setRail(!shell.classList.contains('rail-open'));});});
+  document.querySelectorAll('[data-close-rail]').forEach(function(b){b.addEventListener('click',function(){setRail(false,true);});});
   document.querySelectorAll('.ub-buddy-rail a').forEach(function(a){a.addEventListener('click',function(){setRail(false);});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setRail(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setRail(false,true);});
   document.querySelectorAll('[data-toggle-context]').forEach(function(b){b.addEventListener('click',function(){
     shell.classList.toggle('context-hidden');b.setAttribute('aria-expanded',!shell.classList.contains('context-hidden'));
   });});

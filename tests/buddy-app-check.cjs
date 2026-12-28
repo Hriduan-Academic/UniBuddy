@@ -11,11 +11,11 @@ assert.strictEqual(new Set(ids).size,ids.length,'duplicate ids');
 const css=fs.readFileSync('assets/buddy-workspace.css','utf8');
 assert.strictEqual(css,fs.readFileSync('public/assets/buddy-workspace.css','utf8'));
 assert.strictEqual((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'css braces');
-for(const m of ['--buddy-ink:#ffffff','--buddy-muted:#d8d6ea','html[data-theme="dark"] .ub-dialog','.ub-quick-actions','.ub-buddy-shell.context-hidden','body:has(.ub-buddy-page) .floating-ai','@media(max-width:1100px)','translateX(-106%)','.ub-buddy-thread .ai-bubble.buddy','color:var(--buddy-ink)','@media(max-width:640px)']) assert(css.includes(m),'missing css '+m);
+for(const m of ['--buddy-ink:#ffffff','--buddy-muted:#d8d6ea','html[data-theme="dark"] .ub-dialog','.ub-quick-actions','.ub-buddy-shell.context-hidden','body:has(.ub-buddy-page) .floating-ai','@media(max-width:1100px)','--ub-rail-origin-x','.ub-buddy-thread .ai-bubble.buddy','color:var(--buddy-ink)','@media(max-width:640px)']) assert(css.includes(m),'missing css '+m);
 const js=fs.readFileSync('assets/buddy-app.js','utf8');
 assert.strictEqual(js,fs.readFileSync('public/assets/buddy-app.js','utf8'));
 assert(!/fetch\(|XMLHttpRequest/.test(js),'preview JS must not send');
-for(const m of ['setRail','data-close-rail','Escape','innerWidth<=1100']) assert(js.includes(m),'missing js '+m);
+for(const m of ['setRail','data-close-rail','Escape','anchorRail','getBoundingClientRect']) assert(js.includes(m),'missing js '+m);
 console.log('buddy-app-check PASS');
 
 for(const m of ['ub-icon-nav','ub-icon-tab','ub-footer-cols','ub-footer-col','20261228-nopreview','buddy-v5'])

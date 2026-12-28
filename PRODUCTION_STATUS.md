@@ -1,3 +1,8 @@
+## 2026-12-28 Uni49 Buddy menu from 3-dot trigger, UniScholar icon v2
+- Buddy side menu opens from the 3-dot trigger itself as an anchored panel below it, mobile and desktop, light and dark, instead of opening from the header.
+- UniScholar icon redesigned from scratch: circular geometric U monogram with citation node and segmented index ring, no cap, book or orbit.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni48 empty pending message centred
 - Empty and pending catalogue pages show the pending message centred with a better look wherever it appears, including Daffodil programs with no course list yet.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
