@@ -466,7 +466,7 @@
       ['Main', [['Home','./','homeimg'],['UniForge','earn','uniforgeimg'],['UniChat','messages','unichatimg'],['UniVerse','community','universeimg'],['Ask Buddy','ai','buddyimg'],['UniScholar','scholar','scholarimg'],['UniArchive','library','uniarchiveimg'],['Courses','courses','coursesimg']]],
       ['UniVerse', [['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart']]],
       ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam'],['Citations','cite','cite']]],
-      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','notificationsimg'],['Profile','profile','user'],['Account','login','id'],['Settings','settings','gear']]],
+      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','notificationsimg'],['Profile','profile','user'],['Account','login','accountimg'],['Settings','settings','gear']]],
       ['Support', [['Search','search','searchimg'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
       ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','layers']]]
     ];
@@ -483,7 +483,7 @@
         for (const [label, href, icon] of items) {
           const a = document.createElement('a'); a.href = href;
           if ((href === './' && (here === '' || here === 'index')) || href === hereRoute) a.setAttribute('aria-current','page');
-          const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : icon === 'unichatimg' ? '<img src="assets/brand/unichat-icon.svg?v=20261229-uni74" alt="">' : icon === 'homeimg' ? '<img src="assets/brand/home-icon.svg?v=20261229-uni77" alt="">' : icon === 'uniforgeimg' ? '<img src="assets/brand/uniforge-icon.svg?v=20261229-uni79" alt="">' : icon === 'uniarchiveimg' ? '<img src="assets/brand/uniarchive-icon.svg?v=20261229-uni79" alt="">' : icon === 'coursesimg' ? '<img src="assets/brand/courses-icon.svg?v=20261229-uni77" alt="">' : icon === 'searchimg' ? '<img src="assets/brand/search-icon.svg?v=20261229-uni77" alt="">' : icon === 'notificationsimg' ? '<img src="assets/brand/notifications-icon.svg?v=20261229-uni77" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+          const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : icon === 'unichatimg' ? '<img src="assets/brand/unichat-icon.svg?v=20261229-uni74" alt="">' : icon === 'homeimg' ? '<img src="assets/brand/home-icon.svg?v=20261229-uni77" alt="">' : icon === 'uniforgeimg' ? '<img src="assets/brand/uniforge-icon.svg?v=20261229-uni79" alt="">' : icon === 'uniarchiveimg' ? '<img src="assets/brand/uniarchive-icon.svg?v=20261229-uni79" alt="">' : icon === 'coursesimg' ? '<img src="assets/brand/courses-icon.svg?v=20261229-uni77" alt="">' : icon === 'searchimg' ? '<img src="assets/brand/search-icon.svg?v=20261229-uni77" alt="">' : icon === 'notificationsimg' ? '<img src="assets/brand/notifications-icon.svg?v=20261229-uni77" alt="">' : icon === 'accountimg' ? '<img src="assets/brand/account-icon.svg?v=20261229-uni80" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
           a.innerHTML = '<span class="ub-menu-icon" aria-hidden="true">' + glyph + '</span><span>' + label + '</span>';
           menu.append(a);
         }
@@ -523,14 +523,14 @@
     });
     // Founder 2026-12-28 18:30: every footer button carries its own
     // icon before its name (never the same dot), same as side menu.
-    const footerIcons = {'./':'homeimg',courses:'coursesimg',library:'uniarchiveimg',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'universeimg',messages:'unichatimg',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save','earn#create':'upload',earn:'uniforgeimg',notifications:'notificationsimg',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'searchimg',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
+    const footerIcons = {'./':'homeimg',courses:'coursesimg',library:'uniarchiveimg',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'universeimg',messages:'unichatimg',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save','earn#create':'upload',earn:'uniforgeimg',notifications:'notificationsimg',profile:'user',login:'accountimg',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'searchimg',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
     document.querySelectorAll('.ub-footer-col a, .footer-bottom a').forEach(a => {
       if (a.querySelector('.ub-footer-icon')) return;
       const icon = footerIcons[a.getAttribute('href')];
-      if (!icon || (icon !== 'buddyimg' && icon !== 'scholarimg' && icon !== 'universeimg' && icon !== 'unichatimg' && icon !== 'homeimg' && icon !== 'uniforgeimg' && icon !== 'uniarchiveimg' && icon !== 'coursesimg' && icon !== 'searchimg' && icon !== 'notificationsimg' && !paths[icon])) return;
+      if (!icon || (icon !== 'buddyimg' && icon !== 'scholarimg' && icon !== 'universeimg' && icon !== 'unichatimg' && icon !== 'homeimg' && icon !== 'uniforgeimg' && icon !== 'uniarchiveimg' && icon !== 'coursesimg' && icon !== 'searchimg' && icon !== 'notificationsimg' && icon !== 'accountimg' && !paths[icon])) return;
       const span = document.createElement('span');
       span.className = 'ub-footer-icon'; span.setAttribute('aria-hidden','true');
-      span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : icon === 'unichatimg' ? '<img src="assets/brand/unichat-icon.svg?v=20261229-uni74" alt="">' : icon === 'homeimg' ? '<img src="assets/brand/home-icon.svg?v=20261229-uni77" alt="">' : icon === 'uniforgeimg' ? '<img src="assets/brand/uniforge-icon.svg?v=20261229-uni79" alt="">' : icon === 'uniarchiveimg' ? '<img src="assets/brand/uniarchive-icon.svg?v=20261229-uni79" alt="">' : icon === 'coursesimg' ? '<img src="assets/brand/courses-icon.svg?v=20261229-uni77" alt="">' : icon === 'searchimg' ? '<img src="assets/brand/search-icon.svg?v=20261229-uni77" alt="">' : icon === 'notificationsimg' ? '<img src="assets/brand/notifications-icon.svg?v=20261229-uni77" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+      span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : icon === 'unichatimg' ? '<img src="assets/brand/unichat-icon.svg?v=20261229-uni74" alt="">' : icon === 'homeimg' ? '<img src="assets/brand/home-icon.svg?v=20261229-uni77" alt="">' : icon === 'uniforgeimg' ? '<img src="assets/brand/uniforge-icon.svg?v=20261229-uni79" alt="">' : icon === 'uniarchiveimg' ? '<img src="assets/brand/uniarchive-icon.svg?v=20261229-uni79" alt="">' : icon === 'coursesimg' ? '<img src="assets/brand/courses-icon.svg?v=20261229-uni77" alt="">' : icon === 'searchimg' ? '<img src="assets/brand/search-icon.svg?v=20261229-uni77" alt="">' : icon === 'notificationsimg' ? '<img src="assets/brand/notifications-icon.svg?v=20261229-uni77" alt="">' : icon === 'accountimg' ? '<img src="assets/brand/account-icon.svg?v=20261229-uni80" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
       a.prepend(span);
     });
     // Founder 2026-12-28 19:09: legal zone redesign. Copyright
@@ -707,12 +707,13 @@
       overlay.hidden = true; document.documentElement.classList.remove('ub-search-open');
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('title', 'Search UniBuddy (Ctrl+K)');
-    trigger.addEventListener('click', event => {
+    document.querySelectorAll('.header-search').forEach(el => { el.setAttribute('aria-haspopup', 'dialog'); el.setAttribute('title', 'Search UniBuddy (Ctrl+K)'); });
+    document.addEventListener('click', event => {
+      const el = event.target.closest ? event.target.closest('.header-search') : null;
+      if (!el) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault(); open();
-    });
+      event.preventDefault(); event.stopPropagation(); open();
+    }, true);
     overlay.querySelector('[data-close]').addEventListener('click', close);
     overlay.querySelector('.ub-search-close').addEventListener('click', close);
     input.addEventListener('input', () => build(input.value));

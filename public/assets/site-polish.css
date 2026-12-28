@@ -2050,7 +2050,7 @@ body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-unichat-tab-icon{back
 }
 /* Global search overlay: one instant search from the header button,
    UniBuddy indigo-teal-amber identity, light and dark. */
-.ub-search-overlay{position:fixed;inset:0;z-index:400;display:grid;justify-items:center;align-items:start;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
+.ub-search-overlay{position:fixed;inset:0;z-index:1000;display:grid;justify-items:center;align-items:start;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
 .ub-search-overlay[hidden]{display:none!important}
 .ub-search-backdrop{position:absolute;inset:0;background:rgb(10 12 38/.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ub-search-panel{position:relative;width:min(640px,100%);max-height:min(82dvh,720px);display:flex;flex-direction:column;background:var(--ub-surface,#fff);color:var(--ub-ink,#172554);border:1px solid var(--ub-line,#e8e6ec);border-radius:24px;box-shadow:0 24px 70px rgb(10 12 38/.35);overflow:hidden;margin-top:clamp(8px,8vh,72px)}
@@ -2078,3 +2078,6 @@ body .ub-icon-nav .ub-icon-tab img.ub-home-tab-icon,body .ub-icon-nav .ub-icon-t
 body .header-actions .ub-icon-btn img.ub-search-btn-icon,body .header-actions .ub-icon-btn img.ub-create-btn-icon,body .header-actions .ub-icon-btn img.ub-notifications-btn-icon{width:26px;height:26px;border-radius:50%;display:block}
 body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-home-tab-icon,body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-uniforge-tab-icon,body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-uniarchive-tab-icon,body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-courses-tab-icon{background:#fff;box-shadow:0 0 0 2px rgb(255 255 255/.9),0 0 0 5px rgb(14 159 138/.35)}
 .bottom-nav .ub-bottom-item[aria-current="page"] img.ub-home-tab-icon,.bottom-nav .ub-bottom-item[aria-current="page"] img.ub-uniforge-tab-icon,.bottom-nav .ub-bottom-item[aria-current="page"] img.ub-uniarchive-tab-icon,.bottom-nav .ub-bottom-item[aria-current="page"] img.ub-courses-tab-icon{background:#fff!important;border-radius:50%!important;box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important}
+
+.ub-account-btn-icon{width:30px;height:30px;border-radius:50%;display:block}
+.header-search img{pointer-events:none}
