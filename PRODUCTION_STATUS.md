@@ -1,3 +1,9 @@
+## 2026-12-28 Uni39 buttons, moon mode icon, circular Uni Scholar
+- Catalogue buttons have exactly centred labels with consistent right chevron chips; Find your space copy and arrows use one precise position system; heading action is a centred pill.
+- Header dark-mode look is a simple full-moon glyph with soft craters and no star; light mode keeps the sun.
+- Uni Scholar icon is circular everywhere, never square, with artwork inset so it is fully visible and never cut off in the side menu.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Buddy Scholar tools and connected-model registry
 - Every Buddy model can use UniBuddy Scholar and Citations as read-only tools: search, paper detail and citation generation for Buddy, DevBuddy and WriteBuddy; StudyBuddy also cited-by and related papers. Cite-or-unknown, provenance, licence and retraction flags, own-university isolation preserved, no private files sent to scholarly sources.
 - Connected-model registry is server side only: admin plus MFA connection flow, provider adapters plus generic OpenAI-compatible, connection test before key storage, encrypted secret store, exact provider-returned name and version shown only after connection, capability placement chat/code/writing/research/vision/tools, enable/disable/remove, health, internal rate and budget guardrails, redacted audit.

@@ -1745,3 +1745,34 @@ html[data-theme="dark"] .header-actions .theme-toggle::after{background:none;opa
  .ub-legal-reserve{min-height:27px}
  .ub-legal-col-a .ub-legal-links{margin-top:auto}
 }
+
+/* Founder 2026-12-28 20:22 uni39: catalogue and Find your space
+   button positions precise; dark mode uses a simple full-moon
+   glyph with soft craters and no star. */
+.ub-home-catalogue .ub-allinone-links{align-items:stretch}
+.ub-home-catalogue .ub-allinone-links a{position:relative;display:flex;align-items:center;justify-content:center;padding-inline:42px;text-align:center;line-height:1.2}
+.ub-home-catalogue .ub-allinone-links a::before{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgb(255 255 255/.24);box-shadow:inset 0 1px 0 rgb(255 255 255/.55);color:#fff;font-size:22px;font-weight:800;line-height:1;animation:none}
+.directory-heading{align-items:center}
+.directory-heading>a{min-height:42px;padding:6px 7px 6px 14px;border:1px solid var(--ub-line);border-radius:999px;background:var(--ub-surface);box-shadow:0 7px 18px rgb(89 83 200/.10);text-decoration:none;white-space:nowrap}
+.directory-heading>a span{flex:none}
+.directory-card{display:flex;flex-direction:column}
+.directory-card .directory-copy{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:58px;padding:12px 48px 12px 14px}
+.directory-card .directory-copy strong,.directory-card .directory-copy small{display:block}
+.directory-card .directory-arrow{right:12px!important;bottom:15px!important}
+html[data-theme="dark"] .header-actions .theme-toggle::before{width:19px;height:19px;border:0;background:radial-gradient(circle 2.2px at 35% 38%,#d9c98f 98%,transparent),radial-gradient(circle 1.5px at 62% 62%,#d9c98f 98%,transparent),radial-gradient(circle 1.1px at 55% 28%,#e7d9a8 98%,transparent),radial-gradient(circle at 38% 34%,#fff8d6,#f4d67c 78%);box-shadow:0 0 0 2px rgb(244 214 124/.18),0 0 12px 2px rgb(244 214 124/.42);transform:translate(-50%,-50%) rotate(0deg) scale(1)}
+html[data-theme="dark"] .header-actions .theme-toggle::after{background:none;opacity:0;transform:translate(-50%,-50%) scale(.4)}
+@media(max-width:760px){
+ .ub-home-catalogue .ub-allinone-links a{padding-inline:36px}
+ .ub-home-catalogue .ub-allinone-links a::before{right:8px;width:23px;height:23px;font-size:19px}
+ .directory-heading>a{min-height:40px;padding-left:12px}
+ .directory-card .directory-copy{min-height:56px;padding:11px 44px 11px 12px}
+ .directory-card .directory-arrow{right:10px!important;bottom:14px!important}
+}
+@media(prefers-reduced-motion:reduce){.ub-home-catalogue .ub-allinone-links a::before{animation:none!important}}
+
+/* Founder 2026-12-28 20:25 uni39: Uni Scholar icon is always
+   circular, never square, and fully inside the side menu. */
+.ub-scholar-tab-icon,.ub-scholar-bottom-icon{border-radius:50%!important;object-fit:contain!important;overflow:visible}
+.ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:30px!important;height:30px!important;max-width:100%;max-height:100%;border-radius:50%!important;object-fit:contain!important;overflow:visible}
+.mobile-menu a .ub-menu-icon{overflow:visible}
+.ub-legal-scholar-icon img{border-radius:50%!important;object-fit:contain!important}

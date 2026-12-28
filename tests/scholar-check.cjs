@@ -5,7 +5,7 @@ const js=fs.readFileSync('assets/scholar.js','utf8'),css=fs.readFileSync('assets
 const ui=fs.readFileSync('assets/site-ui.js','utf8'),index=fs.readFileSync('index.html','utf8');
 ok(page===pub,'scholar root/public parity');
 ok(js===fs.readFileSync('public/assets/scholar.js','utf8')&&css===fs.readFileSync('public/assets/scholar.css','utf8'),'scholar assets parity');
-ok(page.includes('Uni Scholar')&&page.includes('without leaving UniBuddy'),'own brand hero');
+ok(page.includes('Uni Scholar')&&page.includes('Find the research.')&&page.includes('Cite it with confidence.'),'own brand hero');
 ok(js.includes('api.crossref.org/works')&&js.includes('api.openalex.org/works')&&js.includes('api.crossref.org/journals'),'Crossref + OpenAlex papers and journals');
 ok(!js.includes('scholar.google.com/scholar?q=')||js.includes('search this title on Google Scholar (external site)')&&js.includes('ub-paper-ext'),'Google Scholar only labelled external link');
 ok(page.includes('offers no official public API or embedding')&&page.includes('not affiliated with Google'),'Google Scholar limitation stated plainly');
