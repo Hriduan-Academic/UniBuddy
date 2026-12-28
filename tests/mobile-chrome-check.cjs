@@ -19,8 +19,8 @@ for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'ai', 'Buddy'", "'
 ok(js.includes('aria-current'), 'active state');
 // Scroll logic: top always visible, down hides past threshold, up shows
 ok(js.includes('y <= 8'), 'visible at page top');
-ok(js.includes('delta > 6 && y > 120'), 'hide on downward scroll');
-ok(js.includes('delta < -6'), 'show on upward scroll');
+ok(js.includes('y - anchorY >= 56 && y > 160'), 'hide on downward scroll');
+ok(js.includes('extremeY - y >= 24'), 'show on upward scroll');
 ok(js.includes('menuOpen || focused'), 'never hide while menu open or focused');
 ok(css.includes('translateY(calc(-100%'), 'top bar slides away');
 ok(css.includes('translateY(calc(100%'), 'bottom bar slides away');

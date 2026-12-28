@@ -28,15 +28,15 @@ ok(js.includes("fab.setAttribute('aria-hidden', 'true')"), 'hidden Buddy aria-hi
 ok(js.includes("fab.setAttribute('tabindex', '-1')"), 'hidden Buddy not tabbable');
 ok(js.includes('document.activeElement === fab) fab.blur()'), 'focused Buddy blurred on hide');
 ok(js.includes("fab.removeAttribute('aria-hidden')"), 'visible Buddy announced again');
-ok(js.includes('const hide = () => { rootEl.classList.add'), 'hide path syncs');
-ok(js.includes('if (delta > 6 && y > 120) hide();'), 'downward scroll hides chrome and shows Buddy');
-ok(js.includes('else if (delta < -6) show();'), 'upward scroll shows chrome and hides Buddy');
+ok(js.includes("rootEl.classList.add('ub-chrome-hidden')") && js.includes('syncBuddy(); };'), 'hide path syncs');
+ok(js.includes('y - anchorY >= 56 && y > 160'), 'sustained downward scroll hides chrome and shows Buddy');
+ok(js.includes('extremeY - y >= 24'), 'sustained upward scroll shows chrome and hides Buddy');
 ok(js.includes('y <= 8'), 'page top chrome visible, Buddy hidden');
 // Buddy page: no floating duplicate rule preserved
 const ws = fs.readFileSync('assets/buddy-workspace.css', 'utf8');
 ok(ws.includes('body:has(.ub-buddy-page) .floating-ai{display:none!important}'), 'Buddy page no floating icon');
 // Cache-bust bumped so phones fetch the new behaviour
 const index = fs.readFileSync('index.html', 'utf8');
-ok(index.includes('site-polish.css?v=20261228-buddychrome'), 'css cache-bust');
-ok(index.includes('site-ui.js?v=20261228-buddychrome'), 'js cache-bust');
+ok(index.includes('site-polish.css?v=20261228-phase1final'), 'css cache-bust');
+ok(index.includes('site-ui.js?v=20261228-phase1final'), 'js cache-bust');
 console.log(`buddy-chrome-visibility: ${n}/${n} checks passed`);

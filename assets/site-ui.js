@@ -246,7 +246,7 @@
     const syncBuddy = () => {
       const fab = document.querySelector('.floating-ai');
       if (!fab) return;
-      const hidden = phone.matches && !rootEl.classList.contains('ub-chrome-hidden');
+      const hidden = phone.matches && (!rootEl.classList.contains('ub-chrome-hidden') || rootEl.classList.contains('ub-buddy-clearing'));
       if (hidden) {
         fab.setAttribute('aria-hidden', 'true');
         fab.setAttribute('tabindex', '-1');
@@ -256,20 +256,37 @@
         fab.removeAttribute('tabindex');
       }
     };
-    const show = () => { rootEl.classList.remove('ub-chrome-hidden'); syncBuddy(); };
-    const hide = () => { rootEl.classList.add('ub-chrome-hidden'); syncBuddy(); };
+    const show = () => { if (rootEl.classList.contains('ub-chrome-hidden')) { rootEl.classList.remove('ub-chrome-hidden'); } syncBuddy(); };
+    const hide = () => { if (!rootEl.classList.contains('ub-chrome-hidden')) { rootEl.classList.add('ub-chrome-hidden'); } syncBuddy(); };
+    // Stable direction state machine (founder 2026-12-28 13:19): chrome
+    // changes state once per sustained direction, never on scroll jitter.
+    // Hysteresis: hide only after 56px sustained downward travel past
+    // y=160; show after 24px sustained upward travel from the deepest
+    // point. Small reversals only move the anchor, they never toggle.
+    let anchorY = lastY, extremeY = lastY, lastChangeAt = 0;
     const update = () => {
       ticking = false;
       const y = Math.max(0, window.scrollY);
-      if (!phone.matches || y <= 8) { show(); lastY = y; return; }
+      if (!phone.matches || y <= 8) { show(); anchorY = extremeY = lastY = y; return; }
       const menuOpen = header.querySelector('.menu-toggle')?.getAttribute('aria-expanded') === 'true';
       const focused = header.contains(document.activeElement) || document.querySelector('.bottom-nav')?.contains(document.activeElement);
-      if (menuOpen || focused) { show(); lastY = y; return; }
-      const delta = y - lastY;
-      if (delta > 6 && y > 120) hide();
-      else if (delta < -6) show();
-      if (Math.abs(delta) > 6) lastY = y;
+      if (menuOpen || focused) { show(); anchorY = extremeY = lastY = y; return; }
+      const hiddenNow = rootEl.classList.contains('ub-chrome-hidden');
+      const now = performance.now();
+      if (!hiddenNow) {
+        if (y < anchorY) anchorY = y;              // upward drift resets the down anchor
+        if (y - anchorY >= 56 && y > 160 && now - lastChangeAt >= 300) {
+          hide(); lastChangeAt = now; extremeY = y; anchorY = y;
+        }
+      } else {
+        if (y > extremeY) extremeY = y;            // track deepest point while hidden
+        if (extremeY - y >= 24 && now - lastChangeAt >= 300) {
+          show(); lastChangeAt = now; anchorY = y; extremeY = y;
+        }
+      }
+      lastY = y;
     };
+    document.addEventListener('ub-buddy-visibility', syncBuddy);
     window.addEventListener('scroll', () => {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
@@ -285,23 +302,37 @@
     if (!fab) return;
     const phone = window.matchMedia('(max-width: 760px)');
     let ticking = false;
+    // Clearance hysteresis: enter only on a real overlap (>18px both
+    // axes), leave only when fully clear, and only ever toggle the class
+    // on an actual state change. No interval polling, so the fade can
+    // never flicker at a boundary during momentum scrolling.
+    let clearing = false;
+    const setClearing = next => {
+      if (next === clearing) return;
+      clearing = next;
+      document.documentElement.classList.toggle('ub-buddy-clearing', clearing);
+      document.dispatchEvent(new CustomEvent('ub-buddy-visibility'));
+    };
     const check = () => {
       ticking = false;
-      if (!phone.matches) { document.documentElement.classList.remove('ub-buddy-clearing'); return; }
+      if (!phone.matches) { setClearing(false); return; }
       const r = fab.getBoundingClientRect();
-      let hit = false;
+      let maxOverlap = 0;
       for (const el of document.querySelectorAll('main p, main h1, main h2, main h3, main input, main select, main textarea, main button, main a.button, main .directory-card, main .course-card, main .ub-home-stats > div')) {
         const b = el.getBoundingClientRect();
         if (!b.width || !b.height) continue;
-        if (Math.min(r.right,b.right)-Math.max(r.left,b.left) > 6 && Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top) > 6) { hit = true; break; }
+        const ox = Math.min(r.right,b.right)-Math.max(r.left,b.left);
+        const oy = Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top);
+        if (ox > 0 && oy > 0) maxOverlap = Math.max(maxOverlap, Math.min(ox, oy));
       }
-      document.documentElement.classList.toggle('ub-buddy-clearing', hit);
+      if (!clearing && maxOverlap > 18) setClearing(true);
+      else if (clearing && maxOverlap === 0) setClearing(false);
     };
     const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     phone.addEventListener?.('change', queue);
-    queue(); setTimeout(queue, 600); setInterval(queue, 700);
+    queue(); setTimeout(queue, 600);
   }
 
   function init() {

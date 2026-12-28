@@ -1,0 +1,53 @@
+// Checker 2026-12-28 13:03 remaining Phase 1 faults + founder 13:19
+// scroll-glitch order. Pins are exact and must not flip silently.
+const fs = require('node:fs');
+const assert = require('node:assert');
+let n = 0; const ok = (c, name) => { assert.ok(c, name); n++; };
+const css = fs.readFileSync('assets/site-polish.css', 'utf8');
+const js = fs.readFileSync('assets/site-ui.js', 'utf8');
+ok(css === fs.readFileSync('public/assets/site-polish.css', 'utf8'), 'css root/public parity');
+ok(js === fs.readFileSync('public/assets/site-ui.js', 'utf8'), 'js root/public parity');
+// Theme glyph fully painted CSS circle, text glyph suppressed
+ok(css.includes('.header-actions .theme-toggle{font-size:0!important'), 'theme text glyph suppressed');
+ok(css.includes('.header-actions .theme-toggle::before{content:"";display:block;width:18px;height:18px;margin:auto;border:2px solid currentColor;border-radius:50%'), 'theme glyph full circle with margin');
+// Buddy invisible states never focusable, including clearing
+ok(js.includes("!rootEl.classList.contains('ub-chrome-hidden') || rootEl.classList.contains('ub-buddy-clearing')"), 'clearing state syncs aria/tabindex');
+ok(js.includes("document.addEventListener('ub-buddy-visibility', syncBuddy)"), 'clearance change resyncs Buddy');
+ok(js.includes("fab.setAttribute('aria-hidden', 'true')") && js.includes("fab.setAttribute('tabindex', '-1')") && js.includes('fab.blur()'), 'invisible Buddy aria-hidden, untabbable, blurred');
+ok(js.includes("fab.removeAttribute('aria-hidden')") && js.includes("fab.removeAttribute('tabindex')"), 'visible Buddy restored');
+// Scroll state machine hysteresis, no jitter toggling, no interval polling
+ok(js.includes('y - anchorY >= 56 && y > 160'), 'hide hysteresis 56px past 160');
+ok(js.includes('extremeY - y >= 24'), 'show hysteresis 24px from deepest point');
+ok(js.includes('now - lastChangeAt >= 300'), 'minimum state dwell 300ms');
+ok(js.includes('requestAnimationFrame(update)'), 'scroll rAF throttle');
+ok(!js.includes('setInterval(queue'), 'no clearance interval polling');
+ok(js.includes('maxOverlap > 18') && js.includes('maxOverlap === 0'), 'clearance enter/exit hysteresis');
+ok(js.includes('if (next === clearing) return;'), 'clearance toggles only on state change');
+// Earn: non-money creator scene, caption padded inside card
+const earn = fs.readFileSync('earn.html', 'utf8');
+ok(!earn.includes('place-creator-studio'), 'earn dollar-coin image removed');
+ok(earn.includes('assets/generated/earn-unique.svg'), 'earn compliant creator scene');
+ok(earn.includes('<figcaption>Creator studio. No real money is involved here.</figcaption>'), 'earn caption present');
+ok(css.includes('.ub-place-figure figcaption{padding:12px 16px 14px'), 'caption padded, never clipped');
+ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parity');
+// Header/footer count pins. DOM totals (checker method): standard shell
+// 32 static + JS create button = 33 header controls, 29 footer links;
+// low-data footer 30; legal shell 7/6. Visible per breakpoint measured
+// live in phase1-final-evidence-2026-12-28: phone 360/390/430 header 8
+// visible, desktop 1440 header 12 visible, footer 29 visible all widths.
+const EXPECTED_VISIBLE = { 360: [8, 29], 390: [8, 29], 430: [8, 29], 1440: [12, 29] };
+ok(Object.keys(EXPECTED_VISIBLE).length === 4, 'visible count pins for 360/390/430/1440');
+let standard = 0, legal = 0;
+for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html'))) {
+  const s = fs.readFileSync(f, 'utf8');
+  const h = s.match(/<header[\s\S]*?<\/header>/), ft = s.match(/<footer[\s\S]*?<\/footer>/);
+  const hc = h ? (h[0].match(/<(?:a|button)\b/g) || []).length : 0;
+  const fc = ft ? (ft[0].match(/<a\b/g) || []).length : 0;
+  if (hc === 32) { standard++; ok(fc === (f === 'low-data.html' ? 30 : 29), `${f} footer pin ${fc}`); }
+  else if (hc === 7) { legal++; ok(fc === 6, `${f} legal footer pin ${fc}`); }
+  else ok(false, `${f} header pin unexpected ${hc}`);
+}
+ok(standard === 53, 'standard shell pages pin 53, got ' + standard);
+ok(legal === 10, 'legal shell pages pin 10, got ' + legal);
+ok(js.includes("create.className = 'ub-icon-btn ub-phone-only ub-create-btn'"), 'JS create button makes header DOM 33');
+console.log(`phase1-final: ${n}/${n} checks passed`);

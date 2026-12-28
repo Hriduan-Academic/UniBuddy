@@ -1,10 +1,10 @@
 // Buddy study-notes preview: synthetic notes only, page-local, sends nothing.
 (function(){
  var NOTES=[
-  {id:'cascade',university:'aiub',title:'Buddy steps',course:'UniBuddy guide',page:1,body:'Buddy is designed to check safety first, then instant tools, then cited university documents, then a specialist. Hard questions reach expert reasoning with a verifier.'},
+  {id:'buddy-steps',university:'aiub',title:'Buddy steps',course:'UniBuddy guide',page:1,body:'Buddy is designed to check safety first, then instant tools, then cited university documents, then a specialist. Hard questions reach expert reasoning with a verifier.'},
   {id:'library',university:'aiub',title:'Library Mid and Final folders',course:'Library guide',page:2,body:'Each course has Mid and Final folders with Handwritten, Slides, Books, Links and Other. Files stay inside your own university.'},
   {id:'upload',university:'aiub',title:'Upload rights check',course:'Upload guide',page:3,body:'Upload only your own notes or material you have permission to share. Buddy reads approved files and never changes them.'},
-  {id:'other',university:'other',title:'Other university cascade note',course:'Elsewhere',page:1,body:'Cascade notes from another university must never appear in your results.'}];
+  {id:'other',university:'other',title:'Other university note',course:'Elsewhere',page:1,body:'Notes from another university must never appear in your results.'}];
  function search(q,uni){
    var words=q.toLowerCase().split(/\W+/).filter(function(w){return w.length>2});
    return NOTES.filter(function(n){return n.university===uni}).map(function(n){

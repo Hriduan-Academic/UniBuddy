@@ -30,7 +30,7 @@
       var on=c.getAttribute('data-buddy-model')===name;c.setAttribute('aria-pressed',on);
       var st=c.querySelector('.ub-model-state');if(st)st.textContent=on?'Selected for planner':'Use in planner';
     });
-    var cm=document.getElementById('cascadeModel');if(cm)cm.value=name;
+    var cm=document.getElementById('planningModel');if(cm)cm.value=name;
     var title=document.getElementById('buddy-title');if(title)title.textContent=name;
   }
   if(picker)picker.addEventListener('change',function(){selectModel(picker.value);});
@@ -53,10 +53,10 @@
   });});
   document.querySelectorAll('.ai-suggest').forEach(function(card){card.addEventListener('click',function(){
     selectModel(card.getAttribute('data-prompt-model')||'Buddy');
-    var sc=document.getElementById('cascadeScenario');if(sc)sc.value=card.getAttribute('data-prompt-scenario')||'document';
+    var sc=document.getElementById('planningScenario');if(sc)sc.value=card.getAttribute('data-prompt-scenario')||'document';
     var note=document.getElementById('promptPickNote');
-    if(note)note.textContent='Loaded "'+card.querySelector('strong').textContent+'" into the Cascade planner below. Nothing was sent.';
-    var target=document.getElementById('buddy-cascade');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+    if(note)note.textContent='Loaded "'+card.querySelector('strong').textContent+'" into the planning section below. Nothing was sent.';
+    var target=document.getElementById('buddy-planning');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
   });});
   document.querySelectorAll('[data-copy-answer]').forEach(function(b){b.addEventListener('click',function(){
     var text='Open your course, then the Mid folder, then Handwritten. Files stay inside your own university. [Library Mid and Final folders, p. 2]';

@@ -22,6 +22,16 @@ for (const f of publicHtml) {
   const t = read(f).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
   for (const re of bannedPublic) ok(!re.test(t), `${f} public internals ${re}`);
 }
+// 2b. Raw shipped source: no internal identifiers in markup either
+// (run 30 watch). Scans every public page plus shipped assets, scripts
+// and styles included, not only visible text.
+const rawBanned = [/cascade/i, /data-layer/i, /relativeCost/, /maxContextTokens/, /ub-cascade/i];
+for (const f of publicHtml) for (const re of rawBanned) ok(!re.test(read(f)), `${f} raw source internals ${re}`);
+for (const f of fs.readdirSync(path.join(root, 'assets')).filter(f => /\.(js|css)$/.test(f))) {
+  const t = read('assets/' + f);
+  for (const re of rawBanned) ok(!re.test(t), `assets/${f} raw source internals ${re}`);
+  ok(t === read('public/assets/' + f), `assets/${f} root/public parity`);
+}
 // 3. Canonical model names only
 const badNames = [/Buddy Nano/i, /Buddy Mini/i, /Buddy Standard/i, /Buddy Pro\b/i, /Buddy Think/i,
   /Buddy Code/i, /Buddy Vision/i, /Buddy Instant/i, /Buddy 1\.1/i];
@@ -154,7 +164,7 @@ const chromeJs = read('assets/site-ui.js');
 const chromeCss = read('assets/site-polish.css');
 for (const marker of ['buildMobileChrome', 'ub-create-btn', 'ub-badge', 'ub-bottom-item',
   'ub-buddy-bottom-icon', 'ub-chrome-hidden', "matchMedia('(max-width: 760px)')",
-  'y <= 8', 'delta > 6', 'delta < -6', "passive: true"])
+  'y <= 8', 'y - anchorY >= 56', 'extremeY - y >= 24', "passive: true"])
   ok(chromeJs.includes(marker), `mobile chrome js ${marker}`);
 for (const label of ['Home', 'Courses', 'Buddy', 'Creator', 'Account'])
   ok(chromeJs.includes(`'${label}'`), `bottom bar ${label}`);
@@ -165,8 +175,8 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261228-buddychrome'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-buddychrome'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261228-phase1final'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-phase1final'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');

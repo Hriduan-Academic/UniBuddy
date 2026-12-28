@@ -29,14 +29,14 @@
   <script defer="" src="assets/buddy-core.js"></script>
   <script defer="" src="assets/update.js?v=20261228-nopreview">
   </script>
-  <link href="assets/site-polish.css?v=20261228-buddychrome" rel="stylesheet"/>
-  <script defer src="assets/cascade-preview.js?v=20261227-run22"></script>
+  <link href="assets/site-polish.css?v=20261228-phase1final" rel="stylesheet"/>
+  <script defer src="assets/planning-preview.js?v=20261228-phase1final"></script>
   <link href="assets/buddy-workspace.css?v=20261227-buddy-v5" rel="stylesheet"/>
   <script defer src="assets/buddy-knowledge.js?v=20261227-lane-a"></script>
   <script defer src="assets/buddy-app.js?v=20261227-buddy-v5"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/site-ui.js?v=20261228-buddychrome">
+  <script defer src="assets/site-ui.js?v=20261228-phase1final">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
@@ -257,12 +257,12 @@
     <ul class="ub-shortcuts"><li><kbd>Ctrl</kbd>+<kbd>K</kbd> Search example prompts</li><li><kbd>Ctrl</kbd>+<kbd>/</kbd> Open shortcuts</li><li><kbd>Esc</kbd> Close dialog</li></ul>
     <p>Chat shortcuts open when Buddy connects.</p>
    </dialog>
-   <section class="wrap content-area" id="buddy-planning"><div class="panel ub-cascade-panel">
+   <section class="wrap content-area" id="buddy-planning"><div class="panel ub-planning-panel">
     <h2>How Buddy plans an answer</h2>
     <p>Buddy is designed to answer in the simplest safe way. Safety and university checks come first. Course questions use approved documents from your own university, with sources named or the answer stated as unknown. A specialist helps with coding, writing or study questions, and important answers get an extra check. Speed, cost and quality will be reported only from recorded benchmark results.</p>
-    <form id="cascadePlanner" class="ub-cascade-form" aria-describedby="cascadePlannerNote">
+    <form id="planningForm" class="ub-planning-form" aria-describedby="planningNote">
      <label>Try a planning scenario
-      <select id="cascadeScenario" name="scenario">
+      <select id="planningScenario" name="scenario">
        <option value="calculate">Quick calculation</option>
        <option value="document">Question from course notes</option>
        <option value="code">Code debugging help</option>
@@ -271,7 +271,7 @@
        <option value="unsafe">Unsafe or private request</option>
       </select></label>
      <label>Specialist
-      <select id="cascadeModel" name="model">
+      <select id="planningModel" name="model">
        <option value="Buddy" selected>Buddy routes automatically</option>
        <option value="DevBuddy">DevBuddy</option>
        <option value="WriteBuddy">WriteBuddy</option>
@@ -279,16 +279,16 @@
       </select></label>
      <button class="button primary" type="submit">See the plan</button>
     </form>
-    <p id="cascadePlannerNote" class="muted">Local planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
-    <ol class="ub-cascade-layers" id="cascadeLayers" aria-label="How Buddy plans an answer">
-     <li data-layer="0"><strong>Safety check</strong><span>Private or unsafe requests stop here</span></li>
-     <li data-layer="1"><strong>Quick tools</strong><span>Exact answers for simple tasks</span></li>
-     <li data-layer="2"><strong>Your university sources</strong><span>Approved documents, cited or unknown</span></li>
-     <li data-layer="3"><strong>Specialist help</strong><span>Coding, writing or study support</span></li>
-     <li data-layer="4"><strong>Deeper help</strong><span>For hard, multi-step questions</span></li>
-     <li data-layer="5"><strong>Extra check</strong><span>For important or unsure answers</span></li>
+    <p id="planningNote" class="muted">Local planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
+    <ol class="ub-planning-steps" id="planningSteps" aria-label="How Buddy plans an answer">
+     <li data-step="0"><strong>Safety check</strong><span>Private or unsafe requests stop here</span></li>
+     <li data-step="1"><strong>Quick tools</strong><span>Exact answers for simple tasks</span></li>
+     <li data-step="2"><strong>Your university sources</strong><span>Approved documents, cited or unknown</span></li>
+     <li data-step="3"><strong>Specialist help</strong><span>Coding, writing or study support</span></li>
+     <li data-step="4"><strong>Deeper help</strong><span>For hard, multi-step questions</span></li>
+     <li data-step="5"><strong>Extra check</strong><span>For important or unsure answers</span></li>
     </ol>
-    <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario to see how Buddy would plan it.</div>
+    <div class="ub-planning-result" id="planningResult" role="status" aria-live="polite">Choose a scenario to see how Buddy would plan it.</div>
     <p><strong>Designed to work together:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to share one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so one copy can serve each place instead of separate copies in separate places.</p>
     <p class="muted">Not connected yet. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
    </div></section>
