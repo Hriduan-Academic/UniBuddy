@@ -152,3 +152,88 @@ html[data-theme=dark] .uvu-hero .uvu-btn{background:rgb(255 255 255/.14);color:#
  .uvu-hero h1{padding-right:52px;font-size:1.85rem}
  .uvu-hero .uvu-actions{gap:8px}
 }
+
+/* Uni99 UniVerse brand colours, precise visibility, professional polish.
+   One UniBuddy palette everywhere: indigo, teal, amber on lavender, mint, cream.
+   No pink, rose, brown or off-brand saturated blocks. Every text surface gets an
+   explicit foreground so light and dark stay readable on phone and desktop. */
+.uvu{--uvu-ink:#172554;--uvu-muted:#3f4a6b;--uvu-card:#ffffff;--uvu-line:rgba(79,70,229,.22);color:var(--uvu-ink)}
+html[data-theme=dark] .uvu{--uvu-ink:#f4f7ff;--uvu-muted:#c9d4f2;--uvu-card:#141b33;--uvu-line:rgba(165,180,252,.34);color:var(--uvu-ink)}
+.uvu h1,.uvu h2,.uvu h3,.uvu p,.uvu label,.uvu li{color:var(--uvu-ink)}
+.uvu-sub,.uvu-format-head span,.uvu-post-meta{opacity:1;color:var(--uvu-muted)}
+.uvu-hero{background:linear-gradient(120deg,#e6e9ff,#d9f6ef 55%,#fff3d6);color:#172554;border:1px solid var(--uvu-line)}
+.uvu-hero h1,.uvu-hero p{color:#172554}
+html[data-theme=dark] .uvu-hero{background:linear-gradient(120deg,#23205c,#0d3f3a 55%,#4a3205);color:#f8fafc}
+html[data-theme=dark] .uvu-hero h1,html[data-theme=dark] .uvu-hero p{color:#f8fafc}
+/* Hero buttons: primary keeps its gradient and white text in both themes.
+   The uni98 hero rule washed primary out to white-on-pale in light mode. */
+.uvu-hero .uvu-btn{background:rgba(255,255,255,.82);color:#2b2570;border:1px solid rgba(79,70,229,.4)}
+.uvu-hero .uvu-btn.primary{background:linear-gradient(90deg,#4338ca,#0f766e);color:#ffffff;border:0;box-shadow:0 10px 24px rgba(67,56,202,.35)}
+html[data-theme=dark] .uvu-hero .uvu-btn{background:rgba(20,27,51,.72);color:#eef2ff;border-color:rgba(199,210,254,.55)}
+html[data-theme=dark] .uvu-hero .uvu-btn.primary{background:linear-gradient(90deg,#6366f1,#14b8a6);color:#ffffff;border:0}
+.uvu-card{background:var(--uvu-card);border:1px solid var(--uvu-line);color:var(--uvu-ink)}
+.uvu-btn{background:#eef0ff;color:#2b2570;border:1px solid rgba(79,70,229,.38)}
+.uvu-btn:hover{background:#e0e4ff}
+.uvu-btn.primary{background:linear-gradient(90deg,#4338ca,#0f766e);color:#ffffff;border:0}
+html[data-theme=dark] .uvu-btn{background:#1d2749;color:#eef2ff;border-color:rgba(165,180,252,.5)}
+html[data-theme=dark] .uvu-btn:hover{background:#27335e}
+html[data-theme=dark] .uvu-btn.primary{background:linear-gradient(90deg,#6366f1,#14b8a6);color:#ffffff;border:0}
+/* Disabled Post Signal stays readable: muted brand fill, never faded text. */
+.uvu-btn:disabled{opacity:1;background:#d9def5;color:#4b5480;cursor:not-allowed;box-shadow:none}
+html[data-theme=dark] .uvu-btn:disabled{background:#2a3358;color:#aebadd}
+.uvu-tab{background:#eef0ff;color:#2b2570;border:1px solid rgba(79,70,229,.35)}
+html[data-theme=dark] .uvu-tab{background:#1d2749;color:#eef2ff;border-color:rgba(165,180,252,.5)}
+.uvu-tab[aria-selected=true]{background:linear-gradient(90deg,#4338ca,#0f766e)!important;color:#ffffff!important;border-color:transparent!important}
+html[data-theme=dark] .uvu-tab[aria-selected=true]{background:linear-gradient(90deg,#6366f1,#14b8a6)!important;color:#ffffff!important}
+.uvu-tabs{background:rgba(238,240,255,.94);border:1px solid var(--uvu-line)}
+html[data-theme=dark] .uvu-tabs{background:rgba(20,27,51,.94)}
+/* Format cards: four tints of the one brand palette, ink text both themes. */
+.uvu-format{color:#172554;border:1px solid var(--uvu-line)}
+.uvu-format strong{color:#172554}
+.uvu-format span{opacity:1;color:#3f4a6b}
+.uvu-format[data-format=Pulse]{background:linear-gradient(145deg,#fff3d6,#ffe3a3)}
+.uvu-format[data-format=Sparks]{background:linear-gradient(145deg,#e6e9ff,#c9d2ff)}
+.uvu-format[data-format=Waves]{background:linear-gradient(145deg,#d9f6ef,#a7e8d8)}
+.uvu-format[data-format=Signals]{background:linear-gradient(145deg,#eef0ff,#d9f6ef)}
+html[data-theme=dark] .uvu-format{color:#f4f7ff}
+html[data-theme=dark] .uvu-format strong{color:#ffffff}
+html[data-theme=dark] .uvu-format span{color:#d5ddf7}
+html[data-theme=dark] .uvu-format[data-format=Pulse]{background:linear-gradient(145deg,#5c3d06,#7a5208)}
+html[data-theme=dark] .uvu-format[data-format=Sparks]{background:linear-gradient(145deg,#2b2570,#4338ca)}
+html[data-theme=dark] .uvu-format[data-format=Waves]{background:linear-gradient(145deg,#0d3f3a,#0f766e)}
+html[data-theme=dark] .uvu-format[data-format=Signals]{background:linear-gradient(145deg,#23205c,#0d3f3a)}
+.uvu-format-on{outline:3px solid #d97706;outline-offset:2px}
+/* Inputs, placeholders and select options readable in both themes. */
+.uvu textarea,.uvu-planbar input,.uvu-card select{background:#ffffff;color:#172554;border:1px solid rgba(79,70,229,.45)}
+.uvu textarea::placeholder,.uvu-planbar input::placeholder{color:#5b6690;opacity:1}
+html[data-theme=dark] .uvu textarea,html[data-theme=dark] .uvu-planbar input,html[data-theme=dark] .uvu-card select{background:#0f1730;color:#f4f7ff;border-color:rgba(165,180,252,.55)}
+html[data-theme=dark] .uvu textarea::placeholder,html[data-theme=dark] .uvu-planbar input::placeholder{color:#aebadd;opacity:1}
+.uvu-card select option{background:#ffffff;color:#172554}
+html[data-theme=dark] .uvu-card select option{background:#141b33;color:#f4f7ff}
+.uvu-badge{background:#e6e9ff;color:#2b2570;border:1px solid rgba(79,70,229,.3)}
+html[data-theme=dark] .uvu-badge{background:#2b2570;color:#e6e9ff;border-color:rgba(165,180,252,.5)}
+.uvu-ring span{background:#ffffff;color:#2b2570}
+html[data-theme=dark] .uvu-ring span{background:#141b33;color:#e6e9ff}
+.uvu-story{color:var(--uvu-ink)}
+/* Media and reels: brand gradients only, white bold text with soft shadow. */
+.uvu-media{color:#ffffff;text-shadow:0 1px 8px rgba(23,37,84,.45)}
+.uvu-media-spark{background:linear-gradient(150deg,#4338ca,#0f766e 60%,#d97706)}
+.uvu-media-wave{background:linear-gradient(150deg,#23205c,#4338ca 55%,#0f766e)}
+.uvu-reel{color:#ffffff;text-shadow:0 1px 8px rgba(23,37,84,.45);background:linear-gradient(160deg,#4338ca,#0f766e)}
+.uvu-reel:nth-child(2){background:linear-gradient(160deg,#0f766e,#d97706)}
+.uvu-reel:nth-child(3){background:linear-gradient(160deg,#23205c,#4338ca 60%,#14b8a6)}
+.uvu-avatar{background:linear-gradient(135deg,#4338ca,#0f766e 60%,#d97706);color:#ffffff}
+.uvu-comments{background:#eef0ff;color:#172554}
+.uvu-comments p{color:#172554}
+html[data-theme=dark] .uvu-comments{background:#1d2749;color:#f4f7ff}
+html[data-theme=dark] .uvu-comments p{color:#f4f7ff}
+.uvu-toast{background:#172554;color:#ffffff;border:1px solid rgba(165,180,252,.5)}
+.uvu-totop{background:linear-gradient(90deg,#4338ca,#0f766e);color:#ffffff}
+.uvu-continuous-toggle{color:var(--uvu-ink)}
+.uvu-continuous-toggle input{accent-color:#4338ca}
+/* Professional finish: consistent radii, calm shadows, clear focus. */
+.uvu-hero,.uvu-card{box-shadow:0 14px 38px rgba(35,35,90,.10)}
+html[data-theme=dark] .uvu-hero,html[data-theme=dark] .uvu-card{box-shadow:0 14px 38px rgba(0,0,0,.35)}
+.uvu-btn,.uvu-tab,.uvu-format{font-weight:800;letter-spacing:.01em}
+.uvu-btn:focus-visible,.uvu-tab:focus-visible,.uvu-format:focus-visible,.uvu-story:focus-visible,.uvu-media:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+.uvu textarea:focus,.uvu-planbar input:focus,.uvu-card select:focus{outline:3px solid rgba(217,119,6,.55);outline-offset:1px;border-color:#d97706}

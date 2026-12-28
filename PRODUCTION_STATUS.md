@@ -1,3 +1,8 @@
+## 2026-12-29 Uni99 UniVerse visibility and brand colours
+- Founder: some UniVerse texts were not visible properly, and UniVerse colours must match the overall UniBuddy UI and brand identity in light and dark, mobile and desktop, with a more professional finish. Root cause: the uni98 hero button rule washed the primary Create Signal button to white text on a pale fill in light mode, muted text used opacity, disabled Post Signal faded to 45 percent, and format, reel and media blocks used off-brand pink, rose and brown.
+- Fix: one brand palette everywhere, indigo, teal and amber on lavender, mint and cream. Explicit foreground for hero, cards, buttons, tabs, format cards, inputs, placeholders, select options, badges, Pulse rings, comments, media and reels in both themes. Primary buttons keep the indigo to teal gradient with white text, disabled button stays readable, focus rings amber. Sample data only, posting and playback not connected, course files stay inside own university.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni98 UniVerse structure redesign
 - UniVerse structure redesigned professional and consistent: compact hero, one-row search scope and create bar on desktop, Pulse and four formats in an even grid, sticky tabs, two-column feed with continuous Signals on the left and Sparks, Waves, profile, moderation, spaces and trending in one right rail, single-column order on phone, consistent card padding and headings, post actions in one scrollable row. Sample data only, posting and playback not connected, course files stay inside own university.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
