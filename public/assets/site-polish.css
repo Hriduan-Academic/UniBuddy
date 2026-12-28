@@ -1609,3 +1609,15 @@ html[data-theme="dark"] .ui-icon-arrow-left:not(.ub-carousel-btn .ui-icon-arrow-
 .ub-msg-back{display:grid!important;place-items:center;width:38px;height:38px;flex:none;padding:0!important;border-radius:50%!important;border:1.5px solid color-mix(in srgb,var(--ub-accent,#5953c8) 45%,transparent)!important;background:transparent!important;color:var(--ub-accent,#5953c8)!important}
 .ub-msg-back .ui-icon-arrow-left{margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;width:auto!important;height:auto!important}
 @media(max-width:760px){.directory-arrow{right:10px!important;bottom:10px!important;width:26px!important;height:26px!important}}
+/* Founder 2026-12-28 19:39 relevant symbols: internal navigation
+   uses a simple chevron, diagonal arrow stays only for external
+   official sources, hierarchy sequence uses quiet dot separators. */
+.ui-icon-chevron-right{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;color:var(--uni-primary,var(--ub-accent,#5953c8));vertical-align:-7px;transition:transform .18s ease}
+.ui-icon-chevron-right svg{width:17px;height:17px;stroke-width:2.6}
+.card-link .ui-icon-chevron-right{margin-left:auto}
+a:hover .ui-icon-chevron-right,a:focus-visible .ui-icon-chevron-right{transform:translateX(3px)}
+.button .ui-icon-chevron-right{color:inherit;margin:0}
+.button.primary .ui-icon-chevron-right{color:#fff}
+html[data-theme="dark"] .ui-icon-chevron-right{color:#cfc9ff}
+html[data-theme="dark"] .button.primary .ui-icon-chevron-right{color:#fff}
+@media(prefers-reduced-motion:reduce){.ui-icon-chevron-right{transition:none}a:hover .ui-icon-chevron-right{transform:none}}

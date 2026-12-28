@@ -55,7 +55,7 @@
       node('p', `${x.p.department || 'Department pending'} · ${semesterLabel(x.semester)}`, 'course-meta'));
     const credits = x.c.credits ?? x.c.credit;
     if (credits !== undefined && credits !== null && credits !== '') el.append(node('p', `${credits} credits · authority verification pending`, 'course-meta'));
-    el.append(anchor('View course ↗', x.href, 'card-link'));
+    el.append(anchor('View course ›', x.href, 'card-link'));
     if (x.sourceUrl) { const src = anchor('Official source ↗', x.sourceUrl, 'card-link course-source'); src.target = '_blank'; src.rel = 'noopener noreferrer'; el.append(src); }
     return el;
   }
@@ -143,7 +143,7 @@
       const el = node('article', undefined, 'course-card');
       window.UniBuddyUniversityTheme?.apply(el, 'aiub', fname(f));
       el.append(node('span', 'FACULTY', 'badge'), node('h2', fname(f)), node('p', `${(f.programs || []).length} programs in the included sample`));
-      (f.programs || []).forEach(p => el.append(anchor(p.name + ' ↗', 'program?id=' + encodeURIComponent(p.id), 'card-link')));
+      (f.programs || []).forEach(p => el.append(anchor(p.name + ' ›', 'program?id=' + encodeURIComponent(p.id), 'card-link')));
       root.append(el);
     });
   }
@@ -189,7 +189,7 @@
       resources.style.marginTop = '16px';
       resources.append(node('h2', 'Resource library unavailable'),
         node('p', 'This is a catalogue record only. Resource availability and downloads are not connected; no live library data is shown.'),
-        anchor('Report an issue ↗', 'report', 'back-link'));
+        anchor('Report an issue ›', 'report', 'back-link'));
       root.append(resources);
     }
   }
