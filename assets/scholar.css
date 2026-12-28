@@ -202,3 +202,8 @@ html[data-theme="dark"] .ub-paper-actions button,html[data-theme="dark"] .ub-pap
 html[data-theme="dark"] .ub-scholar-panel{background:linear-gradient(180deg,#26263d,#202034)}
 html[data-theme="dark"] .ub-scholar-search input[type="search"],html[data-theme="dark"] .ub-scholar-filters input,html[data-theme="dark"] .ub-scholar-filters select{background:#2d2d42;color:#f5f4f7;border-color:#45458a}
 html[data-theme="dark"] .ub-scholar-tabs{background:#2d2d42}
+.ub-scholar-results.ub-stale{opacity:.55;transition:opacity .18s ease}
+.ub-scholar-status[data-state="busy"]{border-color:#b7b0ff}
+.ub-scholar-status[data-state="error"]{border-color:#e8a1a1;background:#fdf0f0;color:#7a1f1f}
+html[data-theme="dark"] .ub-scholar-status[data-state="error"]{background:#3d2226;color:#ffc9c9}
+@media(prefers-reduced-motion:reduce){.ub-scholar-results.ub-stale{transition:none}}

@@ -35,7 +35,7 @@ console.log('scholar integrity pinned');
 for(const m of ['preconnect','api.crossref.org','requestIdleCallback','ub-scholar-lead','ub-scholar-search-icon'])
  ok(page.includes(m),'scholar speed/ui '+m);
 ok(!page.includes('<script defer src="data/universities-static.js'),'heavy data off critical path');
-for(const m of ['Progressive: show the first source','inflight','buildDetail','ub-skeleton','ub-paper-authors','ub-paper-venue'])
+for(const m of ['Progressive: show the first reliable source','inflight','buildDetail','ub-skeleton','ub-paper-authors','ub-paper-venue'])
  ok(js.includes(m)||css.includes(m),'scholar fast '+m);
 ok(css.includes('Scholar UI redesign, mobile-first'),'scholar redesign pinned');
 console.log('scholar ui/speed pinned');
@@ -44,3 +44,8 @@ const idx9=require('node:fs').readFileSync('index.html','utf8');
 if(!(idx9.indexOf('ub-icon-tab" href="ai"')<idx9.indexOf('ub-scholar-tab')))throw new Error('desktop Buddy then Scholar order');
 if(!css.includes('Scholar dark text fully visible'))throw new Error('scholar dark contrast pin');
 console.log('desktop order + scholar dark pinned');
+
+// Founder 2026-12-28 15:57: live dynamic search, race-safe, reliable
+for(const m of ['searchSeq','searchController','scheduleRun(350)','AbortSignal.any','attempt<3','ub-stale','No results are shown rather than unreliable ones','signature===searchSignature'])
+ ok(js.includes(m),'live scholar '+m);
+console.log('scholar live dynamic pinned');

@@ -16,19 +16,39 @@ function yearOfCrossref(it){const p=it.published||it['published-print']||it['pub
 function stripJats(s){return s?String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim():'';}
 function abstractFromOpenAlex(inv){if(!inv)return '';const words=[];for(const[w,idx]of Object.entries(inv))for(const i of idx)words[i]=w;return words.join(' ');}
 const inflight=new Map();
-async function fetchJson(url){
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function fetchJson(url,signal){
+  // Dedupe identical in-flight requests; a caller whose search was
+  // superseded is stopped by the search token before rendering, so a
+  // shared request can never paint mismatched results.
   if(inflight.has(url))return inflight.get(url);
-  const job=fetchJsonInner(url);inflight.set(url,job);
-  try{return await job;}finally{inflight.delete(url);}}
-async function fetchJsonInner(url){
+  const job=fetchJsonInner(url,signal);inflight.set(url,job);
+  try{return await job;}finally{if(inflight.get(url)===job)inflight.delete(url);}}
+async function fetchJsonInner(url,signal){
   // Short session cache plus polite reuse: repeated identical searches
   // do not hammer the free scholarly APIs.
   try{const hit=JSON.parse(sessionStorage.getItem('ub-scholar-cache:'+url)||'null');if(hit&&Date.now()-hit.at<600000)return hit.data;}catch{}
-  const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);
-  const data=await r.json();
-  try{sessionStorage.setItem('ub-scholar-cache:'+url,JSON.stringify({at:Date.now(),data}));}catch{}
-  return data;}
-async function searchCrossref(q,f){
+  let lastError;
+  for(let attempt=0;attempt<3;attempt++){
+   const timeout=new AbortController();const timer=setTimeout(()=>timeout.abort(),12000);
+   const signals=[timeout.signal,signal].filter(Boolean);
+   const combined=signals.length>1&&AbortSignal.any?AbortSignal.any(signals):signals[0];
+   try{
+    const r=await fetch(url,{headers:{Accept:'application/json'},signal:combined});
+    if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e;}
+    const data=await r.json();
+    try{sessionStorage.setItem('ub-scholar-cache:'+url,JSON.stringify({at:Date.now(),data}));}catch{}
+    return data;
+   }catch(e){
+    lastError=e;
+    if(signal?.aborted)throw e;
+    const retryable=!e.status||e.status>=500||e.name==='AbortError'; // 429 = busy source: fall back at once, never stall results
+    if(!retryable||attempt===2)throw e;
+    await sleep(450*Math.pow(2,attempt)+Math.random()*250);
+   }finally{clearTimeout(timer);}
+  }
+  throw lastError;}
+async function searchCrossref(q,f,signal){
  const params=new URLSearchParams({query:f.phrase?`"${f.phrase}" ${q}`:q,rows:'20',offset:String(((f.page||1)-1)*20),select:'DOI,title,author,published,published-print,published-online,created,container-title,is-referenced-by-count,URL,type,abstract,publisher,ISSN,license,update-to,relation'});
  if(f.type)params.set('filter',`type:${f.type}`);
  if(f.from||f.to){const parts=[];if(f.from)parts.push(`from-pub-date:${f.from}-01-01`);if(f.to)parts.push(`until-pub-date:${f.to}-12-31`);params.append('filter',parts.join(','));}
@@ -37,7 +57,7 @@ async function searchCrossref(q,f){
  if(f.venue)params.set('query.container-title',f.venue);
  if(f.sort==='newest'){params.set('sort','published');params.set('order','desc');}
  if(f.sort==='citations'){params.set('sort','is-referenced-by-count');params.set('order','desc');}
- const d=await fetchJson('https://api.crossref.org/works?'+params);
+ const d=await fetchJson('https://api.crossref.org/works?'+params,signal);
  return (d.message.items||[]).map(it=>({
   id:'doi:'+(it.DOI||'').toLowerCase(),title:(it.title||[])[0]||'Untitled',
   authors:(it.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(' ')).filter(Boolean),
@@ -50,13 +70,13 @@ async function searchCrossref(q,f){
   issn:(it.ISSN||[])[0]||'',oa:false,pdf:'',url:it.DOI?`https://doi.org/${it.DOI}`:(it.URL||''),
   source:'Crossref'}));
 }
-async function searchOpenAlex(q,f){
+async function searchOpenAlex(q,f,signal){
  const params=new URLSearchParams({search:[q,f.phrase?`"${f.phrase}"`:'',f.author||'',f.title||'',f.venue||''].filter(Boolean).join(' '),'per-page':'20',page:String(f.page||1),select:'id,title,publication_year,cited_by_count,doi,authorships,primary_location,open_access,type,abstract_inverted_index,best_oa_location,locations,related_works,cited_by_api_url,is_retracted,open_access'});
  const filters=[];if(f.from)filters.push(`from_publication_date:${f.from}-01-01`);if(f.to)filters.push(`to_publication_date:${f.to}-12-31`);
  if(f.oa)filters.push('is_oa:true');if(filters.length)params.set('filter',filters.join(','));
  if(f.sort==='newest')params.set('sort','publication_date:desc');
  if(f.sort==='citations')params.set('sort','cited_by_count:desc');
- const d=await fetchJson('https://api.openalex.org/works?'+params);
+ const d=await fetchJson('https://api.openalex.org/works?'+params,signal);
  return (d.results||[]).map(w=>({
   id:'doi:'+(w.doi||'').replace('https://doi.org/','').toLowerCase()||w.id,title:w.title||'Untitled',
   authors:(w.authorships||[]).map(a=>a.author?.display_name).filter(Boolean),
@@ -70,9 +90,9 @@ async function searchOpenAlex(q,f){
   oa:!!w.open_access?.is_oa,
   pdf:w.best_oa_location?.pdf_url||'',url:w.doi||w.id,source:'OpenAlex',openAlexId:w.id,related:w.related_works||[],versions:(w.locations||[]).map(l=>({name:l.source?.display_name||'Version',url:l.landing_page_url||l.pdf_url||'',pdf:l.pdf_url||''})).filter(v=>v.url)}));
 }
-async function searchJournals(q){
+async function searchJournals(q,signal){
  const params=new URLSearchParams({query:q,rows:'20'});
- const d=await fetchJson('https://api.crossref.org/journals?'+params);
+ const d=await fetchJson('https://api.crossref.org/journals?'+params,signal);
  return (d.message.items||[]).map(j=>({id:'issn:'+((j.ISSN||[])[0]||j.title),title:j.title||'Untitled journal',
   authors:[],affiliations:[],year:null,venue:j.publisher||'',citations:null,doi:'',type:'journal',
   abstract:`${(j.counts?.['total-dois']??'').toLocaleString?.()||j.counts?.['total-dois']||''} indexed articles. ISSN: ${(j.ISSN||[]).join(', ')||'not listed'}.`,
@@ -145,20 +165,30 @@ function renderSaved(){
  box.innerHTML=state.saved.length?`<h2>Saved on this device</h2><p class="ub-paper-meta">Saved papers stay in this browser only. Account sync is not connected yet.</p><ul class="ub-scholar-results">${state.saved.map(r=>`<li class="ub-paper"><h3>${esc(r.title)}</h3><p class="ub-paper-meta">${esc(r.authors?.slice(0,4).join(', ')||'')}${r.year?' · '+esc(r.year):''}${r.doi?'<br>DOI: '+esc(r.doi):''}</p></li>`).join('')}</ul>`:'';
 }
 function filters(){return{from:$('#scholarFrom').value,to:$('#scholarTo').value,type:$('#scholarType').value,sort:$('#scholarSort').value,oa:$('#scholarOA').checked,uniFirst:$('#scholarUni').checked,phrase:$('#scholarPhrase')?.value.trim()||'',author:$('#scholarAuthor')?.value.trim()||'',title:$('#scholarTitle')?.value.trim()||'',venue:$('#scholarVenue')?.value.trim()||'',doi:$('#scholarDoi')?.value.trim()||'',page:state.page};}
+let searchSeq=0;let searchController=null;let debounceTimer=0;
+function searchSignature(){const f=filters();return JSON.stringify({tab:state.tab,q:$('#scholarQuery').value.trim(),...f,page:state.page});}
+function setStatus(text,mode){const el=$('#scholarStatus');el.textContent=text;el.dataset.state=mode||'';el.setAttribute('aria-busy',mode==='busy'?'true':'false');}
 async function run(ev){
  ev?.preventDefault();
  const q=$('#scholarQuery').value.trim();const f0=filters();
- if(!q&&!f0.doi&&!f0.author&&!f0.title){$('#scholarStatus').textContent='Type a topic, title, author or DOI to search.';return;}
+ const token=++searchSeq;
+ searchController?.abort();searchController=new AbortController();const signal=searchController.signal;
+ const signature=searchSignature();
+ const current=()=>token===searchSeq&&signature===searchSignature();
+ if(!q&&!f0.doi&&!f0.author&&!f0.title){state.results=[];state._rows=[];$('#scholarResults').innerHTML='';renderClusters([]);setStatus('Type a topic, title, author or DOI to search. Results update as you type.');const m=$('#scholarMore');if(m)m.hidden=true;return;}
  state.query=q;
- $('#scholarStatus').textContent='Searching scholarly records…';
- if(state.page===1)$('#scholarResults').innerHTML='<li class="ub-skeleton" aria-hidden="true"><span></span><span></span><span></span></li>'.repeat(3);
+ const started=performance.now();
+ setStatus(`Searching for \u201c${q||f0.doi||f0.author||f0.title}\u201d\u2026`,'busy');
+ const list=$('#scholarResults');list.setAttribute('aria-busy','true');list.classList.add('ub-stale');
+ if(state.page===1&&!state.results.length)list.innerHTML='<li class="ub-skeleton" aria-hidden="true"><span></span><span></span><span></span></li>'.repeat(3);
  const f=filters();
  try{
-  if(state.tab==='journals'){state.results=await searchJournals(q);}
-  else if(state.tab==='authors'){state.results=await searchAuthors(q||f.author);}
+  if(state.tab==='journals'){const rows=await searchJournals(q,signal);if(!current())return;state.results=rows;}
+  else if(state.tab==='authors'){const rows=await searchAuthors(q||f.author,signal);if(!current())return;state.results=rows;}
   else if(f.doi||/^10\.\d{4,9}\//.test(q)){
    const doi=(f.doi||q).replace(/^https?:\/\/doi\.org\//,'');
-   const settled=await Promise.allSettled([fetchJson('https://api.crossref.org/works/'+encodeURIComponent(doi)),searchOpenAlex(doi,f)]);
+   const settled=await Promise.allSettled([fetchJson('https://api.crossref.org/works/'+encodeURIComponent(doi),signal),searchOpenAlex(doi,f,signal)]);
+   if(!current())return;
    const cr=settled[0].status==='fulfilled'?settled[0].value.message:null;
    const fromCr=cr?[{id:'doi:'+doi.toLowerCase(),title:(cr.title||[])[0]||'Untitled',authors:(cr.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(' ')),affiliations:[],year:yearOfCrossref(cr),venue:(cr['container-title']||[])[0]||cr.publisher||'',citations:cr['is-referenced-by-count']??null,doi:cr.DOI||doi,type:cr.type||'',abstract:stripJats(cr.abstract),oa:false,pdf:'',url:cr.URL||('https://doi.org/'+doi),source:'Crossref'}]:[];
    const fromOa=settled[1].status==='fulfilled'?settled[1].value.filter(r=>r.doi.toLowerCase()===doi.toLowerCase()):[];
@@ -166,23 +196,43 @@ async function run(ev){
    state.results=merge(fromCr,fromOa);
   }
   else{
-   // Progressive: show the first source the moment it answers, then
-   // merge the second in. Same information, far less waiting.
+   // Progressive: show the first reliable source the moment it
+   // answers, then merge the second in. Every paint is guarded by
+   // token + signature, so a slower earlier query can never
+   // overwrite newer results.
    const base=state.page>1?state.results:[];
    const parts=[null,null];let failed=0;
-   await Promise.all([searchCrossref(q,f),searchOpenAlex(q,f)].map((job,idx)=>job.then(v=>{
+   await Promise.all([searchCrossref(q,f,signal),searchOpenAlex(q,f,signal)].map((job,idx)=>job.then(v=>{
+     if(!current())return;
      parts[idx]=v;const merged=merge(parts[0]||[],parts[1]||[]);
      state.results=state.page>1?merge(base,merged):merged;render();
-   }).catch(()=>{failed++;})));
+     setStatus(`${state.results.length} result${state.results.length===1?'':'s'} for \u201c${q}\u201d so far. Checking the other source\u2026`,'busy');
+   }).catch(e=>{if(!signal.aborted)failed++;})));
+   if(!current())return;
    if(parts.every(v=>v===null))throw new Error('all sources failed');
-   if(failed)$('#scholarStatus').dataset.note='One data source is busy right now, so results come from the other source.';
+   if(failed)$('#scholarStatus').dataset.note='One data source is busy right now, so these results come from the other source only.';
   }
+  if(!current())return;
   render();
   const more=$('#scholarMore');if(more)more.hidden=!(state.tab==='papers'&&state.results.length>=20);
-  const note=$('#scholarStatus').dataset.note;if(note){$('#scholarStatus').textContent+=' '+note;delete $('#scholarStatus').dataset.note;}
- }catch{$('#scholarStatus').textContent='Scholarly search could not reach its data sources right now. Check your connection and try again in a moment.';}
+  const secs=((performance.now()-started)/1000).toFixed(1);
+  const note=$('#scholarStatus').dataset.note;delete $('#scholarStatus').dataset.note;
+  setStatus($('#scholarStatus').textContent+` Updated in ${secs}s.`+(note?' '+note:''));
+ }catch(e){
+  if(!current()||signal.aborted)return;
+  state.results=[];state._rows=[];list.innerHTML='';renderClusters([]);
+  setStatus('Scholarly search could not reach its data sources right now. No results are shown rather than unreliable ones. Check your connection, then press Search to retry.','error');
+ }finally{
+  if(token===searchSeq){list.removeAttribute('aria-busy');list.classList.remove('ub-stale');}
+ }
 }
-
+function scheduleRun(delay){
+ clearTimeout(debounceTimer);
+ const q=$('#scholarQuery').value.trim();const f=filters();
+ if(q.length>0&&q.length<3&&!/^10\.\d{4,9}\//.test(q)&&!f.doi){setStatus('Keep typing \u2014 results update automatically from three characters.');return;}
+ if(state.results.length)setStatus('Updating results\u2026','busy');
+ debounceTimer=setTimeout(()=>{state.page=1;run();},delay??350);
+}
 function renderClusters(rows){
  const box=$('#scholarClusters');if(!box)return;
  if(!rows.length){box.innerHTML='';return;}
@@ -200,8 +250,8 @@ function citationText(r,style){
  if(style==='MLA')return `${authors[0]||''}${authors.length>1?', et al':''}. "${title}." ${venue}, ${year}${doi?`, doi:${doi}`:''}.`;
  return `${authors.join(', ')}, "${title}," ${venue}, ${year}${doi?`, doi: ${doi}`:''}.`;
 }
-async function searchAuthors(q){
- const d=await fetchJson('https://api.openalex.org/authors?'+new URLSearchParams({search:q,'per-page':'20',select:'id,display_name,works_count,cited_by_count,last_known_institutions,topics,orcid'}));
+async function searchAuthors(q,signal){
+ const d=await fetchJson('https://api.openalex.org/authors?'+new URLSearchParams({search:q,'per-page':'20',select:'id,display_name,works_count,cited_by_count,last_known_institutions,topics,orcid'}),signal);
  return (d.results||[]).map(a=>({id:a.id,title:a.display_name,authors:[],affiliations:(a.last_known_institutions||[]).map(i=>i.display_name),year:null,
   venue:(a.last_known_institutions||[]).map(i=>i.display_name).join(', '),citations:a.cited_by_count,doi:'',type:'author',
   abstract:`${a.works_count} works · ${a.cited_by_count} citations${a.topics?.length?'. Topics: '+a.topics.slice(0,4).map(t=>t.display_name).join(', '):''}${a.orcid?'. ORCID: '+a.orcid:''}`,
@@ -257,8 +307,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('#scholarAlert')?.addEventListener('click',()=>{const q=$('#scholarQuery').value.trim();if(!q)return;if(!state.alerts.includes(q))state.alerts.push(q);localStorage.setItem('ub-scholar-alerts',JSON.stringify(state.alerts));renderAlerts();});
  renderAlerts();
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();$('#scholarQuery').focus();}});
- document.querySelectorAll('[data-scholar-tab]').forEach(t=>t.onclick=()=>{state.tab=t.dataset.scholarTab;document.querySelectorAll('[data-scholar-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));$('#scholarType').disabled=state.tab!=='papers';state.page=1;if($('#scholarQuery').value.trim())run();});
- ['scholarFrom','scholarTo','scholarType','scholarSort','scholarOA','scholarUni'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(state.results.length)render();}));
+ document.querySelectorAll('[data-scholar-tab]').forEach(t=>t.onclick=()=>{state.tab=t.dataset.scholarTab;document.querySelectorAll('[data-scholar-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));$('#scholarType').disabled=state.tab!=='papers';state.page=1;state.results=[];run();});
+ // Live dynamic search: typing, advanced fields, filters, sort and
+ // checkboxes all update immediately (debounced, race-guarded).
+ ['scholarQuery','scholarPhrase','scholarAuthor','scholarTitle','scholarVenue','scholarDoi'].forEach(id=>$('#'+id)?.addEventListener('input',()=>scheduleRun(350)));
+ ['scholarFrom','scholarTo'].forEach(id=>$('#'+id).addEventListener('input',()=>scheduleRun(450)));
+ ['scholarType','scholarSort'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(state.results.length)render();scheduleRun(120);}));
+ ['scholarOA','scholarUni'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(state.results.length)render();scheduleRun(120);}));
  const q=new URLSearchParams(location.search).get('q');if(q){$('#scholarQuery').value=q;run();}
  renderSaved();
 });
