@@ -1,3 +1,9 @@
+## 2026-12-29 Uni82 UniVerse format names permanent
+- Founder permanent rule 02:06 Asia/Dhaka: Pulse is stories, Sparks is short videos, Waves is long videos, Signals is posts and image posts under one name. Echoes and Frames are removed and must not return.
+- UniVerse hero, format strip, composer, feed badges and empty state use Signals. Permanent rule recorded in docs/UNIVERSE_FORMAT_NAMES.md.
+- Honesty kept: sample data only, posting not connected, course files stay inside the student's own university. Checker retest owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no real login, posting, money or live generative model.
+
 ## 2026-12-29 Uni64 Unified Create and floating Buddy animation
 - Header Create, side menu, footer and internal Upload links now open the Creator page Create section at /earn#create with the six format options auto-open. Direct /earn keeps options hidden until + Create is clicked. The old /upload page redirects to /earn#create on Vercel, Cloudflare Pages and GitHub Pages. The six creation format pages keep their latest fields, preview, checklist, autosave and design.
 - Floating Buddy root cause: transform rules with !important overrode the uni62 transform bob, so it never rendered. Uni64 uses independent translate, rotate and scale properties plus a direct img layer, visibly animated on mobile and desktop. Size, anchor and white circle unchanged; reduced-motion stays still.
