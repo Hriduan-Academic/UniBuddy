@@ -1,3 +1,9 @@
+## 2026-12-28 Buddy Scholar tools and connected-model registry
+- Every Buddy model can use UniBuddy Scholar and Citations as read-only tools: search, paper detail and citation generation for Buddy, DevBuddy and WriteBuddy; StudyBuddy also cited-by and related papers. Cite-or-unknown, provenance, licence and retraction flags, own-university isolation preserved, no private files sent to scholarly sources.
+- Connected-model registry is server side only: admin plus MFA connection flow, provider adapters plus generic OpenAI-compatible, connection test before key storage, encrypted secret store, exact provider-returned name and version shown only after connection, capability placement chat/code/writing/research/vision/tools, enable/disable/remove, health, internal rate and budget guardrails, redacted audit.
+- Backend is disabled and no provider is connected, so the Buddy page shows Buddy, DevBuddy, WriteBuddy and StudyBuddy only, with zero external model names in shipped pages and assets. Admin shell is disabled with no key field. Tests buddy-scholar-provider 83/83 synthetic, scholar 23/23, citations 45/45, invariants 6744/6744.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, chat not connected, no external AI communication, no real keys.
+
 # UniBuddy production status — push recovery, carousel v6, Buddy .22, 2026-12-28 12:42 Asia/Dhaka
 
 **Decision: NO-GO overall, not production-ready.** Website commit 2c62e9d and Buddy models commit bf39f45 pushed with explicit correct GitHub account after 403 recovery, live-verified Vercel/Cloudflare/GitHub Pages. Phase 1 pass fixes, premium carousel v6, counts 5,844, no visible Cascade internals or preview framing, Buddy .22 synthetic only. Backend disabled, 35 authenticated synthetic cases NOT TESTED. Remaining: independent checker live retest for Phase 1 PASS, synthetic isolation, authority/legal/independent review.

@@ -34,6 +34,8 @@
   <link href="assets/buddy-workspace.css?v=20261227-buddy-v5" rel="stylesheet"/>
   <script defer src="assets/buddy-knowledge.js?v=20261227-lane-a"></script>
   <script defer src="assets/buddy-app.js?v=20261227-buddy-v5"></script>
+  <script defer src="assets/buddy-scholar-tools.js?v=20261228-provider1"></script>
+  <script defer src="assets/model-registry.js?v=20261228-provider1"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
   <script defer src="assets/site-ui.js?v=20261228-scholar1">
@@ -148,7 +150,7 @@
        <button class="ub-model-card" type="button" data-buddy-model="WriteBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>WriteBuddy</strong><small>Academic writing, with integrity</small><span class="ub-model-state">Use in planner</span></span></button>
        <button class="ub-model-card" type="button" data-buddy-model="StudyBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>StudyBuddy</strong><small>Research, tutoring and planning</small><span class="ub-model-state">Use in planner</span></span></button>
       </nav>
-      <h2>Recent chats</h2>
+      <div data-model-section-wrap hidden><h2>Connected models for chat</h2><nav class="ub-buddy-models" data-model-section="chat" aria-label="Connected models for chat"></nav></div><div data-model-section-wrap hidden><h2>Connected models for code</h2><nav class="ub-buddy-models" data-model-section="code" aria-label="Connected models for code"></nav></div><div data-model-section-wrap hidden><h2>Connected models for writing</h2><nav class="ub-buddy-models" data-model-section="writing" aria-label="Connected models for writing"></nav></div><div data-model-section-wrap hidden><h2>Connected models for research</h2><nav class="ub-buddy-models" data-model-section="research" aria-label="Connected models for research"></nav></div><div data-model-section-wrap hidden><h2>Connected models for vision</h2><nav class="ub-buddy-models" data-model-section="vision" aria-label="Connected models for vision"></nav></div><div data-model-section-wrap hidden><h2>Connected models for tools</h2><nav class="ub-buddy-models" data-model-section="tools" aria-label="Connected models for tools"></nav></div><h2>Recent chats</h2>
       <div class="ub-history-group"><h3>Today</h3><ul class="ub-chat-history">
        <li><button type="button" disabled>Course planning <small>Sample</small></button></li>
        <li><button type="button" disabled>Mid revision plan <small>Sample</small></button></li></ul></div>
@@ -257,6 +259,12 @@
     <ul class="ub-shortcuts"><li><kbd>Ctrl</kbd>+<kbd>K</kbd> Search example prompts</li><li><kbd>Ctrl</kbd>+<kbd>/</kbd> Open shortcuts</li><li><kbd>Esc</kbd> Close dialog</li></ul>
     <p>Chat shortcuts open when Buddy connects.</p>
    </dialog>
+   <section class="wrap content-area" id="buddy-scholar-tools"><div class="panel">
+    <h2>Buddy with UniBuddy Scholar and Citations</h2>
+    <p>Every Buddy model can use UniBuddy Scholar and Citations for better answers when your question needs papers, journals or references. Buddy, DevBuddy and WriteBuddy can search papers, open paper details and create citations. StudyBuddy can also follow cited-by and related papers for deeper research. Scholar answers name the source, show provenance and licence information, flag retracted or corrected work, and say unknown when no source matches instead of inventing one.</p>
+    <p>Scholar uses public scholarly metadata only. Your university files stay inside your own university, Buddy stays read-only, and nothing private is sent to a scholarly source. Chat is not connected yet, so these tools open with Buddy at launch.</p>
+    <p><a class="button" href="scholar">Open UniBuddy Scholar</a> <a class="button" href="cite">Open UniBuddy Citations</a></p>
+   </div></section>
    <section class="wrap content-area" id="buddy-planning"><div class="panel ub-planning-panel">
     <h2>How Buddy plans an answer</h2>
     <p>Buddy is designed to answer in the simplest safe way. Safety and university checks come first. Course questions use approved documents from your own university, with sources named or the answer stated as unknown. A specialist helps with coding, writing or study questions, and important answers get an extra check. Speed, cost and quality will be reported only from recorded benchmark results.</p>
