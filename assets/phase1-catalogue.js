@@ -51,7 +51,7 @@
     window.UniBuddyUniversityTheme?.apply(el, x.p.universityId, x.p.facultyName);
     const top = node('div', undefined, 'course-card-top');
     top.append(node('span', x.c.code || 'Code pending', 'badge'), node('span', x.p.university, 'course-university'));
-    el.append(top, node('h2', x.c.title || 'Untitled course'), node('p', x.p.name), node('p', x.p.facultyName),
+    el.append(top, node('h2', x.c.title || x.c.name || 'Course title pending official import'), node('p', x.p.name), node('p', x.p.facultyName),
       node('p', `${x.p.department || 'Department pending'} · ${semesterLabel(x.semester)}`, 'course-meta'));
     const credits = x.c.credits ?? x.c.credit;
     if (credits !== undefined && credits !== null && credits !== '') el.append(node('p', `${credits} credits · authority verification pending`, 'course-meta'));

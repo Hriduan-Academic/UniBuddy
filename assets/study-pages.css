@@ -11,7 +11,7 @@ html[data-theme=dark] .ubx-hero{background:linear-gradient(120deg,#1e1b4b,#134e4
 html[data-theme=dark] .ubx-btn{background:rgba(15,23,42,.65);color:#e0e7ff}
 .ubx-btn.primary{background:linear-gradient(90deg,#4f46e5,#0d9488);color:#fff;border:0}
 .ubx-btn:disabled{opacity:.55;cursor:not-allowed}
-.ubx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.ubx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px;margin-top:18px}
 .ubx-card{border-radius:22px;padding:20px;background:var(--surface,#fff);border:1px solid rgba(100,116,139,.25);box-shadow:0 10px 26px rgba(15,23,42,.07);position:relative;overflow:hidden}
 .ubx-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#4f46e5,#14b8a6,#f59e0b)}
 html[data-theme=dark] .ubx-card{background:#111827}
@@ -19,7 +19,7 @@ html[data-theme=dark] .ubx-card{background:#111827}
 .ubx-stat{border-radius:18px;padding:14px;background:rgba(255,255,255,.65);text-align:center}
 html[data-theme=dark] .ubx-stat{background:rgba(15,23,42,.55)}
 .ubx-stat b{display:block;font-size:1.5rem}.ubx-stat span{font-size:.82rem;opacity:.85}
-.ubx-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.ubx-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:18px}
 .ubx label{display:block;font-weight:700;font-size:.9rem}
 .ubx select,.ubx input[type=text],.ubx input[type=search],.ubx input[type=number],.ubx textarea{width:100%;margin-top:6px;padding:11px 12px;border-radius:14px;border:1px solid rgba(100,116,139,.45);background:var(--surface,#fff);color:inherit;font:inherit;min-height:44px;box-sizing:border-box}
 html[data-theme=dark] .ubx select,html[data-theme=dark] .ubx input,html[data-theme=dark] .ubx textarea{background:#0f172a}
@@ -45,3 +45,9 @@ html[data-theme=dark] .ubx-badge{background:#312e81;color:#e0e7ff}
 html[data-theme=dark] .ubx{color:#f1f5f9}
 html[data-theme=dark] .ubx-card{color:#f1f5f9}
 html[data-theme=dark] .ubx-card h2,html[data-theme=dark] .ubx-card h3{color:#fff}
+
+.ubx-course{display:flex;flex-direction:column}
+.ubx-course .ubx-actions{margin-top:auto;padding-top:14px}
+.ubx-course h3{overflow-wrap:anywhere}
+@media(max-width:700px){.ubx-grid{grid-template-columns:minmax(0,1fr)}.ubx-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:430px){.ubx-filters{grid-template-columns:minmax(0,1fr)}.ubx-stats{grid-template-columns:1fr 1fr}}

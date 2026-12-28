@@ -88,7 +88,13 @@ ok(fs.readFileSync('settings.html','utf8').includes('id="ubxSettingsSearch"')&&f
 ok(fs.readFileSync('profile.html','utf8').includes('Sample profile')&&fs.readFileSync('account.html','utf8').includes('Private account controls'),'profile and account separate');
 ok(fs.readFileSync('assets/study-pages.js','utf8').includes('branchesFor'),'degree-specific branch taxonomy');
 // Uni70 UniBuddy Messages
-ok(fs.readFileSync('messages.html','utf8').includes('Academic messaging, organised calmly')&&fs.readFileSync('messages.html','utf8').includes('Messaging is not connected yet'),'messages own workspace honest');
+ok(fs.readFileSync('messages.html','utf8').includes('Your campus conversations, in one calm place')&&fs.readFileSync('messages.html','utf8').includes('Messaging is not connected yet'),'messages own workspace honest');
 ok(fs.readFileSync('assets/messages-studio.js','utf8').includes('Course Rooms')&&fs.readFileSync('assets/messages-studio.js','utf8').includes('Saved Desk'),'messages folders and spaces');
 // Uni71 UniVerse rename
 ok(fs.readFileSync('community.html','utf8').includes('Your university universe')&&fs.readFileSync('index.html','utf8').includes('UniVerse')&&fs.existsSync('assets/brand/universe-icon.svg'),'UniVerse rename and icon');
+
+// Uni72 messages redesign, degree course titles, library personal space
+ok(fs.readFileSync('assets/study-pages.js','utf8').includes('normCourse')&&!fs.readFileSync('assets/study-pages.js','utf8').includes('Untitled course'),'degree courses normalised titles');
+ok(fs.readFileSync('assets/messages-studio.css','utf8').includes('@media(min-width:1100px)')&&fs.readFileSync('messages.html','utf8').includes('ubm-thread-panel'),'messages mobile-first redesign');
+ok(fs.readFileSync('library.html','utf8').includes('My Library · Personal space')&&fs.readFileSync('library.html','utf8').includes('Connected drives'),'library personal space and drives');
+console.log('phase1-final uni72: 3/3 checks passed');

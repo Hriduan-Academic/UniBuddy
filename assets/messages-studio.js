@@ -15,7 +15,7 @@ const DATA=[
 let folder='All',current=DATA[1];
 const folders=['All','Unread','Direct','Study Circles','Course Rooms','Clubs','Notices','Saved Desk','Requests','Archived'];
 function renderFolders(){const root=$('ubmFolders');root.replaceChildren();
- folders.forEach(f=>{const b=document.createElement('button');b.className='ubm-folder';b.textContent=f;b.setAttribute('aria-selected',f===folder);
+ folders.forEach(f=>{const b=document.createElement('button');b.className='ubm-folder';const n=f==='All'?DATA.length:f==='Unread'?DATA.filter(c=>c.unread>0).length:DATA.filter(c=>c.folder===f).length;b.innerHTML=`<span></span><span class="ubm-count">${n}</span>`;b.querySelector('span').textContent=f;b.setAttribute('aria-selected',f===folder);
   b.onclick=()=>{folder=f;renderFolders();renderList()};root.append(b)})}
 function visible(){const q=$('ubmSearch').value.toLowerCase();
  return DATA.filter(c=>(folder==='All'||folder==='Unread'?c.unread>0:c.folder===folder||(folder==='Saved Desk'&&c.id==='saved'))
@@ -23,10 +23,10 @@ function visible(){const q=$('ubmSearch').value.toLowerCase();
 function renderList(){const root=$('ubmList');root.replaceChildren();const list=visible();
  if(!list.length)root.innerHTML='<p style="text-align:center;padding:24px">No sample conversations match.</p>';
  list.forEach(c=>{const b=document.createElement('button');b.className='ubm-conv';b.setAttribute('aria-selected',c===current);
-  b.innerHTML=`<span class="ubm-avatar">${c.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span><strong></strong><small></small></span>${c.unread?`<span class="ubm-badge">${c.unread}</span>`:''}`;
+  b.innerHTML=`<span class="ubm-avatar">${c.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span class="ubm-conv-main"><strong></strong><small></small><span class="ubm-scope">${c.folder} · Sample</span></span>${c.unread?`<span class="ubm-badge">${c.unread}</span>`:''}`;
   b.querySelector('strong').textContent=c.name;b.querySelector('small').textContent=c.msgs.at(-1)[1];
   b.onclick=()=>{current=c;c.unread=0;renderList();renderThread()};root.append(b)})}
-function renderThread(){$('ubmTitle').textContent=current.name;$('ubmRole').textContent=current.role+' · Sample data · Messaging is not connected yet';
+function renderThread(){$('ubmTitle').textContent=current.name;const av=$('ubmAvatar');if(av)av.textContent=current.name.split(' ').map(w=>w[0]).slice(0,2).join('');$('ubmRole').textContent=current.role+' · Sample data · Messaging is not connected yet';
  const root=$('ubmThread');root.replaceChildren();
  current.msgs.forEach(([kind,text],i)=>{const d=document.createElement('div');d.className='ubm-msg '+(kind==='own'?'own':kind);
   d.innerHTML=`<small>${kind==='own'?'You':kind==='teacher'?'Teacher sample':kind==='notice'?'Verified notice sample':'Sample member'}</small><span></span>
@@ -34,12 +34,11 @@ function renderThread(){$('ubmTitle').textContent=current.name;$('ubmRole').text
   d.querySelector('span').textContent=text;root.append(d)});
  const poll=document.createElement('div');poll.className='ubm-msg ubm-poll';
  poll.innerHTML='<small>Sample poll · nothing is sent</small><strong>Mock test day?</strong>';
- ['Saturday','Sunday'].forEach((o,i)=>{const b=document.createElement('button');const votes=store.get('ubm-poll',{});b.textContent=`${o} · ${votes[o]||0} local votes`;
+ ['Saturday','Sunday'].forEach((o,i)=>{const b=document.createElement('button');const votes=store.get('ubm-poll',{});const total=Math.max(1,(votes.Saturday||0)+(votes.Sunday||0));b.innerHTML=`<span class="ubm-bar" style="width:${Math.round((votes[o]||0)/total*100)}%"></span><span>${o} · ${votes[o]||0} local votes</span>`;
   b.onclick=()=>{const v=store.get('ubm-poll',{});v[o]=(v[o]||0)+1;store.set('ubm-poll',v);renderThread();toast('Sample vote saved on this device. Nothing was sent.')};poll.append(b)});
  root.append(poll);
- root.querySelectorAll('.ubm-react').forEach(b=>b.onclick=()=>toast('Sample reaction only. Nothing was sent.'));
- root.querySelectorAll('.ubm-save').forEach(b=>b.onclick=()=>toast('Saved to Saved Desk on this device.'));
- root.querySelectorAll('.ubm-pin').forEach(b=>b.onclick=()=>toast('Pinned in this sample conversation.'));}
+ root.querySelectorAll('.ubm-react,.ubm-save,.ubm-pin').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);toast(on?'Marked in this sample. Nothing was sent.':'Mark removed from this sample.')}});
+}
 $('ubmSearch').addEventListener('input',renderList);
 const draft=$('ubmDraft');draft.value=store.get('ubm-draft','');
 draft.addEventListener('input',()=>store.set('ubm-draft',draft.value));

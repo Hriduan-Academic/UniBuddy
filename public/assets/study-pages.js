@@ -5,19 +5,23 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 function toast(m){const t=document.createElement('div');t.className='ubx-toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)}
 window.UniBuddyStudyToast=toast;
 /* ---- catalogue model ---- */
+function normCourse(c,semester){
+ if(Array.isArray(c))return{semester:c[0]??semester,code:c[1]||'',title:c[2]||'',credits:c[3],prerequisite:c[4]};
+ const o={...c};o.title=o.title||o.name||o.course_title||'';o.code=o.code||o.course_code||'';
+ o.credits=o.credits??o.credit;o.semester=o.semester??semester;return o;}
 function buildPrograms(){
  const out=[];const cat=window.UniBuddy_CATALOGUE;
  if(cat)cat.faculties.forEach(f=>{const fname=typeof f.faculty==='string'?f.faculty:(f.faculty?.name||'Faculty');
   (f.programs||[]).forEach(p=>{let courses=[];
-   (p.semesters||[]).forEach(s=>(s.courses||[]).forEach((c,ci)=>courses.push({...c,semester:s.number,href:`course?program=${encodeURIComponent(p.id)}&item=s${(p.semesters||[]).indexOf(s)}-${ci}`})));
-   (p.electives||[]).forEach((c,ci)=>{if(Array.isArray(c.courses))c.courses.forEach((n,ni)=>courses.push({...n,semester:c.specialization||'Elective',href:`course?program=${encodeURIComponent(p.id)}&item=e${ci}-${ni}`}));else if(c.title)courses.push({...c,semester:'Elective',href:`course?program=${encodeURIComponent(p.id)}&item=e${ci}`})});
-   if(p.id==='bsc-eee'&&!courses.length&&window.UniBuddy_EEE){courses=window.UniBuddy_EEE.courses.map(c=>({semester:c[0],code:c[1],title:c[2],credits:c[3],prerequisite:c[4]}));
-    (window.UniBuddy_EEE.electives||[]).forEach(c=>{if(Array.isArray(c.courses))c.courses.forEach(n=>courses.push({...n,semester:c.specialization||'Elective'}));else if(c.title)courses.push({...c,semester:'Elective'})});
+   (p.semesters||[]).forEach(s=>(s.courses||[]).forEach((c,ci)=>courses.push({...normCourse(c,s.number),semester:s.number,href:`course?program=${encodeURIComponent(p.id)}&item=s${(p.semesters||[]).indexOf(s)}-${ci}`})));
+   (p.electives||[]).forEach((c,ci)=>{if(Array.isArray(c.courses))c.courses.forEach((n,ni)=>courses.push({...normCourse(n),semester:c.specialization||'Elective',href:`course?program=${encodeURIComponent(p.id)}&item=e${ci}-${ni}`}));else if(c.title||c.name||Array.isArray(c))courses.push({...normCourse(c),semester:'Elective',href:`course?program=${encodeURIComponent(p.id)}&item=e${ci}`})});
+   if(p.id==='bsc-eee'&&!courses.length&&window.UniBuddy_EEE){courses=window.UniBuddy_EEE.courses.map(c=>normCourse(c));
+    (window.UniBuddy_EEE.electives||[]).forEach(c=>{if(Array.isArray(c.courses))c.courses.forEach(n=>courses.push({...normCourse(n),semester:c.specialization||'Elective'}));else courses.push({...normCourse(c),semester:'Elective'})});
     courses.forEach((c,i)=>c.href=`course?program=bsc-eee&item=${encodeURIComponent(c.code||i)}`);}
    out.push({key:'aiub|'+p.id,universityId:'aiub',university:'American International University-Bangladesh (AIUB)',faculty:fname,department:p.department||'Department pending',name:p.name,courses});});});
  (window.UniBuddy_UNIVERSITIES||[]).forEach(u=>{const id=u.isolation?.university_id||u.database_section||'';if(!id||id==='aiub')return;
   (u.faculties||[]).forEach((f,fi)=>{const add=(p,dept,di,pi)=>out.push({key:`${id}|${fi}|${di}|${pi}`,universityId:id,university:u.name,faculty:f.name,department:dept,name:p.name,
-   courses:(p.courses||[]).map(c=>({...c,href:`academic?university=${encodeURIComponent(id)}&faculty=${fi}&department=${di}&program=${pi}`}))});
+   courses:(p.courses||[]).map(c=>({...normCourse(c),href:`academic?university=${encodeURIComponent(id)}&faculty=${fi}&department=${di}&program=${pi}`}))});
    (f.departments||[]).forEach((d,di)=>(d.programs||[]).forEach((p,pi)=>add(p,d.name,di,pi)));
    (f.programs||[]).forEach((p,pi)=>add(p,'Department mapping pending','none',pi));});});
  return out;
@@ -73,7 +77,7 @@ if($('ubxCourseGrid')){
    <h3></h3><p class="ubx-meta">${/^\d+$/.test(c.semester)?'Semester '+c.semester:(c.semester||'Semester not specified')}${c.credits?' · '+c.credits+' credits':''}</p>
    <p class="ubx-meta">Mid and Final material opens after accounts and library connect.</p>
    <div class="ubx-actions"><a class="ubx-btn primary" href="${c.href}">Open course</a><a class="ubx-btn" href="exam-mode">Exam Mode</a><a class="ubx-btn" href="ai">Ask Buddy</a></div>`;
-   el.querySelector('h3').textContent=c.title||'Untitled course';grid.append(el);});
+   el.querySelector('h3').textContent=c.title||c.name||'Course title pending official import';grid.append(el);});
   $('ubxCount').textContent=`${list.length.toLocaleString()} of ${prog.courses.length.toLocaleString()} courses in your degree`;
   $('ubxPageLabel').textContent=`Page ${page} of ${max}`;$('ubxPrev').disabled=page===1;$('ubxNext').disabled=page===max;
   $('ubxDegreeName').textContent=prog.name;$('ubxDegreeMeta').textContent=`${prog.university} · ${prog.faculty} · ${prog.department}`;
