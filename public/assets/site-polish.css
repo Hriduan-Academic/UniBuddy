@@ -1457,3 +1457,29 @@ html[data-theme="dark"] .ub-campus-copy small{color:#c6c1e6}
 @media(prefers-reduced-motion:reduce){.ub-allinone-links a,.ub-allinone-strip nav a,.ub-allinone-links a::before,.ub-allinone-strip nav a::before,.ub-allinone-links a::after,.ub-allinone-strip nav a::after,.ub-campus-sun,.ub-campus-book{animation:none!important}}
 
 @media(max-width:760px){.ub-footer-campus{min-height:74px}}
+
+/* Founder 2026-12-28 19:19: eye-catching professional list cards
+   and stylish arrows across the whole website. */
+.course-grid{gap:18px}
+.course-card{border-radius:22px!important;padding:24px 22px 20px!important;border:1.5px solid color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 42%,var(--ub-line))!important;background:linear-gradient(155deg,color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 10%,var(--ub-surface)),var(--ub-surface) 48%,color-mix(in srgb,var(--uni-secondary,#0e9f8a) 8%,var(--ub-surface)))!important;box-shadow:0 14px 34px color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 16%,transparent),inset 0 1px 0 rgb(255 255 255/.55)!important;transition:transform .2s ease,box-shadow .2s ease}
+.course-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 24%,transparent),inset 0 1px 0 rgb(255 255 255/.55)!important}
+.course-card::before{height:7px;background:linear-gradient(90deg,var(--uni-primary,var(--ub-accent)),var(--uni-secondary,#0e9f8a),var(--uni-primary,var(--ub-accent)));background-size:200% 100%;animation:ub-card-crown 6s ease-in-out infinite}
+@keyframes ub-card-crown{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.course-card::after{right:-44px;top:-44px;width:128px;height:128px;background:radial-gradient(circle,color-mix(in srgb,var(--uni-secondary,#0e9f8a) 26%,transparent),transparent 68%)}
+.course-card h2{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:12px 0 8px}
+.course-card p{line-height:1.65}
+.course-card .record-state,.course-card .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(120deg,color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 16%,var(--ub-surface)),color-mix(in srgb,var(--uni-secondary,#0e9f8a) 16%,var(--ub-surface)));border-color:color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 38%,transparent)}
+.course-card .card-link{display:flex;align-items:center;min-height:46px;margin-top:14px;padding:8px 8px 8px 16px;border-radius:14px;font-weight:750;color:var(--ub-ink);background:color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 7%,var(--ub-surface));border:1px solid color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 22%,transparent);transition:background .18s ease,border-color .18s ease}
+.course-card .card-link:hover,.course-card .card-link:focus-visible{background:color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 14%,var(--ub-surface));border-color:color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 45%,transparent);text-decoration:none}
+html[data-theme="dark"] .course-card{background:linear-gradient(155deg,color-mix(in srgb,var(--uni-primary,var(--ub-accent)) 22%,var(--ub-surface)),var(--ub-surface) 52%,color-mix(in srgb,var(--uni-secondary,#0e9f8a) 14%,var(--ub-surface)))!important;box-shadow:0 14px 34px rgb(0 0 0/.35)!important}
+html[data-theme="dark"] .course-card .card-link{color:#f0edff}
+/* Stylish gradient arrow chips everywhere */
+.ui-icon-arrow-up-right,.ui-icon-arrow-right,.ui-icon-arrow-left,.ui-icon-arrow-up-left,.ui-icon-arrow-down-right,.ui-icon-arrow-down-left{width:30px!important;height:30px!important;border:0!important;border-radius:50%!important;background:linear-gradient(145deg,var(--uni-primary,var(--ub-accent,#5953c8)),var(--uni-secondary,#0e9f8a))!important;color:#fff!important;box-shadow:0 6px 16px color-mix(in srgb,var(--uni-primary,var(--ub-accent,#5953c8)) 38%,transparent),inset 0 1px 0 rgb(255 255 255/.45)!important;vertical-align:-9px;transition:transform .2s ease,box-shadow .2s ease}
+.ui-icon-arrow-up-right svg,.ui-icon-arrow-right svg,.ui-icon-arrow-left svg,.ui-icon-arrow-up-left svg,.ui-icon-arrow-down-right svg,.ui-icon-arrow-down-left svg{width:15px!important;height:15px!important;stroke-width:2.6}
+a:hover>.ui-icon-arrow-up-right,a:focus-visible>.ui-icon-arrow-up-right{transform:translate(2px,-2px) scale(1.08)}
+a:hover>.ui-icon-arrow-right,a:focus-visible>.ui-icon-arrow-right{transform:translateX(3px) scale(1.08)}
+a:hover>.ui-icon-arrow-left,a:focus-visible>.ui-icon-arrow-left{transform:translateX(-3px) scale(1.08)}
+.button .ui-icon-arrow-up-right,.button .ui-icon-arrow-right{background:rgb(255 255 255/.24)!important;box-shadow:none!important}
+html[data-theme="dark"] .ui-icon-arrow-up-right,html[data-theme="dark"] .ui-icon-arrow-right,html[data-theme="dark"] .ui-icon-arrow-left{background:linear-gradient(145deg,var(--uni-primary,var(--ub-accent,#5953c8)),var(--uni-secondary,#0e9f8a))!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.course-card::before{animation:none}.course-card:hover{transform:none}}
+.course-card .record-state,.course-card .badge{align-self:flex-start;width:fit-content;max-width:100%}
