@@ -272,3 +272,15 @@ html[data-theme=dark] .ubm-composer textarea{background:rgba(148,163,184,.16)}
 @media(max-width:760px){
  .ubm{height:calc(100dvh - 132px);min-height:520px}
 }
+
+/* Founder 2026-12-29 01:46 uni76: composer can never overlap the
+   poll or any message. Messages scroll inside the thread area
+   with clear space at the end, the composer stays pinned below
+   that area, and the toast floats above the composer without
+   blocking taps. */
+.ubm-thread{scroll-padding-bottom:18px;padding-bottom:18px}
+.ubm-composer{margin-top:2px;box-shadow:0 -6px 18px rgba(15,23,42,.06)}
+.ubm-toast{bottom:calc(168px + env(safe-area-inset-bottom));pointer-events:none;z-index:300}
+@media(min-width:1180px) and (hover:hover) and (pointer:fine){
+ .ubm-toast{bottom:120px}
+}
