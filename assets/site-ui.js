@@ -208,7 +208,7 @@
     const routeName = routePath.split('/').pop() || '';
     const activeRoute = routeName === 'earn' || routeName.startsWith('create-') ? 'earn'
       : routeName === 'cite' || routeName === 'integrity' ? 'scholar'
-      : routeName === 'index' || routeName === 'UniBuddy' ? './' : routeName;
+      : routeName === '' || routeName === 'index' || routeName === 'UniBuddy' ? './' : routeName;
     header.querySelectorAll('.ub-icon-nav .ub-icon-tab').forEach(tab => {
       const href = (tab.getAttribute('href') || '').replace(/\.html$/, '');
       if (href === activeRoute) tab.setAttribute('aria-current', 'page');

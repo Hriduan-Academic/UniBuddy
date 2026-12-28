@@ -201,3 +201,32 @@ html[data-theme="dark"] .ubcs-create-card{background:#171b31;border-color:#2b315
 @media(max-width:560px){.ubcs-create-head{flex-direction:column;align-items:stretch;padding:20px}.ubcs-create-toggle{width:100%}.ubcs-create-options{grid-template-columns:1fr 1fr;gap:12px}.ubcs-create-card{padding:16px}.ubcs-create-card strong{font-size:16px}}
 @media(max-width:380px){.ubcs-create-options{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ubcs-create-card{transition:none}.ubcs-create-card:hover{transform:none}}
+
+/* uni59 founder 23:44: seven Creator tabs only, icon tabs on
+   mobile, icon plus name on desktop, sticky under the header. */
+.ubcs-tabs{position:relative;top:auto;z-index:45;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:6px;margin:0 0 16px;background:color-mix(in srgb,var(--cs-card) 92%,transparent);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 14px 34px rgba(23,37,84,.16)}
+.ubcs-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:9px 6px;grid-column:auto!important}
+.ubcs-tab-icon{display:grid;place-items:center;flex:0 0 auto;width:24px;height:24px}
+.ubcs-tab-icon svg{width:23px;height:23px;display:block}
+.ubcs-tab-label{line-height:1}
+.ubcs-tab:hover{background:color-mix(in srgb,var(--cs-indigo) 9%,transparent)}
+.ubcs-tab[aria-selected="true"]:hover{background:linear-gradient(90deg,var(--cs-indigo),var(--cs-teal))}
+.ubcs-tab:focus-visible{outline:3px solid rgba(245,158,11,.75);outline-offset:2px}
+@media(max-width:760px){
+ .ubcs-tabs{grid-template-columns:repeat(7,minmax(0,1fr));border-radius:24px;gap:3px;padding:5px}
+ .ubcs-tab{min-height:52px;padding:8px 2px;border-radius:18px}
+ .ubcs-tab-icon{width:27px;height:27px}
+ .ubcs-tab-icon svg{width:26px;height:26px}
+ .ubcs-tab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:380px){.ubcs-tab-icon svg{width:24px;height:24px}.ubcs-tab{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.ubcs-tabs{transition:none}}
+
+/* Fixed state: sticky alone stopped at the Creator section end.
+   The bar now stays under the header for the whole page and
+   returns to its own place when scrolling back up. */
+.ubcs-tabs-wrap{margin:0 0 16px}
+.ubcs-tabs-wrap .ubcs-tabs{margin:0}
+.ubcs-tabs.is-fixed{position:fixed;z-index:45}
+.ubcs-tabs{--cs-ink:#172554;--cs-muted:#5b6480;--cs-card:#fff;--cs-line:#e3e7f5;--cs-indigo:#4f46e5;--cs-teal:#0d9488;color:var(--cs-ink)}
+html[data-theme="dark"] .ubcs-tabs{--cs-ink:#eef1ff;--cs-muted:#aab3d6;--cs-card:#171b31;--cs-line:#2b3157}

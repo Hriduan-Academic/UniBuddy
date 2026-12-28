@@ -19,6 +19,58 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
+  /* uni59: sticky tab bar tracks the live header bottom edge.
+     Mobile chrome hides on down-scroll and returns on up-scroll;
+     the bar follows that edge exactly, so it never overlaps the
+     header and never disappears below it. Sticky positioning
+     returns it to its own place when scrolling back up. */
+  var tabsBar = $('.ubcs-tabs');
+  var siteHeader = document.querySelector('.site-header');
+  var tabsWrap = null;
+  if (tabsBar) {
+    tabsWrap = document.createElement('div');
+    tabsWrap.className = 'ubcs-tabs-wrap';
+    tabsBar.parentNode.insertBefore(tabsWrap, tabsBar);
+    tabsWrap.appendChild(tabsBar);
+  }
+  var lastStickyTop = -1;
+  var tabsFixed = false;
+  function syncStickyTop() {
+    if (tabsBar && siteHeader && tabsWrap) {
+      var bottom = siteHeader.getBoundingClientRect().bottom;
+      var top = Math.max(8, Math.round(bottom + 8));
+      if (top !== lastStickyTop) {
+        lastStickyTop = top;
+        tabsBar.style.setProperty('--ubcs-sticky-top', top + 'px');
+        if (tabsFixed) tabsBar.style.top = top + 'px';
+      }
+      var wrapRect = tabsWrap.getBoundingClientRect();
+      var shouldFix = wrapRect.top <= top;
+      if (shouldFix && !tabsFixed) {
+        tabsFixed = true;
+        tabsWrap.style.height = tabsBar.offsetHeight + 'px';
+        tabsBar.classList.add('is-fixed');
+        document.body.appendChild(tabsBar);
+      } else if (!shouldFix && tabsFixed) {
+        tabsFixed = false;
+        tabsBar.classList.remove('is-fixed');
+        tabsWrap.appendChild(tabsBar);
+        tabsBar.style.left = '';
+        tabsBar.style.width = '';
+        tabsBar.style.top = '';
+        tabsWrap.style.height = '';
+      }
+      if (tabsFixed) {
+        var r = tabsWrap.getBoundingClientRect();
+        tabsBar.style.left = Math.round(r.left) + 'px';
+        tabsBar.style.width = Math.round(r.width) + 'px';
+        tabsBar.style.top = top + 'px';
+      }
+    }
+    window.requestAnimationFrame(syncStickyTop);
+  }
+  if (tabsBar && siteHeader) window.requestAnimationFrame(syncStickyTop);
+
   /* Tabs */
   var tabs = $$('.ubcs-tab');
   function selectTab(tab, focus) {

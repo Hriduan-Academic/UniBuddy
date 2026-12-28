@@ -175,8 +175,8 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261228-uni57'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-uni57'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261228-uni59'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-uni59'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');
@@ -296,8 +296,8 @@ ok(!/angel|devil/i.test(earn), 'creator studio banned vocabulary clean');
 
 // 29. Founder 2026-12-28 21:57 uni54: creator buttons fit screen,
 // no scrolling tab row; goal, best time, templates, copy plan.
-for (const s of ['ubcs-quick', 'ubcsGoalPlus', 'Suggested posting windows',
-  'Kind reply templates', 'ubcsCopyPlan', 'aria-label="Creator settings">Settings'])
+for (const s of ['ubcs-tab-icon', 'ubcsGoalPlus', 'Suggested posting windows',
+  'Kind reply templates', 'ubcsCopyPlan', 'aria-label="Creator settings" title="Settings"><span class="ubcs-tab-icon"'])
   ok(earn.includes(s), `creator fit ${s}`);
 ok(read('assets/creator-studio.css').includes('grid-template-columns:repeat(12,minmax(0,1fr))'), 'creator tabs fit grid');
 ok(!read('assets/creator-studio.css').includes('.ubcs-tabs{display:flex;gap:8px;overflow-x:auto') || read('assets/creator-studio.css').includes('.ubcs-tabs{display:grid'), 'creator tabs no scroll row');
