@@ -4,7 +4,10 @@
   const config = window.UniBuddy_CONFIG || {};
   const SESSION_KEY = 'ub.auth.session.v1';
   const UNIVERSITY_CONTEXT_KEY = 'ub.auth.university.v1';
-  const configIsReady = () => config.enableExperimentalBackend === true && /^https:\/\//i.test(config.supabaseUrl || '') && Boolean(config.supabaseAnonKey);
+  const supabaseUrlIsValid = () => { try { const u = new URL(config.supabaseUrl || ''); return u.protocol === 'https:' && /^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname) && !u.username && !u.password; } catch { return false; } };
+  const configIsReady = () => config.enableExperimentalBackend === true && supabaseUrlIsValid() && Boolean(config.supabaseAnonKey);
+  const featureEnabled = name => configIsReady() && config.features?.[name] === true;
+  const requireFeature = name => { if (!featureEnabled(name)) throw new UniBuddyError('This service is not connected yet. Nothing was sent.', 0, 'feature_disabled'); };
   const readStored = () => {
     try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
   };
@@ -104,16 +107,19 @@
 
   const api = {
     configured: configIsReady,
+    featureEnabled,
+    status() { return { backendConnected: configIsReady(), features: Object.fromEntries(Object.keys(config.features || {}).map(k => [k, featureEnabled(k)])), message: configIsReady() ? 'Backend configured for enabled features only.' : 'Backend is not connected yet. Nothing was sent.' }; },
+    async health() { if (!configIsReady()) return { ok: false, connected: false, message: 'Backend is not connected yet. Nothing was sent.' }; return { ok: true, connected: true }; },
     auth: {
       currentSession: () => session,
       currentUser: () => session?.user || null,
       async restore() { if (session?.refresh_token && tokenIsNearExpiry()) await refreshSession(); return session; },
-      async signUp({ email, password, fullName }) {
+      async signUp({ email, password, fullName }) { requireFeature('auth');
         const data = await authFetch('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email: email.trim().toLowerCase(), password, data: { full_name: String(fullName || '').trim().slice(0, 120) } }) });
         if (data?.access_token) saveSession(data);
         return data;
       },
-      async signIn({ email, password }) {
+      async signIn({ email, password }) { requireFeature('auth');
         const data = await authFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: email.trim().toLowerCase(), password }) });
         saveSession(data); return data;
       },
@@ -121,7 +127,7 @@
         try { if (session?.access_token) await apiRequest('/auth/v1/logout', { method: 'POST' }); }
         finally { saveSession(null); }
       },
-      async sendPasswordReset(email) {
+      async sendPasswordReset(email) { requireFeature('auth');
         const redirect = (config.siteUrl || location.origin).replace(/\/+$/, '') + '/reset-password';
         return authFetch('/auth/v1/recover', { method: 'POST', body: JSON.stringify({ email: email.trim().toLowerCase(), redirect_to: redirect }) });
       },
@@ -136,8 +142,8 @@
       }
     },
     universities: {
-      async verified() { return apiRequest('/rest/v1/rpc/ub_eligible_universities', { method: 'POST', body: '{}' }); },
-      async requestOptions(universityId) {
+      async verified() { requireFeature('membershipRequest'); return apiRequest('/rest/v1/rpc/ub_eligible_universities', { method: 'POST', body: '{}' }); },
+      async requestOptions(universityId) { requireFeature('membershipRequest');
         if (!validUuid(universityId)) throw new UniBuddyError('Choose a valid university.');
         return apiRequest('/rest/v1/rpc/ub_request_options', { method: 'POST', body: JSON.stringify({ p_university_id: universityId }) });
       }
@@ -156,19 +162,19 @@
       }
     },
     directory: {
-      async members(universityId) {
+      async members(universityId) { requireFeature('directory');
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
         return apiRequest('/rest/v1/rpc/ub_member_directory', { method: 'POST', body: JSON.stringify({ p_university_id: universityId }) });
       }
     },
     catalogue: {
-      async courses(universityId, { limit = 100 } = {}) {
+      async courses(universityId, { limit = 100 } = {}) { requireFeature('catalogue');
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
-        return restList('ub_courses', { select: 'id,university_id,semester_id,code,title,credits,prerequisites,course_type,sort_order,verification_status,source_url,source_status,notes', university_id: `eq.${universityId}`, order: 'sort_order.asc,title.asc', limit: String(Math.min(Math.max(Number(limit) || 100, 1), 500)) });
+        return restList('ub_courses', { select: 'id,university_id,semester_id,code,title,credits,prerequisites,course_type,sort_order,verification_status,source_url,source_status,notes', university_id: `eq.${universityId}`, verification_status: 'eq.verified', order: 'sort_order.asc,title.asc', limit: String(Math.min(Math.max(Number(limit) || 100, 1), 500)) });
       }
     },
     community: {
-      async listPosts(universityId, limit = 50) {
+      async listPosts(universityId, limit = 50) { requireFeature('universe');
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
         const posts = await restList('ub_posts', { select: 'id,university_id,author_id,kind,body,created_at', university_id: `eq.${universityId}`, status: 'eq.active', order: 'created_at.desc', limit: String(Math.min(Math.max(Number(limit) || 50, 1), 100)) });
         if (!posts.length) return [];
@@ -177,7 +183,7 @@
         const byId = new Map(profiles.map(p => [p.user_id, p]));
         return posts.map(p => ({ ...p, author: byId.get(p.author_id) || { full_name: 'University member' } }));
       },
-      async createPost({ universityId, kind = 'text', body }) {
+      async createPost({ universityId, kind = 'text', body }) { requireFeature('universe');
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
         const text = String(body || '').trim();
         if (!text || text.length > 5000) throw new UniBuddyError('Posts must contain 1–5,000 characters.');
@@ -209,7 +215,7 @@
       }
     },
     messaging: {
-      async listConversations(universityId) {
+      async listConversations(universityId) { requireFeature('unichat');
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
         return restList('ub_conversations', { select: 'id,university_id,created_by,conversation_type,title,created_at', university_id: `eq.${universityId}`, order: 'created_at.desc', limit: '100' });
       },
@@ -225,7 +231,7 @@
         if (!validUuid(universityId) || !validUuid(conversationId)) throw new UniBuddyError('Invalid conversation selection.');
         return restList('ub_messages', { select: 'id,university_id,conversation_id,sender_id,body,created_at', university_id: `eq.${universityId}`, conversation_id: `eq.${conversationId}`, order: 'created_at.asc', limit: String(Math.min(Math.max(Number(limit) || 100, 1), 250)) });
       },
-      async sendMessage({ universityId, conversationId, body }) {
+      async sendMessage({ universityId, conversationId, body }) { requireFeature('unichat');
         if (!validUuid(universityId) || !validUuid(conversationId)) throw new UniBuddyError('Invalid conversation selection.');
         const text = String(body || '').trim();
         if (!text || text.length > 10000) throw new UniBuddyError('Messages must contain 1–10,000 characters.');
@@ -233,7 +239,7 @@
       }
     },
     files: {
-      async createUpload({ universityId, courseId, assessment, resourceType, title, topic = '', rightsChoice, file, externalUrl = '', batchId = crypto.randomUUID() }) {
+      async createUpload({ universityId, courseId, assessment, resourceType, title, topic = '', rightsChoice, file, externalUrl = '', batchId = crypto.randomUUID() }) { requireFeature('files');
         if (!validUuid(universityId) || !validUuid(courseId)) throw new UniBuddyError('Select a valid course.');
         if (!['Mid','Final'].includes(assessment) || !['Handwritten','Slides','Books','Links','Other'].includes(resourceType)) throw new UniBuddyError('Choose a supported assessment and resource type.');
         if (!['own','permission','open_license','link_only'].includes(rightsChoice)) throw new UniBuddyError('Unclear rights cannot be hosted. Resolve permission first or share an authorized source link.');
@@ -270,15 +276,41 @@
           throw error;
         }
       },
-      async signedUrl(storagePath, expiresIn = 120) {
+      async list({ universityId, courseId = '', assessment = '', resourceType = '', limit = 100 } = {}) {
+        requireFeature('files');
+        if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
+        const params = { select: 'id,university_id,course_id,owner_id,assessment,resource_type,title,topic,rights_choice,status,storage_path,external_url,official,created_at', university_id: `eq.${universityId}`, status: 'eq.approved', order: 'created_at.desc', limit: String(Math.min(Math.max(Number(limit) || 100, 1), 200)) };
+        if (validUuid(courseId)) params.course_id = `eq.${courseId}`;
+        if (['Mid','Final'].includes(assessment)) params.assessment = `eq.${assessment}`;
+        if (['Handwritten','Slides','Books','Links','Other'].includes(resourceType)) params.resource_type = `eq.${resourceType}`;
+        return restList('ub_resources', params);
+      },
+      async withdraw(resourceId) {
+        requireFeature('files');
+        if (!validUuid(resourceId)) throw new UniBuddyError('Invalid file selection.');
+        return restPatch('ub_resources', { id: `eq.${resourceId}`, owner_id: `eq.${api.auth.currentUser()?.id || ''}` }, { status: 'withdrawn' });
+      },
+      async signedUrl(storagePath, expiresIn = 120) { requireFeature('files');
         const parts = String(storagePath || '').split('/');
         if (parts.length < 4 || !validUuid(parts[0]) || !validUuid(parts[1]) || !validUuid(parts[2]) || parts.some(part => !part || part === '.' || part === '..')) {
           throw new UniBuddyError('Invalid private file path.');
         }
         const encoded = parts.map(encodeURIComponent).join('/');
-        const result = await apiRequest(`/storage/v1/object/sign/ub-private/${encoded}`, { method: 'POST', body: JSON.stringify({ expiresIn: Math.min(Math.max(Number(expiresIn) || 120, 30), 600) }) });
+        const result = await apiRequest(`/storage/v1/object/sign/ub-private/${encoded}`, { method: 'POST', body: JSON.stringify({ expiresIn: Math.min(Math.max(Number(expiresIn) || 120, 30), 120) }) });
         return result?.signedURL ? new URL(result.signedURL, projectUrl()).toString() : '';
       }
+    },
+    profile: {
+      async mine(universityId) { requireFeature('auth'); if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.'); const rows = await restList('ub_profiles', { select: 'university_id,user_id,full_name,avatar_path,bio,directory_opt_in', university_id: `eq.${universityId}`, user_id: `eq.${api.auth.currentUser()?.id || ''}`, limit: '1' }); return rows[0] || null; },
+      async save({ universityId, fullName, bio = '', directoryOptIn = false }) { requireFeature('auth'); if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.'); return restInsert('ub_profiles', { university_id: universityId, user_id: api.auth.currentUser()?.id, full_name: String(fullName || '').trim().slice(0, 120), bio: String(bio).slice(0, 500), directory_opt_in: directoryOptIn === true }); }
+    },
+    account: {
+      async exportMine() { requireFeature('auth'); return { exportedAt: new Date().toISOString(), user: api.auth.currentUser(), memberships: await api.memberships.mine(), requests: await api.memberships.requests() }; },
+      async requestDeletion() { throw new UniBuddyError('Account deletion is not connected yet. Nothing was sent. A trusted server workflow with identity check and audit is required before deletion can run.', 0, 'not_connected'); }
+    },
+    buddy: {
+      async ask() { throw new UniBuddyError('Buddy live answers are not connected yet. Nothing was sent.', 0, 'not_connected'); },
+      async publicModels() { return []; }
     },
     async activeMembership(memberships = null) { return selectedMembership(memberships); },
     async selectUniversity(universityId) {

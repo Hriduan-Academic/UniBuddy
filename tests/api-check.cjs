@@ -11,7 +11,7 @@ function boot(configured = true) {
   const calls = [];
   const store = new Map();
   const sessionStorage = { getItem: k => store.get(k) || null, setItem: (k,v) => store.set(k,String(v)), removeItem: k => store.delete(k) };
-  const window = { UniBuddy_CONFIG: configured ? { enableExperimentalBackend:true, supabaseUrl:'https://example.supabase.co', supabaseAnonKey:'public-test-placeholder' } : {supabaseUrl:'',supabaseAnonKey:''}, dispatchEvent(){} };
+  const window = { UniBuddy_CONFIG: configured ? { enableExperimentalBackend:true, supabaseUrl:'https://example.supabase.co', supabaseAnonKey:'public-test-placeholder', features:{auth:true,membershipRequest:true,catalogue:true,files:true,unichat:true,universe:true,unidrive:true,unistudio:true,buddy:true,directory:true} } : {supabaseUrl:'',supabaseAnonKey:''}, dispatchEvent(){} };
   const fetch = async (url, options = {}) => {
     calls.push({url:String(url),options});
     let body = null;
