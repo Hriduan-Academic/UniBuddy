@@ -12,13 +12,13 @@
     brac_university: { primary: '#253494', secondary: '#999999', status: 'verified' },
     green_university: { primary: '#15803d', secondary: '#8dc63f', status: 'pending' },
     iubat: { primary: '#209144', secondary: '#e22929', status: 'pending' },
-    iut: { primary: '#006a4e', secondary: '#c8102e', status: 'pending' },
-    uttara_university: { primary: '#005baa', secondary: '#f26522', status: 'pending' },
-    asian_university: { primary: '#005baa', secondary: '#ed1c24', status: 'pending' },
-    east_west_university: { primary: '#002f6c', secondary: '#7fb3d5', status: 'pending' },
+    iut: { primary: '#006b3f', secondary: '#c1272d', status: 'pending' },
+    uttara_university: { primary: '#1d45b5', secondary: '#dddddd', status: 'verified' },
+    asian_university: { primary: '#14532d', secondary: '#f2c200', status: 'pending' },
+    east_west_university: { primary: '#0a2f6b', secondary: '#ffffff', status: 'pending' },
     aust: { primary: '#168141', secondary: '#d27528', status: 'pending' },
-    iub: { primary: '#005baa', secondary: '#f4a300', status: 'pending' },
-    mist: { primary: '#002f6c', secondary: '#c5a253', status: 'pending' }
+    iub: { primary: '#213b7a', secondary: '#e87722', status: 'pending' },
+    mist: { primary: '#1a7a4c', secondary: '#f7c600', status: 'pending' }
   };
   const fallback = { primary: '#5953c8', secondary: '#0e9f8a', status: 'pending' };
   function apply(element, id) {
