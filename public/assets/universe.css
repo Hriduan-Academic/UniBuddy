@@ -100,3 +100,55 @@ html[data-theme=dark] .uvu-tabs{background:rgb(17 24 39/.88)}
 .uvu-totop{position:fixed;left:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;color:#fff;background:linear-gradient(90deg,#4f46e5,#0d9488);box-shadow:0 16px 36px rgb(15 23 42/.30);cursor:pointer;min-height:48px}
 @media(max-width:820px){.uvu-tabs{top:62px}.uvu-media{min-height:128px}}
 @media(prefers-reduced-motion:reduce){.uvu-stories,.uvu-formats{scroll-behavior:auto}}
+
+/* Uni98 UniVerse structure redesign: one consistent feed layout */
+.uvu{max-width:1240px;padding:0 16px 40px}
+.uvu-hero{padding:22px 26px;gap:16px}
+.uvu-hero img{width:68px;height:68px}
+.uvu-hero p{max-width:78ch;margin:.2em 0 0}
+.uvu-planbar{display:grid;grid-template-columns:minmax(240px,1.2fr) auto auto;gap:12px 16px;align-items:end;margin-top:14px}
+.uvu-planbar .uvu-sub{grid-column:1/-1;margin:0}
+.uvu-planbar .uvu-actions{margin-top:0}
+.uvu-format-head{margin:20px 2px 0}
+.uvu-stories{padding:12px 2px 6px;gap:18px}
+.uvu-ring{width:60px;height:60px}
+.uvu-formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding:10px 0 4px}
+.uvu-format{flex:none;min-height:82px}
+.uvu-tabs{margin:14px 0}
+.uvu-grid{grid-template-columns:minmax(0,1.7fr) minmax(300px,.85fr);gap:18px}
+.uvu-grid>div{grid-column:1;grid-row:1/span 8}
+.uvu-wide{grid-column:2}
+.uvu-grid>aside{grid-column:2;grid-row:auto}
+.uvu-grid aside .uvu-card,.uvu-wide{margin-bottom:14px}
+.uvu-card{padding:20px}
+.uvu-card h2{margin-top:0;font-size:1.22rem;letter-spacing:-.01em}
+.uvu-post h3{margin:.45em 0 .25em;font-size:1.08rem}
+.uvu-post .uvu-actions{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.uvu-post .uvu-btn{flex:none}
+.uvu-reels{grid-template-columns:1fr}
+.uvu-reel{min-height:92px}
+@media(max-width:1020px){
+ .uvu-planbar{grid-template-columns:1fr}
+ .uvu-grid{grid-template-columns:minmax(0,1fr)}
+ .uvu-grid>div,.uvu-wide,.uvu-grid>aside{grid-column:1;grid-row:auto}
+ .uvu-formats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .uvu{padding:0 10px 28px}
+ .uvu-hero{padding:18px}
+ .uvu-hero img{width:54px;height:54px}
+ .uvu-card{padding:16px}
+ .uvu-format{min-height:74px;padding:12px}
+}
+.uvu-hero{position:relative}
+.uvu-hero .uvu-btn{background:rgb(255 255 255/.55)}
+html[data-theme=dark] .uvu-hero .uvu-btn{background:rgb(255 255 255/.14);color:#f8fafc;border-color:rgb(255 255 255/.35)}
+.uvu-planbar{grid-template-columns:minmax(220px,.9fr) minmax(430px,1.4fr) auto}
+.uvu-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.uvu-chip{flex:none}
+@media(max-width:1020px){.uvu-planbar{grid-template-columns:1fr}.uvu-chips{flex-wrap:wrap;overflow:visible}}
+@media(max-width:560px){
+ .uvu-hero img{position:absolute;top:16px;right:16px;width:44px;height:44px}
+ .uvu-hero h1{padding-right:52px;font-size:1.85rem}
+ .uvu-hero .uvu-actions{gap:8px}
+}

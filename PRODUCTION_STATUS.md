@@ -1,3 +1,7 @@
+## 2026-12-29 Uni98 UniVerse structure redesign
+- UniVerse structure redesigned professional and consistent: compact hero, one-row search scope and create bar on desktop, Pulse and four formats in an even grid, sticky tabs, two-column feed with continuous Signals on the left and Sparks, Waves, profile, moderation, spaces and trending in one right rail, single-column order on phone, consistent card padding and headings, post actions in one scrollable row. Sample data only, posting and playback not connected, course files stay inside own university.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni97 Videos Watchlist watch there
 - Videos option rebuilt: Sparks and Waves library with All, Sparks, Waves and Watchlist tabs, search, watch-here player with sample preview play and pause, seek, captions, chapters, save current, play next in Watchlist, Watchlist add and remove on every card, Watchlist count, clear Watchlist, Watchlist persists on this device and watch in the same Videos option. Sample previews only, real playback not connected, course files stay inside own university.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
