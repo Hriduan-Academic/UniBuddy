@@ -2000,3 +2000,12 @@ body .ub-icon-nav .ub-icon-tab[aria-current="page"]{background:var(--ub-scholar-
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
  .bottom-nav .ub-bottom-item[aria-current="page"] .ub-buddy-bottom-icon{background-image:var(--ub-buddy-static)!important}
 }
+
+/* Founder 2026-12-29 00:04 uni62: floating Buddy looked stuck with no
+   visible animation on mobile and desktop. The GIF inside the SVG can
+   freeze or read as still on real phones, so the whole button now has a
+   gentle continuous bob and soft shadow pulse on top of the GIF. Size,
+   anchor and white circle unchanged. Reduced motion stays still. */
+@keyframes ub-buddy-float-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.floating-ai{animation:ub-buddy-float-bob 2.6s ease-in-out infinite!important;will-change:transform}
+@media(prefers-reduced-motion:reduce){.floating-ai{animation:none!important;transform:none!important}}
