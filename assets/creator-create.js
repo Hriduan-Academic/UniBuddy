@@ -1,4 +1,4 @@
-/* UniBuddy creator creation pages: device-only drafts, nothing sent. */
+/* UniBuddy creator creation pages uni61: device-only drafts, autosave, nothing sent. */
 (function () {
   var root = document.querySelector('[data-create-type]');
   if (!root) return;
@@ -9,9 +9,33 @@
   var status = document.getElementById('uccStatus');
   var title = document.getElementById('uccTitle');
   function say(msg) { if (status) status.textContent = msg; }
+  function fieldByLabel(name) {
+    var found = null;
+    fields.forEach(function (f) {
+      var label = f.closest('.ucc-field');
+      var span = label ? label.querySelector('span') : null;
+      if (span && span.textContent.trim() === name) found = f;
+    });
+    return found;
+  }
   function preview() {
     var t = document.getElementById('uccPreviewTitle');
     if (t && title) t.textContent = title.value.trim() || t.getAttribute('data-empty') || 'Your title';
+    var meta = document.getElementById('uccPreviewMeta');
+    var course = fieldByLabel('Course'), term = fieldByLabel('Term part'), vis = fieldByLabel('Visibility');
+    if (meta) {
+      var typeName = meta.textContent.split(' · ')[0];
+      meta.textContent = typeName + (course && course.value.trim() ? ' · ' + course.value.trim() : '') +
+        ' · ' + (term ? term.value : 'Mid') + ' · ' + (vis ? vis.value : 'My university') + ' · Draft';
+    }
+    var desc = fieldByLabel('Description'), pd = document.getElementById('uccPreviewDesc');
+    if (pd) pd.textContent = desc && desc.value.trim() ? desc.value.trim() :
+      'Students will see the title, course, term part and description first. Make the first line useful.';
+    var filled = fields.filter(function (f) { return f.value && f.value.trim(); }).length;
+    var pct = fields.length ? Math.round(filled / fields.length * 100) : 0;
+    var bar = document.getElementById('uccCompleteBar'), txt = document.getElementById('uccCompleteText');
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = pct + '% complete · ' + filled + ' of ' + fields.length + ' fields filled';
   }
   var pt = document.getElementById('uccPreviewTitle');
   if (pt) pt.setAttribute('data-empty', pt.textContent);
@@ -30,13 +54,29 @@
       say('Draft restored from this device. Nothing was sent.');
     }
   } catch (e) { /* private mode: page still works without storage */ }
-  fields.forEach(function (f) { f.addEventListener('input', preview); f.addEventListener('change', preview); });
-  checks.forEach(function (c) { c.addEventListener('change', progress); });
+  var autosaveTimer = null;
+  function autosave() {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          values: fields.map(function (f) { return f.value; }),
+          checks: checks.map(function (c) { return c.checked; })
+        }));
+        say('Autosaved on this device only. Nothing was sent or uploaded.');
+      } catch (e) { /* storage unavailable: draft stays in the form */ }
+    }, 800);
+  }
+  fields.forEach(function (f) {
+    f.addEventListener('input', function () { preview(); autosave(); });
+    f.addEventListener('change', function () { preview(); autosave(); });
+  });
+  checks.forEach(function (c) { c.addEventListener('change', function () { progress(); autosave(); }); });
   root.querySelectorAll('[data-file]').forEach(function (input) {
     input.addEventListener('change', function () {
       var note = input.parentElement.querySelector('[data-file-name]');
       if (note) note.textContent = input.files && input.files[0]
-        ? 'Selected on this device: ' + input.files[0].name + '. Nothing uploads yet.'
+        ? 'Selected on this device: ' + input.files[0].name + ' (' + Math.max(1, Math.round(input.files[0].size / 1024)) + ' KB). Nothing uploads yet.'
         : 'Choose a file on this device. Nothing uploads yet.';
     });
   });
@@ -72,6 +112,45 @@
   var publish = document.getElementById('uccPublish');
   if (publish) publish.addEventListener('click', function () {
     say('Publishing is not connected yet. Nothing was sent or uploaded.');
+  });
+  var templates = {
+    'create-video': 'Opening: what students will learn.\nKey idea: explain with one example.\nPractice: one short question.\nRecap: three points to remember.',
+    'create-notes': 'Topic 1: key definitions.\nTopic 2: worked examples.\nFormulas to remember:\nCommon mistakes:',
+    'create-slides': 'Slide 1: Title and goal\nSlide 2: Key idea\nSlide 3: Example\nSlide 4: Practice\nSlide 5: References',
+    'create-books': 'Start with chapters: \nRead for concepts: \nRead for practice problems: \nEdition note:',
+    'create-links': 'Core reading:\nPractice:\nVideo help:\nOfficial source:',
+    'create-announcement': 'What is happening:\nWho should join:\nDate, time and place:\nNext step:'
+  };
+  var templateBtn = document.getElementById('uccTemplate');
+  if (templateBtn) templateBtn.addEventListener('click', function () {
+    var desc = fieldByLabel('Description');
+    if (desc && !desc.value.trim()) { desc.value = templates[type] || ''; preview(); autosave(); say('Starter template added to the description. Edit it in your own words.'); }
+    else say('Description already has text, so the template was not added.');
+  });
+  function summaryText() {
+    return fields.map(function (f) {
+      var label = f.closest('.ucc-field');
+      var name = label ? label.querySelector('span').textContent : 'Field';
+      return name + ': ' + (f.value || '');
+    }).join('\n');
+  }
+  var download = document.getElementById('uccDownload');
+  if (download) download.addEventListener('click', function () {
+    var blob = new Blob([summaryText()], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = type + '-draft.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    say('Summary downloaded from this device. Nothing was sent.');
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault(); if (save) save.click();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault(); if (publish) publish.click();
+    }
   });
   preview(); progress();
 })();
