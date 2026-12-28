@@ -714,3 +714,62 @@ img.ub-buddy-tab-icon,.buddy-card-mark,.ub-buddy-hero-mark{box-sizing:border-box
 @media(prefers-reduced-motion:reduce){
  .floating-ai::before,.bottom-nav .ub-bottom-item .ub-buddy-bottom-icon,.ai-bubble.buddy::before{background-image:var(--ub-buddy-static)!important;background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;background-position:var(--ub-buddy-icon-position)!important}
 }
+
+/* Checker 2026-12-28 08:03 Phase 1 PASS fixes */
+@media(max-width:760px){
+ .header-inner{max-width:100vw;box-sizing:border-box;overflow:visible}
+ .header-inner .brand{flex:0 1 auto;min-width:0;white-space:nowrap}
+ .header-actions{flex:none;margin-left:auto}
+ .header-actions .ub-phone-only{display:none!important}
+ .floating-ai{width:64px!important;height:64px!important;right:14px!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;transition:opacity .2s ease,transform .2s ease,bottom .28s ease}
+ html.ub-buddy-clearing .floating-ai{opacity:0!important;pointer-events:none!important;transform:translateY(10px) scale(.92)}
+}
+@media(max-width:430px){
+ .header-inner{padding-inline:8px;gap:2px}
+ .header-inner .menu-toggle{width:38px;height:38px;flex:none}
+ .header-inner .brand{font-size:20px}
+ .header-actions{gap:0}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:38px;height:38px;flex:none}
+ .header-actions .ub-icon-btn svg{width:23px;height:23px}
+}
+@media(max-width:380px){
+ .header-inner{padding-inline:6px;gap:1px}
+ .header-inner .menu-toggle{width:36px;height:36px}
+ .header-inner .brand{font-size:19px}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:36px;height:36px}
+}
+.faculty-stat strong{color:#3b36a8}
+html[data-theme=dark] .faculty-stat{background:#1d1d38!important}
+html[data-theme=dark] .faculty-stat strong{color:#cfc9ff!important}
+html[data-theme=dark] .faculty-stat{color:#e8e6ff}
+.ub-img-link{display:block}
+.ub-img-link:focus-visible{outline:3px solid var(--focus,#b04d2f);outline-offset:3px}
+
+/* Founder-order corrections 2026-12-28: Buddy 84px desktop-size icon,
+   phone header shortcuts all visible, buttons shrink instead. */
+@media(max-width:760px){
+ .floating-ai{width:84px!important;height:84px!important;right:16px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important}
+ .header-actions .ub-phone-only{display:grid!important}
+ .header-actions .ub-top-buddy,.header-actions .ub-top-creator{display:grid!important}
+ .header-actions .ub-create-btn{order:1}
+ .header-actions .ub-top-buddy{order:2}
+ .header-actions .ub-messages-btn{order:3}
+ .header-actions .ub-top-creator{order:4}
+ .header-actions .header-search{order:5}
+ .header-actions .theme-toggle{order:6}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:34px;height:34px;flex:none}
+ .header-actions .ub-icon-btn svg{width:21px;height:21px}
+ .header-actions .ub-buddy-tab-icon{width:26px;height:26px}
+ .header-inner .brand{font-size:19px}
+ .header-inner .menu-toggle{width:34px;height:34px}
+}
+@media(max-width:380px){
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:32px;height:32px}
+ .header-actions .ub-icon-btn svg{width:20px;height:20px}
+ .header-inner .brand{font-size:18px}
+ .header-inner .menu-toggle{width:32px;height:32px}
+ .header-inner{padding-inline:6px;gap:1px}
+}
+
+@media(max-width:760px){.header-inner{padding-inline:8px}}
+@media(max-width:380px){.header-inner .brand{font-size:17px}}

@@ -261,6 +261,31 @@
     document.querySelector('.bottom-nav')?.addEventListener('focusin', show);
   }
 
+
+  function initBuddyClearance() {
+    const fab = document.querySelector('.floating-ai');
+    if (!fab) return;
+    const phone = window.matchMedia('(max-width: 760px)');
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      if (!phone.matches) { document.documentElement.classList.remove('ub-buddy-clearing'); return; }
+      const r = fab.getBoundingClientRect();
+      let hit = false;
+      for (const el of document.querySelectorAll('main p, main h1, main h2, main h3, main input, main select, main textarea, main button, main a.button, main .directory-card, main .course-card')) {
+        const b = el.getBoundingClientRect();
+        if (!b.width || !b.height) continue;
+        if (Math.min(r.right,b.right)-Math.max(r.left,b.left) > 6 && Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top) > 6) { hit = true; break; }
+      }
+      document.documentElement.classList.toggle('ub-buddy-clearing', hit);
+    };
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    phone.addEventListener?.('change', queue);
+    queue(); setTimeout(queue, 600); setInterval(queue, 700);
+  }
+
   function init() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('img.ub-buddy-tab-icon,img.buddy-card-mark,img.ub-buddy-hero-mark').forEach(img => {
@@ -268,6 +293,7 @@
       });
     }
     buildMobileChrome();
+    initBuddyClearance();
     runIcons();
     document.querySelectorAll('select').forEach(enhanceSelect);
     document.addEventListener('click', event => document.querySelectorAll('.ub-select.is-open').forEach(wrapper => {
