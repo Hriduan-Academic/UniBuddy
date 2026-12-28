@@ -1312,3 +1312,40 @@ html[data-theme="dark"] .ub-scholar-scene{color:#cfc9ff}
 .footer-bottom{padding-top:96px!important}
 @media(max-width:760px){.footer-bottom{padding-top:88px!important}.footer-bottom a.ub-footer-buddy-card{bottom:auto!important;top:8px!important}}
 @media(min-width:761px){.footer-bottom a.ub-footer-buddy-card{bottom:auto!important;top:8px!important}}
+
+/* Uni28 2026-12-28 18:59 founder verdict: Scholar tools card must
+   never overlap footer buttons, no circle or anything behind the
+   floating Buddy, desktop animation clean with text in place and
+   no large bottom gap. The card is now in normal flow as its own
+   row above the legal row, inside the padded strip that already
+   reserves the right side for Buddy's fixed anchor, so overlap is
+   impossible at any width. The floating Buddy uses the transparent
+   v9 animation: character only, no disc, ring, border or shadow. */
+.footer-bottom{flex-wrap:wrap;min-height:0!important;padding-top:16px!important;padding-bottom:16px!important;row-gap:12px!important;column-gap:14px!important;align-items:center}
+.footer-bottom a.ub-footer-buddy-card{position:static!important;order:-1;flex:1 1 100%!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;transform:none!important;width:auto!important;max-width:560px;min-height:72px;margin:0 auto 0 0!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:14px!important;padding:10px 18px!important;border-radius:22px!important;text-align:left}
+.ub-scholar-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+.ub-footer-buddy-card strong{font-size:16px;line-height:1.2;white-space:nowrap}
+.ub-footer-buddy-card .ub-buddy-tip{min-width:0;width:auto;height:16px;font-size:12px;text-align:left}
+.ub-footer-buddy-card .ub-buddy-tip span{white-space:nowrap}
+.ub-footer-buddy-card small{display:block!important;font-size:11px;white-space:nowrap}
+.ub-buddy-orbit{display:none!important}
+.footer-bottom>span:last-of-type{margin-left:auto}
+.floating-ai{border-radius:0!important}
+.floating-ai::before{background-image:url('brand/buddy-icon-v9.svg?v=20261228-uni28')!important;background-size:150% 150%!important;background-position:50% 50%!important;border-radius:0!important;overflow:visible!important}
+@media(max-width:760px){
+ .footer-bottom{padding-top:14px!important;padding-bottom:calc(62px + env(safe-area-inset-bottom))!important;row-gap:9px!important}
+ .footer-bottom a.ub-footer-buddy-card{max-width:none;min-height:66px;padding:8px 12px!important;gap:10px!important}
+ .ub-footer-buddy-card strong{font-size:14.5px}
+ .ub-footer-buddy-card .ub-buddy-tip{font-size:11px;height:15px}
+ .ub-footer-buddy-card small{font-size:10px}
+ .footer-bottom>span:last-of-type{margin-left:0}
+}
+@media(max-width:1100px){.footer-bottom a:not(.ub-footer-buddy-card){width:150px}.footer-bottom>span:last-of-type{flex-basis:100%;margin-left:0}}
+@media(max-width:760px){
+ .footer-bottom>a:not(.ub-footer-buddy-card){flex:1 1 calc(50% - 7px);width:auto;min-width:0;gap:5px;padding:4px 8px 4px 5px;font-size:12px}
+ .footer-bottom a .ub-footer-icon{width:19px!important;height:19px!important}
+ .footer-bottom a .ub-footer-icon svg{width:11px;height:11px}
+}
+@media(min-width:761px){.footer-bottom::before{content:""!important;display:block!important;order:0;flex:0 0 100%;height:0;margin-top:-12px;background:none!important;border:0!important;box-shadow:none!important}}
+.ub-footer-buddy-card .ub-buddy-tip{width:118px;flex:none}
+html[data-theme="dark"] .ub-scholar-scene>svg{background:linear-gradient(145deg,#37335c,#173f3a);box-shadow:0 7px 18px rgb(0 0 0/.35)}
