@@ -1975,3 +1975,28 @@ body .ub-icon-nav .ub-icon-tab[aria-current="page"]{background:var(--ub-scholar-
  .detail-heading{border-radius:24px;padding:20px}
  .ub-allinone-strip{padding:20px;border-radius:24px}
 }
+
+/* Founder 2026-12-28 23:57 uni60: mobile Buddy active highlight must
+   sit behind the Buddy icon like desktop, never cover it. The uni57
+   rule painted the gradient on the icon element and erased its image.
+   Keep the icon image, add only the glow ring and label colour. */
+@media(max-width:760px){
+ .bottom-nav .ub-bottom-item[aria-current="page"] .ub-buddy-bottom-icon{
+  background-color:#fff!important;
+  background-image:var(--ub-buddy-animated)!important;
+  background-size:var(--ub-buddy-icon-scale) var(--ub-buddy-icon-scale)!important;
+  background-position:var(--ub-buddy-icon-position)!important;
+  background-repeat:no-repeat!important;
+  border-color:rgba(255,255,255,.85)!important;
+  box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important}
+ .bottom-nav .ub-bottom-item[aria-current="page"] .ub-scholar-bottom-icon{
+  background:transparent!important;
+  box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important;
+  border-radius:50%!important}
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] .ub-buddy-bottom-icon,
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] .ub-scholar-bottom-icon{
+  box-shadow:0 0 0 3px rgb(165 180 252/.55),0 0 0 5px rgb(20 184 166/.38),0 8px 22px rgb(108 92 231/.60)!important}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .bottom-nav .ub-bottom-item[aria-current="page"] .ub-buddy-bottom-icon{background-image:var(--ub-buddy-static)!important}
+}
