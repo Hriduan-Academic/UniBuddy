@@ -1,3 +1,9 @@
+## 2026-12-28 Uni41 Scholar search and filter rows
+- Premium Search button with icon, gradient motion, focus and press states, fully inside search section.
+- Desktop information selection: From year, To year, Type and Sort first row; Open access only and My university first second row.
+- No button or filter overlaps section border at 360/390/430/980/1440 light/dark.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni40 Uni Scholar icon and buttons
 - Updated circular professional Uni Scholar icon throughout header, mobile control bar, side menu, footer, footer card and Scholar hero; never square or cut off.
 - Papers, Journals and Authors buttons redesigned premium with descriptors, selected check, readable light/dark states and immediate click reaction.
