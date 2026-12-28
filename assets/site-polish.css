@@ -1680,3 +1680,25 @@ html[data-theme="dark"] .ub-footer-campus,html[data-theme="dark"] .footer-bottom
  .ub-legal-col-b .ub-legal-book svg{width:30px;height:30px}
  .ub-legal-col-c .ub-legal-scene{width:52px;height:52px}
 }
+
+/* Founder 2026-12-28 19:54 uni34: Find your space arrows premium
+   circular chips precisely inside cards, faculty section buttons
+   richer colours and design, nothing else changed there. */
+.directory-card .directory-copy{padding-right:44px}
+.directory-arrow{width:32px!important;height:32px!important;right:12px!important;bottom:12px!important;border-radius:50%!important;font-size:15px;font-weight:900;line-height:1;background:linear-gradient(145deg,#6c5ce7,#0e9f8a)!important;color:#fff!important;border:1px solid rgb(255 255 255/.5);box-shadow:0 8px 18px rgb(89 83 200/.35),inset 0 1px 0 rgb(255 255 255/.5)!important;transition:transform .18s ease,box-shadow .18s ease}
+.directory-card:nth-child(3n+2) .directory-arrow{background:linear-gradient(145deg,#0e9f8a,#14b8a6)!important}
+.directory-card:nth-child(3n) .directory-arrow{background:linear-gradient(145deg,#f2a900,#ff6b5e)!important}
+.directory-card:hover .directory-arrow,.directory-card:focus-visible .directory-arrow{transform:translateX(3px) scale(1.08);box-shadow:0 12px 24px rgb(89 83 200/.45),inset 0 1px 0 rgb(255 255 255/.6)!important}
+.directory-heading>a{display:inline-flex;align-items:center;gap:8px}
+.directory-heading>a span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#6c5ce7,#0e9f8a);color:#fff;font-weight:900;box-shadow:0 7px 16px rgb(89 83 200/.32)}
+@media(max-width:760px){.directory-arrow{width:28px!important;height:28px!important;right:10px!important;bottom:10px!important;font-size:13px}.directory-card .directory-copy{padding-right:38px}}
+.ub-home-catalogue .ub-allinone-links a{position:relative;overflow:hidden;border:1px solid rgb(255 255 255/.45);transition:transform .18s ease,box-shadow .18s ease}
+.ub-home-catalogue .ub-allinone-links a:nth-child(1){background:linear-gradient(135deg,#4f46c8,#6c5ce7 55%,#8b7cf0);color:#fff;box-shadow:0 12px 26px rgb(89 83 200/.38),inset 0 1px 0 rgb(255 255 255/.5)}
+.ub-home-catalogue .ub-allinone-links a:nth-child(2){background:linear-gradient(135deg,#0b7d6c,#0e9f8a 55%,#2dd4bf);color:#fff;box-shadow:0 12px 26px rgb(14 159 138/.38),inset 0 1px 0 rgb(255 255 255/.5)}
+.ub-home-catalogue .ub-allinone-links a:nth-child(3){background:linear-gradient(135deg,#e8890c,#f2a900 45%,#ff6b5e);color:#fff;box-shadow:0 12px 26px rgb(242 140 40/.40),inset 0 1px 0 rgb(255 255 255/.5)}
+.ub-home-catalogue .ub-allinone-links a::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/.28) 50%,transparent 65%);transform:translateX(-120%);animation:ubSheen 5s ease-in-out infinite;pointer-events:none}
+.ub-home-catalogue .ub-allinone-links a:hover,.ub-home-catalogue .ub-allinone-links a:focus-visible{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.directory-arrow,.ub-home-catalogue .ub-allinone-links a{transition:none}.ub-home-catalogue .ub-allinone-links a::after{animation:none}}
+.directory-arrow .ui-icon-arrow-right,.directory-heading>a span .ui-icon-arrow-right{width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;transform:none!important}
+.directory-arrow .ui-icon-arrow-right svg{width:16px;height:16px;stroke-width:2.6}
+.directory-card>.directory-arrow>.ui-icon-arrow-right,.directory-heading>a>span>.ui-icon-arrow-right{width:16px!important;height:16px!important;background:transparent!important;box-shadow:none!important;border:0!important}
