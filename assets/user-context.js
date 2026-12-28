@@ -93,6 +93,9 @@
     });
   }
   function buildPanel() {
+    // Founder 2026-12-28 07:52: no Preview-as section on the homepage.
+    const path = location.pathname.replace(/\/index\.html$/, '/');
+    if (path === '/' || path.endsWith('/UniBuddy/') || path.endsWith('/UniBuddy')) { render(); return; }
     const main = document.querySelector('main');
     if (!main || document.getElementById('ubContextPanel')) return;
     const panel = document.createElement('section');

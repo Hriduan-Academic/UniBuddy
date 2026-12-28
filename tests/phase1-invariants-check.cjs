@@ -186,5 +186,15 @@ ok(read('assets/events-carousel.css').includes('N-09 anti-ghost'), 'carousel ant
 ok(read('assets/site-polish.css').includes('07:33: floating Buddy'), 'floating Buddy phone size rule');
 ok(read('assets/site-polish.css').includes('@media(max-width:380px)'), '360 exact-fit header rule');
 
+// 18. Founder 2026-12-28 07:52: no preview section/banner on homepage only
+ok(!home.includes('preview-notice'), 'homepage no preview banner block');
+ok(!home.includes('Preview as'), 'homepage no Preview-as section markup');
+ok(read('assets/user-context.js').includes('no Preview-as section on the homepage'), 'panel excluded on homepage');
+ok(home.includes('© UniBuddy · Preview'), 'homepage footer small print honest');
+ok(read('ai.html').includes('Chat not connected yet'), 'Buddy honesty remains');
+ok(read('messages.html').includes('not connected yet'), 'messaging honesty remains');
+ok(read('earn.html').includes('No real money'), 'creator honesty remains');
+ok(read('courses.html').includes('preview-notice'), 'other pages keep preview banner');
+
 console.log(`phase1-invariants: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);
