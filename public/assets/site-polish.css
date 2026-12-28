@@ -1776,3 +1776,9 @@ html[data-theme="dark"] .header-actions .theme-toggle::after{background:none;opa
 .ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:30px!important;height:30px!important;max-width:100%;max-height:100%;border-radius:50%!important;object-fit:contain!important;overflow:visible}
 .mobile-menu a .ub-menu-icon{overflow:visible}
 .ub-legal-scholar-icon img{border-radius:50%!important;object-fit:contain!important}
+
+/* Founder 2026-12-28 20:31 uni40: updated circular Uni Scholar icon everywhere. */
+img[src*="uni-scholar-icon"]{aspect-ratio:1;border-radius:50%!important;object-fit:contain!important;overflow:visible;flex:none}
+.ub-scholar-tab-icon,.ub-scholar-bottom-icon{width:32px!important;height:32px!important;filter:drop-shadow(0 5px 10px rgb(89 83 200/.38))}
+.ub-menu-icon img[src*="uni-scholar"],.ub-footer-icon img[src*="uni-scholar"]{width:32px!important;height:32px!important;filter:drop-shadow(0 5px 10px rgb(89 83 200/.35))}
+.ub-legal-scholar-icon img{width:100%!important;height:100%!important}

@@ -1,3 +1,8 @@
+## 2026-12-28 Uni40 Uni Scholar icon and buttons
+- Updated circular professional Uni Scholar icon throughout header, mobile control bar, side menu, footer, footer card and Scholar hero; never square or cut off.
+- Papers, Journals and Authors buttons redesigned premium with descriptors, selected check, readable light/dark states and immediate click reaction.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni39 buttons, moon mode icon, circular Uni Scholar
 - Catalogue buttons have exactly centred labels with consistent right chevron chips; Find your space copy and arrows use one precise position system; heading action is a centred pill.
 - Header dark-mode look is a simple full-moon glyph with soft craters and no star; light mode keeps the sun.
