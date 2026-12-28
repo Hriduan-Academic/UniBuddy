@@ -1,3 +1,7 @@
+## 2026-12-29 Uni96 UniVerse continuous feed
+- UniVerse feed is now continuous: sample Signals load in batches as the visitor scrolls, with a Load more button, a continuous-loading toggle that can be turned off, data-saver respect, a clear You are caught up end with no endless trap, sticky feed tabs, snap-scrolling Pulse and formats, richer post cards with avatar, format and time meta, inline Spark and Wave media, expandable sample comments and a back-to-top button. Every item stays sample labelled, posting and playback not connected, course files stay inside own university.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni95 Search precise fix
 - Founder: Search still not working. Root causes found: course search query was dropped by My Degree Courses, so Search courses for a word opened an unfiltered page; shell script and stylesheet changed repeatedly while their cache version stayed at uni80, so phones could keep a stale search handler; search initialisation shared one failure path with other shell features. Fix: Courses honours the q query with multi-word matching, Search page form uses the clean courses route, header Search has a direct button listener plus delegated backup and isolated first initialisation, shell script and stylesheet cache-busted uni95 on every page so phones fetch the fresh handler.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
