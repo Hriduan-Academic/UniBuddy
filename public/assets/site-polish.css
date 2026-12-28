@@ -1152,3 +1152,12 @@ html[data-theme="dark"] .footer-bottom{background:linear-gradient(120deg,rgb(89 
 .bottom-nav{z-index:80!important}
 .mobile-menu:not([hidden]){z-index:130!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 html.ub-menu-open,html.ub-menu-open body{overflow:hidden!important}
+
+/* Founder 2026-12-28 17:33: side-menu platform icon exact canonical
+   brand icon, never circle-cropped. The canonical icon is a rounded
+   square (rx 142/512); the menu showed it in a 50% circle, cutting
+   its corners. Show the whole icon uncropped and centred, matching
+   its own corner radius, light and dark, mobile and desktop. */
+.ub-menu-brand{align-items:center}
+.ub-menu-brand img{width:40px;height:40px;flex:none;display:block;object-fit:contain;border-radius:27.7%;background:transparent;border:0;box-shadow:0 4px 12px rgb(23 26 61/.18)}
+html[data-theme="dark"] .ub-menu-brand img{background:transparent;box-shadow:0 4px 12px rgb(0 0 0/.4)}
