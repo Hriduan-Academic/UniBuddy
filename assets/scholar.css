@@ -297,3 +297,39 @@ html[data-theme="dark"] .ub-scholar-credit{background:#23233a;color:#d6d3de}
 .ub-scholar-go{background:linear-gradient(135deg,#4f46c8,#6c5ce7 55%,#0e9f8a);box-shadow:0 10px 24px rgb(89 83 200/.42),inset 0 1px 0 rgb(255 255 255/.5);transition:transform .16s ease,box-shadow .16s ease}
 .ub-scholar-go:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgb(89 83 200/.50),inset 0 1px 0 rgb(255 255 255/.6)}
 @media(prefers-reduced-motion:reduce){.ub-scholar-mode,.ub-scholar-go{transition:none}.ub-scholar-mode:hover,.ub-scholar-go:hover{transform:none}}
+
+/* Founder 2026-12-28 20:17 uni38: Find papers section buttons
+   visibly updated, premium Uni Scholar icon, new slogan. */
+.ub-scholar-hero{position:relative;overflow:hidden;padding:1.9rem 1.6rem 1.5rem;border-radius:30px;background:linear-gradient(125deg,#e6e2ff,#dff7f1 62%,#fff4d6);box-shadow:0 20px 46px rgb(89 83 200/.16)}
+.ub-scholar-hero::after{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#312e81,#6c5ce7,#0e9f8a,#f2a900)}
+html[data-theme="dark"] .ub-scholar-hero{background:linear-gradient(125deg,#2b2b63,#173f3a 68%,#3a2f14)}
+.ub-scholar-hero .section-kicker{padding:8px 16px 8px 8px;background:rgb(255 255 255/.72);box-shadow:0 8px 20px rgb(89 83 200/.20)}
+html[data-theme="dark"] .ub-scholar-hero .section-kicker{background:rgb(35 35 63/.85)}
+.ub-scholar-hero .section-kicker::before{width:36px;height:36px;border-radius:11px;background:url(brand/uni-scholar-icon.svg?v=20261228-uni38) center/cover no-repeat;box-shadow:0 8px 18px rgb(89 83 200/.45)}
+.ub-scholar-hero h1{font-size:clamp(2rem,5.2vw,3.1rem);letter-spacing:-.035em}
+.ub-scholar-panel{border-radius:28px;padding:1.25rem;box-shadow:0 22px 50px rgb(23 26 61/.13)}
+.ub-scholar-tabs{gap:8px;padding:7px;border-radius:26px;background:linear-gradient(135deg,rgb(108 92 231/.12),rgb(14 159 138/.12));border-color:rgb(108 92 231/.28)}
+.ub-scholar-mode{min-height:54px;border-radius:20px;font-size:1rem;font-weight:850;gap:10px;border:1.5px solid transparent}
+.ub-scholar-mode svg{width:34px;height:34px;padding:7px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:0 5px 14px rgb(23 26 61/.14)}
+.ub-scholar-mode[data-scholar-tab="papers"]{background:linear-gradient(135deg,#eceaff,#dcd6ff);color:#3730a3}
+.ub-scholar-mode[data-scholar-tab="journals"]{background:linear-gradient(135deg,#dcf7ef,#b9ecdd);color:#056653}
+.ub-scholar-mode[data-scholar-tab="authors"]{background:linear-gradient(135deg,#fff0d6,#ffd9c9);color:#9a4a03}
+.ub-scholar-mode[data-scholar-tab="papers"][aria-selected="true"]{background:linear-gradient(135deg,#312e81,#6c5ce7);color:#fff;box-shadow:0 12px 26px rgb(89 83 200/.48);transform:translateY(-2px)}
+.ub-scholar-mode[data-scholar-tab="journals"][aria-selected="true"]{background:linear-gradient(135deg,#065f52,#14b8a6);color:#fff;box-shadow:0 12px 26px rgb(14 159 138/.48);transform:translateY(-2px)}
+.ub-scholar-mode[data-scholar-tab="authors"][aria-selected="true"]{background:linear-gradient(135deg,#d97706,#ff6b5e);color:#fff;box-shadow:0 12px 26px rgb(242 140 40/.50);transform:translateY(-2px)}
+.ub-scholar-mode[aria-selected="true"] svg{background:rgb(255 255 255/.92)}
+html[data-theme="dark"] .ub-scholar-mode[data-scholar-tab="papers"]{background:linear-gradient(135deg,#37335c,#2b2b63);color:#d3ceff}
+html[data-theme="dark"] .ub-scholar-mode[data-scholar-tab="journals"]{background:linear-gradient(135deg,#0d3d33,#123f38);color:#8ff0d2}
+html[data-theme="dark"] .ub-scholar-mode[data-scholar-tab="authors"]{background:linear-gradient(135deg,#4a3a12,#472631);color:#ffe1a1}
+.ub-scholar-search{padding:7px;border-width:2px;border-radius:999px;box-shadow:0 16px 36px rgb(89 83 200/.16)}
+.ub-scholar-go{position:relative;overflow:hidden;min-height:54px;padding:.95rem 2rem;border-radius:999px;font-size:1.02rem;letter-spacing:.01em;background:linear-gradient(135deg,#312e81,#6c5ce7 48%,#0e9f8a);box-shadow:0 14px 30px rgb(89 83 200/.45),inset 0 1px 0 rgb(255 255 255/.55)}
+.ub-scholar-go::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/.32) 50%,transparent 65%);transform:translateX(-120%);animation:ubSheen 5s ease-in-out infinite;pointer-events:none}
+.ub-scholar-advanced summary{min-height:52px;border-radius:16px;background:linear-gradient(135deg,rgb(108 92 231/.13),rgb(14 159 138/.13))}
+.ub-scholar-check{font-weight:800;border-width:1.5px}
+.ub-scholar-check:has(input:checked){background:linear-gradient(135deg,#dcf7ef,#eceaff);border-color:#0e9f8a;color:#065f52;box-shadow:0 8px 18px rgb(14 159 138/.22)}
+html[data-theme="dark"] .ub-scholar-check:has(input:checked){background:linear-gradient(135deg,#0d3d33,#37335c);color:#8ff0d2}
+#scholarAlert{min-height:50px;padding:.8rem 1.6rem;border:0;border-radius:999px;font-weight:850;color:#fff;background:linear-gradient(135deg,#d97706,#ff6b5e);box-shadow:0 12px 26px rgb(242 140 40/.42);cursor:pointer}
+#scholarMore{min-height:52px}
+@media(max-width:640px){.ub-scholar-hero{padding:1.5rem 1.15rem 1.25rem;border-radius:24px}.ub-scholar-panel{padding:1rem;border-radius:24px}.ub-scholar-mode{min-height:50px;font-size:.95rem;gap:7px}.ub-scholar-mode svg{width:30px;height:30px;padding:6px}.ub-scholar-search{border-radius:28px}.ub-scholar-go{width:100%}}
+@media(prefers-reduced-motion:reduce){.ub-scholar-go::after{animation:none}.ub-scholar-mode[aria-selected="true"]{transform:none}}
+@media(max-width:640px){.ub-scholar-search{flex-wrap:wrap}.ub-scholar-go{flex:1 1 100%}}

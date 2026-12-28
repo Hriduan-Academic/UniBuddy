@@ -1731,3 +1731,17 @@ html[data-theme="dark"] .ub-footer-campus,html[data-theme="dark"] .footer-bottom
    icon, no crescent, theme switch is a neutral contrast disc. */
 html[data-theme="dark"] .header-actions .theme-toggle::before{background:linear-gradient(90deg,#ffe9a8 0 50%,#23235f 50% 100%);border:2px solid #ffe9a8;box-shadow:0 0 10px 1px rgb(255 233 168/.35);transform:translate(-50%,-50%) rotate(0deg) scale(1)}
 html[data-theme="dark"] .header-actions .theme-toggle::after{background:none;opacity:0}
+
+/* Founder 2026-12-28 20:09 uni38: keep enough gap below the
+   footer legal stage so the mobile control bar (49px) never
+   overlaps any legal button or GIF at the page bottom. Clearance
+   grows 8px to 58px inside the gradient strip, the second GIF
+   (Buddy Premium) grows by the same 50px to match the new
+   format, and the reserve shrinks so floating Buddy keeps its
+   current position immediately after the Premium GIF. */
+@media(max-width:760px){
+ .footer-bottom{padding-bottom:calc(58px + env(safe-area-inset-bottom))!important}
+ .footer-bottom a.ub-legal-premium{min-height:211px;justify-content:center}
+ .ub-legal-reserve{min-height:27px}
+ .ub-legal-col-a .ub-legal-links{margin-top:auto}
+}
