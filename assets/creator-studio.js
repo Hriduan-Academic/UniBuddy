@@ -257,4 +257,89 @@
     });
     copyText('My UniBuddy creator plan\n' + lines.join('\n'), 'Plan copied. It stays on this device.');
   });
+
+  /* uni53: persistent Create menu, calendar, exports, accessibility */
+  var createBtn = $('#ubcsCreateBtn'), createMenu = $('#ubcsCreateMenu');
+  var createWrap = $('.ubcs-create-wrap');
+  if (createWrap) document.body.appendChild(createWrap); /* fixed must escape transformed ancestors */
+  if (createBtn && createMenu) {
+    createBtn.addEventListener('click', function () {
+      var open = createMenu.hidden;
+      createMenu.hidden = !open;
+      createBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (ev) {
+      if (!createMenu.hidden && !ev.target.closest('.ubcs-create-wrap')) {
+        createMenu.hidden = true; createBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    $$('[data-ubcs-create]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        createMenu.hidden = true; createBtn.setAttribute('aria-expanded', 'false');
+        var type = b.getAttribute('data-ubcs-create');
+        var sel = $('#ubcsIdeaType');
+        if (sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === type) sel.selectedIndex = i; }
+        var tab = $('#ubcs-tab-planner'); if (tab) tab.click();
+        var title = $('#ubcsIdeaTitle'); if (title) title.focus();
+        toast(type + ' started in Planner. Saved on this device only.');
+      });
+    });
+  }
+  function download(name, text) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  var expContent = $('#ubcsExportContent');
+  if (expContent) expContent.addEventListener('click', function () {
+    var rows = [['Title','Type','Status']];
+    $$('#ubcsContentBody tr').forEach(function (tr) {
+      var td = tr.querySelectorAll('td');
+      if (td.length > 2) rows.push([td[0].textContent.trim().replace(/\s+/g,' '), td[1].textContent.trim(), td[2].textContent.trim()]);
+    });
+    download('unibuddy-creator-content.csv', rows.map(function (r) {
+      return r.map(function (c) { return '"' + c.replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\n'));
+    toast('Content list exported from this device.');
+  });
+  var expPlan = $('#ubcsExportPlan');
+  if (expPlan) expPlan.addEventListener('click', function () {
+    var ideas = [];
+    try { ideas = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    if (!ideas.length) { toast('Save a lesson idea first, then export your plan.'); return; }
+    download('unibuddy-creator-plan.txt', 'My UniBuddy creator plan\n' + ideas.map(function (idea, i) {
+      return (i + 1) + '. ' + idea.title + ' (' + idea.type + (idea.when ? ', ' + idea.when : '') + ')';
+    }).join('\n'));
+    toast('Plan exported from this device.');
+  });
+  var a11y = $$('[data-ubcs-a11y]');
+  function renderA11y() {
+    var done = a11y.filter(function (c) { return c.checked; }).length;
+    var t = $('#ubcsA11yText'), f = $('#ubcsA11yFill');
+    if (t) t.textContent = done + ' of ' + a11y.length + ' ready';
+    if (f) f.style.width = (a11y.length ? done / a11y.length * 100 : 0) + '%';
+  }
+  a11y.forEach(function (c) { c.addEventListener('change', renderA11y); });
+  renderA11y();
+  var cal = $('#ubcsCalendar');
+  if (cal) {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    var title = $('#ubcsCalTitle');
+    if (title) title.textContent = now.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+    var planned = {};
+    try { JSON.parse(localStorage.getItem(KEY) || '[]').forEach(function (idea) {
+      if (idea.when) { var d = new Date(idea.when + 'T00:00:00');
+        if (d.getFullYear() === y && d.getMonth() === m) planned[d.getDate()] = 1; }
+    }); } catch (e) {}
+    var html = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(function (d) {
+      return '<span class="head">' + d + '</span>'; }).join('');
+    var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    for (var i = 0; i < first; i++) html += '<span class="blank"></span>';
+    for (var d = 1; d <= days; d++) {
+      var cls = (d === now.getDate() ? 'today' : '') + (planned[d] ? ' planned' : '');
+      html += '<span class="' + cls.trim() + '">' + d + '</span>';
+    }
+    cal.innerHTML = html;
+  }
 })();

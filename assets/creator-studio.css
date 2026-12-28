@@ -136,3 +136,19 @@ html[data-theme="dark"] .ubcs-note{background:#3a2a08;border-color:#92600a;color
  .ubcs-templates{grid-template-columns:1fr 1fr 1fr}
 }
 @media(max-width:380px){.ubcs-tab{font-size:12px}.ubcs-actions .ubcs-btn{font-size:13px}}
+
+/* uni53: sticky tabs, shorter mobile hero, persistent Create, calendar */
+.ubcs-tabs{position:sticky;top:76px;z-index:40;box-shadow:0 10px 28px rgba(23,37,84,.12)}
+.ubcs-create-wrap{position:fixed;right:16px;bottom:96px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ubcs-create{border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--cs-indigo,#4f46e5),var(--cs-teal,#0d9488));box-shadow:0 14px 34px rgba(23,37,84,.3);cursor:pointer}
+.ubcs-create:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+.ubcs-create-menu{display:grid;gap:6px;background:var(--cs-card,#fff);border:1px solid var(--cs-line,#dbe3f5);border-radius:20px;padding:10px;box-shadow:0 18px 44px rgba(23,37,84,.22);max-width:min(260px,calc(100vw - 32px))}
+.ubcs-create-menu button{font:inherit;font-weight:600;text-align:left;border:0;border-radius:12px;padding:11px 14px;background:transparent;color:inherit;cursor:pointer}
+.ubcs-create-menu button:hover{background:rgba(79,70,229,.1)}
+.ubcs-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}
+.ubcs-cal span{text-align:center;padding:8px 0;border-radius:10px;background:rgba(79,70,229,.06);font-size:13px}
+.ubcs-cal span.head{background:transparent;font-weight:800}
+.ubcs-cal span.today{outline:2px solid var(--cs-teal,#0d9488);font-weight:800}
+.ubcs-cal span.planned{background:linear-gradient(120deg,#4f46e5,#0d9488);color:#fff;font-weight:800}
+.ubcs-cal span.blank{background:transparent}
+@media(max-width:760px){.ubcs-hero{padding:18px}.ubcs-figure{display:none}.ubcs-tabs{top:64px}.ubcs-create-wrap{bottom:150px}}

@@ -54,7 +54,7 @@ for (const priv of ['/login', '/signup', '/messages', '/profile', '/settings', '
 let shellPages = 0;
 for (const f of htmlFiles) {
   const t = read(f);
-  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-uni52'), `${f} shell-v5 cache-bust`); }
+  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-uni53'), `${f} shell-v5 cache-bust`); }
 }
 ok(shellPages >= 50, `shell v5 pages ${shellPages} >= 50`);
 // 7. Clean hrefs exhaustive (no .html links in pages)
@@ -175,8 +175,8 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261228-uni52'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-uni52'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261228-uni53'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-uni53'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');
@@ -187,10 +187,10 @@ ok(read('assets/update.js').includes("'Ask Buddy'"), 'strip link Ask Buddy');
 ok(!read('public/assets/update.js').includes('Buddy Cascade'), 'public no residual Cascade');
 ok(read('manifest.json') === read('manifest.webmanifest'), 'manifest.json identical, no 404');
 ok(read('public/manifest.json') === read('public/manifest.webmanifest'), 'public manifest.json identical');
-ok(sitemapPaths.length === 24, `sitemap stable 24 URLs, got ${sitemapPaths.length}`);
+ok(sitemapPaths.length === 25, `sitemap stable 25 URLs, got ${sitemapPaths.length}`);
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
   ok(read(f).includes('rel="manifest"'), `${f} manifest linked`);
-  ok(read(f).includes('update.js?v=20261228-uni52'), `${f} update cache-bust`);
+  ok(read(f).includes('update.js?v=20261228-uni53'), `${f} update cache-bust`);
 }
 ok(read('assets/events-carousel.css').includes('N-09 anti-ghost'), 'carousel anti-ghost rule');
 ok(read('assets/site-polish.css').includes('07:33: floating Buddy'), 'floating Buddy phone size rule');
@@ -285,7 +285,7 @@ ok(!read('assets/brand/uni-scholar-icon.svg').includes('M48 15'), 'unischolar ic
 console.log(`phase1-invariants: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);
 
-// 28. Founder 2026-12-28 21:49 uni52: Creator studio workspace.
+// 28. Founder 2026-12-28 21:49 uni53: Creator studio workspace.
 // Tabs, planner, estimator and honest no-real-money status stay.
 for (const s of ['ubcs-tab-overview', 'ubcs-tab-planner', 'ubcsIdeaForm',
   'ubcsEstimate', 'Sample data', 'Payments not connected',
@@ -294,12 +294,25 @@ for (const s of ['ubcs-tab-overview', 'ubcs-tab-planner', 'ubcsIdeaForm',
 ok(read('assets/creator-studio.js').includes('No real money'), 'creator studio honesty in script');
 ok(!/angel|devil/i.test(earn), 'creator studio banned vocabulary clean');
 
-// 29. Founder 2026-12-28 21:57 uni52: creator buttons fit screen,
+// 29. Founder 2026-12-28 21:57 uni53: creator buttons fit screen,
 // no scrolling tab row; goal, best time, templates, copy plan.
-for (const s of ['ubcs-quick', 'ubcsGoalPlus', 'Best time to post',
+for (const s of ['ubcs-quick', 'ubcsGoalPlus', 'Suggested posting windows',
   'Kind reply templates', 'ubcsCopyPlan', 'aria-label="Creator settings">Settings'])
   ok(earn.includes(s), `creator fit ${s}`);
 ok(read('assets/creator-studio.css').includes('grid-template-columns:repeat(12,minmax(0,1fr))'), 'creator tabs fit grid');
 ok(!read('assets/creator-studio.css').includes('.ubcs-tabs{display:flex;gap:8px;overflow-x:auto') || read('assets/creator-studio.css').includes('.ubcs-tabs{display:grid'), 'creator tabs no scroll row');
 console.log(`phase1-invariants final: ${checks - failures}/${checks} checks passed`);
+if (failures) process.exit(1);
+
+// 30. Founder 2026-12-28 22:16 uni53: creator suggested features +
+// WriteBuddy Integrity Studio, tiered honestly, on-device only.
+for (const s of ['Creator health centre','Course demand in your university','ubcsCalendar','ubcsCreateBtn','ubcsExportContent','Accessibility checklist','Series and playlists','Illustration only'])
+  ok(earn.includes(s), `creator uni53 ${s}`);
+const integ = read('integrity.html');
+for (const s of ['WriteBuddy Integrity Studio','Text never leaves this device','Tier 1','Tier 2','Tier 3','never a verdict','assets/integrity-studio.js'])
+  ok(integ.includes(s), `integrity studio ${s}`);
+ok(sitemapPaths.includes('/integrity'), 'integrity in sitemap');
+ok(read('assets/integrity-studio.js').includes('nothing was sent') || read('assets/integrity-studio.js').includes('Nothing was sent'), 'integrity honesty in script');
+ok(!/angel|devil/i.test(integ), 'integrity banned vocabulary clean');
+console.log(`phase1-invariants uni53: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);
