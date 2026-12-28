@@ -2022,3 +2022,14 @@ body .ub-icon-nav .ub-icon-tab[aria-current="page"]{background:var(--ub-scholar-
 .floating-ai::before{opacity:0!important}
 .floating-ai .ub-floating-buddy-img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;border-radius:50%;pointer-events:none;animation:ub-buddy-direct-art 2.2s ease-in-out infinite;transform-origin:50% 88%}
 @media(prefers-reduced-motion:reduce){.floating-ai{animation:none!important;translate:none!important;rotate:none!important}.floating-ai .ub-floating-buddy-img{animation:none!important;scale:none!important;rotate:none!important}}
+
+/* Founder 2026-12-29 01:21 uni73: portalled dropdown lists can never be
+   clipped by overflow-hidden panels on any page. */
+.ub-select-options.ub-select-portal{position:fixed!important;z-index:400!important;margin:0!important;box-shadow:0 18px 44px rgb(15 23 42/.22)!important;border-radius:14px!important}
+/* UniVerse active icon: highlight sits behind the orbit icon with a
+   white disc and glow ring, never covering or replacing it. */
+body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-universe-tab-icon{background:#fff;border-radius:50%;box-shadow:0 0 0 2px rgb(255 255 255/.9),0 0 0 5px rgb(14 159 138/.35)}
+@media(max-width:760px){
+ .bottom-nav .ub-bottom-item[aria-current="page"] .ub-universe-tab-icon{background:#fff!important;border-radius:50%!important;box-shadow:0 0 0 3px rgb(108 92 231/.45),0 0 0 5px rgb(14 159 138/.30),0 8px 20px rgb(89 83 200/.45)!important}
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] .ub-universe-tab-icon{box-shadow:0 0 0 3px rgb(165 180 252/.55),0 0 0 5px rgb(20 184 166/.38),0 8px 22px rgb(108 92 231/.60)!important}
+}

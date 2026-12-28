@@ -2,7 +2,7 @@
 (()=>{'use strict';const $=id=>document.getElementById(id);
 function toast(m){const t=document.createElement('div');t.className='uvu-toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)}
 const POSTS=[
- {tab:'My university',name:'Sample Senior',badge:'Alumni mentor sample',text:'Final revision tips: solve previous questions first, then revise weak chapters with your Study Circle.',tag:'#ExamReady'},
+ {tab:'Global',name:'Sample Senior',badge:'Alumni mentor sample',text:'Final revision tips: solve previous questions first, then revise weak chapters with your Study Circle.',tag:'#ExamReady'},
  {tab:'Courses',name:'Sample Course Room',badge:'Course question sample',text:'Question Board sample: which formula sheet helped you most before Mid?',tag:'#CourseHelp'},
  {tab:'Clubs',name:'Sample Club',badge:'Club event sample',text:'Club orientation, project showcase and new member welcome this week.',tag:'#CampusLife'},
  {tab:'Videos',name:'Sample Creator',badge:'Educational video sample',text:'New lesson outline: one topic, clear chapters, captions and citations.',tag:'#LearnTogether'},

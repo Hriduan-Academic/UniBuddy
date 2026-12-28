@@ -75,3 +75,52 @@ html[data-theme=dark] .ubm-composer{background:#111827}
  .ubm-composer{bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){.ubm *{animation:none!important;transition:none!important}}
+
+/* Founder 2026-12-29 01:21 uni73: Messages rebuilt as a compact
+   app workspace. No giant hero, no stacked panels. Phone: list
+   first, tap opens the thread, Back returns. Desktop: two panes. */
+.ubm{max-width:1240px;padding-top:10px}
+.ubm-topbar{border-radius:22px;padding:16px 18px 12px;background:linear-gradient(120deg,#e0e7ff,#ccfbf1 55%,#fef3c7);color:#172554;box-shadow:0 12px 30px rgba(49,46,129,.12)}
+html[data-theme=dark] .ubm-topbar{background:linear-gradient(120deg,#1e1b4b,#134e4a 55%,#451a03);color:#f8fafc}
+.ubm-topbar-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ubm-topbar h1{font-size:1.6rem;margin:0;line-height:1.1}
+.ubm-chip{padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#4f46e5,#0d9488);color:#fff;font-size:.74rem;font-weight:800}
+.ubm-topbar-actions{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.ubm-topbar-actions::-webkit-scrollbar{display:none}
+.ubm-topbar-actions .ubm-btn{flex:none}
+.ubm-topbar-note{margin:6px 0 2px;font-size:.9rem;opacity:.88;line-height:1.45}
+.ubm-shell{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.ubm-list-panel,.ubm-thread-panel{padding:14px}
+.ubm-search-label{display:block;font-weight:700;font-size:.9rem}
+.ubm-folders{padding:10px 2px 6px}
+.ubm-folder{min-height:38px;padding:7px 13px;font-size:.92rem}
+#ubmList{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:6px}
+.ubm-conv{border:0;border-radius:16px;padding:10px 12px;min-height:62px}
+.ubm-conv:hover{background:rgba(79,70,229,.07)}
+.ubm-shortcuts{opacity:.75;margin:10px 2px 0}
+.ubm-thread-head{gap:10px}
+.ubm-thread-title{min-width:0;flex:1}
+.ubm-thread-title h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubm-thread-tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}
+.ubm-thread-tools::-webkit-scrollbar{display:none}
+.ubm-thread-tools .ubm-btn{flex:none;min-height:38px;padding:7px 13px}
+.ubm-back{display:none}
+.ubm-thread{max-height:none;min-height:280px}
+.ubm-composer{grid-template-columns:minmax(0,1fr) auto;bottom:76px}
+.ubm-composer-tools{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.ubm-composer-tools::-webkit-scrollbar{display:none}
+.ubm-composer-tools .ubm-btn{flex:none;min-height:38px;padding:7px 13px}
+.ubm-draft-label{font-weight:700;font-size:.9rem;min-width:0}
+.ubm-send{align-self:end;min-height:48px;padding:10px 22px}
+@media(min-width:900px){
+ .ubm-shell{grid-template-columns:360px minmax(0,1fr);align-items:start}
+ .ubm-list-panel{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
+ .ubm-composer{bottom:12px}
+}
+@media(max-width:899px){
+ .ubm-thread-panel{display:none}
+ .ubm.ubm-open .ubm-list-panel{display:none}
+ .ubm.ubm-open .ubm-thread-panel{display:block}
+ .ubm.ubm-open .ubm-topbar{display:none}
+ .ubm-back{display:inline-flex;flex:none;min-height:40px}
+}

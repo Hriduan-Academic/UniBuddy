@@ -125,7 +125,7 @@ ok(!/process\.exit\(1\)[\s\S]{0,80}SITE_URL|Set SITE_URL/.test(read('scripts/bui
 
 // 13. Founder phone fixes 2026-12-28: carousel, dropdown, messaging, header icons
 ok(read('assets/events-carousel.css').includes('Carousel v5 mobile redesign'), 'mobile carousel v5');
-ok(read('assets/site-ui.js').includes('window.innerWidth - 12'), 'dropdown viewport clamp');
+ok(read('assets/site-ui.js').includes('ub-select-portal'), 'dropdown viewport clamp');
 ok(!ai.includes('<h1 id="buddy-title">Buddy</h1>'), 'no duplicate Buddy label beside dropdown');
 const msgs = read('messages.html');
 ok(msgs.includes('ubMsgApp') && msgs.includes('not connected yet') && msgs.includes('same university'), 'messaging preview honest');
@@ -175,8 +175,8 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261229-uni71'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261229-uni66'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261229-uni73'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261229-uni73'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');

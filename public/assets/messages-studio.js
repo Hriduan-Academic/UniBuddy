@@ -25,7 +25,7 @@ function renderList(){const root=$('ubmList');root.replaceChildren();const list=
  list.forEach(c=>{const b=document.createElement('button');b.className='ubm-conv';b.setAttribute('aria-selected',c===current);
   b.innerHTML=`<span class="ubm-avatar">${c.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span class="ubm-conv-main"><strong></strong><small></small><span class="ubm-scope">${c.folder} · Sample</span></span>${c.unread?`<span class="ubm-badge">${c.unread}</span>`:''}`;
   b.querySelector('strong').textContent=c.name;b.querySelector('small').textContent=c.msgs.at(-1)[1];
-  b.onclick=()=>{current=c;c.unread=0;renderList();renderThread()};root.append(b)})}
+  b.onclick=()=>{current=c;c.unread=0;renderList();renderThread();document.getElementById('ubMsgApp').classList.add('ubm-open');window.scrollTo({top:0,behavior:'instant'})};root.append(b)})}
 function renderThread(){$('ubmTitle').textContent=current.name;const av=$('ubmAvatar');if(av)av.textContent=current.name.split(' ').map(w=>w[0]).slice(0,2).join('');$('ubmRole').textContent=current.role+' · Sample data · Messaging is not connected yet';
  const root=$('ubmThread');root.replaceChildren();
  current.msgs.forEach(([kind,text],i)=>{const d=document.createElement('div');d.className='ubm-msg '+(kind==='own'?'own':kind);
@@ -47,5 +47,6 @@ document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('ubmSearch').focus()}
  if(!typing&&e.key==='/'){e.preventDefault();$('ubmSearch').focus()}
  if(e.key==='Escape')document.activeElement.blur()});
+const back=$('ubmBack');if(back)back.onclick=()=>document.getElementById('ubMsgApp').classList.remove('ubm-open');
 renderFolders();renderList();renderThread();
 })();

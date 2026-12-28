@@ -102,7 +102,7 @@
       });
     };
     const enabledItems = () => [...list.querySelectorAll('[role="option"]:not([aria-disabled="true"])')];
-    const close = () => { list.hidden = true; trigger.setAttribute('aria-expanded', 'false'); wrapper.classList.remove('is-open'); };
+    const close = () => { list.hidden = true; trigger.setAttribute('aria-expanded', 'false'); wrapper.classList.remove('is-open'); list.classList.remove('ub-select-portal'); if (list.parentElement === document.body) wrapper.append(list); };
     const focusItem = item => {
       if (!item) return;
       item.focus({ preventScroll: true });
@@ -116,28 +116,39 @@
       const target = fromIndex >= 0 ? Math.max(0, items.indexOf(list.children[fromIndex]) + delta) : (active + delta + items.length) % items.length;
       focusItem(items[Math.min(target, items.length - 1)]);
     };
-    const open = () => {
-      if (trigger.disabled) return;
-      syncValue(); list.hidden = false; trigger.setAttribute('aria-expanded', 'true'); wrapper.classList.add('is-open');
-      // Keep the menu within the viewport without moving the page. Focus must not
-      // trigger browser scrolling; only the option list itself is scrollable.
+    const place = () => {
+      // Founder 2026-12-29 01:21 uni73: dropdown options were cut off at
+      // panel edges on Courses and other pages because option lists lived
+      // inside overflow-hidden cards. The list is portalled to <body> and
+      // fixed-positioned, so no ancestor can clip it on any page.
       const rect = trigger.getBoundingClientRect();
       const nav = document.querySelector('.bottom-nav, .mobile-nav');
       const navRect = nav?.getBoundingClientRect();
-      const visibleBottom = navRect && navRect.height && navRect.top > 0 ? Math.min(window.innerHeight, navRect.top) : window.innerHeight;
+      const visibleBottom = navRect && navRect.height && navRect.top > 0 && navRect.top < window.innerHeight ? Math.min(window.innerHeight, navRect.top) : window.innerHeight;
       const below = Math.max(0, visibleBottom - rect.bottom - 12);
       const above = Math.max(0, rect.top - 12);
-      const showAbove = below < 320 && above > below;
-      wrapper.classList.toggle('opens-above', showAbove);
-      list.style.maxHeight = `${Math.max(60, Math.min(280, showAbove ? above : below))}px`;
-      list.style.left = '0px';
-      const listRect = list.getBoundingClientRect();
-      const shift = Math.min(0, window.innerWidth - 12 - listRect.right) + Math.max(0, 12 - (listRect.left + Math.min(0, window.innerWidth - 12 - listRect.right)));
-      if (shift) list.style.left = `${shift}px`;
-      const selected = list.querySelector('[aria-selected="true"]:not([aria-disabled="true"])');
-      focusItem(selected || enabledItems()[0]); requestAnimationFrame(()=>{const r2=trigger.getBoundingClientRect();const nb=document.querySelector('.bottom-nav, .mobile-nav')?.getBoundingClientRect();const vb=nb&&nb.height&&nb.top>0?Math.min(window.innerHeight,nb.top):window.innerHeight;const b2=Math.max(0,vb-r2.bottom-12);const a2=Math.max(0,r2.top-12);const sa=b2<320&&a2>b2;wrapper.classList.toggle('opens-above',sa);list.style.maxHeight=`${Math.max(60,Math.min(280,sa?a2:b2))}px`;});
-
+      const showAbove = below < 240 && above > below;
+      const maxH = Math.max(120, Math.min(320, showAbove ? above : below));
+      const width = Math.min(window.innerWidth - 24, Math.max(rect.width, 220));
+      list.style.width = `${width}px`;
+      list.style.maxHeight = `${maxH}px`;
+      list.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - width - 12))}px`;
+      list.style.top = showAbove ? '' : `${rect.bottom + 6}px`;
+      list.style.bottom = showAbove ? `${window.innerHeight - rect.top + 6}px` : '';
     };
+    const open = () => {
+      if (trigger.disabled) return;
+      syncValue();
+      document.body.append(list);
+      list.classList.add('ub-select-portal');
+      list.hidden = false; trigger.setAttribute('aria-expanded', 'true'); wrapper.classList.add('is-open');
+      place();
+      const selected = list.querySelector('[aria-selected="true"]:not([aria-disabled="true"])');
+      focusItem(selected || enabledItems()[0]);
+      requestAnimationFrame(place);
+    };
+    window.addEventListener('resize', () => { if (!list.hidden) place(); });
+    window.addEventListener('scroll', () => { if (!list.hidden) place(); }, { passive: true, capture: true });
     trigger.addEventListener('click', () => list.hidden ? open() : (close(), trigger.focus()));
     trigger.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (list.hidden) open(); else moveFocus(event.key === 'ArrowDown' ? 1 : -1); }
@@ -607,12 +618,13 @@
     runIcons();
     document.querySelectorAll('select').forEach(enhanceSelect);
     document.addEventListener('click', event => document.querySelectorAll('.ub-select.is-open').forEach(wrapper => {
-      if (!wrapper.contains(event.target)) { wrapper.classList.remove('is-open'); const list = wrapper.querySelector('[role="listbox"]'); const trigger = wrapper.querySelector('[role="combobox"]'); if (list) list.hidden = true; if (trigger) trigger.setAttribute('aria-expanded', 'false'); }
+      const list = document.querySelector('.ub-select-portal:not([hidden])');
+      if (!wrapper.contains(event.target) && !(list && list.contains(event.target))) { wrapper.classList.remove('is-open'); const trigger = wrapper.querySelector('[role="combobox"]'); if (list) { list.hidden = true; list.classList.remove('ub-select-portal'); wrapper.append(list); } if (trigger) trigger.setAttribute('aria-expanded', 'false'); }
     }));
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       const wrapper = document.querySelector('.ub-select.is-open');
-      if (wrapper) { wrapper.querySelector('.ub-select-trigger')?.focus({ preventScroll: true }); wrapper.classList.remove('is-open'); wrapper.querySelector('[role="listbox"]').hidden = true; wrapper.querySelector('[role="combobox"]').setAttribute('aria-expanded', 'false'); }
+      if (wrapper) { wrapper.querySelector('.ub-select-trigger')?.focus({ preventScroll: true }); wrapper.classList.remove('is-open'); const list = document.querySelector('.ub-select-portal') || wrapper.querySelector('[role="listbox"]'); if (list) { list.hidden = true; list.classList.remove('ub-select-portal'); wrapper.append(list); } wrapper.querySelector('[role="combobox"]').setAttribute('aria-expanded', 'false'); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
