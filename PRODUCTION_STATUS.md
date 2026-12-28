@@ -1,3 +1,7 @@
+## 2026-12-29 Uni93 Previous faculties page restored
+- Founder clarification: bring back the faculties page from before the Academic catalogue was connected to the faculties page. Restored the pre-connection page exactly in main content and faculty list: AIUB Static Catalogue, Explore faculties, 5 Faculties, 25 Programs, AIUB First pilot, faculty-directory image to Courses, Search faculty or program, Search courses, Browse hierarchy link, and 5 faculty cards with program links. Current UniStudio and UniDrive shell kept. Academic catalogue page itself unchanged.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni92 Previous faculties page shortcut reconnected
 - Previous faculties page reconnected as an explicit Faculties shortcut from homepage catalogue section and Academic catalogue, beside Academic catalogue button. Faculty list exact catalogue path kept.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
