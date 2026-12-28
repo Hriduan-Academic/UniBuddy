@@ -30,3 +30,10 @@ html[data-theme=dark] .uvu-badge{background:#312e81;color:#e0e7ff}
 .uvu-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#172554;color:#fff;padding:12px 20px;border-radius:999px;z-index:200;max-width:92vw;text-align:center}
 @media(max-width:820px){.uvu-grid{grid-template-columns:minmax(0,1fr)}.uvu-hero{padding:20px}.uvu-hero img{width:62px;height:62px}}
 @media(prefers-reduced-motion:reduce){.uvu *{animation:none!important;transition:none!important}}
+
+.uvu-format-head{display:flex;align-items:baseline;gap:10px;margin-top:14px}.uvu-format-head h2{margin:0}.uvu-format-head span,.uvu-sub{opacity:.75;font-weight:600}
+.uvu-formats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin}
+.uvu-format{flex:1 0 132px;text-align:left;border:1px solid rgba(79,70,229,.28);border-radius:18px;padding:14px;background:linear-gradient(145deg,rgba(224,231,255,.9),rgba(204,251,241,.75));color:#172554;font:inherit;cursor:pointer;min-height:76px}
+.uvu-format strong{display:block;font-size:1.08rem}.uvu-format span{opacity:.72;font-weight:650}
+html[data-theme=dark] .uvu-format{background:linear-gradient(145deg,#1e1b4b,#134e4a);color:#f8fafc}
+.uvu-format:focus-visible,.uvu-story:focus-visible,.uvu-tab:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
