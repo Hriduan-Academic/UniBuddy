@@ -1917,3 +1917,15 @@ body>footer,body>.site-footer{margin-top:auto;flex:none;width:100%;box-sizing:bo
 html[data-theme="dark"] .ub-back-btn{background:#23233f;border-color:#3a3a5e;color:#e8e6ff}
 @media(max-width:760px){.ub-back-row{padding-inline:14px;margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.ub-back-btn{transition:none}.ub-back-btn:hover{transform:none}}
+
+/* Founder 2026-12-28 21:22 uni46: Buddy chat side menu opens
+   in its precise right place: full-height left drawer above
+   header and control bar, mobile and tablet; desktop rail
+   stays in the shell grid. */
+@media(max-width:1100px){
+ body>.ub-buddy-rail{display:flex!important;flex-direction:column;gap:14px;padding:20px;box-sizing:border-box;background:linear-gradient(180deg,#e6e2ff,#dff7f1 72%,#fff4d6);color:#232344;position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;z-index:140!important;width:min(330px,88vw)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-106%);transition:transform .28s ease;box-shadow:24px 0 60px rgb(0 0 0/.4)}
+ body.ub-rail-open>.ub-buddy-rail{transform:translateX(0)}
+ body>.ub-rail-scrim{position:fixed!important;inset:0!important;z-index:135!important}
+}
+html[data-theme="dark"] body>.ub-buddy-rail{background:linear-gradient(180deg,#2b2b63,#173f3a 78%,#3a2f14);color:#e8e6ff}
+@media(prefers-reduced-motion:reduce){body>.ub-buddy-rail{transition:none}}

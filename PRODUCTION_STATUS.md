@@ -1,3 +1,7 @@
+## 2026-12-28 Uni46 Buddy chat side menu precise place
+- Buddy chat side menu opens as a full-height left drawer above header and control bar on mobile and tablet; desktop rail stays in the shell grid.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni45 UniScholar exact casing, back buttons
 - Exact casing UniScholar everywhere including kickers, never all-caps.
 - Back button on every relevant page: Citations returns to UniScholar, other subpages return to previous page or home; home and pages with their own back link unchanged.

@@ -2,10 +2,23 @@
 (function(){
   var shell=document.querySelector('.ub-buddy-shell');
   var scrim=document.querySelector('.ub-rail-scrim');
+  var rail=document.querySelector('.ub-buddy-rail');
+  var railHome=rail?rail.parentNode:null;
+  // Founder 2026-12-28 21:22 uni46: chat side menu must open in
+  // its precise place: full-height left drawer above header and
+  // control bar. Portal rail+scrim to body at drawer widths so
+  // no ancestor transform or overflow can offset it.
+  function placeRail(){
+    if(!rail)return;
+    if(window.innerWidth<=1100){document.body.appendChild(scrim);document.body.appendChild(rail);}
+    else if(rail.parentNode!==railHome){railHome.insertBefore(scrim,railHome.firstChild);railHome.insertBefore(rail,scrim.nextSibling);setRail(false);}
+  }
   function setRail(open){
     shell.classList.toggle('rail-open',open);
+    document.body.classList.toggle('ub-rail-open',open);
     if(scrim)scrim.hidden=!open;
-    document.querySelectorAll('[data-toggle-rail]').forEach(function(b){b.setAttribute('aria-expanded',open);});
+    placeRail();window.addEventListener('resize',placeRail);
+  document.querySelectorAll('[data-toggle-rail]').forEach(function(b){b.setAttribute('aria-expanded',open);});
     document.body.style.overflow=open?'hidden':'';
   }
   document.querySelectorAll('[data-toggle-rail]').forEach(function(b){
