@@ -689,3 +689,11 @@ select.ub-native-select{min-height:0!important}
 }
 
 @media(max-width:760px){.header-actions .ub-badge{display:grid}}
+
+/* Founder 2026-12-28 07:59: mobile Buddy icon fills its circle, safe inset */
+@media(max-width:760px){
+ .floating-ai{width:64px!important;height:64px!important;right:16px!important;bottom:calc(98px + env(safe-area-inset-bottom))!important}
+ .floating-ai::before{inset:0!important;width:100%!important;height:100%!important;background-size:175%!important;background-position:50% 40%!important}
+ html.ub-chrome-hidden .floating-ai{bottom:calc(20px + env(safe-area-inset-bottom))!important}
+ .bottom-nav .ub-bottom-item .ub-buddy-bottom-icon{width:32px;height:32px;background-size:175%;background-position:50% 40%}
+}

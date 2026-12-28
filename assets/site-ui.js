@@ -218,7 +218,7 @@
       const items = [
         ['./', 'Home', ubSvg('home')],
         ['courses', 'Courses', ubSvg('courses')],
-        ['ai', 'Buddy', '<img class="ub-buddy-bottom-icon" src="assets/brand/buddy-icon-v8.svg" alt="" width="26" height="26"/>'],
+        ['ai', 'Buddy', '<span class="ub-buddy-bottom-icon" aria-hidden="true" style="background-image:url(assets/brand/buddy-icon-v8.svg);background-repeat:no-repeat;border-radius:50%;display:block"></span>'],
         ['earn', 'Creator', ubSvg('creator')],
         ['profile', 'Account', ubSvg('account')]
       ];
