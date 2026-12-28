@@ -1187,3 +1187,49 @@ html[data-theme="dark"] .ub-menu-brand img{background:transparent;box-shadow:0 4
  html[data-theme="dark"] .footer-bottom>span:first-child,html[data-theme="dark"] .footer-bottom>span:last-child{color:#b9b4d9}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.footer-bottom::after,.footer-bottom a{transition:none}}
+
+/* Founder 2026-12-28 18:30: footer buttons same width with their own
+   icon before the name, side menu same own icons and consistent
+   widths with a slimmer professional drawer, and a small Meet Buddy
+   card filling the reserved dock zone above floating Buddy without
+   moving it or overlapping legal buttons. */
+.ub-footer-col a{width:100%;box-sizing:border-box}
+.ub-footer-col a::before,.footer-bottom a::before{content:none!important}
+.ub-footer-icon{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:linear-gradient(145deg,#eceaff,#d9fff4);border:1px solid var(--ub-line,#e8e6ec);color:var(--ub-accent,#5953c8)}
+.ub-footer-icon svg{width:15px;height:15px}
+.footer-bottom a{width:164px;box-sizing:border-box;justify-content:flex-start;gap:8px;padding-left:7px}
+.footer-bottom .ub-footer-icon{width:24px;height:24px}
+html[data-theme="dark"] .ub-footer-icon{background:linear-gradient(145deg,#37335c,#173f3a);border-color:#3a3a5e;color:#cfc9ff}
+.mobile-menu:not([hidden]){width:min(300px,84vw)!important}
+.mobile-menu a{width:100%;box-sizing:border-box}
+.ub-footer-buddy-card{position:absolute;right:16px;bottom:140px;width:104px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 10px;border:1px solid color-mix(in srgb,var(--ub-accent,#5953c8) 26%,var(--ub-line,#e8e6ec));border-radius:20px;background:color-mix(in srgb,#fff 78%,transparent);backdrop-filter:blur(6px);color:var(--ub-ink,#232344);text-decoration:none;text-align:center;box-shadow:0 8px 22px rgb(89 83 200/.14);z-index:1}
+.ub-footer-buddy-card strong{font-size:13.5px;line-height:1.15}
+.ub-footer-buddy-card small{font-size:10.5px;line-height:1.2;color:var(--ub-muted,#626479);font-weight:600}
+.ub-footer-buddy-spark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ub-accent,#5953c8),#0e9f8a);color:#fff;margin-bottom:3px}
+.ub-footer-buddy-spark svg{width:16px;height:16px}
+.ub-footer-buddy-card:hover,.ub-footer-buddy-card:focus-visible{color:var(--ub-accent,#5953c8);box-shadow:0 12px 26px rgb(89 83 200/.22)}
+html[data-theme="dark"] .ub-footer-buddy-card{background:rgb(38 38 74/.82);border-color:#45456e;color:#f0edff}
+html[data-theme="dark"] .ub-footer-buddy-card small{color:#b9b4d9}
+.footer-bottom{min-height:238px}
+@media(max-width:760px){
+ .footer-bottom{min-height:0}
+ .footer-bottom a{flex:1 1 calc(50% - 5px);width:auto;min-width:0;padding-left:6px;font-size:12.5px}
+ .footer-bottom .ub-footer-icon{width:21px;height:21px}
+ .footer-bottom .ub-footer-icon svg{width:12px;height:12px}
+ .ub-footer-buddy-card{right:8px;bottom:calc(98px + env(safe-area-inset-bottom));width:80px;padding:9px 5px 8px;border-radius:17px}
+ .ub-footer-buddy-card strong{font-size:12px}
+ .ub-footer-buddy-card small{font-size:9.5px}
+ .ub-footer-buddy-spark{width:26px;height:26px}
+}
+@media(prefers-reduced-motion:reduce){.ub-footer-buddy-card{transition:none}}
+.footer-bottom>a:not(.ub-footer-buddy-card){flex:none}
+.footer-bottom a.ub-footer-buddy-card{width:104px;flex:none;padding:12px 8px 10px}
+@media(max-width:760px){.footer-bottom a.ub-footer-buddy-card{width:76px;padding:9px 5px 8px}}
+.footer-bottom a.ub-footer-buddy-card{position:absolute}
+@media(max-width:760px){.footer-bottom>a:not(.ub-footer-buddy-card){flex:1 1 calc(50% - 5px)}}
+.footer-bottom a .ub-footer-icon{width:24px!important;height:24px!important;flex:none!important;margin:0!important}
+@media(max-width:760px){.footer-bottom a .ub-footer-icon{width:21px!important;height:21px!important}}
+.ub-menu-icon img{width:27px;height:27px;border-radius:50%;display:block}
+.ub-footer-icon img{width:20px;height:20px;border-radius:50%;display:block}
+.ub-footer-buddy-spark img{width:27px;height:27px;border-radius:50%;display:block}
+.ub-footer-buddy-spark{background:#fff}

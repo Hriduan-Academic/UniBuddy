@@ -395,14 +395,14 @@
       book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
       library:'M4 3v18M9 3v18M14 4l5 17M2 21h20',
       spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
-      cap:'M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5',
+      cap:'m12 3.5 10 4.5-10 4.5L2 8zM6 10.5v4.7c0 1.8 2.7 3.3 6 3.3s6-1.5 6-3.3v-4.7M22 8v6M18.6 2.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z',
       cite:'M6 3h9l5 5v13H6zM14 3v6h6M9 13h6M9 17h6',
-      users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
-      chat:'M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z',
+      users:'M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M17.5 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16 15.2c2.6.2 4.7 1.9 5.5 4.8',
+      chat:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z',
       video:'m22 8-6 4 6 4zM2 6h14v12H2z',
       cal:'M5 4h14v16H5zM5 9h14M8 2v4M16 2v4',
       heart:'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',
-      play:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8l6 4-6 4z',
+      play:'M6.5 6h11a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4zM9 9.5l4.5 2.5L9 14.5zM19.5 2.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z',
       uni:'M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z',
       grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
       list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
@@ -413,21 +413,26 @@
       bell:'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0',
       user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
       gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',
-      search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+      search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.8-3.8',
       help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',
       flag:'M4 22V4c4-2 8 2 12 0v10c-4 2-8-2-12 0',
       keys:'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L19 3m-4 1 3 3',
       wave:'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
       check:'M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3',
-      shield:'M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z'
+      shield:'M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z',
+      eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      scale:'M12 3v18M5 21h14M12 6l-5 0M12 6l5 0M7 6l-2.5 6a3.5 3.5 0 0 0 5 0zM17 6l-2.5 6a3.5 3.5 0 0 0 5 0z',
+      id:'M12 11.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM5.3 20.2c.8-3.6 3.4-5.4 6.7-5.4s5.9 1.8 6.7 5.4M18.7 3.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z',
+      doc:'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+      bolt:'M13 2L4 14h6l-1 8 9-12h-6z'
     };
     const groups = [
-      ['Main', [['Home','./','home'],['Courses','courses','book'],['Library','library','library'],['Ask Buddy','ai','spark'],['Scholar','scholar','cap'],['Citations','cite','cite']]],
+      ['Main', [['Home','./','home'],['Courses','courses','book'],['Library','library','library'],['Ask Buddy','ai','buddyimg'],['Scholar','scholar','cap'],['Citations','cite','cite']]],
       ['Community', [['Community','community','users'],['Messages','messages','chat'],['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Creator studio','earn','play']]],
       ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']]],
-      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Uploads','upload','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','user'],['Settings','settings','gear']]],
-      ['Support', [['Search','search','search'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','keys'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','shield']]],
-      ['Legal', [['Privacy','privacy','shield'],['Terms','terms','list'],['Policies','policies','check'],['Transparency','transparency','search']]]
+      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Uploads','upload','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','id'],['Settings','settings','gear']]],
+      ['Support', [['Search','search','search'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
+      ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','eye']]]
     ];
     const menu = document.querySelector('#mobile-menu');
     if (menu && !menu.dataset.ubGrouped) {
@@ -442,7 +447,8 @@
         for (const [label, href, icon] of items) {
           const a = document.createElement('a'); a.href = href;
           if ((href === './' && (here === '' || here === 'index.html')) || href === here) a.setAttribute('aria-current','page');
-          a.innerHTML = '<span class="ub-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg></span><span>' + label + '</span>';
+          const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+          a.innerHTML = '<span class="ub-menu-icon" aria-hidden="true">' + glyph + '</span><span>' + label + '</span>';
           menu.append(a);
         }
       }
@@ -479,6 +485,30 @@
         if (profile) profile.after(a); else col.append(a);
       }
     });
+    // Founder 2026-12-28 18:30: every footer button carries its own
+    // icon before its name (never the same dot), same as side menu.
+    const footerIcons = {'./':'home',courses:'book',library:'library',scholar:'cap',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'users',messages:'chat',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save',upload:'upload',earn:'play',notifications:'bell',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'search',privacy:'shield',terms:'doc',policies:'scale',transparency:'eye'};
+    document.querySelectorAll('.ub-footer-col a, .footer-bottom a').forEach(a => {
+      if (a.querySelector('.ub-footer-icon')) return;
+      const icon = footerIcons[a.getAttribute('href')];
+      if (!icon || (icon !== 'buddyimg' && !paths[icon])) return;
+      const span = document.createElement('span');
+      span.className = 'ub-footer-icon'; span.setAttribute('aria-hidden','true');
+      span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+      a.prepend(span);
+    });
+    // Founder 2026-12-28 18:30: fill the reserved dock zone above
+    // floating Buddy with a small Meet Buddy card. It sits inside the
+    // safe zone only, never overlaps legal buttons, and Buddy's fixed
+    // anchor does not move.
+    const strip = document.querySelector('.footer-bottom');
+    if (strip && !strip.querySelector('.ub-footer-buddy-card')) {
+      const card = document.createElement('a');
+      card.className = 'ub-footer-buddy-card'; card.href = 'ai';
+      card.setAttribute('aria-label','Meet Buddy, your study companion');
+      card.innerHTML = '<span class="ub-footer-buddy-spark" aria-hidden="true"><img src="assets/brand/buddy-icon-v8.svg" alt=""></span><strong>Meet Buddy</strong><small>Study companion</small>';
+      strip.append(card);
+    }
   }
 
   function init() {
