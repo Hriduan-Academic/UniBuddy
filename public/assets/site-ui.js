@@ -192,8 +192,8 @@
     if (!actions.querySelector('.ub-create-btn')) {
       const create = document.createElement('a');
       create.className = 'ub-icon-btn ub-create-btn';
-      create.href = 'upload';
-      create.setAttribute('aria-label', 'Create or upload');
+      create.href = 'earn#create';
+      create.setAttribute('aria-label', 'Create');
       create.title = 'Create';
       create.innerHTML = ubSvg('create');
       const search = actions.querySelector('.header-search');
@@ -268,6 +268,15 @@
     let retryTimer = 0;
     const syncBuddy = () => {
       const fab = document.querySelector('.floating-ai');
+    if (fab && !fab.querySelector('.ub-floating-buddy-img')) {
+      const buddyImg = document.createElement('img');
+      buddyImg.className = 'ub-floating-buddy-img';
+      buddyImg.src = 'assets/brand/buddy-icon-v8.svg?v=20261229-uni64';
+      buddyImg.alt = '';
+      buddyImg.setAttribute('aria-hidden', 'true');
+      buddyImg.decoding = 'async';
+      fab.append(buddyImg);
+    }
       if (!fab) return;
       const hidden = phone.matches && state === 'shown';
       if (hidden) {
@@ -444,7 +453,7 @@
       ['Main', [['Home','./','home'],['Courses','courses','book'],['Library','library','library'],['Ask Buddy','ai','buddyimg'],['UniScholar','scholar','scholarimg'],['Citations','cite','cite']]],
       ['Community', [['Community','community','users'],['Messages','messages','chat'],['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Creator studio','earn','play']]],
       ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']]],
-      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Uploads','upload','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','id'],['Settings','settings','gear']]],
+      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','id'],['Settings','settings','gear']]],
       ['Support', [['Search','search','search'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
       ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','layers']]]
     ];
@@ -490,7 +499,7 @@
       }
       if (title === 'You' && !has('earn')) {
         const a = document.createElement('a'); a.href = 'earn'; a.textContent = 'Creator studio';
-        const uploads = [...col.querySelectorAll('a')].find(x => x.getAttribute('href') === 'upload');
+        const uploads = [...col.querySelectorAll('a')].find(x => x.getAttribute('href') === 'earn#create');
         if (uploads) uploads.after(a); else col.append(a);
       }
       if (title === 'You' && !has('login')) {
@@ -501,7 +510,7 @@
     });
     // Founder 2026-12-28 18:30: every footer button carries its own
     // icon before its name (never the same dot), same as side menu.
-    const footerIcons = {'./':'home',courses:'book',library:'library',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'users',messages:'chat',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save',upload:'upload',earn:'play',notifications:'bell',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'search',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
+    const footerIcons = {'./':'home',courses:'book',library:'library',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'users',messages:'chat',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save','earn#create':'upload',earn:'play',notifications:'bell',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'search',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
     document.querySelectorAll('.ub-footer-col a, .footer-bottom a').forEach(a => {
       if (a.querySelector('.ub-footer-icon')) return;
       const icon = footerIcons[a.getAttribute('href')];

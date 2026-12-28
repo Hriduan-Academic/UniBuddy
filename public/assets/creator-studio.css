@@ -176,7 +176,7 @@ html[data-theme="dark"] .ubcs-create-menu{background:#171b31;color:#eef1ff;borde
 html[data-theme="dark"] .ubcs-create-menu button:hover{background:rgba(129,140,248,.18)}
 
 /* uni56 founder 22:50: Create section immediately below header */
-.ubcs-create-section{padding:22px 16px 4px;max-width:1180px;margin:auto}
+.ubcs-create-section{padding:22px 16px 4px;max-width:1180px;margin:auto;scroll-margin-top:96px}
 .ubcs-create-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 26px;border-radius:28px;background:linear-gradient(125deg,#eef0ff,#e6fff8 55%,#fff7e0);border:1px solid #dbe3f5;box-shadow:0 18px 44px rgba(23,37,84,.10);color:#172554}
 html[data-theme="dark"] .ubcs-create-head{background:linear-gradient(125deg,#1b2044,#0f2f33 55%,#33270f);border-color:#2b3157;color:#eef1ff}
 .ubcs-create-head h2{font-size:clamp(24px,4vw,38px);margin:6px 0}

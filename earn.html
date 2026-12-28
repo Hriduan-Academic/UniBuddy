@@ -28,12 +28,12 @@
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js?v=20261228-uni54">
   </script>
-  <link href="assets/site-polish.css?v=20261229-uni62" rel="stylesheet"/>
-  <link href="assets/creator-studio.css?v=20261228-uni60" rel="stylesheet"/>
-  <script defer src="assets/creator-studio.js?v=20261228-uni60"></script>
+  <link href="assets/site-polish.css?v=20261229-uni64" rel="stylesheet"/>
+  <link href="assets/creator-studio.css?v=20261229-uni64" rel="stylesheet"/>
+  <script defer src="assets/creator-studio.js?v=20261229-uni64"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/site-ui.js?v=20261228-uni60">
+  <script defer src="assets/site-ui.js?v=20261229-uni64">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
@@ -82,8 +82,8 @@
     <a href="help">
      Help
     </a>
-    <a href="upload">
-     Uploads
+    <a href="earn#create">
+     Create
     </a>
     <a href="report">
      Report an issue
@@ -118,9 +118,9 @@
    </nav>
   </header>
   <main id="main">
-   <section class="wrap ubcs-create-section" aria-label="Create content">
+   <section class="wrap ubcs-create-section" id="create" aria-label="Create content">
     <div class="ubcs-create-head">
-     <div><span class="ubcs-kicker">Create</span><h2>What will you teach today?</h2><p>Choose one format. Each option opens its own creator page with the right fields, checklist and tools.</p></div>
+     <div><span class="ubcs-kicker">Create</span><h2 tabindex="-1">What will you create today?</h2><p>Choose one format. Each option opens its own creator page with the right fields, checklist and tools. Drafts stay on this device. Accounts, uploads and publishing are not connected yet.</p></div>
      <button class="ubcs-create-toggle" type="button" id="ubcsCreateBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ubcsCreateOptions">+ Create</button>
     </div>
     <div class="ubcs-create-options" id="ubcsCreateOptions" hidden>
@@ -137,7 +137,7 @@
        <div class="ubcs-actions">
         <button class="ubcs-btn" type="button" data-ubcs-goto="planner">Plan new content</button>
         <button class="ubcs-btn ghost" type="button" data-ubcs-goto="content">Review my content</button>
-        <a class="ubcs-btn ghost" href="upload">Uploads</a>
+        <a class="ubcs-btn ghost" href="earn#create">Create</a>
        </div>
        <div class="ubcs-status">
         <span class="ubcs-chip"><span class="dot"></span>Accounts not connected yet</span>
@@ -423,7 +423,7 @@
       A little closer to your goals, together.
      </p>
     </div>
-    <nav aria-label="Footer navigation" class="footer-links ub-footer-cols"><div class="ub-footer-col"><h3>Study</h3><a href="courses">Courses</a><a href="library">Library</a><a href="scholar">UniScholar</a><a href="cite">Citations</a><a href="universities">Universities</a><a href="faculties">Faculties</a><a href="academic">Academic catalogue</a><a href="exam-mode">Exam mode</a></div><div class="ub-footer-col"><h3>You</h3><a href="dashboard">Dashboard</a><a href="saved">Saved</a><a href="upload">Uploads</a><a href="notifications">Notifications</a><a href="profile">Profile</a><a href="settings">Settings</a></div><div class="ub-footer-col"><h3>Community</h3><a href="community">Community</a><a href="messages">Messages</a><a href="videos">Videos</a><a href="events">Events</a><a href="alumni">Alumni and mentors</a><a href="ai">Ask Buddy</a></div><div class="ub-footer-col"><h3>Support</h3><a href="help">Help</a><a href="report">Report an issue</a><a href="prelaunch">Launch checklist</a><a href="shortcuts">Shortcuts</a><a href="welcome">Welcome</a><a href="search">Search</a></div></nav>
+    <nav aria-label="Footer navigation" class="footer-links ub-footer-cols"><div class="ub-footer-col"><h3>Study</h3><a href="courses">Courses</a><a href="library">Library</a><a href="scholar">UniScholar</a><a href="cite">Citations</a><a href="universities">Universities</a><a href="faculties">Faculties</a><a href="academic">Academic catalogue</a><a href="exam-mode">Exam mode</a></div><div class="ub-footer-col"><h3>You</h3><a href="dashboard">Dashboard</a><a href="saved">Saved</a><a href="earn#create">Create</a><a href="notifications">Notifications</a><a href="profile">Profile</a><a href="settings">Settings</a></div><div class="ub-footer-col"><h3>Community</h3><a href="community">Community</a><a href="messages">Messages</a><a href="videos">Videos</a><a href="events">Events</a><a href="alumni">Alumni and mentors</a><a href="ai">Ask Buddy</a></div><div class="ub-footer-col"><h3>Support</h3><a href="help">Help</a><a href="report">Report an issue</a><a href="prelaunch">Launch checklist</a><a href="shortcuts">Shortcuts</a><a href="welcome">Welcome</a><a href="search">Search</a></div></nav>
    </div>
    <div class="footer-bottom wrap">
     <span>
@@ -443,7 +443,7 @@
    <a href="courses">
     Courses
    </a>
-   <a href="upload">
+   <a href="earn#create">
     Upload
    </a>
    <a href="ai">

@@ -314,16 +314,31 @@
      Section sits immediately below the header; each option opens its own page. */
   var createBtn = document.getElementById('ubcsCreateBtn'), createOptions = document.getElementById('ubcsCreateOptions');
   if (createBtn && createOptions) {
-    createBtn.addEventListener('click', function () {
-      var open = createOptions.hidden;
+    var setCreateOpen = function (open) {
       createOptions.hidden = !open;
       createBtn.setAttribute('aria-expanded', String(open));
       createBtn.textContent = open ? '× Close' : '+ Create';
+    };
+    var openCreateFromHash = function (focus) {
+      if (location.hash !== '#create') return;
+      setCreateOpen(true);
+      var section = document.getElementById('create');
+      if (section) section.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (focus) {
+        var heading = section && section.querySelector('h2');
+        if (heading) heading.focus({ preventScroll: true });
+      }
+    };
+    createBtn.addEventListener('click', function () { setCreateOpen(createOptions.hidden); });
+    window.addEventListener('hashchange', function () { openCreateFromHash(true); });
+    document.addEventListener('click', function (ev) {
+      var link = ev.target.closest && ev.target.closest('a[href$="#create"]');
+      if (link && location.hash === '#create') { ev.preventDefault(); openCreateFromHash(true); }
     });
+    openCreateFromHash(false);
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !createOptions.hidden) {
-        createOptions.hidden = true; createBtn.setAttribute('aria-expanded', 'false');
-        createBtn.textContent = '+ Create'; createBtn.focus();
+        setCreateOpen(false); createBtn.focus();
       }
     });
   }

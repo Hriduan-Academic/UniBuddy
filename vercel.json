@@ -36,6 +36,16 @@
       "permanent": false
     },
     {
+      "source": "/upload",
+      "destination": "/earn#create",
+      "permanent": false
+    },
+    {
+      "source": "/upload.html",
+      "destination": "/earn#create",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -366,11 +376,6 @@
       "permanent": true
     },
     {
-      "source": "/upload.html",
-      "destination": "/upload",
-      "permanent": true
-    },
-    {
       "source": "/verify-email.html",
       "destination": "/verify-email",
       "permanent": true
@@ -655,10 +660,6 @@
     {
       "source": "/universities",
       "destination": "/universities.html"
-    },
-    {
-      "source": "/upload",
-      "destination": "/upload.html"
     },
     {
       "source": "/verify-email",

@@ -40,7 +40,7 @@ ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parit
 const EXPECTED_VISIBLE = { 360: [7, 31], 390: [7, 31], 430: [7, 31], 1440: [14, 31] }; // mobile header: menu, brand, search, notifications, mode, account, create; desktop adds section 2
 ok(Object.keys(EXPECTED_VISIBLE).length === 4, 'visible count pins for 360/390/430/1440');
 let standard = 0, legal = 0;
-for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'creator.html')) { // creator.html is a redirect stub, not a shell page
+for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'creator.html' && f !== 'upload.html')) { // creator.html is a redirect stub, not a shell page
   const s = fs.readFileSync(f, 'utf8');
   const h = s.match(/<header[\s\S]*?<\/header>/), ft = s.match(/<footer[\s\S]*?<\/footer>/);
   const hc = h ? (h[0].match(/<(?:a|button)\b/g) || []).length : 0;
@@ -49,7 +49,7 @@ for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'cr
   else if (hc === 7) { legal++; ok(fc === 6, `${f} legal footer pin ${fc}`); }
   else ok(false, `${f} header pin unexpected ${hc}`);
 }
-ok(standard === 62, 'standard shell pages pin 62, got ' + standard);
+ok(standard === 61, 'standard shell pages pin 61 (upload redirect stub excluded), got ' + standard);
 ok(legal === 10, 'legal shell pages pin 10, got ' + legal);
 ok(js.includes("create.className = 'ub-icon-btn ub-create-btn'"), 'JS create button in header section 3 makes header DOM 31');
  ok(!js.includes("['upload', 'Create'"), 'Create removed from mobile control bar');
@@ -60,3 +60,11 @@ ok(css.includes('16:20: attractive professional theme switch'), 'theme account r
 console.log('brand15 pins');
 ok(js.includes('initBuddyPosition'), 'floating Buddy collision clamp');
 ok(css.includes('16:25: no large gap after footer'), 'footer gap fix');
+
+// Uni64 unified Create + direct floating Buddy animation
+ok(js.includes("create.href = 'earn#create'"), 'header Create opens Creator create section');
+ok(earn.includes('id="create"') && earn.includes('What will you create today?'), 'canonical create section');
+ok(fs.readFileSync('assets/creator-studio.js','utf8').includes('openCreateFromHash'), 'create auto-open from hash');
+ok(fs.readFileSync('upload.html','utf8').includes("location.replace('earn#create')"), 'old upload page redirects to Create');
+ok(css.includes('@keyframes ub-buddy-direct-float') && css.includes('translate:0 -9px'), 'floating Buddy direct translate animation');
+ok(js.includes('ub-floating-buddy-img'), 'floating Buddy direct img layer');

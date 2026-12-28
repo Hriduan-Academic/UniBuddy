@@ -25,8 +25,8 @@ ok(css.includes('approved desktop header restored'),'approved header no duplicat
 ok(!fs.readFileSync('index.html','utf8').includes('ub-phone-only'),'no duplicate Buddy Messages Creator header icons');
 const vercel=JSON.parse(fs.readFileSync('vercel.json','utf8'));
 ok(vercel.redirects.some(r=>r.source==='/creator'&&r.destination==='/earn'),'/creator redirects to /earn');
-ok(fs.readFileSync('_redirects','utf8')==='/creator /earn 302\n','pages _redirects only creator rule, no pretty-url loop');
-ok(fs.readFileSync('public/_redirects','utf8')==='/creator /earn 302\n','public _redirects only creator rule');
+ok(fs.readFileSync('_redirects','utf8')==='/creator /earn 302\n/upload /earn#create 302\n/upload.html /earn#create 302\n','pages _redirects creator and upload-to-create rules, no pretty-url loop');
+ok(fs.readFileSync('public/_redirects','utf8')==='/creator /earn 302\n/upload /earn#create 302\n/upload.html /earn#create 302\n','public _redirects creator and upload-to-create rules');
 const buildSrc=fs.readFileSync('scripts/build-site.cjs','utf8');
 ok(buildSrc.includes("'/creator /earn 302'")&&!buildSrc.includes('/${name} /${name}.html 200'),'build generator keeps creator, no .html rewrite loop');
 ok(vercel.redirects[0].source==='/creator'&&vercel.redirects[0].destination==='/earn','vercel creator redirect first');

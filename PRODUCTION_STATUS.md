@@ -1,3 +1,9 @@
+## 2026-12-29 Uni64 Unified Create and floating Buddy animation
+- Header Create, side menu, footer and internal Upload links now open the Creator page Create section at /earn#create with the six format options auto-open. Direct /earn keeps options hidden until + Create is clicked. The old /upload page redirects to /earn#create on Vercel, Cloudflare Pages and GitHub Pages. The six creation format pages keep their latest fields, preview, checklist, autosave and design.
+- Floating Buddy root cause: transform rules with !important overrode the uni62 transform bob, so it never rendered. Uni64 uses independent translate, rotate and scale properties plus a direct img layer, visibly animated on mobile and desktop. Size, anchor and white circle unchanged; reduced-motion stays still.
+- Honesty kept: drafts on device only, accounts, uploads and publishing not connected. Checker retest owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no real login, money or live generative model.
+
 ## 2026-12-29 Uni63 production status record brought current
 - This record now covers Uni59 to Uni62, which were live but missing here. No page, shell, count, route or wording change in this release.
 - Checker 2026-12-29 00:03 +06: Phase 1 PASS on the Uni60 build, 264 loads phone and desktop, light and dark, no known fault open. Uni61 and Uni62 live after that check, checker retest still owed.

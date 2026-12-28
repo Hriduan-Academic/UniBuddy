@@ -52,6 +52,8 @@ const routeNames = fs.readdirSync(publicDir)
 // hand-edited _redirects is overwritten by this generator.
 const redirectRules = [
   '/creator /earn 302',
+  '/upload /earn#create 302',
+  '/upload.html /earn#create 302',
   ''
 ].join('\n');
 fs.writeFileSync(path.join(publicDir, '_redirects'), redirectRules);
@@ -78,12 +80,14 @@ const vercelConfig = {
   }],
   redirects: [
     { source: '/creator', destination: '/earn', permanent: false },
+    { source: '/upload', destination: '/earn#create', permanent: false },
+    { source: '/upload.html', destination: '/earn#create', permanent: false },
     { source: '/index.html', destination: '/', permanent: true },
-    ...routeNames.filter(name => name !== 'index' && name !== 'creator').map(name => ({ source: `/${name}.html`, destination: `/${name}`, permanent: true }))
+    ...routeNames.filter(name => name !== 'index' && name !== 'creator' && name !== 'upload').map(name => ({ source: `/${name}.html`, destination: `/${name}`, permanent: true }))
   ],
   rewrites: [
     { source: '/', destination: '/index.html' },
-    ...routeNames.filter(name => name !== 'index' && name !== 'creator').map(name => ({ source: `/${name}`, destination: `/${name}.html` }))
+    ...routeNames.filter(name => name !== 'index' && name !== 'creator' && name !== 'upload').map(name => ({ source: `/${name}`, destination: `/${name}.html` }))
   ]
 };
 // Guard: every sitemap route must resolve through a clean-route rewrite
