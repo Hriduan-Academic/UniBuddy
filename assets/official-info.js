@@ -11,7 +11,8 @@
     ['awards','Awards and medals'],
     ['grading','Grading structure'],
     ['structure','Academic structure'],
-    ['fees','Department and program credit fees and other fees']
+    ['fees','Department and program credit fees and other fees'],
+    ['rankings','Recent rankings and achievements']
   ];
   const tools = el('div', undefined, 'ub-official-tools');
   // Isolation: a student only ever sees their own university information.

@@ -253,6 +253,9 @@
   if (f) path.append(el('span', ' / '), link(facultyName(f), U + '?faculty=' + encodeURIComponent(faculty), 'back-link'));
   if (dept) path.append(el('span', ' / '), el('span', dept));
   root.append(path);
+  const steps=el('ol',undefined,'ub-path-steps');steps.setAttribute('aria-label','Catalogue path');
+  ['University','Faculty / School / College','Department','Degree','Course'].forEach((t,i)=>{const li=el('li',t);if(i===(dept?2:faculty?1:0))li.setAttribute('aria-current','step');steps.append(li);});
+  root.append(steps);
   const grid = el('div', undefined, 'course-grid');
   root.append(grid);
   if (!faculty) {

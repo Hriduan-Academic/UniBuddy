@@ -2096,3 +2096,20 @@ body .ub-icon-nav .ub-icon-tab[aria-current="page"] img.ub-home-tab-icon,body .u
 .faculty-tools label{display:grid;gap:6px;font-weight:750}
 .faculty-tools select{min-height:48px;padding:10px 12px;border:1px solid var(--ub-line);border-radius:10px;background:var(--ub-surface);color:var(--ub-ink)}
 @media(max-width:760px){.ub-official-grid{grid-template-columns:1fr}.faculty-tools label,.faculty-tools select{width:100%}}
+
+/* Uni87 catalogue premium, faculties own path, stats no overlap */
+.faculty-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;box-sizing:border-box;width:100%}
+.faculty-stat{box-sizing:border-box;min-width:0!important;margin:0!important;padding:18px 14px!important;overflow:hidden;overflow-wrap:anywhere}
+.faculty-stat strong{display:block;font-size:clamp(1.25rem,4vw,1.9rem);line-height:1.1}
+@media(max-width:560px){.faculty-stats{gap:8px!important}.faculty-stat{padding:13px 8px!important;font-size:.78rem;border-radius:18px!important}}
+.ub-path-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 20px;counter-reset:ubstep}
+.ub-path-steps li{counter-increment:ubstep;padding:9px 14px;border-radius:999px;border:1px solid var(--ub-line,#ddd6fe);background:linear-gradient(145deg,rgba(224,231,255,.85),rgba(204,251,241,.7));color:#312e81;font-weight:750;font-size:.86rem}
+.ub-path-steps li::before{content:counter(ubstep) ' · ';opacity:.65}
+.ub-path-steps li[aria-current=step]{background:linear-gradient(90deg,#4f46e5,#0d9488);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgb(79 70 229/.28)}
+html[data-theme=dark] .ub-path-steps li{background:#26263d;color:#e0e7ff}
+.ub-faculty-detail{grid-column:1/-1;padding:28px!important}
+.ub-path-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.ub-dept-head{margin:22px 0 12px}
+#hierarchy .course-card,#facultyList .course-card{box-sizing:border-box;min-width:0}
+
+.faculty-hero .faculty-stats{grid-column:1/-1}.faculty-stat:last-child{grid-column:auto!important}

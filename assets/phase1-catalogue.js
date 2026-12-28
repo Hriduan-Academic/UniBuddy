@@ -140,10 +140,10 @@
   if ($('facultyList')) {
     const root = $('facultyList');
     const units = [];
-    if (cat) cat.faculties.forEach((f,i) => units.push({pc:(f.programs||[]).length,uniId:'aiub',uni:'AIUB',name:fname(f),type:'Faculty',detail:`${(f.departments||[]).length} departments · ${(f.programs||[]).length} programs`,href:'academic?faculty='+encodeURIComponent(f.faculty?.id||f.faculty?.code||'f'+i)}));
+    if (cat) cat.faculties.forEach((f,i) => units.push({pc:(f.programs||[]).length,uniId:'aiub',uni:'AIUB',name:fname(f),type:'Faculty',detail:`${(f.departments||[]).length} departments · ${(f.programs||[]).length} programs`,depts:(f.departments||[]).map(d=>typeof d==='string'?d:d.name).filter(Boolean),progs:(f.programs||[]).map(x=>({name:x.name,dept:x.department||'',id:x.id})),href:'faculties?faculty='+encodeURIComponent(f.faculty?.id||f.faculty?.code||'f'+i),catHref:'academic?faculty='+encodeURIComponent(f.faculty?.id||f.faculty?.code||'f'+i)}));
     universities.forEach(item=>{const id=uniId(item); if(!id||id==='aiub')return;
       (item.faculties||[]).forEach((f,i)=>{const pc=(f.programs||[]).length+(f.departments||[]).reduce((n,d)=>n+(d.programs||[]).length,0);
-        units.push({pc,uniId:id,uni:item.name,name:f.name,type:/college/i.test(f.name)?'College':/school/i.test(f.name)?'School':/institute/i.test(f.name)?'Institute':'Faculty',detail:`${(f.departments||[]).length} departments · ${pc} programs`,href:`academic?university=${encodeURIComponent(id)}&faculty=${i}`});});});
+        units.push({pc,uniId:id,uni:item.name,name:f.name,type:/college/i.test(f.name)?'College':/school/i.test(f.name)?'School':/institute/i.test(f.name)?'Institute':'Faculty',detail:`${(f.departments||[]).length} departments · ${pc} programs`,depts:(f.departments||[]).map(d=>d.name),progs:[],href:`faculties?faculty=${i}`,catHref:`academic?university=${encodeURIComponent(id)}&faculty=${i}`});});});
     const filter=$('facultyUniversityFilter');
     let ownId='aiub'; try{ownId=JSON.parse(localStorage.getItem('ub-preview-context')||'{}').universityId||'aiub';}catch{}
     if(filter){filter.replaceChildren();const own=units.find(u=>u.uniId===ownId);const o=node('option',own?own.uni:'Your university');o.value=ownId;filter.append(o);filter.value=ownId;filter.disabled=true;filter.setAttribute('aria-label','Your university only');}
@@ -151,10 +151,27 @@
       const list=units.filter(u=>u.uniId===ownId);
       list.forEach(u=>{const el=node('article',undefined,'course-card');el.dataset.university=u.uniId;
         window.UniBuddyUniversityTheme?.apply(el,u.uniId,u.name);
-        el.append(node('span',u.type.toUpperCase(),'badge'),node('h2',u.name),node('p',u.uni),node('p',u.detail+' · authority verification pending'),anchor('Open in Academic catalogue ›',u.href,'card-link'));root.append(el);});
-      const su=$('facultyStatUnits'),sp=$('facultyStatPrograms');if(su)su.textContent=list.length;if(sp)sp.textContent=list.reduce((n,u)=>n+(u.pc||0),0);const c=$('facultyCount'); if(c)c.textContent=list.length+' faculties, schools and colleges for your university only, connected to the Academic catalogue';
+        el.append(node('span',u.type.toUpperCase(),'badge'),node('h2',u.name),node('p',u.uni),node('p',u.detail+' · authority verification pending'),anchor('Open '+u.type.toLowerCase()+' page ›',u.href,'card-link'));root.append(el);});
+      const su=$('facultyStatUnits'),sp=$('facultyStatPrograms');if(su)su.textContent=list.length;if(sp)sp.textContent=list.reduce((n,u)=>n+(u.pc||0),0);const c=$('facultyCount'); if(c)c.textContent=list.length+' faculties, schools and colleges for your university only, on their own faculty path';
       if(!list.length)root.append(node('p','No faculty, school or college matches this filter.','panel ub-empty-message'));};
-    filter?.addEventListener('change',renderUnits); renderUnits();
+    filter?.addEventListener('change',renderUnits);
+    const wanted=new URLSearchParams(location.search).get('faculty');
+    const own=list=>list.filter(u=>u.uniId===ownId);
+    if(wanted!==null){
+      const list=own(units);const u=list.find((x,i)=>x.href.endsWith('faculty='+encodeURIComponent(wanted))||String(i)===wanted)||list[Number(wanted)];
+      if(u){root.replaceChildren();
+        const hero=node('article',undefined,'course-card ub-faculty-detail');window.UniBuddyUniversityTheme?.apply(hero,u.uniId,u.name);
+        hero.append(node('span',u.type.toUpperCase()+' · YOUR UNIVERSITY','badge'),node('h2',u.name),node('p',u.uni+' · '+u.detail),node('p','This is the '+u.type.toLowerCase()+' own path. Departments below open through the Academic catalogue department path. Authority verification pending.'));
+        const acts=node('div',undefined,'ub-path-actions');acts.append(anchor('← All your faculties','faculties','card-link'),anchor('Open in Academic catalogue ›',u.catHref,'card-link'));hero.append(acts);root.append(hero);
+        const dh=node('h2','Departments');dh.className='ub-dept-head';root.append(dh);
+        const grid=node('div',undefined,'course-grid ub-dept-grid');
+        const depts=u.depts&&u.depts.length?u.depts:[...new Set((u.progs||[]).map(x=>x.dept).filter(Boolean))];
+        depts.forEach(d=>{const c=node('article',undefined,'course-card');c.append(node('span','DEPARTMENT','badge'),node('h3',d),anchor('Catalogue department path ›',u.catHref+'&department='+encodeURIComponent(d),'card-link'));grid.append(c);});
+        if(!depts.length)grid.append(node('p','Departments pending official import.','panel ub-empty-message'));
+        root.append(grid);
+        const c=$('facultyCount');if(c)c.textContent=u.name+' · '+depts.length+' departments · your university only';
+      } else renderUnits();
+    } else renderUnits();
   }
   function missing(root, type) {
     root.replaceChildren(anchor('← Back to catalogue', 'courses', 'back-link'));

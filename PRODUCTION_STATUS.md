@@ -1,3 +1,9 @@
+## 2026-12-29 Uni87 Catalogue premium paths, UniCanvas, rankings
+- Catalogue professional detailed premium path stepper University to Course. Faculties open on their own faculty path, departments open through Academic catalogue department path. Three faculty stats equal width, no border overlap mobile or desktop.
+- Creator renamed UniCanvas with canvas easel icon. UniDrive kept.
+- Catalogue official information adds Recent rankings and achievements from official university sources for AIUB, DIU, NSU and UIU; other universities show No Official Sources until verified official ranking pages are added.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni86 Official information research enrichment
 - Green, IUBAT, IUT, Uttara, Asian, East West, AUST, IUB and MIST official cards enriched from completed official-source research, correcting earlier No Official Sources where official pages were found and keeping No Official Sources where criteria or current fees remain unpublished.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
