@@ -1,3 +1,51 @@
+## 2026-12-28 Uni58 production status record brought current
+- This record now covers Uni50 to Uni57, which were live but missing here. No page, shell, count, route or wording change in this release.
+- Checker 23:03 +06: Phase 1 PASS on the Uni55/Uni56 build, 264 loads phone and desktop, light and dark, no known fault open. Uni57 live after that check, checker retest still owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no real login, money or live generative model.
+
+## 2026-12-28 Uni57 Creator active shortcut glow
+- Creator pages and the six creation pages mark Creator as the current shortcut, with the same indigo-teal glow ring in light and dark, desktop header and mobile control bar.
+- Live verified on Vercel, Cloudflare Pages and GitHub Pages. Checker retest owed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
+## 2026-12-28 Uni56 Creator Create section and creation pages
+- Create section sits immediately below the header on the Creator page. Options stay hidden until Create is clicked, and clicking again hides them. The floating Create button is removed.
+- Six creation pages for video, notes, slides, books, links and announcement: drafts saved on the device only, preview and checklist, publishing honestly shown as not connected.
+- Checker 23:03 retested the toggle and all six pages closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no real money.
+
+## 2026-12-28 Uni55 Integrity clean route and sitemap fix
+- The Integrity page now opens at its clean address on Vercel, and the sitemap lists 25 public routes including Integrity. Robots and sitemap agree.
+- Checker 23:03 retested the clean route and sitemap closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
+## 2026-12-28 Uni54 Creator glitch and overlap fix
+- Creator tabs are no longer sticky, so they cannot overlap the header. The Create menu stays clear of the floating Buddy button, fits the screen, scrolls inside itself and is readable in dark mode. Escape closes it.
+- Checker 22:33 retested the glitch fix closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
+## 2026-12-28 Uni53 Creator suggested features and WriteBuddy Integrity Studio
+- Creator studio gains a health centre, course-demand panel, series, collaboration, notifications, academic calendar, accessibility checklist and export of content list and plan.
+- New Integrity Studio page, Tier 1 on-device only: grammar and clarity checks, paraphrase modes with numbers, citations and quotes locked, similarity evidence against a pasted source, and an AI-writing signal that is never a verdict. Text never leaves the device. Enhanced and purpose-built tiers are planned, not live, and no accuracy claim is made.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, no live generative model.
+
+## 2026-12-28 Uni52 Creator buttons fit screen, goal and templates
+- Creator tabs fit the screen without sideways scrolling, phone in two rows. Hero actions, filter chips and content table fit phone width with no button out of view.
+- Weekly teaching goal saved on the device, best-time-to-post sample, reply templates tap-to-copy, copy-my-plan from planner ideas. Sample data labelled, no real money, nothing sent.
+- Checker 22:03 retested closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
+## 2026-12-28 Uni51 Creator studio workspace
+- Creator page rebuilt as a studio workspace in UniBuddy brand: seven tabs for overview, content, audience and community, planner, earnings, monetisation criteria and creator settings, with keyboard arrows.
+- Sample-labelled figures, reach chart with range switch, content search and filters, planner ideas saved on the device only, earnings estimator labelled estimate only. Accounts, uploads and payments not connected, no real money.
+- Checker 22:03 retested closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
+## 2026-12-28 Uni50 Buddy side menu from the three-dash button
+- Correction to Uni49: the Buddy side menu opens from the three-dash button at the top left of the Buddy page, anchored precisely below it. The three-dot button at the top right opens Buddy settings.
+- Mobile and desktop, light and dark. Checker 22:03 retested closed.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED.
+
 ## 2026-12-28 Uni49 Buddy menu from 3-dot trigger, UniScholar icon v2
 - Buddy side menu opens from the 3-dot trigger itself as an anchored panel below it, mobile and desktop, light and dark, instead of opening from the header.
 - UniScholar icon redesigned from scratch: circular geometric U monogram with citation node and segmented index ring, no cap, book or orbit.
