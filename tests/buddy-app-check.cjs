@@ -18,7 +18,7 @@ assert(!/fetch\(|XMLHttpRequest/.test(js),'preview JS must not send');
 for(const m of ['setRail','data-close-rail','Escape','innerWidth<=1100']) assert(js.includes(m),'missing js '+m);
 console.log('buddy-app-check PASS');
 
-for(const m of ['ub-icon-nav','ub-icon-tab','ub-footer-cols','ub-footer-col','shell-v5','buddy-v5'])
+for(const m of ['ub-icon-nav','ub-icon-tab','ub-footer-cols','ub-footer-col','20261228-mobilechrome2','buddy-v5'])
   assert(root.includes(m),'shell v5 missing '+m);
 const bw=fs.readFileSync('assets/buddy-workspace.css','utf8');
 for(const m of ['.ub-model-picker .ub-select-trigger','.ub-select-options']) assert(bw.includes(m),'dropdown css missing '+m);

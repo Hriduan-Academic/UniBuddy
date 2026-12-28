@@ -117,3 +117,9 @@
  .ub-dot{background:var(--ub-line,#d8d5e4)}
  .ub-dot[aria-current="true"]{background:var(--ub-accent,#5953c8)}
 }
+
+/* Checker 2026-12-28 07:33 N-09 anti-ghost: leaving slide vanishes instantly,
+   active slide is fully opaque, only its copy animates. No double image. */
+.ub-slide.is-leaving{opacity:0!important;visibility:hidden!important;transition:none!important}
+.ub-slide.is-active{opacity:1!important;visibility:visible!important;transition:none!important}
+.ub-slide:not(.is-active){opacity:0!important;visibility:hidden!important;transition:none!important}

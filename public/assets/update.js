@@ -154,7 +154,7 @@
     section.innerHTML = '<div><p class="section-kicker">One account, one index</p>' +
       '<h2 id="ubAllInOneTitle">All-in-one, designed to reduce copies.</h2>' +
       '<p>Courses, library, community, messages, videos, alumni, storage and Buddy are designed around one account and one file index. When connected, one upload can serve the library, Buddy citations, community and search instead of copies in many apps.</p></div>' +
-      '<nav aria-label="All-in-one shortcuts"><a href="ai#buddy-cascade">Buddy Cascade</a><a href="library">Library</a><a href="courses">Courses</a></nav>';
+      '<nav aria-label="All-in-one shortcuts"><a href="ai">Ask Buddy</a><a href="library">Library</a><a href="courses">Courses</a></nav>';
     if (main) main.appendChild(section);
     else footer.parentNode.insertBefore(section, footer);
   }

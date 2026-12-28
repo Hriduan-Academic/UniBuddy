@@ -44,7 +44,7 @@ for (const priv of ['/login', '/signup', '/messages', '/profile', '/settings', '
 let shellPages = 0;
 for (const f of htmlFiles) {
   const t = read(f);
-  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('shell-v5'), `${f} shell-v5 cache-bust`); }
+  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-mobilechrome2'), `${f} shell-v5 cache-bust`); }
 }
 ok(shellPages >= 50, `shell v5 pages ${shellPages} >= 50`);
 // 7. Clean hrefs exhaustive (no .html links in pages)
@@ -166,10 +166,25 @@ ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeC
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
   ok(read(f).includes('site-ui.js?v=20261228-mobilechrome'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-mobilechrome'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-mobilechrome2'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');
+
+// 17. Checker 2026-12-28 07:33: variant flips stabilised, residual naming gone
+ok(!read('assets/update.js').includes('Buddy Cascade'), 'no residual Cascade strip link');
+ok(read('assets/update.js').includes('>Ask Buddy</a>'), 'strip link Ask Buddy');
+ok(!read('public/assets/update.js').includes('Buddy Cascade'), 'public no residual Cascade');
+ok(read('manifest.json') === read('manifest.webmanifest'), 'manifest.json identical, no 404');
+ok(read('public/manifest.json') === read('public/manifest.webmanifest'), 'public manifest.json identical');
+ok(sitemapPaths.length === 22, `sitemap stable 22 URLs, got ${sitemapPaths.length}`);
+for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
+  ok(read(f).includes('rel="manifest"'), `${f} manifest linked`);
+  ok(read(f).includes('update.js?v=20261228-mobilechrome2'), `${f} update cache-bust`);
+}
+ok(read('assets/events-carousel.css').includes('N-09 anti-ghost'), 'carousel anti-ghost rule');
+ok(read('assets/site-polish.css').includes('07:33: floating Buddy'), 'floating Buddy phone size rule');
+ok(read('assets/site-polish.css').includes('@media(max-width:380px)'), '360 exact-fit header rule');
 
 console.log(`phase1-invariants: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);
