@@ -166,7 +166,7 @@ for (const marker of ['buildMobileChrome', 'ub-create-btn', 'ub-bottom-item',
   'ub-buddy-bottom-icon', 'ub-chrome-hidden', "matchMedia('(max-width: 760px)')",
   'y <= 8', 'y - anchorY >= 56', 'extremeY - y >= 24', "passive: true"])
   ok(chromeJs.includes(marker), `mobile chrome js ${marker}`);
-for (const label of ['Home', 'Courses', 'Library', 'Buddy', 'UniScholar', 'Community', 'Messages', 'Creator', 'Create'])
+for (const label of ['Home', 'Courses', 'Library', 'Buddy', 'UniScholar', 'UniVerse', 'Messages', 'Creator', 'Create'])
   ok(chromeJs.includes(`'${label}'`), `bottom bar ${label}`);
 ok(chromeJs.includes('assets/brand/buddy-icon-v8.svg'), 'bottom Buddy canonical icon');
 ok(chromeCss.includes('html.ub-chrome-hidden .site-header'), 'top bar hides on scroll down');
@@ -175,7 +175,7 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261229-uni66'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261229-uni71'), `${f} mobile chrome js cache-bust`);
   ok(read(f).includes('site-polish.css?v=20261229-uni66'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
@@ -258,10 +258,10 @@ ok(read('assets/buddy-app.js').includes('placeRail'), 'buddy rail portal');
 
 
 // 25. Founder 2026-12-28 21:26 uni47: footer column order
-// Study, You, Community, Support on mobile and desktop.
+// Study, You, UniVerse, Support on mobile and desktop.
 for (const f of htmlFiles) {
-  const heads = [...read(f).matchAll(/<div class="ub-footer-col"><h3>(Study|You|Community|Support)<\/h3>/g)].map(m => m[1]);
-  if (heads.length) ok(heads.join(',') === 'Study,You,Community,Support', `${f} footer order ${heads}`);
+  const heads = [...read(f).matchAll(/<div class="ub-footer-col"><h3>(Study|You|UniVerse|Support)<\/h3>/g)].map(m => m[1]);
+  if (heads.length) ok(heads.join(',') === 'Study,You,UniVerse,Support', `${f} footer order ${heads}`);
 }
 
 

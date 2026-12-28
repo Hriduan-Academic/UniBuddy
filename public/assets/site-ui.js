@@ -230,7 +230,7 @@
         ['library', 'Library', ubSvg('library')],
         ['ai', 'Buddy', '<span class="ub-buddy-bottom-icon" aria-hidden="true" style="background-image:url(assets/brand/buddy-icon-v8.svg);background-repeat:no-repeat;border-radius:50%;display:block"></span>'],
         ['scholar', 'UniScholar', '<img class="ub-scholar-bottom-icon" src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="" width="30" height="30">'],
-        ['community', 'Community', ubSvg('community')],
+        ['community', 'UniVerse', '<img class="ub-universe-tab-icon" src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="" width="30" height="30"/>'],
         ['messages', 'Messages', ubSvg('messages')],
         ['earn', 'Creator', ubSvg('creator')]
       ];
@@ -452,7 +452,7 @@
     };
     const groups = [
       ['Main', [['Home','./','home'],['Courses','courses','book'],['Library','library','library'],['Ask Buddy','ai','buddyimg'],['UniScholar','scholar','scholarimg'],['Citations','cite','cite']]],
-      ['Community', [['Community','community','users'],['Messages','messages','chat'],['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Creator studio','earn','play']]],
+      ['UniVerse', [['UniVerse','community','universeimg'],['Messages','messages','chat'],['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Creator studio','earn','play']]],
       ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']]],
       ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','bell'],['Profile','profile','user'],['Account','login','id'],['Settings','settings','gear']]],
       ['Support', [['Search','search','search'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
@@ -471,7 +471,7 @@
         for (const [label, href, icon] of items) {
           const a = document.createElement('a'); a.href = href;
           if ((href === './' && (here === '' || here === 'index')) || href === hereRoute) a.setAttribute('aria-current','page');
-          const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+          const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
           a.innerHTML = '<span class="ub-menu-icon" aria-hidden="true">' + glyph + '</span><span>' + label + '</span>';
           menu.append(a);
         }
@@ -511,14 +511,14 @@
     });
     // Founder 2026-12-28 18:30: every footer button carries its own
     // icon before its name (never the same dot), same as side menu.
-    const footerIcons = {'./':'home',courses:'book',library:'library',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'users',messages:'chat',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save','earn#create':'upload',earn:'play',notifications:'bell',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'search',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
+    const footerIcons = {'./':'home',courses:'book',library:'library',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'universeimg',messages:'chat',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save','earn#create':'upload',earn:'play',notifications:'bell',profile:'user',login:'id',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'search',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
     document.querySelectorAll('.ub-footer-col a, .footer-bottom a').forEach(a => {
       if (a.querySelector('.ub-footer-icon')) return;
       const icon = footerIcons[a.getAttribute('href')];
-      if (!icon || (icon !== 'buddyimg' && icon !== 'scholarimg' && !paths[icon])) return;
+      if (!icon || (icon !== 'buddyimg' && icon !== 'scholarimg' && icon !== 'universeimg' && !paths[icon])) return;
       const span = document.createElement('span');
       span.className = 'ub-footer-icon'; span.setAttribute('aria-hidden','true');
-      span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
+      span.innerHTML = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : icon === 'universeimg' ? '<img src="assets/brand/universe-icon.svg?v=20261229-uni71" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
       a.prepend(span);
     });
     // Founder 2026-12-28 19:09: legal zone redesign. Copyright

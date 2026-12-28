@@ -90,3 +90,5 @@ ok(fs.readFileSync('assets/study-pages.js','utf8').includes('branchesFor'),'degr
 // Uni70 UniBuddy Messages
 ok(fs.readFileSync('messages.html','utf8').includes('Academic messaging, organised calmly')&&fs.readFileSync('messages.html','utf8').includes('Messaging is not connected yet'),'messages own workspace honest');
 ok(fs.readFileSync('assets/messages-studio.js','utf8').includes('Course Rooms')&&fs.readFileSync('assets/messages-studio.js','utf8').includes('Saved Desk'),'messages folders and spaces');
+// Uni71 UniVerse rename
+ok(fs.readFileSync('community.html','utf8').includes('Your university universe')&&fs.readFileSync('index.html','utf8').includes('UniVerse')&&fs.existsSync('assets/brand/universe-icon.svg'),'UniVerse rename and icon');
