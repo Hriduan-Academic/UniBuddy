@@ -1121,3 +1121,34 @@ html[data-theme="dark"] .ub-menu-brand strong{color:#fff}
  .bottom-nav .ub-bottom-item svg{padding:4px}
  body{padding-bottom:calc(50px + env(safe-area-inset-bottom))!important}
 }
+
+/* Founder 2026-12-28 17:28: section below the footer redesigned so
+   floating Buddy never needs to move. The legal strip is a designed
+   UniBuddy dock: legal pills stay left of a reserved right-side safe
+   zone, and a dock ring sits exactly under Buddy's fixed anchor
+   (desktop 104px, right 16, bottom 24; mobile 68.88px, right 16,
+   bottom 20 while chrome is hidden). At the very bottom of any page
+   Buddy rests in its dock, overlapping nothing, with no clamp,
+   no rising and no sideways movement at any scroll position. */
+.footer-bottom{position:relative;max-width:none!important;margin-inline:0!important;min-height:144px;box-sizing:border-box;align-content:center;padding-top:18px!important;padding-bottom:18px!important;padding-left:max(32px,calc((100vw - 1200px)/2 + 32px))!important;padding-right:max(156px,calc((100vw - 1200px)/2 + 156px))!important;background:linear-gradient(120deg,color-mix(in srgb,var(--ub-accent-soft,#eceaff) 72%,transparent),transparent 55%,color-mix(in srgb,#0e9f8a 12%,transparent))}
+html[data-theme="dark"] .footer-bottom{background:linear-gradient(120deg,rgb(89 83 200/.20),transparent 55%,rgb(14 159 138/.16))}
+.footer-bottom::after{content:"";position:absolute;right:16px;bottom:24px;width:104px;height:104px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--ub-accent,#5953c8) 45%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--ub-accent-soft,#eceaff) 65%,transparent),transparent 72%);pointer-events:none}
+.footer-bottom span:last-child{margin-left:0}
+@media(max-width:760px){
+ .footer-bottom{min-height:108px;padding-top:14px!important;padding-bottom:14px!important;padding-left:16px!important;padding-right:100px!important}
+ /* Mobile document ends 50px below the strip (control-bar clearance),
+    so the dock ring straddles the strip edge and stays exactly under
+    Buddy's fixed anchor: right 16, bottom 20, 68.88px. */
+ .footer-bottom::after{right:16px;bottom:-30px;width:68.88px;height:68.88px}
+}
+
+/* Founder 2026-12-28 17:30: side menu never blocked by the mobile
+   control bar. Menu and control bar both sat at z-index 90 and the
+   control bar, later in the DOM, painted over the menu's last items.
+   The drawer now sits above header, control bar and floating Buddy,
+   keeps its own scroll with safe bottom padding so the last items
+   are always reachable, and while it is open the page behind cannot
+   scroll, so chrome show/hide can never affect menu usability. */
+.bottom-nav{z-index:80!important}
+.mobile-menu:not([hidden]){z-index:130!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+html.ub-menu-open,html.ub-menu-open body{overflow:hidden!important}

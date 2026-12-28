@@ -178,8 +178,8 @@ function render(){
    ${r.authorProfile?`<button type="button" data-author-works="${i}">View author papers</button>`:''}
    ${r.pdf?`<a class="primary" href="${esc(r.pdf)}" target="_blank" rel="noopener">Open full text</a>`:''}
    ${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${r.doi?'Publisher page (DOI)':'Open'}</a>`:''}
-   ${!r.journal?`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.title)}" target="_blank" rel="noopener">Also search on Google Scholar (external)</a>`:''}
   </div>
+  ${!r.journal?`<p class="ub-paper-ext">Optional external check: <a href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.title)}" target="_blank" rel="noopener">search this title on Google Scholar (external site)</a></p>`:''}
   <div class="ub-paper-detail" id="detail-${i}" hidden></div></li>`).join('');
  list.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{const d=buildDetail(+b.dataset.detail);d.hidden=!d.hidden;b.textContent=d.hidden?'Details':'Hide details';});
  list.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.save];const at=state.saved.findIndex(s=>s.id===r.id);if(at>=0)state.saved.splice(at,1);else state.saved.push(r);saveList();render();});

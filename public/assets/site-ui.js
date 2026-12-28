@@ -376,39 +376,17 @@
 
 
   function initBuddyPosition() {
-    // Founder 2026-12-28 17:17: exact fixed anchor, never random.
-    // Horizontal position never changes (dx is always 0, right-side
-    // anchor from CSS). Vertical position is the fixed bottom anchor,
-    // rising only along the right edge when the footer legal line
-    // (above Privacy/Terms/Policies/Transparency) approaches, so the
-    // icon stops above that line and never goes below it. No
-    // candidate search, no sideways jumps, size unchanged.
+    // Founder 2026-12-28 17:28: Buddy never moves. The section below
+    // the footer is a designed dock with a reserved right-side safe
+    // zone exactly under Buddy's fixed anchor, so no clamp, rising or
+    // sideways shift is ever applied at any scroll position, including
+    // the very bottom of any page. Size and anchor unchanged.
     const fab = document.querySelector('.floating-ai');
     if (!fab) return;
-    let ticking = false;
-    const place = () => {
-      ticking = false;
-      fab.style.setProperty('--ub-fab-dx','0px');
-      fab.style.setProperty('--ub-fab-dy','0px');
-      const base = fab.getBoundingClientRect();
-      if (!base.width) return;
-      const legal = document.querySelector('.footer-bottom');
-      const legalTop = legal ? legal.getBoundingClientRect().top : window.innerHeight;
-      const maxBottom = Math.min(window.innerHeight - 8, legalTop - 8);
-      let dy = Math.min(0, maxBottom - base.bottom);
-      dy = Math.max(dy, 72 - base.top);
-      fab.style.setProperty('--ub-fab-dy',dy+'px');
-      fab.dataset.ubClamped = String(dy < 0);
-    };
-    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } };
-    window.addEventListener('scroll', queue, {passive:true});
-    window.addEventListener('resize', queue, {passive:true});
-    window.visualViewport?.addEventListener('resize', queue, {passive:true});
-    document.addEventListener('ub-buddy-visibility', queue);
-    queue(); setTimeout(queue, 350); setTimeout(queue, 1000);
+    fab.style.setProperty('--ub-fab-dx','0px');
+    fab.style.setProperty('--ub-fab-dy','0px');
+    fab.dataset.ubClamped = 'false';
   }
-
-
   function initSideMenuAndFooter() {
     // Founder 2026-12-28 17:18: grouped logical side menu, same
     // sequence every page, white-circle icons, no duplicates.
@@ -474,6 +452,12 @@
           document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false');
         }
       });
+      // Founder 2026-12-28 17:30: menu state is independent of chrome.
+      // While open, page scroll locks so control-bar show/hide can
+      // never move, cover or block any menu item.
+      const syncMenuOpen = () => document.documentElement.classList.toggle('ub-menu-open', !menu.hidden);
+      new MutationObserver(syncMenuOpen).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+      syncMenuOpen();
     }
     // Footer: add missing Home and Creator studio in logical places.
     const cols = document.querySelectorAll('.ub-footer-col');
