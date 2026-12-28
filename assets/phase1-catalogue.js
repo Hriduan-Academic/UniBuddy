@@ -151,8 +151,8 @@
       const list=units.filter(u=>u.uniId===ownId);
       list.forEach(u=>{const el=node('article',undefined,'course-card');el.dataset.university=u.uniId;
         window.UniBuddyUniversityTheme?.apply(el,u.uniId,u.name);
-        el.append(node('span',u.type.toUpperCase(),'badge'),node('h2',u.name),node('p',u.uni),node('p',u.detail+' · authority verification pending'),anchor('Open '+u.type.toLowerCase()+' page ›',u.href,'card-link'));root.append(el);});
-      const su=$('facultyStatUnits'),sp=$('facultyStatPrograms');if(su)su.textContent=list.length;if(sp)sp.textContent=list.reduce((n,u)=>n+(u.pc||0),0);const c=$('facultyCount'); if(c)c.textContent=list.length+' faculties, schools and colleges for your university only, on their own faculty path';
+        el.append(node('span',u.type.toUpperCase(),'badge'),node('h2',u.name),node('p',u.uni),node('p',u.detail+' · authority verification pending'),anchor('Open in Academic catalogue ›',u.catHref,'card-link'));root.append(el);});
+      const su=$('facultyStatUnits'),sp=$('facultyStatPrograms');if(su)su.textContent=list.length;if(sp)sp.textContent=list.reduce((n,u)=>n+(u.pc||0),0);const c=$('facultyCount'); if(c)c.textContent=list.length+' faculties, schools and colleges for your university only, connected to the Academic catalogue';
       if(!list.length)root.append(node('p','No faculty, school or college matches this filter.','panel ub-empty-message'));};
     filter?.addEventListener('change',renderUnits);
     const wanted=new URLSearchParams(location.search).get('faculty');

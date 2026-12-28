@@ -1,3 +1,7 @@
+## 2026-12-29 Uni90 Previous faculty list path reintegrated
+- Faculty list cards restored to the previous exact path structure: each faculty, school or college opens directly in the Academic catalogue at its faculty path, then department, degree and courses. Own-university-only isolation, premium catalogue, equal stats, UniStudio and rankings kept.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni89 Creator UniStudio
 - Creator renamed UniStudio, replacing all older creator names everywhere in site, tests and status record, with a new studio dashboard icon. UniDrive kept.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
