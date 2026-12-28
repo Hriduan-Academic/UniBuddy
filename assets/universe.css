@@ -41,3 +41,26 @@ html[data-theme=dark] .uvu-format{background:linear-gradient(145deg,#1e1b4b,#134
 .uvu-planbar label{display:block;font-weight:750}.uvu-planbar input,.uvu-card select{width:100%;box-sizing:border-box;margin-top:6px;padding:11px;border-radius:14px;border:1px solid rgba(100,116,139,.45);background:inherit;color:inherit;font:inherit;min-height:44px}.uvu-btn:disabled{opacity:.45;cursor:not-allowed}
 
 .uvu-wide{margin-bottom:14px}.uvu-series{display:flex;flex-wrap:wrap;gap:8px}.uvu-chapters{list-style:none;padding:0;display:grid;gap:8px}.uvu-chapters .uvu-btn{width:100%;justify-content:flex-start}
+
+/* Uni91 UniVerse professional premium */
+.uvu{max-width:1180px;margin:0 auto;padding:0 14px 28px}
+.uvu-hero{border-radius:30px!important;box-shadow:0 24px 60px rgb(35 35 68/.16)}
+.uvu-card{border-radius:26px!important;box-shadow:0 16px 42px rgb(35 35 68/.10);transition:transform .18s ease,box-shadow .18s ease}
+.uvu-card:hover{transform:translateY(-2px);box-shadow:0 22px 52px rgb(35 35 68/.14)}
+.uvu-format{border-radius:22px!important;min-height:88px;transition:transform .18s ease,box-shadow .18s ease}
+.uvu-format:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgb(35 35 68/.16)}
+.uvu-format[data-format=Pulse]{background:linear-gradient(145deg,#fef3c7,#fde68a)}
+.uvu-format[data-format=Sparks]{background:linear-gradient(145deg,#ffe4e6,#fecdd3)}
+.uvu-format[data-format=Waves]{background:linear-gradient(145deg,#e0e7ff,#c7d2fe)}
+.uvu-format[data-format=Signals]{background:linear-gradient(145deg,#ccfbf1,#99f6e4)}
+html[data-theme=dark] .uvu-format[data-format=Pulse]{background:linear-gradient(145deg,#451a03,#78350f);color:#fef3c7}
+html[data-theme=dark] .uvu-format[data-format=Sparks]{background:linear-gradient(145deg,#4c0519,#881337);color:#ffe4e6}
+html[data-theme=dark] .uvu-format[data-format=Waves]{background:linear-gradient(145deg,#1e1b4b,#312e81);color:#e0e7ff}
+html[data-theme=dark] .uvu-format[data-format=Signals]{background:linear-gradient(145deg,#042f2e,#134e4a);color:#ccfbf1}
+.uvu-tab{border-radius:999px!important;min-height:44px;padding:10px 16px;font-weight:800}
+.uvu-tab[aria-selected=true]{background:linear-gradient(90deg,#4f46e5,#0d9488)!important;color:#fff!important;border-color:transparent!important}
+.uvu-btn{transition:transform .15s ease,box-shadow .15s ease}
+.uvu-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgb(35 35 68/.14)}
+.uvu-story:focus-visible,.uvu-btn:focus-visible,.uvu-tab:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:560px){.uvu{padding:0 10px 24px}.uvu-format{flex-basis:118px;min-height:80px}.uvu-hero{border-radius:24px!important}}
+@media(prefers-reduced-motion:reduce){.uvu-card,.uvu-format,.uvu-btn{transition:none}.uvu-card:hover,.uvu-format:hover,.uvu-btn:hover{transform:none}}

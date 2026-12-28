@@ -1,3 +1,7 @@
+## 2026-12-29 Uni91 UniVerse premium polish
+- UniVerse professional premium stylish modern productive efficient consistent easy polish: format colour identity Pulse amber, Sparks coral, Waves indigo, Signals teal in light and dark, premium cards and hero, clear selected tabs, comfortable touch targets, reduced-motion respect. Sample only, posting not connected.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni90 Previous faculty list path reintegrated
 - Faculty list cards restored to the previous exact path structure: each faculty, school or college opens directly in the Academic catalogue at its faculty path, then department, degree and courses. Own-university-only isolation, premium catalogue, equal stats, UniStudio and rankings kept.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
