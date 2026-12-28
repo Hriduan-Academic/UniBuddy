@@ -231,7 +231,7 @@ html[data-theme="dark"] .ubcs-create-card{background:#171b31;border-color:#2b315
 .ubcs-tabs{--cs-ink:#172554;--cs-muted:#5b6480;--cs-card:#fff;--cs-line:#e3e7f5;--cs-indigo:#4f46e5;--cs-teal:#0d9488;color:var(--cs-ink)}
 html[data-theme="dark"] .ubcs-tabs{--cs-ink:#eef1ff;--cs-muted:#aab3d6;--cs-card:#171b31;--cs-line:#2b3157}
 
-/* Uni67 contained Creator card text */
+/* Uni68 contained Creator card text */
 .ubcs-create-card{min-width:0;box-sizing:border-box;overflow:hidden}
 .ubcs-create-card strong,.ubcs-create-card small,.ubcs-create-go{min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.25}
 .ubcs-create-toggle{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-align:center;line-height:1.25}
