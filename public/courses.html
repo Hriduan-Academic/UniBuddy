@@ -37,7 +37,7 @@
   </script>
    <script src="assets/site-meta.js"></script>
   <script defer src="assets/user-context.js?v=20261228-nopreview"></script>
- <link href="assets/study-pages.css?v=20261229-uni72" rel="stylesheet"/></head>
+ <link href="assets/study-pages.css?v=20261229-uni78" rel="stylesheet"/></head>
  <body>
   <a class="skip" href="#main">
    Skip to content
@@ -116,7 +116,7 @@
   </header>
   <main id="main"><div class="ubx"><section class="ubx-hero"><span class="ubx-kicker">MY DEGREE COURSES</span><h1>Only courses from your degree</h1><p class="ubx-note">Courses shortcut now opens your degree workspace. The full hierarchy stays in the Academic Catalogue, and course pages open from there as the canonical record. Selection is saved on this device only because accounts are not connected yet.</p><div class="ubx-actions"><a class="ubx-btn primary" href="academic">Open Academic Catalogue</a><a class="ubx-btn" href="exam-mode">Exam Mode</a><a class="ubx-btn" href="library">UniVault</a></div><p><a href="academic"><img src="assets/generated/courses-unique.svg" alt="Illustrated university course books and study pathways for degree planning" style="width:100%;max-height:220px;object-fit:cover;border-radius:20px;margin-top:16px"></a></p></section>
 <div class="ubx-card" style="margin-top:18px"><h2 id="ubxDegreeName">Your degree</h2><p class="ubx-meta" id="ubxDegreeMeta"></p><div class="ubx-filters"><label class="wide">University<select id="ubxUniversity"></select></label><label class="wide">Degree<select id="ubxDegree"></select></label></div>
-<div class="ubx-stats"><div class="ubx-stat"><b id="ubxStatTotal">0</b><span>Degree courses</span></div><div class="ubx-stat"><b id="ubxStatDept">0</b><span>Departmental</span></div><div class="ubx-stat"><b id="ubxStatNon">0</b><span>Non-departmental</span></div><div class="ubx-stat"><b id="ubxStatSem">0</b><span>Semesters listed</span></div></div></div>
+<div class="ubx-stats"><div class="ubx-stat"><b id="ubxStatTotal">0</b><span>Degree courses</span></div><div class="ubx-stat"><b id="ubxStatDept">0</b><span>Departmental</span></div><div class="ubx-stat"><b id="ubxStatNon">0</b><span>Non-departmental</span></div><div class="ubx-stat"><b id="ubxStatSem">0</b><span>Semesters listed</span></div><div class="ubx-stat"><b id="ubxStatCredits">0</b><span>Listed credits</span></div><div class="ubx-stat"><b id="ubxStatSaved">0</b><span>Saved courses</span></div></div></div>
 <div class="ubx-card" style="margin-top:16px"><h2>Filter your courses</h2>
 <div class="ubx-filters"><label class="wide">Search code or title<input id="ubxSearch" type="search" placeholder="Search your degree courses"></label>
 <label>Course type<select id="ubxType"><option value="">All courses</option><option value="departmental">Departmental</option><option value="non-departmental">Non-departmental</option><option value="pending">Classification pending</option></select></label>
@@ -124,7 +124,7 @@
 <label>Branch<select id="ubxBranch"></select></label>
 <label>Sort by<select id="ubxSort"><option value="semester">Semester order</option><option value="code">Course code</option><option value="title">Course title</option></select></label></div>
 <p class="ubx-meta">First two menus are the same for every student. Branch menu changes with university and degree. Departmental grouping follows the main course-code prefix of the degree until official ownership is confirmed.</p>
-<div class="ubx-row"><strong id="ubxCount" aria-live="polite"></strong><button class="ubx-btn" id="ubxClear" type="button">Clear filters</button></div></div>
+<div class="ubx-row"><strong id="ubxCount" aria-live="polite"></strong><span class="ubx-actions"><button class="ubx-btn" id="ubxSavedOnly" type="button" aria-pressed="false">Saved only</button><button class="ubx-btn" id="ubxClear" type="button">Clear filters</button></span></div><div class="ubx-chiprow" id="ubxActiveFilters"></div></div>
 <div class="ubx-grid" id="ubxCourseGrid"></div>
 <div class="ubx-row"><button class="ubx-btn" id="ubxPrev" type="button">Previous</button><span id="ubxPageLabel"></span><button class="ubx-btn" id="ubxNext" type="button">Next</button></div></div></main>
   <footer class="site-footer">
@@ -173,5 +173,5 @@
     Profile
    </a>
   </nav>
- <script defer src="assets/study-pages.js?v=20261229-uni72"></script></body>
+ <script defer src="assets/study-pages.js?v=20261229-uni78"></script></body>
 </html>

@@ -57,7 +57,7 @@ function degreeSelectors(uniSel,degSel,onChange){
 /* ---- Courses ---- */
 if($('ubxCourseGrid')){
  const type=$('ubxType'),sem=$('ubxSemester'),branch=$('ubxBranch'),q=$('ubxSearch'),sort=$('ubxSort'),grid=$('ubxCourseGrid');
- let prog=null,page=1;const SIZE=12;
+ let prog=null,page=1,savedOnly=false;const SIZE=12;const savedSet=()=>new Set(store.get('ub-saved-courses',[]));
  function fillFilters(){const sems=[...new Set(prog.courses.map(c=>String(c.semester??'').trim()))].filter(Boolean)
    .sort((a,b)=>(/^\d+$/.test(a)?+a:999)-(/^\d+$/.test(b)?+b:999));
   sem.replaceChildren(new Option('All semesters',''));sems.forEach(s=>sem.append(new Option(/^\d+$/.test(s)?'Semester '+s:s,s)));
@@ -65,7 +65,7 @@ if($('ubxCourseGrid')){
   branch.replaceChildren(new Option('All branches',''));names.forEach(n=>branch.append(new Option(`${n} (${prog.courses.filter(c=>branchOf(prog,c)===n).length})`,n)));}
  function render(){const text=q.value.trim().toLowerCase();
   let list=prog.courses.filter(c=>(!type.value||typeOf(prog,c)===type.value)&&(!sem.value||String(c.semester??'').trim()===sem.value)
-   &&(!branch.value||branchOf(prog,c)===branch.value)&&((c.code||'')+' '+(c.title||'')).toLowerCase().includes(text));
+   &&(!branch.value||branchOf(prog,c)===branch.value)&&(!savedOnly||savedSet().has((c.code||'')+'|'+(c.title||'')))&&((c.code||'')+' '+(c.title||'')).toLowerCase().includes(text));
   list.sort((a,b)=>sort.value==='code'?String(a.code||'').localeCompare(String(b.code||'')):sort.value==='semester'
    ?((/^\d+$/.test(a.semester)?+a.semester:999)-(/^\d+$/.test(b.semester)?+b.semester:999))||String(a.code||'').localeCompare(String(b.code||''))
    :String(a.title||'').localeCompare(String(b.title||'')));
@@ -75,21 +75,35 @@ if($('ubxCourseGrid')){
    const t=typeOf(prog,c);
    el.innerHTML=`<span class="ubx-badge">${c.code||'Code pending'}</span><span class="ubx-badge teal">${t==='departmental'?'Departmental':t==='non-departmental'?'Non-departmental':'Classification pending'}</span><span class="ubx-badge amber">${branchOf(prog,c)}</span>
    <h3></h3><p class="ubx-meta">${/^\d+$/.test(c.semester)?'Semester '+c.semester:(c.semester||'Semester not specified')}${c.credits?' · '+c.credits+' credits':''}</p>
-   <p class="ubx-meta">Mid and Final material opens after accounts and library connect.</p>
-   <div class="ubx-actions"><a class="ubx-btn primary" href="${c.href}">Open course</a><a class="ubx-btn" href="exam-mode">Exam Mode</a><a class="ubx-btn" href="ai">Ask Buddy</a></div>`;
-   el.querySelector('h3').textContent=c.title||c.name||'Course title pending official import';grid.append(el);});
+   <p class="ubx-meta">Mid and Final material opens after accounts and UniVault connect.</p>
+   <div class="ubx-actions"><a class="ubx-btn primary" href="${c.href}">Open course</a><a class="ubx-btn" href="exam-mode">Exam Mode</a><a class="ubx-btn" href="ai">Ask Buddy</a><button class="ubx-btn ubx-save-course" type="button" aria-pressed="${savedSet().has((c.code||'')+'|'+(c.title||''))}">${savedSet().has((c.code||'')+'|'+(c.title||''))?'Saved':'Save'}</button></div>`;
+   el.querySelector('h3').textContent=c.title||c.name||'Course title pending official import';
+   el.querySelector('.ubx-save-course').addEventListener('click',ev=>{const key=(c.code||'')+'|'+(c.title||'');const set=savedSet();
+    set.has(key)?set.delete(key):set.add(key);store.set('ub-saved-courses',[...set]);
+    ev.currentTarget.textContent=set.has(key)?'Saved':'Save';ev.currentTarget.setAttribute('aria-pressed',set.has(key));
+    $('ubxStatSaved').textContent=set.size;toast(set.has(key)?'Course saved on this device.':'Course removed from saved.');if(savedOnly)render()});
+   grid.append(el);});
   $('ubxCount').textContent=`${list.length.toLocaleString()} of ${prog.courses.length.toLocaleString()} courses in your degree`;
   $('ubxPageLabel').textContent=`Page ${page} of ${max}`;$('ubxPrev').disabled=page===1;$('ubxNext').disabled=page===max;
   $('ubxDegreeName').textContent=prog.name;$('ubxDegreeMeta').textContent=`${prog.university} · ${prog.faculty} · ${prog.department}`;
   $('ubxStatTotal').textContent=prog.courses.length;
   $('ubxStatDept').textContent=prog.courses.filter(c=>typeOf(prog,c)==='departmental').length;
   $('ubxStatNon').textContent=prog.courses.filter(c=>typeOf(prog,c)==='non-departmental').length;
-  $('ubxStatSem').textContent=new Set(prog.courses.map(c=>String(c.semester))).size;}
+  $('ubxStatSem').textContent=new Set(prog.courses.map(c=>String(c.semester))).size;
+  $('ubxStatCredits').textContent=prog.courses.reduce((n,c)=>n+(parseFloat(c.credits)||0),0);
+  $('ubxStatSaved').textContent=savedSet().size;
+  const chips=[];if(type.value)chips.push(type.options[type.selectedIndex].text);
+  if(sem.value)chips.push(sem.options[sem.selectedIndex].text);
+  if(branch.value)chips.push(branch.value);if(savedOnly)chips.push('Saved only');
+  if(q.value.trim())chips.push('Search: '+q.value.trim());
+  $('ubxActiveFilters').innerHTML=chips.map(c=>'<span class="ubx-chip static"></span>').join('');
+  [...$('ubxActiveFilters').children].forEach((el,i)=>el.textContent=chips[i]);}
  const sel=degreeSelectors($('ubxUniversity'),$('ubxDegree'),p=>{prog=p;page=1;fillFilters();render()});
  prog=sel.current();fillFilters();render();
  [type,sem,branch,sort].forEach(el=>el.addEventListener('change',()=>{page=1;render()}));
  q.addEventListener('input',()=>{page=1;render()});
- $('ubxClear').addEventListener('click',()=>{type.value='';sem.value='';branch.value='';q.value='';page=1;render()});
+ $('ubxClear').addEventListener('click',()=>{type.value='';sem.value='';branch.value='';q.value='';savedOnly=false;$('ubxSavedOnly').setAttribute('aria-pressed','false');page=1;render()});
+ $('ubxSavedOnly').addEventListener('click',ev=>{savedOnly=!savedOnly;ev.currentTarget.setAttribute('aria-pressed',savedOnly);page=1;render()});
  $('ubxPrev').addEventListener('click',()=>{page--;render()});$('ubxNext').addEventListener('click',()=>{page++;render()});
 }
 /* ---- Exam Mode ---- */
@@ -164,5 +178,85 @@ if($('ubxAccount')){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download='unibuddy-device-data.json';a.click();URL.revokeObjectURL(a.href)});
  $('ubxClearDevice').addEventListener('click',()=>{if(confirm('Clear UniBuddy data saved on this device?')){['ub-degree-context','ub-settings-device','ub-profile-device','ub-exam-checklist','ub-exam-formula'].forEach(k=>localStorage.removeItem(k));toast('Device data cleared.')}});
+}
+})();
+
+/* ---- uni78 productive additions (device only) ---- */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const toast=m=>window.UniBuddyStudyToast&&window.UniBuddyStudyToast(m);
+/* Exam dashboard */
+if($('ubxExamDate')){
+ const dateEl=$('ubxExamDate'),target=$('ubxDailyTarget');
+ dateEl.value=store.get('ub-exam-date','');target.value=store.get('ub-exam-target','4');
+ const today=new Date().toISOString().slice(0,10);
+ const sessions=()=>store.get('ub-exam-sessions',{})[today]||0;
+ function drawDash(){
+  if(dateEl.value){const days=Math.ceil((new Date(dateEl.value+'T00:00:00')-new Date(today+'T00:00:00'))/864e5);
+   $('ubxCountdown').textContent=days>0?days+' days':days===0?'Today':'Date passed';}
+  $('ubxSessions').textContent=sessions()+' / '+target.value;
+  const boxes=$$('#ubxChecklist input[type=checkbox]');const done=boxes.filter(b=>b.checked).length;
+  const pct=boxes.length?Math.round(done/boxes.length*100):0;
+  $('ubxReadyPct').textContent=pct+'%';$('ubxReadyBar').style.width=pct+'%';}
+ dateEl.addEventListener('change',()=>{store.set('ub-exam-date',dateEl.value);drawDash()});
+ target.addEventListener('change',()=>{store.set('ub-exam-target',target.value);drawDash()});
+ new MutationObserver(drawDash).observe($('ubxChecklist'),{childList:true,subtree:true,attributes:true});
+ document.addEventListener('change',e=>{if(e.target.closest('#ubxChecklist'))setTimeout(drawDash,50)});
+ /* count a session when timer reaches 00:00 */
+ new MutationObserver(()=>{if($('ubxTimer').textContent==='00:00'&&!$('ubxTimer').dataset.counted){
+   $('ubxTimer').dataset.counted='1';const s=store.get('ub-exam-sessions',{});s[today]=(s[today]||0)+1;store.set('ub-exam-sessions',s);drawDash();}
+  if($('ubxTimer').textContent!=='00:00')delete $('ubxTimer').dataset.counted;})
+  .observe($('ubxTimer'),{childList:true});
+ $('ubxBreak').addEventListener('click',()=>{const b=$$('.ubx-focus')[0];$('ubxTimer').textContent='05:00';
+  toast('Break timer set to 5 minutes. Press Start focus when ready.');});
+ $('ubxCopyPlan').addEventListener('click',async()=>{
+  const course=$('ubxExamCourse').value||'Course';const weak=store.get('ub-weak-topics',[]);
+  const plan=`Revision plan: ${course}\nExam date: ${dateEl.value||'not set'}\nDaily target: ${target.value} focus sessions\nWeak topics: ${weak.join(', ')||'none added'}\nChecklist: ${$('ubxProgress').textContent}`;
+  try{await navigator.clipboard.writeText(plan);toast('Revision plan copied.')}catch{toast(plan)}});
+ /* weak topics */
+ const renderWeak=()=>{const list=store.get('ub-weak-topics',[]);const root=$('ubxWeakList');root.replaceChildren();
+  if(!list.length)root.innerHTML='<span class="ubx-meta">No weak topics yet.</span>';
+  list.forEach((t,i)=>{const c=document.createElement('button');c.type='button';c.className='ubx-chip';
+   c.textContent=t+' ×';c.title='Remove '+t;c.addEventListener('click',()=>{const l=store.get('ub-weak-topics',[]);l.splice(i,1);store.set('ub-weak-topics',l);renderWeak()});root.append(c)});};
+ $('ubxWeakAdd').addEventListener('click',()=>{const v=$('ubxWeakInput').value.trim();if(!v)return;
+  const l=store.get('ub-weak-topics',[]);if(!l.includes(v))l.push(v);store.set('ub-weak-topics',l);
+  $('ubxWeakInput').value='';renderWeak();toast('Weak topic saved on this device.')});
+ $('ubxWeakInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ubxWeakAdd').click()}});
+ renderWeak();drawDash();
+}
+/* Settings jump chips + status */
+if($('ubxSettingsJump')){
+ const jump=$('ubxSettingsJump');
+ $$('.ubx-setting-group').forEach((g,i)=>{g.id='ubx-setting-'+i;const b=document.createElement('button');
+  b.type='button';b.className='ubx-chip';b.textContent=g.querySelector('h2').textContent;
+  b.addEventListener('click',()=>g.scrollIntoView({behavior:'smooth',block:'start'}));jump.append(b)});
+ document.addEventListener('change',e=>{if(e.target.matches('[data-setting]'))
+  $('ubxSettingsStatus').textContent='Saved on this device just now. Accounts are not connected yet.'});
+ const search=$('ubxSettingsSearch');
+ search.addEventListener('input',()=>setTimeout(()=>{
+  const any=$$('.ubx-setting-group').some(g=>g.style.display!=='none');
+  $('ubxSettingsStatus').textContent=any?'Changes save on this device immediately.':'No setting matches that search.';},30));
+}
+/* Profile completeness */
+if($('ubxProfilePct')){
+ const draw=()=>{const s=store.get('ub-profile-device',{});
+  const fields=[s.name&&s.name!=='Sample Student',s.bio&&!/Sample profile/.test(s.bio),s.semester,s.branches,s.visibility];
+  const pct=Math.round(fields.filter(Boolean).length/fields.length*100);
+  $('ubxProfilePct').textContent=pct+'%';$('ubxProfileBar').style.width=pct+'%';
+  $('ubxProfileHint').textContent=pct===100?'Device profile complete. Verification opens with accounts.':
+   'Add name, biography, semester and interested branches to complete this device profile.';};
+ document.addEventListener('input',e=>{if(e.target.matches('[data-profile]'))setTimeout(draw,30)});
+ $('ubxCopyProfile').addEventListener('click',async()=>{const s=store.get('ub-profile-device',{});
+  const text=`${s.name||'Sample Student'} · ${$('ubxProfileDegree').textContent}\n${$('ubxProfileUni').textContent}\n${s.bio||''}`;
+  try{await navigator.clipboard.writeText(text);toast('Profile summary copied.')}catch{toast(text)}});
+ draw();
+}
+/* Account device summary */
+if($('ubxDataKeys')){
+ const keys=['ub-degree-context','ub-settings-device','ub-profile-device','ub-exam-checklist','ub-exam-formula','ub-weak-topics','ub-saved-courses'];
+ $('ubxDataKeys').textContent=keys.filter(k=>localStorage.getItem(k)!==null).length+' / '+keys.length;
+ $('ubxSavedCourses').textContent=store.get('ub-saved-courses',[]).length;
+ $('ubxWeakCount').textContent=store.get('ub-weak-topics',[]).length;
 }
 })();
