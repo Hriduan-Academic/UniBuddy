@@ -20,18 +20,18 @@
   <script defer="" src="assets/phase1.js">
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
-  <script defer="" src="assets/update.js?v=20261228-uni24">
+  <script defer="" src="assets/update.js?v=20261228-uni25">
   </script>
-  <link href="assets/site-polish.css?v=20261228-uni24" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261228-uni25" rel="stylesheet"/>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/site-ui.js?v=20261228-uni24">
+  <script defer src="assets/site-ui.js?v=20261228-uni25">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
    <script src="assets/site-meta.js"></script>
-   <link href="assets/scholar.css?v=20261228-uni24" rel="stylesheet"/>
-  <script defer src="assets/scholar.js?v=20261228-uni24"></script>
+   <link href="assets/scholar.css?v=20261228-uni25" rel="stylesheet"/>
+  <script defer src="assets/scholar.js?v=20261228-uni25"></script>
  </head>
  <body>
   <a class="skip" href="#main">
@@ -118,9 +118,9 @@
    <section class="wrap">
     <div class="ub-scholar-panel">
      <div class="ub-scholar-tabs" role="tablist" aria-label="Scholar search type">
-      <button type="button" class="ub-scholar-tab" data-scholar-tab="papers" aria-selected="true">Papers</button>
-      <button type="button" class="ub-scholar-tab" data-scholar-tab="journals" aria-selected="false">Journals</button>
-      <button type="button" class="ub-scholar-tab" data-scholar-tab="authors" aria-selected="false">Authors</button>
+      <button type="button" class="ub-scholar-tab ub-scholar-mode" data-scholar-tab="papers" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg>Papers</button>
+      <button type="button" class="ub-scholar-tab ub-scholar-mode" data-scholar-tab="journals" aria-selected="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2z"/><path d="M4 18a2 2 0 0 1 2-2h13M8 8h7"/></svg>Journals</button>
+      <button type="button" class="ub-scholar-tab ub-scholar-mode" data-scholar-tab="authors" aria-selected="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.7-3.2 3-5 6-5s5.3 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.4c1.7.7 2.8 2.2 3.2 4.6"/></svg>Authors</button>
      </div>
      <form id="scholarForm" class="ub-scholar-search" role="search">
       <svg class="ub-scholar-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -128,7 +128,7 @@
       <button class="ub-scholar-go" type="submit">Search</button>
      </form>
      <details class="ub-scholar-advanced">
-      <summary>Advanced search</summary>
+      <summary><span>Advanced search</span><small>Exact phrase, author, title, venue and DOI</small></summary>
       <div class="ub-scholar-filters">
        <label>Exact phrase<input id="scholarPhrase" type="text" placeholder="exact words together"/></label>
        <label>Author<input id="scholarAuthor" type="text" placeholder="author name"/></label>

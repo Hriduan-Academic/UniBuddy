@@ -504,9 +504,9 @@
     const strip = document.querySelector('.footer-bottom');
     if (strip && !strip.querySelector('.ub-footer-buddy-card')) {
       const card = document.createElement('a');
-      card.className = 'ub-footer-buddy-card'; card.href = 'ai';
-      card.setAttribute('aria-label','Meet Buddy, your study companion');
-      card.innerHTML = '<span class="ub-buddy-scene" aria-hidden="true"><span class="ub-buddy-orbit"><i></i></span><img src="assets/brand/buddy-icon-v8.svg" alt=""><span class="ub-buddy-leaf left"></span><span class="ub-buddy-leaf right"></span></span><strong>Meet Buddy</strong><span class="ub-buddy-tip" aria-hidden="true"><span>Find courses</span><span>Cite sources</span><span>Study together</span></span><small>Study companion</small>';
+      card.className = 'ub-footer-buddy-card'; card.href = 'scholar';
+      card.setAttribute('aria-label','Scholar tools, find papers and cite sources');
+      card.innerHTML = '<span class="ub-buddy-scene ub-scholar-scene" aria-hidden="true"><span class="ub-buddy-orbit"><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 11v4.5c0 1.9 2.7 3.5 6 3.5s6-1.6 6-3.5V11"/><path d="M22 8.5V15"/></svg><span class="ub-buddy-leaf left"></span><span class="ub-buddy-leaf right"></span></span><strong>Scholar tools</strong><span class="ub-buddy-tip" aria-hidden="true"><span>Find papers</span><span>Cite sources</span><span>Save reading</span></span><small>Research faster</small>';
       strip.append(card);
     }
   }
