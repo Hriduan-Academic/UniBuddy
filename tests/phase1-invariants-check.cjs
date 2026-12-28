@@ -54,7 +54,7 @@ for (const priv of ['/login', '/signup', '/messages', '/profile', '/settings', '
 let shellPages = 0;
 for (const f of htmlFiles) {
   const t = read(f);
-  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-uni44'), `${f} shell-v5 cache-bust`); }
+  if (t.includes('ub-icon-nav')) { shellPages++; ok(t.includes('20261228-uni45'), `${f} shell-v5 cache-bust`); }
 }
 ok(shellPages >= 50, `shell v5 pages ${shellPages} >= 50`);
 // 7. Clean hrefs exhaustive (no .html links in pages)
@@ -175,8 +175,8 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261228-uni44'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-uni44'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261228-uni45'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-uni45'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');
@@ -190,7 +190,7 @@ ok(read('public/manifest.json') === read('public/manifest.webmanifest'), 'public
 ok(sitemapPaths.length === 24, `sitemap stable 24 URLs, got ${sitemapPaths.length}`);
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
   ok(read(f).includes('rel="manifest"'), `${f} manifest linked`);
-  ok(read(f).includes('update.js?v=20261228-uni44'), `${f} update cache-bust`);
+  ok(read(f).includes('update.js?v=20261228-uni45'), `${f} update cache-bust`);
 }
 ok(read('assets/events-carousel.css').includes('N-09 anti-ghost'), 'carousel anti-ghost rule');
 ok(read('assets/site-polish.css').includes('07:33: floating Buddy'), 'floating Buddy phone size rule');
@@ -239,6 +239,15 @@ const polish = read('assets/site-polish.css');
 ok(polish.includes('uni44: short pages'), 'uni44 sticky footer rule');
 ok(polish.includes('body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh'), 'body full-height column');
 ok(polish.includes('body>footer,body>.site-footer{margin-top:auto'), 'footer pushed to bottom');
+
+
+// 23. Founder 2026-12-28 21:18 uni45: exact casing UniScholar
+// everywhere including kickers, back button relevant pages.
+for (const f of htmlFiles) ok(!read(f).includes('UNISCHOLAR'), `${f} no all-caps UniScholar`);
+ok(polish.includes('.ub-scholar-hero .section-kicker{text-transform:none!important'), 'kicker exact casing');
+ok(polish.includes('.ub-back-btn'), 'back button style');
+ok(read('assets/site-ui.js').includes('initBackButton'), 'back button init');
+ok(read('assets/site-ui.js').includes("'Back to UniScholar'"), 'citations back to UniScholar');
 
 console.log(`phase1-invariants: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

@@ -1905,3 +1905,15 @@ html{min-height:100%}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;box-sizing:border-box}
 body>main{flex:1 0 auto;width:100%;box-sizing:border-box}
 body>footer,body>.site-footer{margin-top:auto;flex:none;width:100%;box-sizing:border-box}
+
+/* Founder 2026-12-28 21:18 uni45: exact casing UniScholar
+   everywhere including kickers, never all-caps; back button on
+   every relevant page. */
+.ub-scholar-hero .section-kicker{text-transform:none!important;letter-spacing:.02em}
+.ub-back-row{display:flex;margin:14px auto 4px;max-width:1240px;padding-inline:20px;box-sizing:border-box;width:100%}
+.ub-back-btn{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:6px 16px 6px 7px;border:1px solid var(--ub-line,#e8e6ec);border-radius:999px;background:#fff;color:var(--ub-ink,#232344);font-size:14px;font-weight:750;text-decoration:none;box-shadow:0 4px 14px rgb(23 26 61/.08);transition:transform .15s ease,box-shadow .15s ease}
+.ub-back-btn:hover,.ub-back-btn:focus-visible{transform:translateX(-2px);box-shadow:0 8px 20px rgb(89 83 200/.18)}
+.ub-back-btn .ub-back-chev{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#312e81,#6c5ce7 48%,#0e9f8a);color:#fff;font-size:18px;line-height:1}
+html[data-theme="dark"] .ub-back-btn{background:#23233f;border-color:#3a3a5e;color:#e8e6ff}
+@media(max-width:760px){.ub-back-row{padding-inline:14px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.ub-back-btn{transition:none}.ub-back-btn:hover{transform:none}}

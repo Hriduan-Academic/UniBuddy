@@ -1,3 +1,8 @@
+## 2026-12-28 Uni45 UniScholar exact casing, back buttons
+- Exact casing UniScholar everywhere including kickers, never all-caps.
+- Back button on every relevant page: Citations returns to UniScholar, other subpages return to previous page or home; home and pages with their own back link unchanged.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-28 Uni44 sticky footer on short pages, UniScholar spelling locked
 - Short pages no longer let the footer float up: body is a full viewport-height column, main grows, footer stays at its actual bottom placement desktop and mobile, light and dark. Long pages flow as before, no overlap or dead gap below footer.
 - Canonical spelling UniScholar (one word) confirmed stable everywhere public; invariant test fails any spaced form in pages or shipped assets so it cannot flip.
