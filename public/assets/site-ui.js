@@ -167,8 +167,11 @@
     home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     courses: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     creator: '<rect x="2.5" y="6" width="15" height="12" rx="4"/><path d="m9 9.5 4.5 2.5L9 14.5z" fill="currentColor" stroke="none"/><path d="M19.5 2.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="currentColor" stroke="none"/>',
-    account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.9-3.8 4.1-6 8-6s7.1 2.2 8 6"/>',
+    account: '<circle cx="10.5" cy="8" r="3.6"/><path d="M3.8 20.2c.8-3.6 3.4-5.4 6.7-5.4 2 0 3.7.7 4.9 2"/><path class="ub-account-spark" d="m18.7 3.2.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/>',
     create: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+    library: '<path d="M4 3v18M9 3v18M14 4l5 17"/><path d="M2 21h20"/>',
+    community: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.2 4.7 1.9 5.5 4.8"/>',
+    messages: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
     scholar: '<path d="m12 3.5 10 4.5-10 4.5L2 8z"/><path d="M6 10.5v4.7c0 1.8 2.7 3.3 6 3.3s6-1.5 6-3.3v-4.7"/><path d="M22 8v6"/><path d="M18.6 2.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>'
   };
   const ubSvg = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${UB_SVG[name]}</svg>`;
@@ -209,8 +212,11 @@
     // to the social-pattern set; both stay reachable in the bottom bar.
     actions.querySelector('a[href="ai"]')?.classList.add('ub-top-buddy');
     actions.querySelector('a[href="earn"]')?.classList.add('ub-top-creator');
+    actions.querySelector('.ub-account-btn')?.classList.add('ub-account-brand');
 
-    // Bottom bar: Home, Courses, Buddy (canonical icon), Scholar, Creator, Account.
+    // Mobile control bar = desktop header section 2 shortcuts in exact
+    // desktop sequence: Home, Courses, Library, Buddy, Scholar,
+    // Community, Messages, Creator. Create stays last, no button removed.
     const bottom = document.querySelector('.bottom-nav');
     if (bottom && bottom.dataset.ubMobileChrome !== 'true') {
       bottom.dataset.ubMobileChrome = 'true';
@@ -219,10 +225,13 @@
       const items = [
         ['./', 'Home', ubSvg('home')],
         ['courses', 'Courses', ubSvg('courses')],
+        ['library', 'Library', ubSvg('library')],
         ['ai', 'Buddy', '<span class="ub-buddy-bottom-icon" aria-hidden="true" style="background-image:url(assets/brand/buddy-icon-v8.svg);background-repeat:no-repeat;border-radius:50%;display:block"></span>'],
         ['scholar', 'Scholar', ubSvg('scholar')],
+        ['community', 'Community', ubSvg('community')],
+        ['messages', 'Messages', ubSvg('messages')],
         ['earn', 'Creator', ubSvg('creator')],
-        ['profile', 'Account', ubSvg('account')]
+        ['upload', 'Create', ubSvg('create')]
       ];
       bottom.replaceChildren(...items.map(([href, label, iconHtml]) => {
         const a = document.createElement('a');

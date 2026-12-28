@@ -36,7 +36,7 @@ ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parit
 // low-data footer 32; legal shell 7/6. Visible per breakpoint measured
 // live in phase1-final-evidence-2026-12-28: phone 360/390/430 header 8
 // visible, desktop 1440 header 13 visible, footer 31 visible all widths.
-const EXPECTED_VISIBLE = { 360: [8, 31], 390: [8, 31], 430: [8, 31], 1440: [13, 31] };
+const EXPECTED_VISIBLE = { 360: [6, 31], 390: [6, 31], 430: [6, 31], 1440: [13, 31] }; // mobile header: menu, brand, search, notifications, mode, account
 ok(Object.keys(EXPECTED_VISIBLE).length === 4, 'visible count pins for 360/390/430/1440');
 let standard = 0, legal = 0;
 for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'creator.html')) { // creator.html is a redirect stub, not a shell page

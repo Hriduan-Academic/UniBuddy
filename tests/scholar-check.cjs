@@ -49,3 +49,7 @@ console.log('desktop order + scholar dark pinned');
 for(const m of ['searchSeq','searchController','scheduleRun(350)','AbortSignal.any','attempt<3','ub-stale','No results are shown rather than unreliable ones','signature===searchSignature'])
  ok(js.includes(m),'live scholar '+m);
 console.log('scholar live dynamic pinned');
+
+for(const m of ['clearTimeout(debounceTimer)','api.openalex.org/sources','returned Crossref record','list.dataset.scholarTab=state.tab',"addEventListener('click'","state.tab==='papers')rows=rows.filter"])
+ ok(js.includes(m),'scholar tab dynamic '+m);
+console.log('scholar tab switching dynamic pinned');

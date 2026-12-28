@@ -920,3 +920,41 @@ html[data-theme="dark"] .header-actions .theme-toggle::after{transform:translate
 .ub-icon-tab[aria-current="page"] svg{color:#fff!important;stroke:#fff}
 .header-actions .theme-toggle{border-radius:14px}
 @media(max-width:760px){.header-inner .brand{background:transparent!important;border:0!important;box-shadow:none!important}}
+
+/* Founder 2026-12-28 16:05/16:06: mobile header = desktop section 1
+   (platform icon/name) + section 3 (search, notifications, mode,
+   account) in exact desktop sequence. Desktop section 2 shortcuts
+   live in the mobile control bar in exact desktop sequence.
+   Account icon: UniBuddy person + spark, same size/sequence. */
+.ub-account-btn svg .ub-account-spark,.bottom-nav .ub-account-spark{fill:#0e9f8a;stroke:none}
+.ub-account-btn{position:relative}
+.header-actions .ub-account-btn{background:linear-gradient(145deg,var(--ub-surface,#fff),var(--ub-accent-soft,#eceaff))!important;color:var(--ub-accent,#5953c8)!important;border:1px solid var(--ub-line,#e8e6ec)!important}
+html[data-theme="dark"] .header-actions .ub-account-btn{background:linear-gradient(145deg,#2b2b4d,#173f3a)!important;color:#cfc9ff!important}
+@media(max-width:760px){
+ .header-inner{height:60px;gap:4px;padding-inline:8px}
+ .header-inner .menu-toggle{order:1;width:34px;height:34px;flex:none}
+ .header-inner .brand{order:2;display:flex!important;align-items:center;gap:6px;margin-right:auto;padding:4px 8px 4px 4px!important;border-radius:999px;background:var(--ub-surface-soft,#f4f2ff)!important;border:1px solid var(--ub-line,#e8e6ec)!important;box-shadow:none!important;font-size:18px}
+ .header-inner .brand-icon{display:grid!important;width:30px;height:30px;flex:none}
+ .header-inner .brand-icon img{width:30px;height:30px}
+ .header-inner .brand small{display:none!important}
+ .header-inner .desktop-nav{display:none!important}
+ .header-actions{order:3;gap:2px;padding:3px;margin-left:0}
+ .header-actions .ub-phone-only,.header-actions .ub-create-btn,.header-actions .ub-top-buddy,.header-actions .ub-top-creator,.header-actions .ub-messages-btn{display:none!important}
+ .header-actions .header-search{order:1;display:grid!important}
+ .header-actions .ub-bell{order:2;display:grid!important}
+ .header-actions .theme-toggle{order:3}
+ .header-actions .ub-account-btn{order:4;display:grid!important}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:34px;height:34px;flex:none}
+ .header-actions .ub-icon-btn svg{width:21px;height:21px}
+ .bottom-nav{display:flex!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important}
+ .bottom-nav::-webkit-scrollbar{display:none}
+ .bottom-nav .ub-bottom-item{flex:0 0 58px;scroll-snap-align:start;min-height:48px}
+}
+@media(max-width:380px){
+ .header-inner{gap:2px;padding-inline:6px}
+ .header-inner .menu-toggle{width:32px;height:32px}
+ .header-inner .brand{font-size:16px;gap:4px;padding-right:6px!important}
+ .header-inner .brand-icon,.header-inner .brand-icon img{width:27px;height:27px}
+ .header-actions .ub-icon-btn,.header-actions .theme-toggle{width:32px;height:32px}
+ .header-actions .ub-icon-btn svg{width:20px;height:20px}
+}
