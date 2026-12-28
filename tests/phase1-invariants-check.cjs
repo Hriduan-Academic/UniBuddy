@@ -166,7 +166,7 @@ for (const marker of ['buildMobileChrome', 'ub-create-btn', 'ub-bottom-item',
   'ub-buddy-bottom-icon', 'ub-chrome-hidden', "matchMedia('(max-width: 760px)')",
   'y <= 8', 'y - anchorY >= 56', 'extremeY - y >= 24', "passive: true"])
   ok(chromeJs.includes(marker), `mobile chrome js ${marker}`);
-for (const label of ['Home', 'Courses', 'UniVault', 'Buddy', 'UniScholar', 'UniVerse', 'UniChat', 'UniStudio', 'Create'])
+for (const label of ['Home', 'Courses', 'UniArchive', 'Buddy', 'UniScholar', 'UniVerse', 'UniChat', 'UniForge', 'Create'])
   ok(chromeJs.includes(`'${label}'`), `bottom bar ${label}`);
 ok(chromeJs.includes('assets/brand/buddy-icon-v8.svg'), 'bottom Buddy canonical icon');
 ok(chromeCss.includes('html.ub-chrome-hidden .site-header'), 'top bar hides on scroll down');

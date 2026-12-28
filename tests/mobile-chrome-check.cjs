@@ -13,7 +13,7 @@ ok(css.includes('.header-inner .menu-toggle{order:1'), 'menu left');
 ok(css.includes('.header-inner .brand{order:2'), 'wordmark after menu');
 ok(css.includes('.header-actions{order:3'), 'actions right');
 // Bottom bar set keeps Buddy + Creator reachable on phone
-for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'library', 'UniVault'", "'ai', 'Buddy'", "'scholar', 'UniScholar'", "'community', 'UniVerse'", "'messages', 'UniChat'", "'earn', 'UniStudio'"])
+for (const route of ["'./', 'Home'", "'courses', 'Courses'", "'library', 'UniArchive'", "'ai', 'Buddy'", "'scholar', 'UniScholar'", "'community', 'UniVerse'", "'messages', 'UniChat'", "'earn', 'UniForge'"])
   ok(js.includes(route), `bottom route ${route}`);
 ok(js.includes('aria-current'), 'active state');
 // Scroll logic: top always visible, down hides past threshold, up shows
@@ -39,7 +39,7 @@ if(!(buddyAt>-1&&scholarAt>buddyAt))throw new Error('Scholar right of Buddy orde
 console.log('mobile control bar order Buddy then Scholar pinned');
 
 // Founder 16:05 mobile header sections + exact desktop sequence
-const seq=['Home','UniStudio','UniChat','UniVerse','Buddy','UniScholar','UniVault','Courses']; // founder 2026-12-29 01:43
+const seq=['Home','UniForge','UniChat','UniVerse','Buddy','UniScholar','UniArchive','Courses']; // founder 2026-12-29 01:43
 if(uiJs.includes("['upload', 'Create'"))throw new Error('Create still in control bar');
 if(!uiJs.includes('search.after(create)'))throw new Error('Create not after Search in header section 3');
 if(!css.includes('grid-template-columns:repeat(8,minmax(0,1fr))'))throw new Error('control bar eight-button fit');
