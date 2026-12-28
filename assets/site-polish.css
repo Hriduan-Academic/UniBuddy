@@ -1285,3 +1285,30 @@ html[data-theme="dark"] .ui-icon-arrow-up-right,html[data-theme="dark"] .ui-icon
 html[data-theme="dark"] .ub-scholar-scene{color:#cfc9ff}
 @media(max-width:760px){.ub-scholar-scene>svg{width:32px;height:32px;padding:6px}}
 @media(prefers-reduced-motion:reduce){.ub-scholar-scene>svg{animation:none!important}}
+
+/* Uni26 floating Buddy clean: no text, circle, ring or shadow behind it */
+.floating-ai{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;text-shadow:none!important;overflow:visible!important}
+.floating-ai::before{background-color:transparent!important;border:0!important;box-shadow:none!important}
+.floating-ai::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+/* Footer animation moved clear of floating anchor: wide informative strip */
+.footer-bottom a.ub-footer-buddy-card{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:150px!important;width:min(380px,calc(100% - 190px))!important;min-height:76px;flex-direction:row!important;justify-content:center;gap:10px!important;padding:10px 16px!important;border-radius:24px!important}
+.ub-footer-buddy-card .ub-buddy-scene{flex:none}
+.ub-footer-buddy-card strong{font-size:15px}
+.ub-footer-buddy-card .ub-buddy-tip{min-width:86px}
+@media(max-width:760px){.footer-bottom a.ub-footer-buddy-card{left:8px!important;transform:none;width:calc(100% - 116px)!important;bottom:112px!important;min-height:68px;padding:8px 10px!important;gap:7px!important}.ub-footer-buddy-card strong{font-size:12.5px}.ub-footer-buddy-card small{display:none}.ub-footer-buddy-card .ub-buddy-tip{min-width:72px;font-size:10px}}
+/* Uni26 all-in-one and catalogue buttons */
+.ub-allinone-links a,.ub-allinone-strip nav a{position:relative;overflow:hidden;gap:8px;padding:.72rem 1.05rem;border-color:color-mix(in srgb,#6c5ce7 26%,var(--ub-line));background:linear-gradient(135deg,color-mix(in srgb,#6c5ce7 10%,var(--ub-surface)),var(--ub-surface) 55%,color-mix(in srgb,#0e9f8a 10%,var(--ub-surface)));box-shadow:0 7px 18px rgb(89 83 200/.10);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.ub-allinone-links a::after,.ub-allinone-strip nav a::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.38) 50%,transparent 65%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+.ub-allinone-links a:hover,.ub-allinone-links a:focus-visible,.ub-allinone-strip nav a:hover,.ub-allinone-strip nav a:focus-visible{transform:translateY(-2px);box-shadow:0 12px 24px rgb(89 83 200/.17);border-color:#0e9f8a}
+.ub-allinone-links a:hover::after,.ub-allinone-links a:focus-visible::after,.ub-allinone-strip nav a:hover::after,.ub-allinone-strip nav a:focus-visible::after{transform:translateX(120%)}
+.ub-home-catalogue .ub-allinone-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ub-home-catalogue .ub-allinone-links a{min-height:58px;justify-content:space-between;border-radius:18px;font-size:1rem}
+.ub-home-catalogue .ub-allinone-links a:nth-child(1){background:linear-gradient(135deg,#6c5ce7,#5546e8);color:#fff}
+.ub-home-catalogue .ub-allinone-links a:nth-child(2){background:linear-gradient(135deg,color-mix(in srgb,#0e9f8a 16%,var(--ub-surface)),var(--ub-surface))}
+.ub-home-catalogue .ub-allinone-links a:nth-child(3){background:linear-gradient(135deg,color-mix(in srgb,#f2a900 18%,var(--ub-surface)),var(--ub-surface))}
+@media(max-width:760px){.ub-home-catalogue .ub-allinone-links{grid-template-columns:1fr}.ub-home-catalogue .ub-allinone-links a{min-height:54px}}
+@media(prefers-reduced-motion:reduce){.ub-allinone-links a,.ub-allinone-strip nav a,.ub-allinone-links a::after,.ub-allinone-strip nav a::after{transition:none!important}.ub-allinone-links a:hover,.ub-allinone-strip nav a:hover{transform:none}}
+.footer-bottom::before,.footer-bottom::after,.ub-footer-dock,.ub-dock-ring{display:none!important;content:none!important;background:none!important;border:0!important;box-shadow:none!important}
+.footer-bottom{padding-top:96px!important}
+@media(max-width:760px){.footer-bottom{padding-top:88px!important}.footer-bottom a.ub-footer-buddy-card{bottom:auto!important;top:8px!important}}
+@media(min-width:761px){.footer-bottom a.ub-footer-buddy-card{bottom:auto!important;top:8px!important}}
