@@ -5,9 +5,7 @@
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
   <meta content="UniBuddy course catalogue" name="description"/>
-  <title>
-   Courses · UniBuddy
-  </title>
+  <title>My Degree Courses · UniBuddy</title>
   <link href="assets/icon.svg" rel="icon"/>
   <link href="manifest.webmanifest" rel="manifest"/>
   <meta content="#172554" name="theme-color"/>
@@ -39,7 +37,7 @@
   </script>
    <script src="assets/site-meta.js"></script>
   <script defer src="assets/user-context.js?v=20261228-nopreview"></script>
- </head>
+ <link href="assets/study-pages.css?v=20261229-uni69" rel="stylesheet"/></head>
  <body>
   <a class="skip" href="#main">
    Skip to content
@@ -116,83 +114,19 @@
     </a>
    </nav>
   </header>
-  <main id="main">
-   <section class="page-intro wrap">
-    <p class="section-kicker">
-     All listed universities · Official-source catalogue
-    </p>
-    <h1>
-     Find your course
-    </h1>
-    <p>
-     Search courses across AIUB and every listed university by university, faculty, school or college, department, program, semester or course. Records are listed from official university pages and authority verification is pending. This is reference data, not a live resource library.
-    </p>
-    <a class="ub-img-link" href="library" aria-label="Open the course library"><img width="1000" height="562" alt="University students with backpacks exploring floating course subject cards in a futuristic library" class="section-illustration" decoding="async" loading="lazy" src="assets/generated/courses-unique.svg"/></a>
-   </section>
-   <section class="wrap content-area">
-    <div class="catalogue-controls panel">
-     <div class="fields catalogue-fields">
-      <label class="catalogue-search-field">
-       Search courses
-       <input autocomplete="off" id="courseSearch" placeholder="Try EEE 4209, CSE, BBA or a university name" type="search"/>
-      </label>
-      <label class="catalogue-university-field">University<select id="universityFilter"><option value="">All listed universities</option></select></label>
-      <div aria-label="Course filters" class="catalogue-filter-row">
-       <label>
-        Faculty / School / College
-        <select id="facultyFilter">
-         <option value="">
-          All
-         </option>
-        </select>
-       </label>
-       <label>
-        Department
-        <select id="departmentFilter">
-         <option value="">
-          All
-         </option>
-        </select>
-       </label>
-       <label>
-        Semester
-        <select id="semesterFilter">
-         <option value="">
-          All
-         </option>
-        </select>
-       </label>
-       <label>
-        Sort by
-        <select id="sortBy">
-         <option value="title">
-          Title A–Z
-         </option>
-         <option value="code">
-          Course code
-         </option>
-        </select>
-       </label>
-      </div>
-     </div>
-    </div>
-    <p aria-live="polite" class="result-count" id="courseCount" role="status">
-     Loading catalogue…
-    </p>
-    <div class="course-grid" id="courseGrid">
-    </div>
-    <nav aria-label="Catalogue pages" class="pagination">
-     <button id="prevPage" type="button">
-      Previous
-     </button>
-     <span id="pageLabel">
-     </span>
-     <button id="nextPage" type="button">
-      Next
-     </button>
-    </nav>
-   </section>
-  </main>
+  <main id="main"><div class="ubx"><section class="ubx-hero"><span class="ubx-kicker">MY DEGREE COURSES</span><h1>Only courses from your degree</h1><p class="ubx-note">Courses shortcut now opens your degree workspace. The full hierarchy stays in the Academic Catalogue, and course pages open from there as the canonical record. Selection is saved on this device only because accounts are not connected yet.</p><div class="ubx-actions"><a class="ubx-btn primary" href="academic">Open Academic Catalogue</a><a class="ubx-btn" href="exam-mode">Exam Mode</a><a class="ubx-btn" href="library">Library</a></div><p><a href="academic"><img src="assets/generated/courses-unique.svg" alt="Illustrated university course books and study pathways for degree planning" style="width:100%;max-height:220px;object-fit:cover;border-radius:20px;margin-top:16px"></a></p></section>
+<div class="ubx-card" style="margin-top:18px"><h2 id="ubxDegreeName">Your degree</h2><p class="ubx-meta" id="ubxDegreeMeta"></p><div class="ubx-filters"><label class="wide">University<select id="ubxUniversity"></select></label><label class="wide">Degree<select id="ubxDegree"></select></label></div>
+<div class="ubx-stats"><div class="ubx-stat"><b id="ubxStatTotal">0</b><span>Degree courses</span></div><div class="ubx-stat"><b id="ubxStatDept">0</b><span>Departmental</span></div><div class="ubx-stat"><b id="ubxStatNon">0</b><span>Non-departmental</span></div><div class="ubx-stat"><b id="ubxStatSem">0</b><span>Semesters listed</span></div></div></div>
+<div class="ubx-card" style="margin-top:16px"><h2>Filter your courses</h2>
+<div class="ubx-filters"><label class="wide">Search code or title<input id="ubxSearch" type="search" placeholder="Search your degree courses"></label>
+<label>Course type<select id="ubxType"><option value="">All courses</option><option value="departmental">Departmental</option><option value="non-departmental">Non-departmental</option><option value="pending">Classification pending</option></select></label>
+<label>Semester<select id="ubxSemester"></select></label>
+<label>Branch<select id="ubxBranch"></select></label>
+<label>Sort by<select id="ubxSort"><option value="semester">Semester order</option><option value="code">Course code</option><option value="title">Course title</option></select></label></div>
+<p class="ubx-meta">First two menus are the same for every student. Branch menu changes with university and degree. Departmental grouping follows the main course-code prefix of the degree until official ownership is confirmed.</p>
+<div class="ubx-row"><strong id="ubxCount" aria-live="polite"></strong><button class="ubx-btn" id="ubxClear" type="button">Clear filters</button></div></div>
+<div class="ubx-grid" id="ubxCourseGrid"></div>
+<div class="ubx-row"><button class="ubx-btn" id="ubxPrev" type="button">Previous</button><span id="ubxPageLabel"></span><button class="ubx-btn" id="ubxNext" type="button">Next</button></div></div></main>
   <footer class="site-footer">
    <div class="footer wrap">
     <div>
@@ -239,5 +173,5 @@
     Profile
    </a>
   </nav>
- </body>
+ <script defer src="assets/study-pages.js?v=20261229-uni69"></script></body>
 </html>

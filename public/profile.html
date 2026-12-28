@@ -5,9 +5,7 @@
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
   <meta content="UniBuddy course catalogue" name="description"/>
-  <title>
-   Your account · UniBuddy
-  </title>
+  <title>Profile · UniBuddy</title>
   <link href="assets/icon.svg" rel="icon"/>
   <link href="manifest.webmanifest" rel="manifest"/>
   <meta content="#172554" name="theme-color"/>
@@ -23,7 +21,7 @@
   </script>
   <script defer="" src="data/eee-curriculum.js">
   </script>
-  <script defer="" src="assets/phase1-catalogue.js?v=20261228-uni54">
+  <script defer="" src="data/universities-static.js"></script><script defer="" src="assets/phase1-catalogue.js?v=20261228-uni54">
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js?v=20261228-uni54">
@@ -36,7 +34,7 @@
   <script defer src="assets/feature-guard.js">
   </script>
    <script src="assets/site-meta.js"></script>
-</head>
+<link href="assets/study-pages.css?v=20261229-uni69" rel="stylesheet"/></head>
  <body>
   <a class="skip" href="#main">
    Skip to content
@@ -113,19 +111,17 @@
     </a>
    </nav>
   </header>
-  <main id="main">
-   <section class="page-intro wrap">
-    <p class="section-kicker">Your account</p>
-    <h1>Your UniBuddy profile</h1>
-    <p>Accounts are not connected in this, so there is no live profile to show and no personal information should be entered.</p>
-   </section>
-   <section class="wrap content-area" aria-labelledby="profile-preview">
-    <h2 id="profile-preview">What your profile will hold</h2>
-<div class="cards ub-state-cards"><article class="feature-card"><h3>Verified identity</h3><p>Name, account type and verified university, faculty, department and degree programme. Role badges such as student, teacher, alumni or creator appear only after verification.</p></article><article class="feature-card"><h3>Private by default</h3><p>Profile visibility starts narrow. You choose what community scopes can see, and course files never leave your university through a profile.</p></article><article class="feature-card"><h3>My uploads and saved files</h3><p>Your uploads, their review status, saved course files and collections in one place, with owner controls to correct, replace or withdraw your material.</p></article><article class="feature-card"><h3>Communities and mentoring</h3><p>Course spaces, clubs, events and alumni mentoring you join, with block, mute and report controls close at hand.</p></article><article class="feature-card"><h3>Creator and earnings</h3><p>Creator profile, quality badges and earnings record appear only if creator services open and you are approved. No earning is available yet.</p></article><article class="feature-card"><h3>Account controls</h3><p>Settings for privacy, notifications, Buddy memory, connected storage, data export and account deletion, explained in plain language.</p></article></div>
-    <p class="feature-connection-status" role="status">Not connected yet: sign-in, profile editing and syncing open after the account and isolation launch gates pass.</p>
-    <div class="ub-actions"><a class="button primary" href="login">Sign in</a><a class="button secondary" href="settings">Account settings</a><a class="button secondary" href="saved">Saved files</a><a class="button secondary" href="community">Community</a></div>
-   </section>
-  </main>
+  <main id="main"><div class="ubx" id="ubxProfileForm"><section class="ubx-hero"><span class="ubx-kicker">PROFILE</span><h1>Your UniBuddy profile</h1><p class="ubx-note">Sample-labelled profile until verified accounts connect. Editing saves on this device only. Student ID, personal email and phone number never show publicly by default.</p><div class="ubx-actions"><a class="ubx-btn primary" href="account">Account controls</a><a class="ubx-btn" href="settings">Settings</a><a class="ubx-btn" href="saved">Saved files</a></div><p><a href="saved"><img src="assets/generated/place-event-rsvp.svg" alt="Illustrated saved study collection for a university student profile" style="width:100%;max-height:220px;object-fit:cover;border-radius:20px;margin-top:16px"></a></p></section>
+<div class="ubx-card" style="margin-top:18px"><div class="ubx-row" style="justify-content:flex-start"><div class="ubx-avatar" id="ubxAvatar">SS</div><div><h2 id="ubxProfileName">Sample Student</h2><p class="ubx-meta" id="ubxProfileDegree"></p><p class="ubx-meta" id="ubxProfileUni"></p><span class="ubx-badge">Sample profile</span><span class="ubx-badge teal">Verification pending</span></div></div>
+<p id="ubxProfileBio"></p><div class="ubx-filters"><label class="wide">University<select id="ubxUniversity"></select></label><label class="wide">Degree<select id="ubxDegree"></select></label></div>
+<div class="ubx-filters"><label>Display name<input type="text" data-profile="name"></label><label>Current semester<input type="text" data-profile="semester" placeholder="Example Semester 7"></label>
+<label>Interested branches<input type="text" data-profile="branches" placeholder="Power, Robotics, Coding"></label>
+<label>Profile visibility<select data-profile="visibility"><option value="university">My university only</option><option value="followers">Followers</option><option value="nationwide">Nationwide where allowed</option></select></label>
+<label class="wide">Short biography<textarea data-profile="bio" rows="3"></textarea></label></div></div>
+<div class="ubx-tabs"><button class="ubx-tab ubx-profile-tab" aria-selected="true" type="button">Overview</button><button class="ubx-tab ubx-profile-tab" aria-selected="false" type="button">My Courses</button><button class="ubx-tab ubx-profile-tab" aria-selected="false" type="button">Saved Material</button><button class="ubx-tab ubx-profile-tab" aria-selected="false" type="button">Uploads</button><button class="ubx-tab ubx-profile-tab" aria-selected="false" type="button">Creator Content</button><button class="ubx-tab ubx-profile-tab" aria-selected="false" type="button">Community Activity</button><button class="ubx-tab ubx-profile-tab" aria-selected="false" type="button">Achievements</button><button class="ubx-tab ubx-profile-tab" aria-selected="false" type="button">Study Circles</button></div>
+<section class="ubx-card" style="margin-top:14px" id="ubxProfilePanel"><h2>Overview</h2><p>Nothing real is shown here yet. This section opens with verified accounts, university isolation proof and your own activity.</p></section>
+<div class="ubx-grid"><section class="ubx-card"><h2>Files stay isolated</h2><p>Course files never leave your university through a profile, even where community visibility is wider.</p></section>
+<section class="ubx-card"><h2>Role badges</h2><p>Student, Teacher, Alumni, Admin and Creator badges appear only after verification.</p></section></div></div></main>
   <footer class="site-footer">
    <div class="footer wrap">
     <div>
@@ -172,5 +168,5 @@
     Profile
    </a>
   </nav>
- </body>
+ <script defer src="assets/study-pages.js?v=20261229-uni69"></script></body>
 </html>

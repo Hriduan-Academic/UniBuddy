@@ -94,3 +94,8 @@ html[data-theme="dark"] .ucc-image-tools button{background:#252b52;color:#c7d2fe
 .ucc-preview-images:empty{display:none}.ucc-preview-images img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 @media(max-width:620px){.ucc-images-head{display:grid}.ucc-images-head strong{justify-self:start}}
 @media(max-width:620px){.ucc-switcher{grid-template-columns:repeat(2,minmax(0,1fr))}.ucc-switch{min-height:52px;padding:10px 8px}}
+/* Uni69 Announcement button text never wraps to next row at any width */
+.ucc-switch{flex-wrap:nowrap;white-space:nowrap}
+.ucc-switch span{white-space:nowrap;overflow:visible;overflow-wrap:normal;font-size:clamp(10px,2.6vw,15px)}
+.ucc-switch svg{flex:0 1 20px;min-width:12px}
+@media(max-width:420px){.ucc-switch{padding:10px 3px;gap:4px}.ucc-switch span{font-size:clamp(9px,3vw,13px)}}

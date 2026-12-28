@@ -235,3 +235,5 @@ html[data-theme="dark"] .ubcs-tabs{--cs-ink:#eef1ff;--cs-muted:#aab3d6;--cs-card
 .ubcs-create-card{min-width:0;box-sizing:border-box;overflow:hidden}
 .ubcs-create-card strong,.ubcs-create-card small,.ubcs-create-go{min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.25}
 .ubcs-create-toggle{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-align:center;line-height:1.25}
+/* Uni69 Announcement card title never wraps to next row at any width */
+.ubcs-create-card strong{white-space:nowrap;overflow:visible;overflow-wrap:normal;font-size:clamp(12px,4.2vw,19px)}

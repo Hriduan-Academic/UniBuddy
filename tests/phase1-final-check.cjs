@@ -49,7 +49,7 @@ for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'cr
   else if (hc === 7) { legal++; ok(fc === 6, `${f} legal footer pin ${fc}`); }
   else ok(false, `${f} header pin unexpected ${hc}`);
 }
-ok(standard === 61, 'standard shell pages pin 61 (upload redirect stub excluded), got ' + standard);
+ok(standard === 62, 'standard shell pages pin 62 (upload redirect stub excluded), got ' + standard);
 ok(legal === 10, 'legal shell pages pin 10, got ' + legal);
 ok(js.includes("create.className = 'ub-icon-btn ub-create-btn'"), 'JS create button in header section 3 makes header DOM 31');
  ok(!js.includes("['upload', 'Create'"), 'Create removed from mobile control bar');
@@ -79,3 +79,11 @@ for (const f of ['create-notes.html','create-slides.html','create-books.html','c
   ok(s.includes('<option>Private</option><option>Unlisted</option><option>Scheduled</option><option selected>University</option>') && !s.includes('<option>Public</option>'), f+' visibility has no Public');
 }
 ok(earn.includes('<strong>Announcement</strong>') && !earn.includes('Posts and Announcement') && fs.readFileSync('create-announcement.html','utf8').includes('Announcement details') && fs.readFileSync('create-announcement.html','utf8').includes('Choose one image (optional)'), 'Announcement only with one optional image');
+
+// Uni69 exam/settings/profile/account + degree courses
+const coursesPage=fs.readFileSync('courses.html','utf8');
+ok(coursesPage.includes('Only courses from your degree')&&coursesPage.includes('id="ubxType"')&&coursesPage.includes('id="ubxSemester"')&&coursesPage.includes('id="ubxBranch"')&&coursesPage.includes('href="academic"'),'degree courses three dropdowns plus catalogue');
+ok(fs.readFileSync('exam-mode.html','utf8').includes('id="ubxTimer"')&&fs.readFileSync('exam-mode.html','utf8').includes('Readiness checklist'),'exam mode timer checklist');
+ok(fs.readFileSync('settings.html','utf8').includes('id="ubxSettingsSearch"')&&fs.readFileSync('settings.html','utf8').includes('Buddy memory'),'settings searchable groups');
+ok(fs.readFileSync('profile.html','utf8').includes('Sample profile')&&fs.readFileSync('account.html','utf8').includes('Private account controls'),'profile and account separate');
+ok(fs.readFileSync('assets/study-pages.js','utf8').includes('branchesFor'),'degree-specific branch taxonomy');

@@ -61,6 +61,11 @@
       "permanent": true
     },
     {
+      "source": "/account.html",
+      "destination": "/account",
+      "permanent": true
+    },
+    {
       "source": "/admin.html",
       "destination": "/admin",
       "permanent": true
@@ -408,6 +413,10 @@
     {
       "source": "/academic-integrity",
       "destination": "/academic-integrity.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html"
     },
     {
       "source": "/admin",
