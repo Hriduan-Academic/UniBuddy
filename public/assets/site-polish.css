@@ -1935,3 +1935,25 @@ html[data-theme="dark"] body>.ub-buddy-rail{background:linear-gradient(180deg,#2
 .ub-empty-message{grid-column:1/-1!important;justify-self:center;width:min(720px,100%);margin:18px auto!important;padding:26px 28px!important;text-align:center;font-size:16px;line-height:1.65;border-radius:26px!important}
 .ub-empty-message::before{content:"";display:block;width:46px;height:46px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0 7px,transparent 8px),linear-gradient(135deg,#312e81,#6c5ce7 48%,#0e9f8a);box-shadow:0 10px 24px rgb(89 83 200/.30)}
 @media(max-width:760px){.ub-empty-message{padding:22px 18px!important;font-size:15px}}
+
+/* Founder 2026-12-28 22:54 uni57: active header shortcut glow,
+   Creator included, immediate in light and dark. */
+body .ub-icon-nav .ub-icon-tab[aria-current="page"]{
+ background:linear-gradient(135deg,#6c5ce7,#0e9f8a)!important;color:#fff!important;
+ border-color:rgba(255,255,255,.65)!important;
+ box-shadow:0 0 0 3px rgb(108 92 231/.28),0 10px 26px rgb(89 83 200/.48),0 6px 18px rgb(14 159 138/.38),inset 0 1px 0 rgb(255 255 255/.55)!important;
+ transition:none!important}
+body .ub-icon-nav .ub-icon-tab[aria-current="page"] svg{color:#fff!important;stroke:#fff;filter:drop-shadow(0 2px 5px rgb(23 37 84/.35))}
+html[data-theme="dark"] body .ub-icon-nav .ub-icon-tab[aria-current="page"]{
+ box-shadow:0 0 0 3px rgb(165 180 252/.38),0 10px 28px rgb(108 92 231/.62),0 6px 20px rgb(20 184 166/.48),inset 0 1px 0 rgb(255 255 255/.55)!important}
+@media(max-width:760px){
+ .bottom-nav .ub-bottom-item[aria-current="page"]{color:#4f46e5!important;font-weight:900}
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"]{color:#a5b4fc!important}
+ .bottom-nav .ub-bottom-item[aria-current="page"] svg,
+ .bottom-nav .ub-bottom-item[aria-current="page"] .ub-buddy-bottom-icon,
+ .bottom-nav .ub-bottom-item[aria-current="page"] .ub-scholar-bottom-icon{
+  background:linear-gradient(135deg,#6c5ce7,#0e9f8a)!important;color:#fff!important;border-color:rgba(255,255,255,.65)!important;
+  box-shadow:0 0 0 3px rgb(108 92 231/.26),0 8px 20px rgb(89 83 200/.45),0 4px 14px rgb(14 159 138/.36)!important;transition:none!important}
+ html[data-theme="dark"] .bottom-nav .ub-bottom-item[aria-current="page"] svg{
+  box-shadow:0 0 0 3px rgb(165 180 252/.36),0 8px 22px rgb(108 92 231/.60),0 4px 16px rgb(20 184 166/.46)!important}
+}

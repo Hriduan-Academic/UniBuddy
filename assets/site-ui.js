@@ -201,6 +201,20 @@
     }
     actions.querySelector('.ub-account-btn')?.classList.add('ub-account-brand');
 
+    // Founder 2026-12-28 22:54: active shortcut glow must be immediate
+    // and identical for every section, Creator included. Earn and the
+    // six create-* pages all belong to the Creator shortcut.
+    const routePath = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    const routeName = routePath.split('/').pop() || '';
+    const activeRoute = routeName === 'earn' || routeName.startsWith('create-') ? 'earn'
+      : routeName === 'cite' || routeName === 'integrity' ? 'scholar'
+      : routeName === 'index' || routeName === 'UniBuddy' ? './' : routeName;
+    header.querySelectorAll('.ub-icon-nav .ub-icon-tab').forEach(tab => {
+      const href = (tab.getAttribute('href') || '').replace(/\.html$/, '');
+      if (href === activeRoute) tab.setAttribute('aria-current', 'page');
+      else if (tab.getAttribute('aria-current') === 'page' && href !== activeRoute) tab.removeAttribute('aria-current');
+    });
+
     // Mobile control bar = desktop header section 2 shortcuts in exact
     // desktop sequence: Home, Courses, Library, Buddy, Scholar,
     // Community, Messages, Creator. Create is in header section 3.
@@ -208,7 +222,7 @@
     if (bottom && bottom.dataset.ubMobileChrome !== 'true') {
       bottom.dataset.ubMobileChrome = 'true';
       const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-      const isCurrent = route => route === './' ? (path === '/' || path.endsWith('/UniBuddy') || path.endsWith('/UniBuddy/')) : path.endsWith('/' + route);
+      const isCurrent = route => route === './' ? (path === '/' || path.endsWith('/UniBuddy') || path.endsWith('/UniBuddy/')) : route === 'earn' ? (path.endsWith('/earn') || /\/create-[a-z]+$/.test(path)) : route === 'scholar' ? (path.endsWith('/scholar') || path.endsWith('/cite') || path.endsWith('/integrity')) : path.endsWith('/' + route);
       const items = [
         ['./', 'Home', ubSvg('home')],
         ['courses', 'Courses', ubSvg('courses')],
@@ -437,7 +451,7 @@
     const menu = document.querySelector('#mobile-menu');
     if (menu && !menu.dataset.ubGrouped) {
       menu.dataset.ubGrouped = 'true';
-      const here = location.pathname.replace(/\/$/,'').split('/').pop() || '';
+      const hereRaw = location.pathname.replace(/\/$/,'').split('/').pop() || ''; const here = hereRaw.replace(/\.html$/,''); const hereRoute = here === 'earn' || here.startsWith('create-') ? 'earn' : here;
       const brand = document.createElement('div');
       brand.className = 'ub-menu-brand';
       brand.innerHTML = '<img src="assets/brand/unibuddy-icon.svg" alt=""><span><strong>UniBuddy</strong><small>Learn better, together</small></span>';
@@ -446,7 +460,7 @@
         const h = document.createElement('div'); h.className = 'ub-menu-group'; h.textContent = title; menu.append(h);
         for (const [label, href, icon] of items) {
           const a = document.createElement('a'); a.href = href;
-          if ((href === './' && (here === '' || here === 'index.html')) || href === here) a.setAttribute('aria-current','page');
+          if ((href === './' && (here === '' || here === 'index')) || href === hereRoute) a.setAttribute('aria-current','page');
           const glyph = icon === 'buddyimg' ? '<img src="assets/brand/buddy-icon-v8.svg" alt="">' : icon === 'scholarimg' ? '<img src="assets/brand/uni-scholar-icon.svg?v=20261228-uni52" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[icon] + '"/></svg>';
           a.innerHTML = '<span class="ub-menu-icon" aria-hidden="true">' + glyph + '</span><span>' + label + '</span>';
           menu.append(a);
