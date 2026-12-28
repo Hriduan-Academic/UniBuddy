@@ -29,9 +29,9 @@
   <script defer="" src="assets/update.js?v=20261228-uni54">
   </script>
   <link href="assets/site-polish.css?v=20261229-uni66" rel="stylesheet"/>
-  <link href="assets/creator-create.css?v=20261229-uni61" rel="stylesheet"/>
+  <link href="assets/creator-create.css?v=20261229-uni67" rel="stylesheet"/>
   <link href="assets/creator-studio.css?v=20261228-uni56" rel="stylesheet"/>
-  <script defer src="assets/creator-create.js?v=20261229-uni61"></script>
+  <script defer src="assets/creator-create.js?v=20261229-uni67"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
   <script defer src="assets/site-ui.js?v=20261229-uni66">
@@ -142,7 +142,16 @@
       </div>
       <label class="ucc-field"><span>Post or announcement message</span><textarea id="f-announcement-message" rows="4" data-draft placeholder="Keep it short and kind."></textarea></label><label class="ucc-field"><span>Date and time</span><input id="f-date-and-time" type="text" data-draft placeholder="Example: 30 December, 4 pm"/></label><label class="ucc-field"><span>Place or link</span><input id="f-place-or-link" type="text" data-draft placeholder="Room, building or meeting link."/></label><label class="ucc-field"><span>Next step for students</span><input id="f-next-step-for-students" type="text" data-draft placeholder="What should students do now?"/></label>
       <label class="ucc-field"><span>Description</span><textarea rows="4" data-draft placeholder="What will students learn, and who is it for?"></textarea></label>
-      <div class="ucc-row">
+      <section class="ucc-images" aria-labelledby="uccImagesTitle">
+<div class="ucc-images-head"><div><h3 id="uccImagesTitle">Post images</h3><p>Select up to 15 images for this post. Images stay on this device and nothing uploads yet.</p></div><strong id="uccImageCount">0 of 15 selected</strong></div>
+<label class="ucc-image-picker" for="uccPostImages"><span>Choose up to 15 images</span><small>JPG, PNG, WebP, GIF or another browser-supported image</small></label>
+<input class="ucc-image-input" id="uccPostImages" type="file" accept="image/*" multiple aria-describedby="uccImageHelp uccImageStatus"/>
+<p class="ucc-image-help" id="uccImageHelp">You can add images in more than one selection until the total reaches 15. Remove or reorder them before publishing connects.</p>
+<p class="ucc-image-status" id="uccImageStatus" role="status">No images selected yet.</p>
+<div class="ucc-image-grid" id="uccImageGrid" aria-live="polite"></div>
+<button class="ucc-btn ghost ucc-image-clear" type="button" id="uccClearImages" hidden>Remove all images</button>
+</section>
+<div class="ucc-row">
 <label class="ucc-field"><span>Tags</span><input type="text" data-draft placeholder="Example: midterm, formulas, week 4"/></label>
 <label class="ucc-field"><span>Series or playlist</span><input type="text" data-draft placeholder="Optional course series name"/></label>
 </div>
@@ -161,7 +170,7 @@
       <p class="ucc-status" id="uccStatus" role="status">Nothing is sent or uploaded from this page yet. Draft autosaves on this device. Shortcut: Ctrl+S saves now.</p>
      </form>
      <aside class="ucc-side">
-      <article class="ucc-card ucc-preview" id="uccPreviewCard"><span class="ucc-kicker">Live preview</span><h2 id="uccPreviewTitle">Your post or announcement title</h2><p id="uccPreviewMeta">Posts and Announcement · University · Draft</p><p id="uccPreviewDesc">Students will see the title, course, term part and description first. Make the first line useful.</p><div class="ucc-progress" aria-hidden="true"><span id="uccCompleteBar"></span></div><p id="uccCompleteText">0% complete</p></article>
+      <article class="ucc-card ucc-preview" id="uccPreviewCard"><span class="ucc-kicker">Live preview</span><h2 id="uccPreviewTitle">Your post or announcement title</h2><p id="uccPreviewMeta">Posts and Announcement · University · Draft</p><p id="uccPreviewDesc">Students will see the title, course, term part and description first. Make the first line useful.</p><div class="ucc-preview-images" id="uccPreviewImages" aria-label="Selected post images preview"></div><div class="ucc-progress" aria-hidden="true"><span id="uccCompleteBar"></span></div><p id="uccCompleteText">0% complete</p></article>
       <article class="ucc-card" id="uccChecklistCard"><h2>Ready checklist</h2><div class="ucc-progress"><span id="uccProgressBar"></span></div><p id="uccProgressText">0 of 5 ready</p>
        <label class="ucc-check"><input type="checkbox" data-check/> Date and place clear</label><label class="ucc-check"><input type="checkbox" data-check/> One clear next step</label><label class="ucc-check"><input type="checkbox" data-check/> No private contact details</label><label class="ucc-check"><input type="checkbox" data-check/> Tone respectful</label><label class="ucc-check"><input type="checkbox" data-check/> Deadline repeated once</label>
       </article>
