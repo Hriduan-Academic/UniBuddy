@@ -29,8 +29,8 @@
   <script defer="" src="assets/update.js?v=20261228-uni54">
   </script>
   <link href="assets/site-polish.css?v=20261228-uni54" rel="stylesheet"/>
-  <link href="assets/creator-studio.css?v=20261228-uni54" rel="stylesheet"/>
-  <script defer src="assets/creator-studio.js?v=20261228-uni54"></script>
+  <link href="assets/creator-studio.css?v=20261228-uni56" rel="stylesheet"/>
+  <script defer src="assets/creator-studio.js?v=20261228-uni56"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
   <script defer src="assets/site-ui.js?v=20261228-uni54">
@@ -118,6 +118,15 @@
    </nav>
   </header>
   <main id="main">
+   <section class="wrap ubcs-create-section" aria-label="Create content">
+    <div class="ubcs-create-head">
+     <div><span class="ubcs-kicker">Create</span><h2>What will you teach today?</h2><p>Choose one format. Each option opens its own creator page with the right fields, checklist and tools.</p></div>
+     <button class="ubcs-create-toggle" type="button" id="ubcsCreateBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ubcsCreateOptions">+ Create</button>
+    </div>
+    <div class="ubcs-create-options" id="ubcsCreateOptions" hidden>
+     <a class="ubcs-create-card ubcs-create-indigo" href="create-video"><span class="ubcs-create-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><strong>Video lesson</strong><small>Chapters, captions and a calm lesson outline.</small><span class="ubcs-create-go">Open creator page ›</span></a><a class="ubcs-create-card ubcs-create-teal" href="create-notes"><span class="ubcs-create-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l5 5v13H6z M14 3v6h6"/></svg></span><strong>Handwritten notes</strong><small>Pages in order, readable scans and topic tags.</small><span class="ubcs-create-go">Open creator page ›</span></a><a class="ubcs-create-card ubcs-create-amber" href="create-slides"><span class="ubcs-create-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4z M12 16v4 M8 20h8"/></svg></span><strong>Slides</strong><small>Slide outline, speaker notes and references.</small><span class="ubcs-create-go">Open creator page ›</span></a><a class="ubcs-create-card ubcs-create-violet" href="create-books"><span class="ubcs-create-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11"/></svg></span><strong>Book list</strong><small>Editions, chapters and honest access notes.</small><span class="ubcs-create-go">Open creator page ›</span></a><a class="ubcs-create-card ubcs-create-cyan" href="create-links"><span class="ubcs-create-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><strong>Link collection</strong><small>Grouped links with a reason for each one.</small><span class="ubcs-create-go">Open creator page ›</span></a><a class="ubcs-create-card ubcs-create-coral" href="create-announcement"><span class="ubcs-create-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l9 5V5l-9 5z M19 9a4 4 0 0 1 0 6"/></svg></span><strong>Announcement</strong><small>Short notice, date, place and next step.</small><span class="ubcs-create-go">Open creator page ›</span></a>
+    </div>
+   </section>
    <section class="wrap ubcs" id="ubCreatorStudio" aria-label="Creator studio">
     <div class="ubcs-hero">
      <div class="ubcs-hero-grid">
@@ -402,17 +411,6 @@
       </article>
      </div>
     </section>
-    <div class="ubcs-create-wrap">
-     <div class="ubcs-create-menu" id="ubcsCreateMenu" hidden role="menu" aria-label="Create options">
-      <button type="button" data-ubcs-create="Video lesson">Video lesson</button>
-      <button type="button" data-ubcs-create="Handwritten notes">Handwritten notes</button>
-      <button type="button" data-ubcs-create="Slides">Slides</button>
-      <button type="button" data-ubcs-create="Book list">Book list</button>
-      <button type="button" data-ubcs-create="Link collection">Link collection</button>
-      <button type="button" data-ubcs-create="Announcement">Announcement</button>
-     </div>
-     <button class="ubcs-create" type="button" id="ubcsCreateBtn" aria-haspopup="menu" aria-expanded="false">+ Create</button>
-    </div>
    </section>
   </main>
   <footer class="site-footer">

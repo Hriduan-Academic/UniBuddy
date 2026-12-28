@@ -258,36 +258,21 @@
     copyText('My UniBuddy creator plan\n' + lines.join('\n'), 'Plan copied. It stays on this device.');
   });
 
-  /* uni53: persistent Create menu, calendar, exports, accessibility */
-  var createBtn = $('#ubcsCreateBtn'), createMenu = $('#ubcsCreateMenu');
-  var createWrap = $('.ubcs-create-wrap');
-  if (createWrap) document.body.appendChild(createWrap); /* fixed must escape transformed ancestors */
-  if (createBtn && createMenu) {
+  /* uni56 founder 22:50: Create options hidden until click, click again hides.
+     Section sits immediately below the header; each option opens its own page. */
+  var createBtn = document.getElementById('ubcsCreateBtn'), createOptions = document.getElementById('ubcsCreateOptions');
+  if (createBtn && createOptions) {
     createBtn.addEventListener('click', function () {
-      var open = createMenu.hidden;
-      createMenu.hidden = !open;
+      var open = createOptions.hidden;
+      createOptions.hidden = !open;
       createBtn.setAttribute('aria-expanded', String(open));
+      createBtn.textContent = open ? '× Close' : '+ Create';
     });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && !createMenu.hidden) {
-        createMenu.hidden = true; createBtn.setAttribute('aria-expanded', 'false'); createBtn.focus();
+      if (ev.key === 'Escape' && !createOptions.hidden) {
+        createOptions.hidden = true; createBtn.setAttribute('aria-expanded', 'false');
+        createBtn.textContent = '+ Create'; createBtn.focus();
       }
-    });
-    document.addEventListener('click', function (ev) {
-      if (!createMenu.hidden && !ev.target.closest('.ubcs-create-wrap')) {
-        createMenu.hidden = true; createBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-    $$('[data-ubcs-create]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        createMenu.hidden = true; createBtn.setAttribute('aria-expanded', 'false');
-        var type = b.getAttribute('data-ubcs-create');
-        var sel = $('#ubcsIdeaType');
-        if (sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === type) sel.selectedIndex = i; }
-        var tab = $('#ubcs-tab-planner'); if (tab) tab.click();
-        var title = $('#ubcsIdeaTitle'); if (title) title.focus();
-        toast(type + ' started in Planner. Saved on this device only.');
-      });
     });
   }
   function download(name, text) {

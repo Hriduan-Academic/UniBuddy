@@ -136,6 +136,36 @@
       "permanent": true
     },
     {
+      "source": "/create-announcement.html",
+      "destination": "/create-announcement",
+      "permanent": true
+    },
+    {
+      "source": "/create-books.html",
+      "destination": "/create-books",
+      "permanent": true
+    },
+    {
+      "source": "/create-links.html",
+      "destination": "/create-links",
+      "permanent": true
+    },
+    {
+      "source": "/create-notes.html",
+      "destination": "/create-notes",
+      "permanent": true
+    },
+    {
+      "source": "/create-slides.html",
+      "destination": "/create-slides",
+      "permanent": true
+    },
+    {
+      "source": "/create-video.html",
+      "destination": "/create-video",
+      "permanent": true
+    },
+    {
       "source": "/creator-monetization.html",
       "destination": "/creator-monetization",
       "permanent": true
@@ -441,6 +471,30 @@
     {
       "source": "/courses",
       "destination": "/courses.html"
+    },
+    {
+      "source": "/create-announcement",
+      "destination": "/create-announcement.html"
+    },
+    {
+      "source": "/create-books",
+      "destination": "/create-books.html"
+    },
+    {
+      "source": "/create-links",
+      "destination": "/create-links.html"
+    },
+    {
+      "source": "/create-notes",
+      "destination": "/create-notes.html"
+    },
+    {
+      "source": "/create-slides",
+      "destination": "/create-slides.html"
+    },
+    {
+      "source": "/create-video",
+      "destination": "/create-video.html"
     },
     {
       "source": "/creator-monetization",

@@ -17,6 +17,12 @@ Disallow: /post
 Disallow: /report
 Disallow: /upload
 Disallow: /earn
+Disallow: /create-video
+Disallow: /create-notes
+Disallow: /create-slides
+Disallow: /create-books
+Disallow: /create-links
+Disallow: /create-announcement
 Disallow: /search
 Disallow: /prelaunch
 Disallow: /account
@@ -39,6 +45,12 @@ Disallow: /post.html
 Disallow: /report.html
 Disallow: /upload.html
 Disallow: /earn.html
+Disallow: /create-video.html
+Disallow: /create-notes.html
+Disallow: /create-slides.html
+Disallow: /create-books.html
+Disallow: /create-links.html
+Disallow: /create-announcement.html
 Disallow: /search.html
 Disallow: /prelaunch.html
 Sitemap: https://unibuddy-bd.vercel.app/sitemap.xml

@@ -49,7 +49,7 @@ for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'cr
   else if (hc === 7) { legal++; ok(fc === 6, `${f} legal footer pin ${fc}`); }
   else ok(false, `${f} header pin unexpected ${hc}`);
 }
-ok(standard === 56, 'standard shell pages pin 56, got ' + standard);
+ok(standard === 62, 'standard shell pages pin 62, got ' + standard);
 ok(legal === 10, 'legal shell pages pin 10, got ' + legal);
 ok(js.includes("create.className = 'ub-icon-btn ub-create-btn'"), 'JS create button in header section 3 makes header DOM 31');
  ok(!js.includes("['upload', 'Create'"), 'Create removed from mobile control bar');

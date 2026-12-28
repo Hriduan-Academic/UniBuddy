@@ -51,4 +51,19 @@ ok(home.includes('events-carousel.css?v=20261228-exact10'),'carousel cache versi
 for(const p of ['assets/events-carousel.css','assets/events-carousel.js','index.html'])
  ok(fs.readFileSync(p,'utf8')===fs.readFileSync('public/'+p,'utf8'),'root/public parity '+p);
 
+
+// uni56 creator Create section and pages
+const earnHtml=fs.readFileSync('earn.html','utf8');
+ok(earnHtml.indexOf('ubcs-create-section')<earnHtml.indexOf('ubcs-hero'),'create section below header before hero');
+ok(earnHtml.includes('id="ubcsCreateOptions" hidden'),'create options hidden until click');
+ok(!earnHtml.includes('ubcs-create-wrap'),'floating create removed no overlap');
+for(const slug of ['create-video','create-notes','create-slides','create-books','create-links','create-announcement']){
+ ok(earnHtml.includes(`href="${slug}"`),'earn links '+slug);
+ ok(fs.existsSync(slug+'.html')&&fs.readFileSync(slug+'.html','utf8')===fs.readFileSync('public/'+slug+'.html','utf8'),'page parity '+slug);
+ ok(vercel.rewrites.some(r=>r.source==='/'+slug),'clean rewrite '+slug);
+ const page=fs.readFileSync(slug+'.html','utf8');
+ ok(page.includes('Draft stays on this device')&&page.includes('Uploads not connected yet')&&page.includes('Ready checklist')&&page.includes('href="integrity"'),'honest tools '+slug);
+}
+ok(fs.readFileSync('assets/creator-studio.js','utf8').includes("createOptions.hidden = !open"),'create toggle click again hides');
+
 console.log(`phase1-pass: ${n}/${n} checks passed`);

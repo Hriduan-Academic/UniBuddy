@@ -30,7 +30,7 @@ const sitemap = [
 const robots = [
   'User-agent: *',
   'Allow: /',
-  ...['/admin', '/admin-money', '/login', '/signup', '/reset-password', '/verify-email', '/dashboard', '/messages', '/notifications', '/profile', '/settings', '/saved', '/file-viewer', '/post', '/report', '/upload', '/earn', '/search', '/prelaunch', '/account', '/storage', '/api/', '/admin.html', '/admin-money.html', '/login.html', '/signup.html', '/reset-password.html', '/verify-email.html', '/dashboard.html', '/messages.html', '/notifications.html', '/profile.html', '/settings.html', '/saved.html', '/file-viewer.html', '/post.html', '/report.html', '/upload.html', '/earn.html', '/search.html', '/prelaunch.html'].map(route => `Disallow: ${route}`),
+  ...['/admin', '/admin-money', '/login', '/signup', '/reset-password', '/verify-email', '/dashboard', '/messages', '/notifications', '/profile', '/settings', '/saved', '/file-viewer', '/post', '/report', '/upload', '/earn', '/create-video', '/create-notes', '/create-slides', '/create-books', '/create-links', '/create-announcement', '/search', '/prelaunch', '/account', '/storage', '/api/', '/admin.html', '/admin-money.html', '/login.html', '/signup.html', '/reset-password.html', '/verify-email.html', '/dashboard.html', '/messages.html', '/notifications.html', '/profile.html', '/settings.html', '/saved.html', '/file-viewer.html', '/post.html', '/report.html', '/upload.html', '/earn.html', '/create-video.html', '/create-notes.html', '/create-slides.html', '/create-books.html', '/create-links.html', '/create-announcement.html', '/search.html', '/prelaunch.html'].map(route => `Disallow: ${route}`),
   `Sitemap: ${origin}/sitemap.xml`,
   ''
 ].join('\n');
