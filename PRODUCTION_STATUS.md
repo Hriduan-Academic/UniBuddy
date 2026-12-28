@@ -1,3 +1,7 @@
+## 2026-12-29 Uni85 Catalogue faculties relevant texts
+- Faculties shortcut statistics now show only the student's own university units and degree programs, labelled Your faculties, Your degree programs and Your university only. All-university totals removed from this surface.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni84 Academic catalogue official info, UniAuthor, UniVerse plan start
 - Faculties shortcut connected to Academic Catalogue. Catalogue, faculties and official information update from the student's own university information only; a student never sees another university information, including through selectors or query parameters. Server-side isolation proof still owed because accounts are not connected.
 - Academic Catalogue redesigned with official scholarships and waivers, awards and medals, grading structure, academic structure and department credit and other fees for all 14 listed universities from official sources. Missing information shows No Official Sources. Nothing found was illegal to share, so no item is marked Confidential in this release; the renderer supports Confidential where legally required.
