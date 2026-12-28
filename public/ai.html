@@ -25,13 +25,13 @@
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/buddy-core.js"></script>
-  <script defer="" src="assets/update.js?v=20261227-lane-a">
+  <script defer="" src="assets/update.js?v=20261227-shell-v5">
   </script>
-  <link href="assets/site-polish.css?v=20261227-run21" rel="stylesheet"/>
-  <script defer src="assets/cascade-preview.js?v=20261227-allcourses-buddyapp"></script>
-  <link href="assets/buddy-workspace.css?v=20261227-buddy-app-v4" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261227-shell-v5" rel="stylesheet"/>
+  <script defer src="assets/cascade-preview.js?v=20261227-run22"></script>
+  <link href="assets/buddy-workspace.css?v=20261227-buddy-v5" rel="stylesheet"/>
   <script defer src="assets/buddy-knowledge.js?v=20261227-lane-a"></script>
-  <script defer src="assets/buddy-app.js?v=20261227-buddy-app-v4"></script>
+  <script defer src="assets/buddy-app.js?v=20261227-buddy-v5"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
   <script defer src="assets/site-ui.js">
@@ -55,39 +55,14 @@
       </small>
      </span>
     </a>
-    <nav aria-label="Main navigation" class="desktop-nav">
-     <a href="./">
-      Home
-     </a>
-     <a href="courses">
-      Courses
-     </a>
-     <a href="universities">
-      Universities
-     </a>
-     <a href="faculties">
-      Faculties
-     </a>
-     <a href="help">
-      Help
-     </a>
-    </nav>
+    <nav aria-label="Main navigation" class="desktop-nav ub-icon-nav"><a class="ub-icon-tab" href="./" aria-label="Home" title="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="ub-tab-label">Home</span></a><a class="ub-icon-tab" href="courses" aria-label="Courses" title="Courses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="ub-tab-label">Courses</span></a><a class="ub-icon-tab" href="library" aria-label="Library" title="Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M9 3v18M14 4l5 17"/><path d="M2 21h20"/></svg><span class="ub-tab-label">Library</span></a><a class="ub-icon-tab" href="ai" aria-label="Ask Buddy" title="Ask Buddy" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M12 7l.9 2.1L15 10l-2.1.9L12 13l-.9-2.1L9 10l2.1-.9z" fill="currentColor" stroke="none"/></svg><span class="ub-tab-label">Ask Buddy</span></a><a class="ub-icon-tab" href="community" aria-label="Community" title="Community"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.2 4.7 1.9 5.5 4.8"/></svg><span class="ub-tab-label">Community</span></a></nav>
     <div class="header-actions">
-     <a aria-label="Search UniBuddy" class="header-search" href="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span></a>
-     <button aria-label="Switch color theme" class="theme-toggle" title="Switch color theme" type="button">
+     <a aria-label="Search UniBuddy" class="header-search ub-icon-btn" href="search" title="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a>
+     <a aria-label="Notifications" class="ub-icon-btn ub-bell" href="notifications" title="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></a><button aria-label="Switch color theme" class="theme-toggle" title="Switch color theme" type="button">
       ◐
      </button>
-     <a class="header-login" href="login">
-      Account
-      <span aria-hidden="true">
-       <span class="arrow">
-        ↗
-       </span>
-      </span>
-     </a>
-     <button aria-controls="mobile-menu" aria-expanded="false" class="menu-toggle" type="button">
-      Menu
-     </button>
+     <a class="header-login ub-icon-btn ub-account-btn" href="login" aria-label="Account" title="Account"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-3.8 4.1-6 8-6s7.1 2.2 8 6"/></svg></a>
+     <button aria-controls="mobile-menu" aria-expanded="false" class="menu-toggle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ub-visually-hidden">Menu</span></button>
     </div>
    </div>
    <nav aria-label="Mobile navigation" class="mobile-menu" hidden="" id="mobile-menu">
@@ -168,7 +143,7 @@
       <label class="ub-rail-search"><span class="ub-visually-hidden">Search chats preview</span>
        <input type="search" placeholder="Search chats (preview)" disabled/></label>
       <nav class="ub-rail-nav" aria-label="Buddy workspace sections">
-       <a href="library">▦ Library</a><a href="courses">▤ My courses</a><a href="#knowledge-vault">◈ Study notes</a><a href="#buddy-cascade">⬡ Buddy Cascade</a>
+       <a href="library">▦ Library</a><a href="courses">▤ My courses</a><a href="#knowledge-vault">◈ Study notes</a><a href="#buddy-cascade">⬡ How Buddy plans</a>
        <button type="button" disabled>◷ Tasks and reminders <small>preview</small></button>
        <button type="button" disabled>▧ Study board <small>preview</small></button>
        <button type="button" disabled>▣ Projects and folders <small>preview</small></button>
@@ -263,7 +238,7 @@
        <li><strong>Files</strong><span>Read-only. Buddy never edits or deletes</span></li>
        <li><strong>Privacy</strong><span>Nothing typed here is sent in preview</span></li>
       </ul>
-      <a class="button" href="#buddy-cascade">See Cascade layers</a>
+      <a class="button" href="#buddy-cascade">See how Buddy plans</a>
       <button class="button" type="button" data-open-settings>Personalisation preview</button>
      </aside>
     </div>
@@ -290,8 +265,8 @@
     <p>Chat shortcuts open when Buddy connects.</p>
    </dialog>
    <section class="wrap content-area" id="buddy-cascade"><div class="panel ub-cascade-panel">
-    <h2>Buddy Cascade: designed to use only the layer a question needs</h2>
-    <p>Buddy uses a combined optimisation structure built for UniBuddy. Every question is designed to stop at the first layer that can answer it safely and well: safety and university-isolation checks first, then instant tools and cached answers, then cited answers from your own university documents, then a small specialist, and only hard questions reach expert reasoning with a verifier check. The design aim is to avoid heavier layers when a lighter one is enough, without lowering safety or citation rules. Speed, cost and quality will be reported only from recorded benchmark results.</p>
+    <h2>How Buddy plans an answer</h2>
+    <p>Buddy is designed to answer in the simplest safe way. Safety and university checks come first. Course questions use approved documents from your own university, with sources named or the answer stated as unknown. A specialist helps with coding, writing or study questions, and important answers get an extra check. Speed, cost and quality will be reported only from recorded benchmark results.</p>
     <form id="cascadePlanner" class="ub-cascade-form" aria-describedby="cascadePlannerNote">
      <label>Try a planning scenario
       <select id="cascadeScenario" name="scenario">
@@ -309,19 +284,18 @@
        <option value="WriteBuddy">WriteBuddy</option>
        <option value="StudyBuddy">StudyBuddy</option>
       </select></label>
-     <button class="button primary" type="submit">Plan with Cascade</button>
+     <button class="button primary" type="submit">See the plan</button>
     </form>
     <p id="cascadePlannerNote" class="muted">Local preview planner only. It runs in this page, sends nothing, uses no account or university files and does not generate an AI answer.</p>
-    <ol class="ub-cascade-layers" id="cascadeLayers" aria-label="Buddy Cascade layers">
-     <li data-layer="0"><strong>0 Safety</strong><span>Isolation and refusal checks</span></li>
-     <li data-layer="1"><strong>1 Instant</strong><span>Cache, tools and templates</span></li>
-     <li data-layer="2"><strong>2 Grounded</strong><span>Own-university documents, cite or unknown</span></li>
-     <li data-layer="3"><strong>3 Specialist</strong><span>Small Buddy expert</span></li>
-     <li data-layer="4"><strong>4 Expert</strong><span>Hard multi-step reasoning</span></li>
-     <li data-layer="5"><strong>5 Verifier</strong><span>High-stakes or low-confidence check</span></li>
-     <li data-layer="6"><strong>6 Learning</strong><span>Failure review improves later routing</span></li>
+    <ol class="ub-cascade-layers" id="cascadeLayers" aria-label="How Buddy plans an answer">
+     <li data-layer="0"><strong>Safety check</strong><span>Private or unsafe requests stop here</span></li>
+     <li data-layer="1"><strong>Quick tools</strong><span>Exact answers for simple tasks</span></li>
+     <li data-layer="2"><strong>Your university sources</strong><span>Approved documents, cited or unknown</span></li>
+     <li data-layer="3"><strong>Specialist help</strong><span>Coding, writing or study support</span></li>
+     <li data-layer="4"><strong>Deeper help</strong><span>For hard, multi-step questions</span></li>
+     <li data-layer="5"><strong>Extra check</strong><span>For important or unsure answers</span></li>
     </ol>
-    <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario and plan it to see the first step that is enough.</div>
+    <div class="ub-cascade-result" id="cascadeResult" role="status" aria-live="polite">Choose a scenario to see how Buddy would plan it.</div>
     <p><strong>Designed to work together:</strong> library, courses, community, messages, videos, alumni, storage and Buddy are designed to share one account and one file index. When connected, one upload can serve your library, Buddy citations, community and search, so one copy can serve each place instead of separate copies in separate places.</p>
     <p class="muted">Preview only. Buddy is not connected to a live AI service yet, and no comparison with other AI assistants is claimed until the same recorded benchmark is run against each one.</p>
    </div></section>
@@ -356,26 +330,7 @@
       A little closer to your goals, together.
      </p>
     </div>
-    <nav aria-label="Footer navigation" class="footer-links">
-     <a href="./">
-      Home
-     </a>
-     <a href="courses">
-      Courses
-     </a>
-     <a href="upload">
-      Uploads
-     </a>
-     <a href="report">
-      Reporting
-     </a>
-     <a href="help">
-      Help
-     </a>
-     <a href="prelaunch">
-      Launch checklist
-     </a>
-    </nav>
+    <nav aria-label="Footer navigation" class="footer-links ub-footer-cols"><div class="ub-footer-col"><h3>Study</h3><a href="courses">Courses</a><a href="library">Library</a><a href="universities">Universities</a><a href="faculties">Faculties</a><a href="academic">Academic catalogue</a><a href="exam-mode">Exam mode</a></div><div class="ub-footer-col"><h3>Community</h3><a href="community">Community</a><a href="messages">Messages</a><a href="videos">Videos</a><a href="events">Events</a><a href="alumni">Alumni and mentors</a><a href="ai">Ask Buddy</a></div><div class="ub-footer-col"><h3>You</h3><a href="dashboard">Dashboard</a><a href="saved">Saved</a><a href="upload">Uploads</a><a href="notifications">Notifications</a><a href="profile">Profile</a><a href="settings">Settings</a></div><div class="ub-footer-col"><h3>Support</h3><a href="help">Help</a><a href="report">Report an issue</a><a href="prelaunch">Launch checklist</a><a href="shortcuts">Shortcuts</a><a href="welcome">Welcome</a><a href="search">Search</a></div></nav>
    </div>
    <div class="footer-bottom wrap">
     <span>

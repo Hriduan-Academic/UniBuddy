@@ -24,12 +24,12 @@ for (const p of ['index.html','ai.html','assets/update.js','assets/site-polish.c
 }
 const ai = read('ai.html');
 assert.match(ai, /id="cascadePlanner"/);
-assert.match(ai, /assets\/cascade-preview\.js\?v=20261227-allcourses-buddyapp/);
+assert.match(ai, /assets\/cascade-preview\.js\?v=20261227-run22/);
 assert.match(ai, /chat stays closed/);
 assert.match(ai, /placeholder="Ask Buddy anything… chat opens when Buddy connects" disabled/);
 assert.equal((ai.match(/data-buddy-model=/g) || []).length, 4);
 const home = read('index.html');
-assert.match(home, /All-in-one saves your data and storage/);
+assert.match(home, /All-in-one, designed to reduce copies/);
 assert.match(home, /accounts, uploads, downloads and live AI are not connected/);
 const update = read('assets/update.js');
 assert.match(update, /ubAllInOneStrip/);
@@ -41,3 +41,8 @@ for (const page of ['welcome','library','courses','community','messages','videos
 assert.match(read('assets/config.js'), /enableExperimentalBackend: false/);
 assert.doesNotMatch(ai + home, /beats (ChatGPT|Gemini|Claude|DeepSeek)|production-ready/i);
 console.log('cascade-website PASS');
+
+assert.doesNotMatch(ai, /Failure review|Cascade layers|Stop at layer/);
+assert.match(ai, /How Buddy plans an answer/);
+assert.doesNotMatch(read('assets/cascade-preview.js'), /Stop at layer|Relative resource estimate|Context budget/);
+console.log('cascade public-summary PASS');

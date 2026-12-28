@@ -24,9 +24,9 @@
   <script defer="" src="assets/phase1-catalogue.js?v=20261227-lane-a">
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
-  <script defer="" src="assets/update.js?v=20261227-lane-a">
+  <script defer="" src="assets/update.js?v=20261227-shell-v5">
   </script>
-  <link href="assets/site-polish.css?v=20261227-run21" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261227-shell-v5" rel="stylesheet"/>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
   <script defer src="assets/site-ui.js">
@@ -50,39 +50,14 @@
       </small>
      </span>
     </a>
-    <nav aria-label="Main navigation" class="desktop-nav">
-     <a href="./">
-      Home
-     </a>
-     <a href="courses">
-      Courses
-     </a>
-     <a href="universities">
-      Universities
-     </a>
-     <a aria-current="page" href="faculties">
-      Faculties
-     </a>
-     <a href="help">
-      Help
-     </a>
-    </nav>
+    <nav aria-label="Main navigation" class="desktop-nav ub-icon-nav"><a class="ub-icon-tab" href="./" aria-label="Home" title="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="ub-tab-label">Home</span></a><a class="ub-icon-tab" href="courses" aria-label="Courses" title="Courses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="ub-tab-label">Courses</span></a><a class="ub-icon-tab" href="library" aria-label="Library" title="Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M9 3v18M14 4l5 17"/><path d="M2 21h20"/></svg><span class="ub-tab-label">Library</span></a><a class="ub-icon-tab" href="ai" aria-label="Ask Buddy" title="Ask Buddy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M12 7l.9 2.1L15 10l-2.1.9L12 13l-.9-2.1L9 10l2.1-.9z" fill="currentColor" stroke="none"/></svg><span class="ub-tab-label">Ask Buddy</span></a><a class="ub-icon-tab" href="community" aria-label="Community" title="Community"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.2 4.7 1.9 5.5 4.8"/></svg><span class="ub-tab-label">Community</span></a></nav>
     <div class="header-actions">
-     <a aria-label="Search UniBuddy" class="header-search" href="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span></a>
-     <button aria-label="Switch color theme" class="theme-toggle" title="Switch color theme" type="button">
+     <a aria-label="Search UniBuddy" class="header-search ub-icon-btn" href="search" title="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a>
+     <a aria-label="Notifications" class="ub-icon-btn ub-bell" href="notifications" title="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></a><button aria-label="Switch color theme" class="theme-toggle" title="Switch color theme" type="button">
       ◐
      </button>
-     <a class="header-login" href="login">
-      Account
-      <span aria-hidden="true">
-       <span class="arrow">
-        ↗
-       </span>
-      </span>
-     </a>
-     <button aria-controls="mobile-menu" aria-expanded="false" class="menu-toggle" type="button">
-      Menu
-     </button>
+     <a class="header-login ub-icon-btn ub-account-btn" href="login" aria-label="Account" title="Account"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-3.8 4.1-6 8-6s7.1 2.2 8 6"/></svg></a>
+     <button aria-controls="mobile-menu" aria-expanded="false" class="menu-toggle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ub-visually-hidden">Menu</span></button>
     </div>
    </div>
    <nav aria-label="Mobile navigation" class="mobile-menu" hidden="" id="mobile-menu">
@@ -172,26 +147,7 @@
       A little closer to your goals, together.
      </p>
     </div>
-    <nav aria-label="Footer navigation" class="footer-links">
-     <a href="./">
-      Home
-     </a>
-     <a href="courses">
-      Courses
-     </a>
-     <a href="upload">
-      Uploads
-     </a>
-     <a href="report">
-      Reporting
-     </a>
-     <a href="help">
-      Help
-     </a>
-     <a href="prelaunch">
-      Launch checklist
-     </a>
-    </nav>
+    <nav aria-label="Footer navigation" class="footer-links ub-footer-cols"><div class="ub-footer-col"><h3>Study</h3><a href="courses">Courses</a><a href="library">Library</a><a href="universities">Universities</a><a href="faculties">Faculties</a><a href="academic">Academic catalogue</a><a href="exam-mode">Exam mode</a></div><div class="ub-footer-col"><h3>Community</h3><a href="community">Community</a><a href="messages">Messages</a><a href="videos">Videos</a><a href="events">Events</a><a href="alumni">Alumni and mentors</a><a href="ai">Ask Buddy</a></div><div class="ub-footer-col"><h3>You</h3><a href="dashboard">Dashboard</a><a href="saved">Saved</a><a href="upload">Uploads</a><a href="notifications">Notifications</a><a href="profile">Profile</a><a href="settings">Settings</a></div><div class="ub-footer-col"><h3>Support</h3><a href="help">Help</a><a href="report">Report an issue</a><a href="prelaunch">Launch checklist</a><a href="shortcuts">Shortcuts</a><a href="welcome">Welcome</a><a href="search">Search</a></div></nav>
    </div>
    <div class="footer-bottom wrap">
     <span>

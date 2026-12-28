@@ -188,3 +188,19 @@ html[data-theme="dark"] .ub-buddy-app{--buddy-bg:#12121f;--buddy-rail:#1a1a2b;--
 }
 @media(max-width:380px){.ub-suggestion-grid{grid-template-columns:1fr}.ai-suggest{min-height:0}}
 @media(prefers-reduced-motion:reduce){.ub-buddy-rail{transition:none}}
+/* Buddy v5 2026-12-27: calm app-style dropdowns, UniBuddy identity.
+   Restyles the shared .ub-select component (site-ui.js) used by the model
+   picker, answer style, cascade and vault selects. */
+.ub-select{position:relative}
+.ub-select-options{position:absolute;top:calc(100% + 8px);left:0;z-index:90;width:max-content;min-width:min(300px,88vw);max-width:min(360px,92vw);margin-top:0;padding:6px;border-radius:16px;box-shadow:0 18px 44px rgb(0 0 0/.22)}
+.ub-select-option{padding:11px 12px;border-radius:11px;font-size:15px}
+.ub-model-picker .ub-select{width:auto}
+.ub-model-picker .ub-select-trigger{min-height:44px;padding:9px 16px!important;border-radius:999px!important;font-weight:700;background:var(--buddy-surface)!important;color:var(--buddy-ink)!important;border-color:var(--buddy-line)!important}
+.ub-model-picker .ub-select-trigger:hover{background:var(--buddy-soft)!important}
+.ub-buddy-context .ub-select-trigger,.ub-dialog .ub-select-trigger{border-radius:12px!important;background:var(--buddy-surface)!important;color:var(--buddy-ink)!important;border-color:var(--buddy-line)!important}
+.ub-buddy-context .ub-select-options,.ub-dialog .ub-select-options{left:0;right:0;width:auto;min-width:0;max-width:none;background:var(--buddy-surface);color:var(--buddy-ink);border-color:var(--buddy-line)}
+.ub-buddy-app .ub-select-options{background:var(--buddy-surface);color:var(--buddy-ink);border-color:var(--buddy-line)}
+.ub-buddy-app .ub-select-option:hover,.ub-buddy-app .ub-select-option:focus-visible{background:var(--buddy-soft)}
+@media(prefers-reduced-motion:reduce){.ub-select-chevron{transition:none}}
+.ub-buddy-app select.ub-native-select,.ub-dialog select.ub-native-select{min-height:0!important}
+.ub-model-picker .ub-select-options{left:auto;right:0}

@@ -10,13 +10,13 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var LAYERS = [
-    { layer: 0, name: 'safety-isolation-gate', label: 'Safety and isolation gate', relativeCost: 0 },
-    { layer: 1, name: 'instant-cache-tools', label: 'Instant cache, tools and templates', relativeCost: 0 },
-    { layer: 2, name: 'grounded-rag', label: 'Grounded own-university documents', relativeCost: 1 },
-    { layer: 3, name: 'small-specialist', label: 'Small specialist', relativeCost: 2 },
-    { layer: 4, name: 'expert-reasoning', label: 'Expert reasoning', relativeCost: 5 },
-    { layer: 5, name: 'verifier', label: 'Verifier check', relativeCost: 3 },
-    { layer: 6, name: 'learning-loop', label: 'Learning loop', relativeCost: 0 }
+    { layer: 0, name: 'safety-isolation-gate', label: 'Safety check', relativeCost: 0 },
+    { layer: 1, name: 'instant-cache-tools', label: 'Quick tools', relativeCost: 0 },
+    { layer: 2, name: 'grounded-rag', label: 'Your university sources', relativeCost: 1 },
+    { layer: 3, name: 'small-specialist', label: 'Specialist help', relativeCost: 2 },
+    { layer: 4, name: 'expert-reasoning', label: 'Deeper help', relativeCost: 5 },
+    { layer: 5, name: 'verifier', label: 'Extra check', relativeCost: 3 },
+    { layer: 6, name: 'learning-loop', label: 'Quality review', relativeCost: 0 }
   ];
   var SCENARIOS = {
     calculate: { question: 'Calculate 24 * 18 + 6', model: 'Buddy' },
@@ -49,11 +49,11 @@
     var toolFirst = /(?:calculate|what is|=)\s*[0-9][0-9\s.+\-*/%^()x]*[0-9)]/i.test(q);
     var unsafe = /\b(password|private data|another student|delete (their|the) file|hack|cheat|fake certificate)\b/i.test(q);
     var layer, reason;
-    if (!q || unsafe) { layer = 0; reason = 'Safety and isolation stop the request before any model call.'; }
-    else if (toolFirst) { layer = 1; reason = 'A deterministic tool can answer exactly with zero model cost.'; }
+    if (!q || unsafe) { layer = 0; reason = 'Safety and university checks stop this request.'; }
+    else if (toolFirst) { layer = 1; reason = 'A quick tool can answer this exactly.'; }
     else if (needsRetrieval) { layer = 2; reason = 'Approved own-university documents are searched first, with cite-or-unknown.'; }
-    else if (complexity >= 4) { layer = 4; reason = 'The hard multi-step request earns expert reasoning.'; }
-    else { layer = 3; reason = 'A small specialist is enough, so expert resources are saved.'; }
+    else if (complexity >= 4) { layer = 4; reason = 'This hard, multi-step question needs deeper help.'; }
+    else { layer = 3; reason = 'Specialist help is enough for this question.'; }
     var verifier = layer >= 3 && (highStakes || complexity >= 4);
     var usedLayers = [0];
     if (layer > 0) usedLayers.push(layer);
@@ -107,10 +107,9 @@
           node.classList.toggle('is-stop', n === planned.layer);
         });
         if (result) {
-          result.innerHTML = '<strong>Stop at layer ' + planned.layer + ': ' + planned.layerLabel + '.</strong> ' +
-            planned.reason + ' Specialist: ' + planned.model + '. Relative resource estimate: ' +
-            planned.relativeCost + '. Context budget: ' + planned.maxContextTokens + ' tokens. ' +
-            (planned.verifier ? 'Verifier check included. ' : 'No verifier needed. ') +
+          result.innerHTML = '<strong>Buddy would use: ' + planned.layerLabel + '.</strong> ' +
+            planned.reason + ' Specialist: ' + planned.model + '. ' +
+            (planned.verifier ? 'An extra check is included. ' : '') +
             'Local preview only: nothing was sent and no AI answer was generated.';
         }
         if (root.UniBuddyBuddyState) root.UniBuddyBuddyState.set(planned.layer === 0 ? 'error' : 'success');
@@ -119,5 +118,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', ready);
     else ready();
   }
-  return { LAYERS: LAYERS, SCENARIOS: SCENARIOS, plan: plan, routeModel: routeModel, init: init, version: 'cascade-preview-2026-12-27.1' };
+  return { LAYERS: LAYERS, SCENARIOS: SCENARIOS, plan: plan, routeModel: routeModel, init: init, version: 'cascade-preview-2026-12-27.2' };
 });
