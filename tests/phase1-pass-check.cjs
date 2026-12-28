@@ -21,8 +21,8 @@ for(const p of ['assets/site-polish.css','assets/site-ui.js'])
  ok(fs.readFileSync(p,'utf8')===fs.readFileSync('public/'+p,'utf8'),'root/public parity '+p);
 
 ok(css.includes('.floating-ai{width:84px!important;height:84px!important;right:16px!important'),'floating Buddy founder 84px size');
-ok(css.includes('.header-actions .ub-top-buddy,.header-actions .ub-top-creator{display:grid!important}'),'phone header Buddy/Creator visible');
-ok(css.includes('.header-actions .ub-phone-only{display:grid!important}'),'phone header shortcuts visible');
+ok(css.includes('approved desktop header restored'),'approved header no duplicates');
+ok(!fs.readFileSync('index.html','utf8').includes('ub-phone-only'),'no duplicate Buddy Messages Creator header icons');
 const vercel=JSON.parse(fs.readFileSync('vercel.json','utf8'));
 ok(vercel.redirects.some(r=>r.source==='/creator'&&r.destination==='/earn'),'/creator redirects to /earn');
 ok(fs.readFileSync('_redirects','utf8')==='/creator /earn 302\n','pages _redirects only creator rule, no pretty-url loop');

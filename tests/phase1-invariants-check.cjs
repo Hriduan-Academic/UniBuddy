@@ -133,7 +133,7 @@ ok(disallowed.includes('/messages') && !sitemapPaths.includes('/messages'), 'mes
 for (const f of ['index.html', 'ai.html', 'messages.html']) {
   ok(read(f).includes('ub-buddy-tab-icon'), `${f} canonical Buddy header icon`);
   ok(read(f).includes('ub-icon-tab" href="messages"'), `${f} messages header tab`);
-  ok(read(f).includes('ub-phone-only'), `${f} phone header icons`);
+  ok(!read(f).includes('ub-phone-only'), `${f} no duplicate header icons`);
 }
 
 
@@ -156,13 +156,13 @@ const earn = read('earn.html');
 for (const s of ['Overview', 'Content', 'Audience and community', 'Earnings', 'Monetisation criteria', 'Creator settings', 'No real money'])
   ok(earn.includes(s), `creator section ${s}`);
 ok(read('index.html').includes('ub-icon-tab" href="earn"'), 'creator header tab');
-ok(read('index.html').includes('ub-creator-phone'), 'creator phone header icon');
+ok(!read('index.html').includes('ub-creator-phone'), 'no duplicate creator header icon');
 
 // 16. Mobile chrome 2026-12-28 07:31: social-pattern icon bars, hide on
 // downward scroll, return on upward scroll, UniBuddy brand only.
 const chromeJs = read('assets/site-ui.js');
 const chromeCss = read('assets/site-polish.css');
-for (const marker of ['buildMobileChrome', 'ub-create-btn', 'ub-badge', 'ub-bottom-item',
+for (const marker of ['buildMobileChrome', 'ub-create-btn', 'ub-bottom-item',
   'ub-buddy-bottom-icon', 'ub-chrome-hidden', "matchMedia('(max-width: 760px)')",
   'y <= 8', 'y - anchorY >= 56', 'extremeY - y >= 24', "passive: true"])
   ok(chromeJs.includes(marker), `mobile chrome js ${marker}`);
@@ -176,7 +176,7 @@ ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeC
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
   ok(read(f).includes('site-ui.js?v=20261228-footer16'), `${f} mobile chrome js cache-bust`);
-  ok(read(f).includes('site-polish.css?v=20261228-round17'), `${f} mobile chrome css cache-bust`);
+  ok(read(f).includes('site-polish.css?v=20261228-approved18'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
 ok(read('public/assets/site-polish.css') === chromeCss, 'public site-polish parity');

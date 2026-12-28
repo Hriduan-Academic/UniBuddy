@@ -1046,3 +1046,12 @@ html body .floating-ai,html.ub-chrome-hidden body .floating-ai,html.ub-chrome-hi
 
 @media(max-width:760px){.header-actions .ub-phone-only,.header-actions .ub-top-buddy,.header-actions .ub-top-creator,.header-actions .ub-messages-btn{display:none!important}}
 @media(min-width:761px){.header-actions .menu-toggle{display:none!important}}
+
+/* Founder 2026-12-28 17:02: approved desktop header restored.
+   Section 1 brand, section 2 shortcuts Home Courses Library Buddy
+   Scholar Community Messages Creator, section 3 Search Create
+   Notifications Mode Account only. No duplicate Buddy/Messages/
+   Creator icons anywhere in the header at any width. The round-icon
+   display rule must never resurrect hidden duplicates. */
+.header-actions .ub-phone-only,.header-actions .ub-top-buddy,.header-actions .ub-top-creator,.header-actions .ub-messages-btn{display:none!important}
+@media(min-width:761px){.header-actions .menu-toggle,.header-inner .menu-toggle{display:none!important}}

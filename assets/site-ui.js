@@ -199,21 +199,6 @@
       const search = actions.querySelector('.header-search');
       if (search) search.after(create); else actions.prepend(create);
     }
-    // Preview badge on the phone messages icon. Sample only, no real unread.
-    const messages = actions.querySelector('a[href="messages"]');
-    if (messages && !messages.querySelector('.ub-badge')) {
-      messages.classList.add('ub-messages-btn');
-      messages.setAttribute('aria-label', 'Messages (sample badge)');
-      const badge = document.createElement('span');
-      badge.className = 'ub-badge';
-      badge.setAttribute('aria-hidden', 'true');
-      badge.textContent = '3';
-      messages.append(badge);
-    }
-    // Tag phone-only Buddy/Creator header icons so CSS can yield their space
-    // to the social-pattern set; both stay reachable in the bottom bar.
-    actions.querySelector('a[href="ai"]')?.classList.add('ub-top-buddy');
-    actions.querySelector('a[href="earn"]')?.classList.add('ub-top-creator');
     actions.querySelector('.ub-account-btn')?.classList.add('ub-account-brand');
 
     // Mobile control bar = desktop header section 2 shortcuts in exact

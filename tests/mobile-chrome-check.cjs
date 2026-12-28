@@ -8,8 +8,7 @@ let n = 0;
 const ok = (cond, name) => { assert.ok(cond, name); n++; };
 // Top bar set: menu (existing toggle), wordmark, create, search, messages+badge
 ok(js.includes("create.href = 'upload'"), 'create links to upload preview');
-ok(js.includes("badge.textContent = '3'"), 'preview badge');
-ok(js.includes('sample badge'), 'badge honestly labelled sample');
+ok(!js.includes('ub-badge'), 'no duplicate messages badge in header');
 ok(css.includes('.header-inner .menu-toggle{order:1'), 'menu left');
 ok(css.includes('.header-inner .brand{order:2'), 'wordmark after menu');
 ok(css.includes('.header-actions{order:3'), 'actions right');

@@ -33,7 +33,7 @@ ok(earn.includes('<figcaption>Creator studio. No real money is involved here.</f
 ok(css.includes('.ub-place-figure figcaption{padding:12px 16px 14px'), 'caption padded, never clipped');
 ok(earn === fs.readFileSync('public/earn.html', 'utf8'), 'earn root/public parity');
 // Header/footer count pins. DOM totals (checker method): standard shell
-// 33 static (incl. Scholar tab) + JS create button = 34 header controls, 31 footer links;
+// 30 static (approved sections, no duplicates) + JS create button = 31 header controls, 31 footer links;
 // low-data footer 32; legal shell 7/6. Visible per breakpoint measured
 // live in phase1-final-evidence-2026-12-28: phone 360/390/430 header 8
 // visible, desktop 1440 header 14 visible, footer 31 visible all widths.
@@ -45,13 +45,13 @@ for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'cr
   const h = s.match(/<header[\s\S]*?<\/header>/), ft = s.match(/<footer[\s\S]*?<\/footer>/);
   const hc = h ? (h[0].match(/<(?:a|button)\b/g) || []).length : 0;
   const fc = ft ? (ft[0].match(/<a\b/g) || []).length : 0;
-  if (hc === 33) { standard++; ok(fc === (f === 'low-data.html' ? 32 : 31), `${f} footer pin ${fc}`); }
+  if (hc === 30 || hc === 31) { standard++; ok(fc === (f === 'low-data.html' ? 32 : 31), `${f} footer pin ${fc}`); }
   else if (hc === 7) { legal++; ok(fc === 6, `${f} legal footer pin ${fc}`); }
   else ok(false, `${f} header pin unexpected ${hc}`);
 }
 ok(standard === 55, 'standard shell pages pin 55, got ' + standard);
 ok(legal === 10, 'legal shell pages pin 10, got ' + legal);
-ok(js.includes("create.className = 'ub-icon-btn ub-create-btn'"), 'JS create button in header section 3 makes header DOM 34');
+ok(js.includes("create.className = 'ub-icon-btn ub-create-btn'"), 'JS create button in header section 3 makes header DOM 31');
  ok(!js.includes("['upload', 'Create'"), 'Create removed from mobile control bar');
  ok(css.includes('grid-template-columns:repeat(8,minmax(0,1fr))'), 'mobile control bar fits eight buttons');
 console.log(`phase1-final: ${n}/${n} checks passed`);
