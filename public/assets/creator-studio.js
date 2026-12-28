@@ -1,4 +1,4 @@
-/* Founder 2026-12-28 21:49 uni51: Creator studio interactions.
+/* Founder 2026-12-28 21:49 uni52: Creator studio interactions.
    Local device only. Sample analytics. No real money.
    Accounts, uploads and payments are not connected. */
 (function () {
@@ -212,5 +212,49 @@
     input.addEventListener('change', function () {
       toast('Preference noted on this page only. Accounts are not connected yet.');
     });
+  });
+
+  /* Weekly teaching goal, saved on this device only */
+  var goalDone = 2, goalTotal = 4;
+  try {
+    var savedGoal = parseInt(localStorage.getItem('ubcsGoalDone') || '2', 10);
+    if (!isNaN(savedGoal)) goalDone = Math.max(0, Math.min(goalTotal, savedGoal));
+  } catch (e) {}
+  function renderGoal() {
+    var t = $('#ubcsGoalText'), f = $('#ubcsGoalFill');
+    if (t) t.textContent = goalDone + ' of ' + goalTotal + ' lessons published this week' + (goalDone >= goalTotal ? '. Goal reached, well done.' : '');
+    if (f) f.style.width = Math.round(goalDone / goalTotal * 100) + '%';
+    try { localStorage.setItem('ubcsGoalDone', String(goalDone)); } catch (e) {}
+  }
+  var gp = $('#ubcsGoalPlus'), gm = $('#ubcsGoalMinus');
+  if (gp) gp.addEventListener('click', function () { goalDone = Math.min(goalTotal, goalDone + 1); renderGoal(); toast('Lesson counted on this device. Nothing was uploaded.'); });
+  if (gm) gm.addEventListener('click', function () { goalDone = Math.max(0, goalDone - 1); renderGoal(); });
+  renderGoal();
+
+  /* Copy helpers: reply templates and planner plan. Device only. */
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(doneMsg); } catch (e) { toast('Copy was blocked by the browser.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(doneMsg); }, fallback);
+    } else fallback();
+  }
+  $$('[data-ubcs-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () { copyText(btn.getAttribute('data-ubcs-copy'), 'Reply template copied. Nothing was sent.'); });
+  });
+  var copyPlan = $('#ubcsCopyPlan');
+  if (copyPlan) copyPlan.addEventListener('click', function () {
+    var ideas = [];
+    try { ideas = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    if (!ideas.length) { toast('Save a lesson idea first, then copy your plan.'); return; }
+    var lines = ideas.map(function (idea, i) {
+      return (i + 1) + '. ' + idea.title + ' (' + idea.type + (idea.when ? ', ' + idea.when : '') + ')';
+    });
+    copyText('My UniBuddy creator plan\n' + lines.join('\n'), 'Plan copied. It stays on this device.');
   });
 })();

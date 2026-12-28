@@ -1,4 +1,4 @@
-/* Founder 2026-12-28 21:49 uni51: Creator studio combining the
+/* Founder 2026-12-28 21:49 uni52: Creator studio combining the
    best creator patterns in one UniBuddy workspace. Own brand only.
    Sample data is labelled. No real money. Backend not connected. */
 .ubcs{--cs-ink:#172554;--cs-muted:#5b6480;--cs-card:#fff;--cs-line:#e3e7f5;--cs-soft:#f2f4fd;--cs-indigo:#4f46e5;--cs-teal:#0d9488;--cs-amber:#d97706;--cs-coral:#e85d4f;color:var(--cs-ink)}
@@ -96,3 +96,43 @@ html[data-theme="dark"] .ubcs-note{background:#3a2a08;border-color:#92600a;color
 @media(max-width:980px){.ubcs-grid{grid-template-columns:repeat(2,1fr)}.ubcs-grid.two,.ubcs-grid.three{grid-template-columns:1fr}.ubcs-hero-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.ubcs-grid{grid-template-columns:1fr 1fr}.ubcs-hero{padding:20px;border-radius:24px}.ubcs-card{padding:16px;border-radius:20px}.ubcs-bar-row{grid-template-columns:84px 1fr 44px}}
 @media(prefers-reduced-motion:reduce){.ubcs-panel.active{animation:none}.ubcs-btn,.ubcs-fill{transition:none}}
+
+/* Founder 2026-12-28 21:57 uni52: every creator button fits the
+   screen. No sideways scrolling tab row, no cut buttons. */
+.ubcs-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;border-radius:26px}
+.ubcs-tab{min-width:0;padding:10px 4px;font-size:clamp(12px,1.6vw,15px);white-space:normal;text-align:center}
+.ubcs-actions .ubcs-btn{justify-content:center;text-align:center}
+.ubcs-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ubcs-quick button{border:1px solid var(--cs-line);background:var(--cs-card);color:var(--cs-ink);border-radius:20px;padding:14px 6px;cursor:pointer;display:grid;gap:2px;justify-items:center;box-shadow:0 8px 22px rgba(23,37,84,.07);transition:transform .18s ease}
+.ubcs-quick button:hover{transform:translateY(-2px)}
+.ubcs-quick strong{font-size:16px}
+.ubcs-quick span{font-size:12px;color:var(--cs-muted);font-weight:700}
+.ubcs-goal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ubcs-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ubcs-times span{display:grid;gap:2px;justify-items:center;padding:10px 2px;border-radius:16px;background:var(--cs-soft);border:1px solid var(--cs-line);font-size:12px;font-weight:700;color:var(--cs-muted)}
+.ubcs-times strong{font-size:17px;color:var(--cs-ink)}
+.ubcs-times .best{background:linear-gradient(135deg,var(--cs-indigo),var(--cs-teal));color:#fff;border-color:transparent}
+.ubcs-times .best strong{color:#fff}
+.ubcs-templates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ubcs-templates button{border:1px solid var(--cs-line);background:var(--cs-soft);color:var(--cs-ink);font-weight:800;border-radius:16px;padding:10px 6px;cursor:pointer;font-size:13px}
+.ubcs-table-wrap{overflow:visible}
+.ubcs-table{min-width:0}
+.ubcs-tools .ubcs-search{flex:1 1 100%}
+.ubcs-fchip{flex:1 1 0;min-width:0;padding:8px 4px}
+.ubcs-seg{max-width:100%}
+.ubcs-seg button{padding:6px 10px}
+.ub-allinone-strip nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.ub-allinone-strip nav a{justify-content:center;text-align:center;min-width:0}
+@media(max-width:760px){
+ .ubcs-tabs{grid-template-columns:repeat(12,minmax(0,1fr));border-radius:24px}
+ .ubcs-tab{grid-column:span 3;font-size:13px;padding:10px 2px}
+ .ubcs-tab:nth-child(n+5){grid-column:span 4}
+ .ubcs-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .ubcs-actions .ubcs-btn{padding:11px 4px;font-size:14px}
+ .ubcs-quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .ubcs-quick span{display:none}
+ .ubcs-table th:nth-child(5),.ubcs-table td:nth-child(5),.ubcs-table th:nth-child(6),.ubcs-table td:nth-child(6){display:none}
+ .ubcs-table th,.ubcs-table td{padding:10px 6px;font-size:14px}
+ .ubcs-templates{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:380px){.ubcs-tab{font-size:12px}.ubcs-actions .ubcs-btn{font-size:13px}}
