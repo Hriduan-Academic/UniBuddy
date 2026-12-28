@@ -268,6 +268,11 @@
       createMenu.hidden = !open;
       createBtn.setAttribute('aria-expanded', String(open));
     });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !createMenu.hidden) {
+        createMenu.hidden = true; createBtn.setAttribute('aria-expanded', 'false'); createBtn.focus();
+      }
+    });
     document.addEventListener('click', function (ev) {
       if (!createMenu.hidden && !ev.target.closest('.ubcs-create-wrap')) {
         createMenu.hidden = true; createBtn.setAttribute('aria-expanded', 'false');
