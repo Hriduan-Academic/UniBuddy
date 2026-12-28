@@ -1,3 +1,7 @@
+## 2026-12-29 Uni97 Videos Watchlist watch there
+- Videos option rebuilt: Sparks and Waves library with All, Sparks, Waves and Watchlist tabs, search, watch-here player with sample preview play and pause, seek, captions, chapters, save current, play next in Watchlist, Watchlist add and remove on every card, Watchlist count, clear Watchlist, Watchlist persists on this device and watch in the same Videos option. Sample previews only, real playback not connected, course files stay inside own university.
+- NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.
+
 ## 2026-12-29 Uni96 UniVerse continuous feed
 - UniVerse feed is now continuous: sample Signals load in batches as the visitor scrolls, with a Load more button, a continuous-loading toggle that can be turned off, data-saver respect, a clear You are caught up end with no endless trap, sticky feed tabs, snap-scrolling Pulse and formats, richer post cards with avatar, format and time meta, inline Spark and Wave media, expandable sample comments and a back-to-top button. Every item stays sample labelled, posting and playback not connected, course files stay inside own university.
 - NO-GO unchanged: backend disabled, 35 synthetic isolation cases NOT TESTED, checker retest owed.

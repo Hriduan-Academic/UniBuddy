@@ -5,9 +5,7 @@
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
   <meta content="UniBuddy educational videos" name="description"/>
-  <title>
-   Videos · UniBuddy
-  </title>
+  <title>Sparks, Waves and Watchlist · UniBuddy</title>
   <link href="assets/icon.svg" rel="icon"/>
   <link href="manifest.webmanifest" rel="manifest"/>
   <meta content="#172554" name="theme-color"/>
@@ -28,7 +26,7 @@
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js?v=20261228-uni54">
   </script>
-  <link href="assets/site-polish.css?v=20261229-uni95" rel="stylesheet"/><link href="assets/social-preview.css" rel="stylesheet"/>
+  <link href="assets/site-polish.css?v=20261229-uni95" rel="stylesheet"/><link href="assets/social-preview.css" rel="stylesheet"/><link href="assets/videos.css?v=20261229-uni97" rel="stylesheet"/><script defer src="assets/videos.js?v=20261229-uni97"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
   <script defer src="assets/site-ui.js?v=20261229-uni95">
@@ -113,65 +111,42 @@
     </a>
    </nav>
   </header>
-  <main id="main">
-   <section class="page-intro wrap">
-    <p class="section-kicker">
-     Not available yet
-    </p>
-    <h1>
-     Videos
-    </h1>
-    <p>
-     This feature is not connected yet.
-    </p>
-   </section>
-   <div class="wrap"><figure class="ub-place-figure ub-anim-none"><a class="ub-img-link" href="videos" aria-label="Videos"><img src="assets/generated/place-study-video.svg" alt="Students with backpacks in a study group video call" width="880" height="680" loading="eager" fetchpriority="high" decoding="async"/></a></figure>
+  <main id="main"><div class="ubv">
+<section class="ubv-hero"><span class="ubv-kicker">Sparks and Waves</span><h1>Watch, save, watch again here</h1>
+<p>Short Sparks and long Waves for learning. Save any video and watch them in your Watchlist right here in this Videos option. Sample previews only. Real playback opens after verified accounts, review and moderation connect. Course files always stay inside your own university.</p></section>
+<div class="wrap" style="padding:0"><figure class="ub-place-figure"><a class="ub-img-link" href="videos?saved" aria-label="Watch your Watchlist here"><img src="assets/generated/place-study-video.svg" alt="Students with backpacks in a study group video call" width="880" height="680" loading="lazy" decoding="async"/></a></figure>
+<figure class="ub-place-figure"><a class="ub-img-link" href="courses" aria-label="Browse courses for video lessons"><img src="assets/generated/videos.webp" alt="University students with backpacks watching educational videos" width="1000" height="562" loading="lazy" decoding="async"/></a></figure></div>
+<section class="ubv-player" id="ubvPlayer" aria-label="Video player">
+<div class="ubv-screen"><div><p id="ubvNowFormat">Spark · Sample preview</p><button class="ubv-play" id="ubvPlay" type="button" aria-label="Play sample preview">▶</button>
+<h2 id="ubvNowTitle">Course concept in 60 seconds</h2><p id="ubvNowTopic"></p></div>
+<p class="ubv-caption" id="ubvCaption" aria-live="polite"></p></div>
+<div class="ubv-controls">
+<input id="ubvSeek" type="range" min="0" max="60" value="0" aria-label="Sample preview position">
+<span id="ubvTime">0:00 / 1:00</span>
+<button class="ubv-btn" id="ubvCaptions" type="button" aria-pressed="true">Captions</button>
+<button class="ubv-btn" id="ubvSaveCurrent" type="button" aria-pressed="false">Save video</button>
+<label><input id="ubvAutoNext" type="checkbox" checked> Play next saved</label>
 </div>
-   <section class="wrap content-area">
-    <div class="panel">
-     <h2>
-      This feature is deferred
-     </h2>
-     <p>
-      This feature is not connected yet and collects no data. Reviewed educational videos will be shown by scope, and course files will always stay inside your own university.
-     </p>
-     <a class="button primary" href="courses">
-      Explore catalogue
-      <span class="arrow">
-       ›
-      </span>
-     </a>
-    </div>
-   </section>
-   <section class="wrap content-area">
-    <div class="section-heading">
-     <div>
-      <p class="section-kicker">
-       Explore
-      </p>
-      <h2>
-       Sparks, Waves, channels and live study
-      </h2>
-     </div>
-    </div>
-  <section class="ub-page-banner"><a class="ub-img-link" href="courses" aria-label="Browse courses"><img decoding="async" width="1000" height="562" src="assets/generated/videos.webp" alt="University students with backpacks watching educational videos" loading="lazy"></a></section><section class="wrap"><h2>Educational videos</h2><p><span class="badge">All</span> <span class="badge">Lectures</span> <span class="badge">Sparks</span><span class="badge">Waves</span></p><p>Reviewed educational playback is not connected yet.</p></section>
-   <section class="wrap ub-social" aria-label="Educational videos patterns">
-    <p class="section-kicker">Educational videos</p><h2>Learn in short, reviewed lessons</h2>
-    <p class="ub-note">Playback is not connected. Only reviewed educational videos will be published, with captions and course links where available.</p>
-    <div class="ub-chips" aria-label="Video filters">
-     <button class="chip" type="button" disabled aria-pressed="true" title="Not connected yet">All</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Lectures</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Sparks</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Live study</button>
-     <button class="chip" type="button" disabled aria-pressed="false" title="Not connected yet">Mentor talks</button>
-    </div>
-    <div class="ub-grid three">
-     <article class="ub-card"><div class="ub-video-thumb"><span>Sample</span></div><h3>Course concept in 60 seconds</h3><p>Short reviewed explainers linked to the exact course and topic.</p><div class="ub-actions"><button type="button" disabled aria-disabled="true" title="Not connected yet">Watch</button><button type="button" disabled aria-disabled="true" title="Not connected yet">Save</button><button type="button" disabled aria-disabled="true" title="Not connected yet">Report</button></div></article>
-     <article class="ub-card"><div class="ub-video-thumb"><span>Sample</span></div><h3>Mid revision live room</h3><p>Scheduled study rooms with a verified host, chat rules and recording consent.</p><div class="ub-actions"><button type="button" disabled aria-disabled="true" title="Not connected yet">Join live</button><button type="button" disabled aria-disabled="true" title="Not connected yet">Remind me</button></div></article>
-     <article class="ub-card"><div class="ub-video-thumb"><span>Sample</span></div><h3>Alumni mentor talk</h3><p>Career guidance from verified alumni, reviewed before publication.</p><div class="ub-actions"><button type="button" disabled aria-disabled="true" title="Not connected yet">Watch</button><button type="button" disabled aria-disabled="true" title="Not connected yet">Follow channel</button></div></article>
-    </div>
-   </section>
-  </main>
+<div class="ubv-chapters" aria-label="Chapters" style="padding:0 14px 14px">
+<button class="ubv-btn" type="button" data-chapter="0">00:00 Start</button>
+<button class="ubv-btn" type="button" data-chapter="30">00:30 Main idea</button>
+<button class="ubv-btn" type="button" data-chapter="60">01:00 Example</button>
+<button class="ubv-btn" type="button" data-chapter="120">02:00 Recap</button>
+</div></section>
+<nav class="ubv-tabs" aria-label="Video filters">
+<button class="ubv-tab" data-tab="All" aria-selected="true" type="button">All</button>
+<button class="ubv-tab" data-tab="Sparks" aria-selected="false" type="button">Sparks</button>
+<button class="ubv-tab" data-tab="Waves" aria-selected="false" type="button">Waves</button>
+<button class="ubv-tab" data-tab="Watchlist" aria-selected="false" type="button">Watchlist (0)</button>
+</nav>
+<label>Search videos<input class="ubv-search" id="ubvSearch" type="search" placeholder="Topic, course, tag, Spark or Wave"></label>
+<p class="ubv-sub" id="ubvCount" aria-live="polite"></p>
+<section aria-label="Watchlist"><h2>Watchlist · <span id="ubvSavedCount">0</span></h2>
+<p class="ubv-sub">Saved on this device. Open the Watchlist tab and tap Watch here to watch them in this same Videos option.</p>
+<div class="ubv-actions"><button class="ubv-btn" id="ubvClearSaved" type="button">Clear Watchlist</button>
+<a class="ubv-btn" href="community">UniVerse</a><a class="ubv-btn" href="earn">UniStudio</a></div></section>
+<div class="ubv-grid" id="ubvGrid"></div>
+</div></main>
   <footer class="site-footer">
    <div class="footer wrap">
     <div>
