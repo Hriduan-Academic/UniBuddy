@@ -1621,3 +1621,62 @@ a:hover .ui-icon-chevron-right,a:focus-visible .ui-icon-chevron-right{transform:
 html[data-theme="dark"] .ui-icon-chevron-right{color:#cfc9ff}
 html[data-theme="dark"] .button.primary .ui-icon-chevron-right{color:#fff}
 @media(prefers-reduced-motion:reduce){.ui-icon-chevron-right{transition:none}a:hover .ui-icon-chevron-right{transform:none}}
+
+/* Founder 2026-12-28 19:51 uni33 footer animations: desktop
+   campus narrower so buttons fit, Scholar wider than Premium,
+   mobile legal buttons under copyright with equal-height
+   animation columns, richer futuristic scenes, no wasted gaps. */
+.ub-anim-orbit{position:absolute;border:1.5px dashed color-mix(in srgb,#0e9f8a 45%,transparent);border-radius:50%;pointer-events:none;animation:ubOrbitSpin 14s linear infinite}
+.ub-anim-orbit.o1{width:74px;height:74px;left:50%;top:50%;margin:-37px 0 0 -37px}
+.ub-anim-orbit.o2{width:104px;height:104px;left:50%;top:50%;margin:-52px 0 0 -52px;border-color:color-mix(in srgb,#6c5ce7 35%,transparent);animation-duration:22s;animation-direction:reverse}
+.ub-anim-orbit::after{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;border-radius:50%;background:linear-gradient(145deg,#f2a900,#ff6b5e);box-shadow:0 0 10px rgb(242 169 0/.8)}
+@keyframes ubOrbitSpin{to{transform:rotate(360deg)}}
+.ub-campus-scene,.ub-legal-scene{position:relative;overflow:hidden}
+.ub-campus-tower{position:absolute;bottom:18px;width:26px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,rgb(108 92 231/.55),rgb(14 159 138/.45));animation:ubTowerGlow 3.6s ease-in-out infinite alternate}
+.ub-campus-tower.t1{left:12%;height:52px}.ub-campus-tower.t2{left:24%;height:76px;animation-delay:.7s}.ub-campus-tower.t3{right:14%;height:60px;animation-delay:1.3s}
+@keyframes ubTowerGlow{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+.ub-campus-path{position:absolute;left:8%;right:8%;bottom:14px;height:4px;border-radius:99px;background:repeating-linear-gradient(90deg,#f2a900 0 10px,transparent 10px 18px);animation:ubPathFlow 1.6s linear infinite}
+@keyframes ubPathFlow{to{background-position:18px 0}}
+.ub-footer-campus,.footer-bottom a.ub-legal-card{position:relative;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,#6c5ce7 12%,var(--ub-card,#fff)),color-mix(in srgb,#0e9f8a 14%,var(--ub-card,#fff)))}
+html[data-theme="dark"] .ub-footer-campus,html[data-theme="dark"] .footer-bottom a.ub-legal-card{background:linear-gradient(150deg,#23204d,#123a35)}
+.ub-footer-campus::after,.footer-bottom a.ub-legal-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/.20) 50%,transparent 65%);transform:translateX(-120%);animation:ubSheen 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes ubSheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.ub-legal-book,.ub-legal-gem,.ub-campus-book{animation:ubFloaty 3.2s ease-in-out infinite alternate}
+@keyframes ubFloaty{from{transform:translateY(2px)}to{transform:translateY(-4px)}}
+@media(min-width:761px){
+ .footer{grid-template-columns:minmax(300px,1.3fr) minmax(0,2.7fr);column-gap:28px}
+ .ub-footer-campus{flex-direction:row;align-items:stretch;padding:14px;gap:14px}
+ .ub-campus-scene{flex:0 0 42%;min-height:0}
+ .ub-campus-copy{flex:1;justify-content:center}
+ .ub-legal-stage{grid-template-columns:180px 150px 150px 1.5fr 1fr 104px}
+ .ub-legal-links-a{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+ .ub-legal-scholar{grid-column:4}.ub-legal-premium{grid-column:5}
+}
+@media(max-width:1100px) and (min-width:761px){
+ .footer{grid-template-columns:minmax(270px,1.2fr) minmax(0,2.6fr);column-gap:20px}
+ .ub-legal-stage{grid-template-columns:120px 118px 118px 1.5fr 1fr 104px;gap:9px}
+}
+@media(max-width:760px){
+ .ub-legal-stage{grid-template-columns:.92fr 1.08fr .92fr;gap:8px;align-items:stretch}
+ .ub-legal-col-a .ub-legal-links{margin-top:0;gap:7px}
+ .ub-legal-col-b .ub-legal-scholar{flex:1;height:100%;min-height:0}
+ .ub-legal-col-c .ub-legal-premium{flex:1;min-height:0}
+ .ub-legal-reserve{flex:none;min-height:80px}
+ .ub-anim-orbit.o1{width:56px;height:56px;margin:-28px 0 0 -28px}
+ .ub-anim-orbit.o2{width:80px;height:80px;margin:-40px 0 0 -40px}
+}
+@media(prefers-reduced-motion:reduce){.ub-anim-orbit,.ub-campus-tower,.ub-campus-path,.ub-legal-book,.ub-legal-gem,.ub-campus-book,.ub-footer-campus::after,.footer-bottom a.ub-legal-card::after{animation:none!important}}
+@media(min-width:761px){
+ .footer-bottom a.ub-legal-premium{flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:10px 8px}
+ .ub-legal-premium .ub-legal-scene{width:42px;height:42px}
+ .ub-legal-premium .ub-legal-gem{width:36px;height:36px}
+ .ub-legal-premium .ub-legal-card-copy{align-items:center}
+ .ub-legal-premium .ub-legal-card-copy strong{font-size:14px;white-space:nowrap}
+ .ub-campus-tower.t1{height:90px}.ub-campus-tower.t2{height:130px}.ub-campus-tower.t3{height:105px}
+}
+@media(max-width:760px){
+ .ub-legal-col-b .ub-legal-scene{width:66px;height:66px}
+ .ub-legal-col-b .ub-legal-book{width:54px;height:54px;border-radius:16px}
+ .ub-legal-col-b .ub-legal-book svg{width:30px;height:30px}
+ .ub-legal-col-c .ub-legal-scene{width:52px;height:52px}
+}
