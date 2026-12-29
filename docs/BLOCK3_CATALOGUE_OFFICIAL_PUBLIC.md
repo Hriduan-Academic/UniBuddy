@@ -287,3 +287,30 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   171 programs pending official lists, 200 partial. Block 3 is not
   done; largest pending IUB 46, BRAC 25, Daffodil 15.
 - NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
+
+## Increment 7 (uni115, 2026-12-29)
+
+- Founder structure order 17:34 re-verified before this increment: Listed
+  Institutions dead-ends at course lists (via=listed removes folder wording,
+  no file/folder/database link), files/folders/database only through
+  Academic Catalogue and Faculties for the student's own institution.
+  tests/listed-institutions-check.cjs 684/684, folder-tree 94/94.
+  Live uni114 verified on Vercel, Cloudflare Pages and GitHub Pages
+  (12,856, Listed Institutions, sitemap 25, robots 200 all hosts).
+- Integrated 1,225 official courses across 28 programs, official source on
+  every course, status partial: Uttara 234 in 5 programs from official
+  uttara.ac.bd (homepage-authorised domain alongside
+  uttarauniversity.edu.bd; Civil diploma-holder list is the shared BSc
+  catalogue minus the 9 officially exempted courses), UIU 540 in 7
+  (all UIU pending cleared), East West 156 in 4 (MBM from official 2015
+  Graduate Handbook, no newer official list found), NSU 100 in 7
+  (several from the official offered-courses list, not complete curricula),
+  IUBAT 86 in 2, IUT IPE 92, AUST 17 in 2 (official lab/sessional lists
+  only; full syllabi are embedded via an external drive, not extracted).
+  Placeholder electives excluded, codes deduplicated, nothing invented,
+  no unofficial copies. Asian and Green researched: no official
+  code+title lists published, all stay pending.
+- Counts now 14 catalogue institutions, 75, 213, 396, 14,081 courses,
+  143 programs pending official lists, 228 partial. Block 3 is not done;
+  largest pending IUB 46, BRAC 25, Daffodil 15, MIST 11.
+- NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
