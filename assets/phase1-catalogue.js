@@ -54,7 +54,7 @@
     el.append(top, node('h2', x.c.title || x.c.name || 'Course title pending official import'), node('p', x.p.name), node('p', x.p.facultyName),
       node('p', `${x.p.department || 'Department pending'} · ${semesterLabel(x.semester)}`, 'course-meta'));
     const credits = x.c.credits ?? x.c.credit;
-    if (credits !== undefined && credits !== null && credits !== '') el.append(node('p', `${credits} credits · authority verification pending`, 'course-meta'));
+    if (credits !== undefined && credits !== null && credits !== '') el.append(node('p', `${credits} credits · independent catalogue, not university-confirmed`, 'course-meta'));
     el.append(anchor('View course ›', x.href, 'card-link'));
     if (x.sourceUrl) { const src = anchor('Official source ↗', x.sourceUrl, 'card-link course-source'); src.target = '_blank'; src.rel = 'noopener noreferrer'; el.append(src); }
     return el;
@@ -124,7 +124,7 @@
       const grid = $('courseGrid'); grid.replaceChildren();
       matches.slice((page - 1) * size, page * size).forEach(x => grid.append(courseCard(x)));
       if (!matches.length) grid.append(node('p', 'No courses match these filters. Try another university, department or search.', 'panel'));
-      $('courseCount').textContent = `${matches.length.toLocaleString()} course records · ${courses.length.toLocaleString()} listed across all universities · official-source listed · authority verification pending`;
+      $('courseCount').textContent = `${matches.length.toLocaleString()} course records · ${courses.length.toLocaleString()} listed across all universities · official-source listed · independent catalogue, not university-confirmed`;
       $('pageLabel').textContent = `Page ${page} of ${max}`;
       $('prevPage').disabled = page === 1;
       $('nextPage').disabled = page === max;
@@ -164,7 +164,7 @@
       root.append(heading);
       const list = aiubCourses.filter(x => x.p.id === p.id).map(x => ({ ...x, href: aiubUrl(x), sourceUrl: '' }));
       root.append(node('h2', `Course records (${list.length})`));
-      if (!list.length) root.append(node('p', 'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. Authority verification is pending.', 'panel ub-empty-message'));
+      if (!list.length) root.append(node('p', 'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. UniBuddy catalogue is independent and not university-confirmed.', 'panel ub-empty-message'));
       else {
         const tools=node('div',undefined,'panel ub-course-tools');
         const mk=(label,options)=>{const l=node('label',label);const sel=document.createElement('select');options.forEach(([v,t])=>{const o=node('option',t);o.value=v;sel.append(o);});l.append(sel);tools.append(l);return sel;};

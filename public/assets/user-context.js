@@ -3,7 +3,7 @@
    One model drives every relevant page: university, faculty, department,
    degree program, role, scope. Preview selection only: accounts are not
    connected, no real personal data, nothing is sent. Catalogue data is
-   the single source; unknown data stays authority-verification pending. */
+   the single source; unknown data stays independent catalogue, not university-confirmed. */
 (() => {
   const KEY = 'ub-preview-context';
   const unis = window.UniBuddy_UNIVERSITIES || [];
@@ -46,7 +46,7 @@
   const roleSections = {
     student: 'Your courses, Mid and Final library, uploads, community and Buddy, organised for your degree.',
     teacher: 'My Courses, faculty upload lane and class sections for the courses you teach.',
-    alumni: 'Alumni warmth, mentoring and career sections, connected to your university.',
+    alumni: 'Alumni warmth, mentoring and career sections, connected with your university community inside UniBuddy.',
     admin: 'Admin structure only. No real admin access; MFA and audit required at launch.',
     basic: 'Basic user structure: browse and search sections without a university role yet.'
   };

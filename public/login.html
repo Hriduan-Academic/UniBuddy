@@ -124,7 +124,7 @@
      Welcome to UniBuddy
     </h1>
     <p>
-     Sign in or create an account. University membership and privileges are granted only after trusted verification.
+     Sign in or create your own UniBuddy account with your university edu mail only. UniBuddy is independent and is not connected to any university server, database or login system. University membership and privileges are granted only after verification inside UniBuddy.
     </p>
    </section>
    <section class="wrap content-area">
@@ -146,7 +146,7 @@
        <input autocomplete="name" id="authFullName" disabled="" maxlength="120" name="name" placeholder="Your name"/>
       </div>
       <label for="authEmail">
-       University or personal email
+       University edu mail only
       </label>
       <input autocomplete="email" id="authEmail" disabled="" name="email" placeholder="you@example.edu" required="" type="email"/>
       <label for="authPassword">
@@ -168,7 +168,7 @@
        Request university access
       </h2>
       <p id="membershipStatus">
-       Your account does not yet have an approved university membership. Request access to a verified university; a trusted reviewer must approve it.
+       Your account does not yet have an approved university membership. Request access to your university space in UniBuddy; a UniBuddy reviewer must approve it.
       </p>
       <form id="membershipRequestForm">
        <label for="requestUniversity">
@@ -176,7 +176,7 @@
        </label>
        <select disabled="" id="requestUniversity" required="">
         <option value="">
-         No verified universities loaded
+         No university spaces loaded yet
         </option>
        </select>
        <label for="requestedRole">
@@ -193,7 +193,7 @@
          Alumni
         </option>
        </select>
-       <p>Use a confirmed university email. Teacher and alumni requests require independent authority review; submitting this form never grants a role. Alumni without an eligible university email cannot yet use this route.</p>
+       <p>Use a confirmed university edu mail. Personal email cannot be used to log in. Teacher and alumni requests are reviewed inside UniBuddy; submitting this form never grants a role. Alumni without an eligible university edu mail cannot use this route.</p>
        <label for="requestFaculty">Faculty</label>
        <select id="requestFaculty" required disabled><option value="">Choose university first</option></select>
        <label for="requestDepartment">Department</label>
@@ -220,7 +220,7 @@
    <section class="wrap content-area" aria-labelledby="account-journey">
     <h2 id="account-journey">How accounts will work</h2>
     <ol class="ub-steps">
-     <li><strong>Verify your university email.</strong> Students and teachers normally use their university email. Alumni may use approved alternative evidence.</li>
+     <li><strong>Verify your university edu mail inside UniBuddy.</strong> Students, teachers and alumni log in with an eligible university edu mail only. Personal email is not accepted for login.</li>
      <li><strong>Set your password and profile.</strong> Account type, university, faculty, department, degree programme and study years.</li>
      <li><strong>Request university access.</strong> Membership and role are approved by a trusted reviewer. Submitting a form never grants access by itself.</li>
      <li><strong>Use your own university library.</strong> Course files stay inside your university. Community scope follows My university, Nationwide or Worldwide rules.</li>

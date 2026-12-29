@@ -66,4 +66,23 @@ function adminAllows(session, action) {
   return { allowed: true };
 }
 
-module.exports = { restoreSession, membershipAllows, profileAccess, buildExport, deletionRequest, adminAllows, redactExport };
+
+// Edu-mail-only login (founder 2026-12-29): UniBuddy own accounts, never a
+// university server, database or login connection. Eligible means the
+// address domain is an education domain (.edu or .edu.<country>) recorded
+// in the UniBuddy catalogue for the claimed university, or a subdomain of
+// it. Personal email and unrecorded edu-looking domains are denied.
+const EDU_DOMAIN = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.edu(\.[a-z]{2})?$/;
+function eduMailEligibility(email, recordedDomains) {
+  const value = String(email ?? '').trim().toLowerCase();
+  const parts = value.split('@');
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return { eligible: false, reason: 'invalid_email' };
+  const domain = parts[1];
+  if (!EDU_DOMAIN.test(domain)) return { eligible: false, reason: 'not_edu_mail' };
+  const recorded = (recordedDomains || []).map(d => String(d).trim().toLowerCase()).filter(d => EDU_DOMAIN.test(d));
+  const match = recorded.find(d => domain === d || domain.endsWith('.' + d));
+  if (!match) return { eligible: false, reason: 'domain_not_recorded_for_university' };
+  return { eligible: true, domain, recordedDomain: match };
+}
+
+module.exports = { restoreSession, membershipAllows, profileAccess, buildExport, deletionRequest, adminAllows, redactExport, eduMailEligibility };

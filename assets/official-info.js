@@ -20,7 +20,7 @@
   try{ownId=JSON.parse(localStorage.getItem('ub-preview-context')||'{}').universityId||'aiub';}catch{}
   const ownName=(universities.find(u=>uniId(u)===ownId)||{}).name||DATA.universities[ownId]?.name||'Your university';
   const select={value:ownId};
-  const note = el('p','Showing '+ownName+' only, based on your university information. Other universities are never shown. Official sources checked 29 December 2026. Authority verification is pending.');
+  const note = el('p','Showing '+ownName+' only, based on your university information. Other universities are never shown. Official sources checked 29 December 2026. UniBuddy catalogue is independent and not university-confirmed.');
   tools.append(note);
   const grid = el('div', undefined, 'ub-official-grid');
   root.replaceChildren(tools,grid);

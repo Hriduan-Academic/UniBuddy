@@ -32,7 +32,7 @@ assert.match(catalogueJs, /Department mapping pending/);
 assert.match(catalogueJs, /listed across all universities/);
 const hierarchy = read('assets/hierarchy.js');
 assert.match(hierarchy, /Search courses in this degree/);
-assert.match(hierarchy, /courses listed · authority verification pending/);
+assert.match(hierarchy, /courses listed · independent catalogue, not university-confirmed/);
 const ai = read('ai.html');
 assert.match(ai, /ub-buddy-shell/);
 assert.match(ai, /ub-buddy-rail/);

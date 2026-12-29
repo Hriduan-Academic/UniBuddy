@@ -73,16 +73,16 @@
               if (pr.id === 'bsc-eee' && !(pr.semesters || []).length && window.UniBuddy_EEE) crs += window.UniBuddy_EEE.courses.length + (window.UniBuddy_EEE.electives || []).length;
             });
           });
-          return `${(cat?.faculties || []).length} faculties · ${dept} departments · ${prog} programs · ${crs.toLocaleString()} courses listed from official university pages · authority verification pending`;
+          return `${(cat?.faculties || []).length} faculties · ${dept} departments · ${prog} programs · ${crs.toLocaleString()} courses listed from official university pages · independent catalogue, not university-confirmed`;
         };
         const detail = i === 0
           ? aiubDetail()
           : hasData
-            ? `${c.faculties} ${unitPlural((item.faculties || []).map(f => f.name))} · ${c.departments} departments · ${c.programs} programs · ${c.courses} courses listed from official university pages · authority verification pending`
+            ? `${c.faculties} ${unitPlural((item.faculties || []).map(f => f.name))} · ${c.departments} departments · ${c.programs} programs · ${c.courses} courses listed from official university pages · independent catalogue, not university-confirmed`
             : 'Structure only · official catalogue not imported yet';
         const href = i === 0 ? U : (hasData ? `${U}?university=${encodeURIComponent(uniId(item))}` : null);
         const cardEl = card(item.name, detail, href, hasData || i === 0 ? 'Browse ' + (i === 0 ? 'faculties' : unitPlural((item.faculties || []).map(f => f.name))) : null, undefined, uniId(item) || 'aiub');
-        cardEl.append(el('span', (hasData || i === 0) ? 'Authority verification pending' : 'Official import pending', 'badge'));
+        cardEl.append(el('span', (hasData || i === 0) ? 'Independent catalogue' : 'Official import pending', 'badge'));
         u.append(cardEl);
       });
       const count = document.getElementById('universityCount');
@@ -128,7 +128,7 @@
 
     const sourceNote = sourceUrl => {
       if (!sourceUrl) return;
-      const p = el('p', 'Listed from the official university website · authority verification pending. ', 'panel');
+      const p = el('p', 'Listed from the official university website · independent catalogue, not university-confirmed. ', 'panel');
       const a = link('Official source ↗', sourceUrl);
       a.target = '_blank'; a.rel = 'noopener noreferrer';
       p.append(a);
@@ -144,7 +144,7 @@
         const cc = (f.programs || []).reduce((n, p) => n + (p.courses || []).length, 0) +
           (f.departments || []).reduce((n, d) => n + (d.programs || []).reduce((m, p) => m + (p.courses || []).length, 0), 0);
         grid.append(card(f.name,
-          `${dc} departments · ${pc} programs · ${cc} courses listed · authority verification pending`,
+          `${dc} departments · ${pc} programs · ${cc} courses listed · independent catalogue, not university-confirmed`,
           `${base}&faculty=${i}`, 'Browse departments', unitType(f.name), uniParam, f.name));
       });
       if (!(uni.faculties || []).length) {
@@ -154,12 +154,12 @@
       sourceNote(faculty.source_url);
       (faculty.departments || []).forEach((d, i) => {
         grid.append(card(d.name,
-          `${(d.programs || []).length} programs · ${(d.programs || []).reduce((n, p) => n + (p.courses || []).length, 0)} courses listed · authority verification pending`,
+          `${(d.programs || []).length} programs · ${(d.programs || []).reduce((n, p) => n + (p.courses || []).length, 0)} courses listed · independent catalogue, not university-confirmed`,
           `${base}&faculty=${fi}&department=${i}`, 'Browse degrees', 'Department', uniParam, faculty.name));
       });
       (faculty.programs || []).forEach((p, i) => {
         grid.append(card(p.name,
-          `${p.level || 'Program'} · department mapping pending · ${(p.courses || []).length} courses listed · authority verification pending`,
+          `${p.level || 'Program'} · department mapping pending · ${(p.courses || []).length} courses listed · independent catalogue, not university-confirmed`,
           `${base}&faculty=${fi}&department=none&program=${i}`, 'View degree and courses', 'Degree', uniParam, faculty.name));
       });
       if (!(faculty.departments || []).length && !(faculty.programs || []).length) {
@@ -169,7 +169,7 @@
       sourceNote(dept ? dept.source_url : faculty.source_url);
       programList.forEach((p, i) => {
         const detail = (p.courses || []).length
-          ? `${p.level || 'Program'} · ${p.courses.length} courses listed from official pages · authority verification pending`
+          ? `${p.level || 'Program'} · ${p.courses.length} courses listed from official pages · independent catalogue, not university-confirmed`
           : `${p.level || 'Program'} · course list pending official curriculum import`;
         grid.append(card(p.name, detail,
           `${base}&faculty=${fi}&department=${di}&program=${i}`, 'View degree and courses', 'Degree', uniParam, faculty.name));
@@ -229,14 +229,14 @@
             grid.append(c);
           });
           if (!matches.length) grid.append(el('p', 'No courses match this search in this degree.', 'panel ub-empty-message'));
-          count.textContent = matches.length + ' of ' + allCourses.length + ' courses listed from official pages · authority verification pending';
+          count.textContent = matches.length + ' of ' + allCourses.length + ' courses listed from official pages · independent catalogue, not university-confirmed';
         };
         search.addEventListener('input', renderCourses);
         sem.addEventListener('change', renderCourses); sort.addEventListener('change', renderCourses); credit.addEventListener('change', renderCourses);
         renderCourses();
       } else {
         grid.append(el('p',
-          'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. Authority verification is pending.',
+          'Course list pending official curriculum import. No courses are shown until they are listed from the official university website. UniBuddy catalogue is independent and not university-confirmed.',
           'panel ub-empty-message'));
       }
     }

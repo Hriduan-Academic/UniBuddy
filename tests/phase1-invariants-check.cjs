@@ -150,7 +150,7 @@ for (const f of ['index.html', 'courses.html', 'library.html', 'community.html',
 
 // 15. Layered composition + creator (founder 2026-12-28 07:14)
 for (const role of ['admin', 'basic']) ok(ctxJs.includes(role), `context role ${role}`);
-ok(ctxJs.includes('ub-skin-accent') && ctxJs.includes('authority-verification pending'), 'university skin fallback labelled');
+ok(ctxJs.includes('ub-skin-accent') && ctxJs.includes('independent catalogue, not university-confirmed'), 'university skin fallback labelled');
 ok(ctxJs.includes('data-plan-section') && ctxJs.includes('plan'), 'plan layer');
 const earn = read('earn.html');
 for (const s of ['Overview', 'Content', 'Audience and community', 'Earnings', 'Monetisation criteria', 'Creator settings', 'No real money'])
