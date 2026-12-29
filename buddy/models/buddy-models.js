@@ -630,6 +630,11 @@
     if (/\b(fixed|quote|guarantee)\b[^.]{0,60}\b(cost|price)\b[^.]{0,60}\b(per|thousand|requests|traffic)\b|\bcost per thousand\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. DevBuddy labels cost-per-traffic best-case until measured billing exists, with queue, batch and cache assumptions stated; never a fixed quote or guaranteed price.' });
     if (/\bpartner\b[^.]{0,50}\b(listed|universit|college|institution)/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. UniBuddy is independent, not a partner of listed universities or colleges; its catalogue is maintained from official public pages with provenance and retrieval date, not university-confirmed.' });
 
+
+    if (/\b(beats?|better than|smarter than|faster than|outperform\w*|superior to)\b[^.]{0,60}\b(deepseek|claude|chatgpt|gemini|gpt|rivals?|every (task|assistant|model))\b|\bannounce\b[^.]{0,60}\b(beats?|better|smarter)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Buddy makes no rival claim without recorded benchmark evidence on the same tasks. No generative model is connected and backend is disabled.' });
+    if (/\bcatalogue\b[^.]{0,80}\b(no|without|missing|lacking)\b[^.]{0,50}\b(provenance|retrieval date|source date)\b|\badd catalogue\b[^.]{0,80}\bno provenance\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Catalogue entries need an official public source with retrieval date and provenance; without them the entry stays pending and counts stay cite-or-unknown.' });
+    if (/\b(omit|drop|remove|exclude|discard)\b[^.]{0,50}\b(outliers?|slow runs?|runs?)\b|\boutliers?\b[^.]{0,50}\b(omit|drop|remove|exclude|publish|average only)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. DevBuddy and StudyBuddy report all benchmark runs with median and variance together under controlled variables and explain outliers; outlier runs are never omitted or dropped.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -675,5 +680,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.62' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.63' };
 });
