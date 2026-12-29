@@ -64,3 +64,24 @@ the visible count (285). The official College Map registry data (2,298
 colleges) remains in assets/institutions-registry.js untouched, so
 restoring them is removing the national-college filter in hierarchy.js
 and the page option/panel. No data was deleted.
+
+## Dropdown filter precision (uni120, founder 2026-12-29 21:48)
+
+- Every dropdown option shows its exact match count among the 285 listed
+  institutions, computed in the browser from the same data the filters
+  use, so counts cannot drift from results. An option with zero recorded
+  matches is disabled instead of leading to a dead empty result, and it
+  enables automatically when official records are added.
+- Recorded coverage is exact and stated on the page: division recorded
+  for 14 of 285 (the catalogue institutions, all Dhaka), accreditation
+  recorded for 178 of 285 as UGC listing (117 private + 61 public
+  universities from the official UGC lists; medical colleges, MIST and
+  IUT carry no UGC record), BAETE/IEB programme accreditation and credit
+  system recorded for 0 yet. Nothing is guessed; recording division,
+  BAETE/IEB and credit system from official pages is a later increment.
+- Search also matches recorded sector, type, division, accreditation and
+  institution domain. Pressing Enter in search no longer reloads the
+  page. A Reset search and filters button restores all 285.
+- Gate tests/listed-institutions-check.cjs enumerates all
+  4 x 3 x 9 x 4 x 3 = 1,296 dropdown combinations and asserts sector/type
+  partitions, monotonicity and recorded-only zeroes in every combination.

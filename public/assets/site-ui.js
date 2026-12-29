@@ -129,7 +129,11 @@
       const above = Math.max(0, rect.top - 12);
       const showAbove = below < 240 && above > below;
       const maxH = Math.max(120, Math.min(320, showAbove ? above : below));
-      const width = Math.min(window.innerWidth - 24, Math.max(rect.width, 220));
+      // Uni120: the option list CSS min-width is min(300px, 88vw); place
+      // with that real width or right-column lists clip off-screen on
+      // phone and tablet widths.
+      const width = Math.min(window.innerWidth - 24,
+        Math.max(rect.width, 220, Math.min(300, window.innerWidth * 0.88)));
       list.style.width = `${width}px`;
       list.style.maxHeight = `${maxH}px`;
       list.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - width - 12))}px`;

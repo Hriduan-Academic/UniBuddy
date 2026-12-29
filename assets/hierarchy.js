@@ -55,7 +55,8 @@
   if (u) {
     const meta = window.UniBuddy_INSTITUTIONS_META || {};
     const searchText = item => {
-      const parts = [item.name];
+      const m = meta[uniId(item)] || {};
+      const parts = [item.name, m.sector, m.type, m.division, ...(m.accreditations || [])];
       (item.faculties || []).forEach(f => {
         parts.push(f.name);
         (f.programs || []).forEach(pr => { parts.push(pr.name); (pr.courses || []).forEach(c => parts.push(c.code, c.title)); });
@@ -111,8 +112,10 @@
       const registry = (window.UniBuddy_INSTITUTIONS_REGISTRY || []).filter(entry =>
         entry.type !== 'national-college' &&
         (!sector || entry.sector === sector) && (!type || entry.type === type) &&
-        (!division || entry.division === division) && !accreditation && !credit &&
-        [entry.name, entry.district, entry.division, entry.nuCode, entry.eiin]
+        (!division || entry.division === division) &&
+        (!accreditation || (entry.accreditations || []).includes(accreditation)) &&
+        (!credit || entry.credit === credit) &&
+        [entry.name, entry.domain, entry.sector, entry.type, entry.district, entry.division, entry.nuCode, entry.eiin, ...(entry.accreditations || [])]
           .filter(Boolean).join(' ').toLocaleLowerCase().includes(query));
       // Render cap keeps phones fast; search and filters reach every entry.
       registry.slice(0, 400).forEach(entry => {
@@ -128,13 +131,72 @@
       const shown = matches.length + registry.length;
       const total = universities.length + (window.UniBuddy_INSTITUTIONS_REGISTRY || []).filter(entry => entry.type !== 'national-college').length;
       const count = document.getElementById('universityCount');
+      const coverage = division
+        ? ` Division is recorded for ${divisionRecorded} of ${total} listed institutions, so institutions without a recorded division do not appear under a division filter.`
+        : accreditation
+          ? ` Accreditation is recorded for ${accreditationRecorded} of ${total} listed institutions (UGC-listed universities); BAETE and IEB programme accreditation is not recorded yet.`
+          : credit
+            ? ` Credit system is recorded for ${creditRecorded} of ${total} listed institutions.`
+            : '';
       if (count) count.textContent = shown
-        ? `Showing ${shown} of ${total} listed institutions (117 private and 61 public universities, 105 medical colleges, plus MIST and IUT)${registry.length > 400 ? '; first 400 cards shown, search or filter to narrow' : ''}. Course lists only here; files open through Academic Catalogue and Faculties for your own institution.`
-        : 'No listed institution matches. Division, accreditation and credit details show only when recorded from official public sources.';
+        ? `Showing ${shown} of ${total} listed institutions (117 private and 61 public universities, 105 medical colleges, plus MIST and IUT)${registry.length > 400 ? '; first 400 cards shown, search or filter to narrow' : ''}. Course lists only here; files open through Academic Catalogue and Faculties for your own institution.${coverage}`
+        : 'No listed institution matches this combination. Division, accreditation and credit details show only when recorded from official public sources, never guessed.' + coverage;
       if (!shown) u.append(el('p', 'No listed institution matches this search and filter combination. Try clearing a filter.', 'panel ub-empty-message'));
     };
+    // Founder 2026-12-29 21:48 (uni120): every dropdown option shows its
+    // exact match count computed from the same data the filters use, and
+    // an option with zero recorded matches is disabled instead of leading
+    // to a dead empty result. Division is recorded only for the 14
+    // catalogue institutions, accreditation only as UGC listing for the
+    // 178 UGC-listed universities, credit system is not recorded yet;
+    // options enable automatically when official records are added.
+    const visibleRegistry = (window.UniBuddy_INSTITUTIONS_REGISTRY || [])
+      .filter(entry => entry.type !== 'national-college');
+    const filterRows = [
+      ...universities.map(item => meta[uniId(item)] || {}),
+      ...visibleRegistry
+    ];
+    const divisionRecorded = filterRows.filter(r => r.division).length;
+    const accreditationRecorded = filterRows.filter(r => (r.accreditations || []).length).length;
+    const creditRecorded = filterRows.filter(r => r.credit).length;
+    const optionCount = (key, value) => filterRows.filter(r =>
+      key === 'accreditations' ? (r.accreditations || []).includes(value) : r[key] === value).length;
+    [['institutionSector', 'sector'], ['institutionType', 'type'],
+     ['institutionDivision', 'division'], ['institutionAccreditation', 'accreditations'],
+     ['institutionCredit', 'credit']].forEach(([id, key]) => {
+      const select = document.getElementById(id);
+      if (!select) return;
+      [...select.options].forEach(option => {
+        // Pin the value first: an option without a value attribute takes
+        // its text as value, so annotating the text would change it.
+        if (!option.hasAttribute('value')) option.value = option.textContent.trim();
+        if (!option.value) { option.textContent = `${option.textContent.trim()} (${filterRows.length})`; return; }
+        const n = optionCount(key, option.value);
+        option.textContent = `${option.textContent.trim()} (${n})`;
+        option.disabled = n === 0;
+      });
+    });
+    const filterNote = document.getElementById('institutionFilterNote');
+    if (filterNote) filterNote.textContent =
+      `Option counts are exact matches among the ${filterRows.length} listed institutions. ` +
+      `Division is recorded for ${divisionRecorded} and accreditation for ${accreditationRecorded} ` +
+      `(UGC-listed universities) from official public sources; credit system is recorded for ` +
+      `${creditRecorded} yet, so its options stay disabled until official records are added. ` +
+      'Nothing is guessed.';
     renderUniversities('');
     const rerender = () => renderUniversities(document.getElementById('universitySearch')?.value.trim().toLocaleLowerCase() || '');
+    document.querySelector('.ub-search-form')?.addEventListener('submit', event => {
+      event.preventDefault(); rerender();
+    });
+    document.getElementById('institutionReset')?.addEventListener('click', () => {
+      const search = document.getElementById('universitySearch');
+      if (search) search.value = '';
+      ['institutionSector','institutionType','institutionDivision','institutionAccreditation','institutionCredit']
+        .forEach(id => { const select = document.getElementById(id); if (select) select.value = ''; });
+      rerender();
+      document.querySelectorAll('.ub-filter-row select').forEach(select =>
+        select.dispatchEvent(new Event('change', { bubbles: true })));
+    });
     document.getElementById('universitySearch')?.addEventListener('input', rerender);
     ['institutionSector','institutionType','institutionDivision','institutionAccreditation','institutionCredit']
       .forEach(id => document.getElementById(id)?.addEventListener('change', rerender));

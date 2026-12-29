@@ -2125,3 +2125,7 @@ html[data-theme=dark] .ub-path-steps li{background:#26263d;color:#e0e7ff}
 @media(max-width:900px){.ub-search-form .ub-filter-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.ub-search-form{padding:16px}.ub-search-form .ub-filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.ub-search-form .ub-filter-row label:last-child{grid-column:1/-1}}
 .ub-search-form .ub-filter-row .ub-select{width:100%;min-width:0}.ub-search-form .ub-filter-row .ub-select-trigger{min-height:44px;white-space:nowrap}.ub-search-form .ub-filter-row .ub-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* Uni120: filter dropdown lists stay inside the viewport at tablet width;
+   the global 300px min-width overflowed the placed list. */
+.ub-select-options.ub-select-portal{max-width:calc(100vw - 24px)}
