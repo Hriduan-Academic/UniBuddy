@@ -11,7 +11,7 @@ const footerCols = {
     ['Citations','cite'],['Listed Institutions','universities'],['Faculties','faculties'],
     ['Academic catalogue','academic'],['Exam mode','exam-mode']],
   You: [['Dashboard','dashboard'],['Saved','saved'],['My requests','request-board'],
-    ['Create','earn#create'],['UniStudio','earn'],['Notifications','notifications'],
+    ['Create','create-video'],['UniStudio','earn'],['Notifications','notifications'],
     ['Profile','profile'],['Account','login'],['Settings','settings']],
   UniVerse: [['UniVerse','community'],['UniChat','messages'],['Videos','videos'],
     ['Events','events'],['Alumni and mentors','alumni'],['Ask Buddy','ai']],
@@ -53,7 +53,7 @@ for (const prefix of ['', 'public/']) {
       ['UniScholar','scholar','scholarimg'],['Citations','cite','cite'],['Listed Institutions','universities','uni'],
       ['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']],
     You: [['Dashboard','dashboard','dash'],['Saved','saved','save'],['My requests','request-board','inbox'],
-      ['Create','earn#create','upload'],['UniStudio','earn','uniforgeimg'],['Notifications','notifications','notificationsimg'],
+      ['Create','create-video','createimg'],['UniStudio','earn','uniforgeimg'],['Notifications','notifications','notificationsimg'],
       ['Profile','profile','user'],['Account','login','accountimg'],['Settings','settings','gear']],
     UniVerse: [['UniVerse','community','universeimg'],['UniChat','messages','unichatimg'],['Videos','videos','video'],
       ['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Ask Buddy','ai','buddyimg']],
@@ -84,4 +84,26 @@ for (const prefix of ['', 'public/']) {
     ok(new Set(icons).size === icons.length, `${prefix}${col} icons all distinct`);
   }
 }
+
+// Founder footer Create order: header, footer and drawer Create share
+// one destination (create-video) and one icon, on every page.
+for (const prefix of ['', 'public/']) {
+  const js = fs.readFileSync(prefix + 'assets/site-ui.js', 'utf8');
+  ok(js.includes("create.href = 'create-video'"), `${prefix}header Create destination create-video`);
+  ok(js.includes("['Create','create-video','createimg']"), `${prefix}drawer Create matches header destination`);
+  ok(js.includes("'create-video':'createimg'"), `${prefix}footer Create matches header destination`);
+  ok((js.match(/assets\/brand\/create-icon\.svg\?v=20261229-uni77/g) || []).length >= 3,
+    `${prefix}header footer drawer share the Create icon`);
+  ok(!js.includes("['Create','earn#create'") && !js.includes("'earn#create':'upload'"),
+    `${prefix}no stale Create destination in site-ui`);
+  for (const page of glob(prefix || '.').filter(f => f.endsWith('.html'))) {
+    const html = fs.readFileSync(prefix + page, 'utf8');
+    ok(!html.includes('<a href="earn#create">Create</a>'), `${prefix}${page} footer Create not earn#create`);
+    ok(!/<a href="help">\s*Help\s*<\/a>\s*<a href="earn#create">\s*Create\s*<\/a>/.test(html),
+      `${prefix}${page} menu Create not earn#create`);
+    if (html.includes('site-ui.js')) ok(html.includes('site-ui.js?v=20261230-uni118'),
+      `${prefix}${page} site-ui cache-bust uni118`);
+  }
+}
+
 console.log(`footer-drawer-check PASS ${n}/${n}`);

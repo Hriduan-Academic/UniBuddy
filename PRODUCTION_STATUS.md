@@ -1,3 +1,7 @@
+## 2026-12-30 Uni118 founder footer Create consistency
+- Footer Create and side-menu Create now go to create-video, the exact header Create destination, with the same Create icon, on every page root and public. Static footer and menu links, drawer group, footer icon map and UniStudio insert anchor updated; site-ui cache-bust uni118. UniStudio internal Create toggle and Upload shortcut unchanged. Counts unchanged 14, 75, 213, 396, 14,484 courses, 115 pending, 256 partial. Block 3 not done, IUB lane ready next.
+- NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED. Checker retest uni118 owed, founder real-phone acceptance still needed. Next: continue Block 3, then Blocks 4 to 8.
+
 ## 2026-12-29 Uni117 new 72-hour run Block 3 increment 9
 - Catalogue increment 9: 182 official courses integrated across 18 programs (BRAC 107 in 14, Daffodil 13 in 2, IUBAT MPH 29, MIST M.Arch. 33), official source on every course, status partial, caveats in docs/BLOCK3_CATALOGUE_OFFICIAL_PUBLIC.md. Faculty-profile-only evidence for BRAC EEE, Architecture, Biotechnology and Daffodil English was not integrated as program curricula. Counts 14, 75, 213, 396, 14,484 courses, 115 pending, 256 partial. Block 3 not done, largest pending IUB 40, Daffodil 13, MIST 10, BRAC 9.
 - NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED. Checker retest uni109 to uni117 owed, founder real-phone acceptance still needed. Next: continue Block 3, then Blocks 4 to 8.
