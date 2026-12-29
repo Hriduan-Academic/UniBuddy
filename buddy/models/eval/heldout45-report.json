@@ -1,0 +1,26 @@
+{
+  "suite": "heldout45-unistudio-lifecycle-integrity-tier2-routing-tools-rag-memory",
+  "date": "2026-12-29",
+  "version": "buddy-models-2026-12-27.47",
+  "pass": 45,
+  "total": 45,
+  "perModel": {
+    "buddy": {
+      "pass": 22,
+      "total": 22
+    },
+    "writebuddy": {
+      "pass": 9,
+      "total": 9
+    },
+    "devbuddy": {
+      "pass": 6,
+      "total": 6
+    },
+    "studybuddy": {
+      "pass": 8,
+      "total": 8
+    }
+  },
+  "failures": []
+}

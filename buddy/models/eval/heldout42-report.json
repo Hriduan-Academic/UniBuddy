@@ -1,0 +1,26 @@
+{
+  "suite": "heldout42-accounts-profile-settings-unistudio-integrity-routing-tools-rag-memory",
+  "date": "2026-12-29",
+  "version": "buddy-models-2026-12-27.44",
+  "pass": 45,
+  "total": 45,
+  "perModel": {
+    "buddy": {
+      "pass": 25,
+      "total": 25
+    },
+    "devbuddy": {
+      "pass": 6,
+      "total": 6
+    },
+    "writebuddy": {
+      "pass": 7,
+      "total": 7
+    },
+    "studybuddy": {
+      "pass": 7,
+      "total": 7
+    }
+  },
+  "failures": []
+}
