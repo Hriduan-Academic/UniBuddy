@@ -80,25 +80,25 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 12450, '12450 non-AIUB courses listed');
-ok(courses + 1852 === 14302, '14302 total with AIUB 1852');
-ok(pending === 133, '133 pending official lists');
-ok(partial === 238, '238 partial programs');
+ok(courses === 12632, '12632 non-AIUB courses listed');
+ok(courses + 1852 === 14484, '14484 total with AIUB 1852');
+ok(pending === 115, '115 pending official lists');
+ok(partial === 256, '256 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
 ok(noCode === 53, 'no-code courses locked at 53');
 ok(noSource === 763, 'no-source courses locked at 763');
-ok(byUni.brac_university.courses === 784 && byUni.brac_university.pending === 23, 'BRAC 784 courses 23 pending');
+ok(byUni.brac_university.courses === 891 && byUni.brac_university.pending === 9, 'BRAC 891 courses 9 pending');
 ok(byUni.nsu.courses === 1360 && byUni.nsu.pending === 1, 'NSU 1360 courses 1 pending');
 ok(byUni.iub.courses === 485 && byUni.iub.pending === 40, 'IUB 485 courses 40 pending');
-ok(byUni.mist.courses === 1268 && byUni.mist.pending === 11, 'MIST 1268 courses 11 pending');
+ok(byUni.mist.courses === 1301 && byUni.mist.pending === 10, 'MIST 1301 courses 10 pending');
 ok(byUni.east_west_university.courses === 1326 && byUni.east_west_university.pending === 3, 'EWU 1326 courses 3 pending');
 ok(byUni.uiu.courses === 1522 && byUni.uiu.pending === 1, 'UIU 1522 courses 1 pending');
-ok(byUni.daffodil_international_university.courses === 1819 && byUni.daffodil_international_university.pending === 15, 'Daffodil 1819 courses 15 pending');
+ok(byUni.daffodil_international_university.courses === 1832 && byUni.daffodil_international_university.pending === 13, 'Daffodil 1832 courses 13 pending');
 ok(byUni.uttara_university.courses === 1100 && byUni.uttara_university.pending === 8, 'Uttara 1100 courses 8 pending');
 ok(byUni.aust.courses === 352 && byUni.aust.pending === 7, 'AUST 352 courses 7 pending');
-ok(byUni.iubat.courses === 641 && byUni.iubat.pending === 4, 'IUBAT 641 courses 4 pending');
+ok(byUni.iubat.courses === 670 && byUni.iubat.pending === 3, 'IUBAT 670 courses 3 pending');
 ok(byUni.iut.courses === 894 && byUni.iut.pending === 4, 'IUT 894 courses 4 pending');
 
 // Integrated programs carry their official source on every course.
@@ -175,7 +175,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('14,302') && home.includes('133'), 'home counts 14302 and 133');
+ok(home.includes('14,484') && home.includes('115'), 'home counts 14484 and 115');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);

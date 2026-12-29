@@ -348,3 +348,32 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   133 programs pending official lists, 238 partial. Block 3 is not done;
   largest pending IUB 40, BRAC 23, Daffodil 15.
 - NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
+
+## Increment 9 (uni117, 2026-12-29)
+
+- Integrated 182 official courses across 18 programs, official source on
+  every course, status partial: BRAC 107 in 14 (MS/MEngg EEE graduate
+  course pages, Mathematics and Physics department course offerings,
+  Disaster Management PDDM/CDM/PPDM, MS Applied Economics, MA English,
+  LLB and MS Biotechnology from the official BRAC Prospectus 2008 on
+  dspace.bracu.ac.bd, dated and not a verified current sequence, BSS
+  Economics course-sequence PDF, BSS Anthropology curriculum PDF, BA
+  English minor page), Daffodil 13 in 2 (BBS and BSS Journalism, Media
+  and Communication from official elearn category pages; BBS may be
+  discontinued or renamed, evidence 2022-2023), IUBAT MPH 29 from the
+  official curriculum PDF, MIST M.Arch. 33 from the official curriculum
+  PDF. Placeholder electives excluded, codes deduplicated, nothing
+  invented, no unofficial copies.
+- Researched and deliberately not integrated: BRAC B.Sc. EEE, B.Arch.
+  and B.Sc. Biotechnology and Daffodil BA English, where the only
+  official code and title evidence was individual faculty profile or
+  courses-taught pages, not a program curriculum. They stay pending.
+  Green, Uttara, Asian, AUST, IUT, East West, NSU BPH and UIU MDS
+  researched again: no official coded course list at or above the
+  five-course threshold, all stay pending with reasons recorded in the
+  run notes. IUB 40 remains the largest pending group, script-rendered
+  program pages and repository Green Book items are the main lead.
+- Counts now 14 catalogue institutions, 75, 213, 396, 14,484 courses,
+  115 programs pending official lists, 256 partial. Block 3 is not
+  done; largest pending IUB 40, Daffodil 13, MIST 10, BRAC 9.
+- NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
