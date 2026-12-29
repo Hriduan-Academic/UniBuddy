@@ -21,6 +21,6 @@ for(const base of [R,path.join(R,'public')]){
  ok(fac.includes('min-height:48px;font-size:16px'),'faculty search 48px 16px');
  // invariants preserved
  for(const n of ['Pulse','Sparks','Waves','Signals']) ok(fs.readFileSync(path.join(base,'community.html'),'utf8').includes(n),'format '+n);
- ok(idx.includes('6,366')||idx.includes('6366'),'counts present');
+ ok(idx.includes('7,877')||idx.includes('7877'),'counts present');
 }
 console.log(`block2-frontend ${pass}/${pass+fail}`);process.exit(fail?1:0);

@@ -63,7 +63,7 @@ for (const rel of ['assets/hierarchy.js','assets/phase1-catalogue.js','assets/of
   ok(js.includes('not university-confirmed'), `${rel} independent label`);
 }
 const home = read('index.html');
-for (const n of ['6,366','270']) ok(home.includes(n), `home count ${n} kept`);
+for (const n of ['7,877','252']) ok(home.includes(n), `home count ${n} kept`);
 ok(home.includes('Home') && home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive') && home.includes('Courses'), 'sequence names kept');
 const community = read('community.html');
 for (const f of ['Pulse','Sparks','Waves','Signals']) ok(community.includes(f), `UniVerse ${f} kept`);

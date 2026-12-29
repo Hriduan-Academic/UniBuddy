@@ -1,4 +1,4 @@
-# Block 3 catalogue official public completion — increment 1, uni109
+# Block 3 catalogue official public completion — increments 1-2, uni109-uni110
 
 Status: in progress, 29 December 2026. Block 3 is not done. This release
 integrates the first verified official lists, records academic email
@@ -7,16 +7,16 @@ visible and honest. NO-GO for real users stays: backend disabled, every
 feature flag false, 35 authenticated synthetic isolation cases NOT TESTED,
 no real login, upload, posting, messaging, payment or live Buddy claimed.
 
-## Counts after uni109
+## Counts after uni110
 
 - 14 universities, 75 faculties, schools and colleges, 213 departments,
   396 programs.
-- 6,366 courses listed: AIUB 1,852 plus 4,514 listed from official public
+- 7,877 courses listed: AIUB 1,852 plus 6,025 listed from official public
   pages for the other 13 universities.
-- 270 programs still pending an official public course list, down from
-  276. Pending means no courses are shown for that program. No course
+- 252 programs still pending an official public course list, down from
+  276 at increment 1 start and 270 after uni109. Pending means no courses are shown for that program. No course
   code, title, credit or semester was invented.
-- 101 non-AIUB programs list official courses as partial. Partial means
+- 119 non-AIUB programs list official courses as partial. Partial means
   official courses are listed; it does not claim the list is the complete
   current curriculum for every elective slot.
 
@@ -53,6 +53,49 @@ Official public sources only, source named on every course record:
 Per-university after uni109: BRAC 386 courses listed, 31 pending; NSU 364
 courses listed, 28 pending; IUB 77 courses listed, 52 pending.
 
+
+## Integrated in uni110, 1,511 courses, 18 programs
+
+Official public sources only, source named on every course record, status
+partial for every program below:
+
+- East West University, 636 courses, 8 programs, official program pages
+  on dev.ewubd.edu: CSE 84, EEE 56, Civil Engineering 96, Pharmacy 70,
+  Economics 117, English 41, Laws (Honours) 104, Genetic Engineering and
+  Biotechnology 68. Known source conflicts kept as printed, not merged:
+  English lists ENG courses only with no GED list printed; Law table
+  repeats near-duplicate titles under three code formats; CSE, Pharmacy
+  and GEB pages carry a second Curriculum Courses section with alternate
+  codes that was not merged; Economics header total conflicts with its
+  structure minimum.
+- UIU, 424 courses, 3 programs: BBA 225 from the official Spring 2021 to
+  Fall 2022 batch course summary on sobe.uiu.ac.bd (current-batch list
+  not printed, HRM 4368 printed with two title spellings and listed
+  once), BSEEE 114 and BSCE 85 from official curriculum PDFs on
+  uiu.ac.bd. UIU Data Science stays pending: its official course plan
+  prints codes and credits without course titles, and titles were not
+  invented. UIU Pharmacy, Economics and English pages print no course
+  list and stay pending.
+- Daffodil International University, 451 courses, 7 programs, official
+  program pages on webbackend.daffodilvarsity.edu.bd: BBA 35 named
+  courses (13 printed placeholder slots such as Open Elective and
+  Compulsory Major are not named courses and are not listed), Software
+  Engineering 85, EEE 97, Pharmacy 78, Law 48, Textile Engineering 73,
+  Public Health 35. Credit sums match page totals for BBA, Pharmacy,
+  Law, Textile and Public Health; SWE and EEE include all named
+  elective alternatives so their sums exceed program totals. Daffodil
+  English stays pending: no complete official list could be read.
+- AUST and Green University researched, nothing integrated: no complete
+  official course list could be read from aust.edu or green.edu.bd
+  public pages. AUST Architecture and CSE syllabus pages embed content
+  that page text does not expose; Green department pages print no
+  course lists. All 9 researched programs stay pending honestly.
+
+Per-university after uni110: East West 977 courses listed, 14 pending;
+UIU 553 courses listed, 11 pending; Daffodil 689 courses listed, 34
+pending. Largest pending groups now: IUB 52, Daffodil 34, BRAC 31,
+NSU 28, MIST 24.
+
 ## Researched but not integrated yet
 
 These stay pending on purpose. Integrating them now would overclaim:
@@ -69,7 +112,7 @@ These stay pending on purpose. Integrating them now would overclaim:
 - IUB CSE: flow chart gives codes without titles and conflicts on total
   credits. IUB Pharmacy, Law and Environmental Science: only foundation
   courses marked mandatory were found, no major curriculum.
-- Every other pending program, 270 in total, still needs its official
+- Every other pending program, 252 in total after increment 2, still needs its official
   public list found, extracted and checked program by program. Daffodil
   41 pending, IUB 52, BRAC 31, NSU 28 and East West 22 are the largest
   groups.
@@ -113,7 +156,7 @@ until the founder adds them.
 tests/block3-catalogue-check.cjs proves, read-only with no network:
 eligibility both directions for .edu, .edu.bd and .ac.bd, lookalike and
 cross-university denial, exact recorded domains for all 14 universities,
-count reconciliation 6,366 and 270, official source host on every
+count reconciliation 7,877 and 252, official source host on every
 integrated course, root and public mirrors identical, sequence and
 Pulse, Sparks, Waves, Signals kept, backend flags off. Passing this gate
 is evidence for these slices only. Checker retest and founder real-phone

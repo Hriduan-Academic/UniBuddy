@@ -15,15 +15,15 @@ const sum = k => unis.reduce((a, u) => a + (u[k] || []).length, 0);
 ok(sum('faculties') === 70 && sum('departments') === 179, 'non-AIUB faculties departments');
 ok(sum('degrees') === 371, 'non-AIUB programs');
 // Course totals are stated per university in catalogue_status; they must
-// reconcile with the public total: AIUB 1,852 plus the other 13 = 6,366.
+// reconcile with the public total: AIUB 1,852 plus the other 13 = 7,877.
 const stated = unis.slice(1).map(u => Number((u.catalogue_status.match(/(\d+) courses listed/) || [])[1]));
 ok(stated.every(x => x > 0), 'every non-AIUB university states listed courses');
-ok(stated.reduce((a, b) => a + b, 0) === 4514, 'non-AIUB stated courses 4514');
-ok(1852 + 4514 === 6366 && 70 + 5 === 75 && 179 + 34 === 213 && 371 + 25 === 396, 'public totals reconcile');
-ok((raw.match(/pending-official/g) || []).length === 270, '270 pending official lists');
+ok(stated.reduce((a, b) => a + b, 0) === 6025, 'non-AIUB stated courses 6025');
+ok(1852 + 6025 === 7877 && 70 + 5 === 75 && 179 + 34 === 213 && 371 + 25 === 396, 'public totals reconcile');
+ok((raw.match(/pending-official/g) || []).length === 252, '252 pending official lists');
 ok(unis.every(u => /pending authority verification|authority verification pending/i.test(JSON.stringify(u.authority_verification || u.catalogue_status || ''))), 'authority verification pending kept honest');
 const home = read('index.html');
-ok(home.includes('6,366') && home.includes('270'), 'home shows reconciled count and pending');
+ok(home.includes('7,877') && home.includes('252'), 'home shows reconciled count and pending');
 const academic = read('academic.html');
 ok(academic.includes('No Official Sources'), 'No Official Sources honesty present');
 ok(/Confidential/.test(academic) && /not legal to share/.test(academic), 'Confidential only where legally required wording');
