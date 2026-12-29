@@ -1,0 +1,26 @@
+{
+  "suite": "heldout49-own-system-edu-mail-catalogue-isolation-cite-readonly-audit",
+  "date": "2026-12-29",
+  "version": "buddy-models-2026-12-27.51",
+  "pass": 52,
+  "total": 52,
+  "perModel": {
+    "buddy": {
+      "pass": 16,
+      "total": 16
+    },
+    "devbuddy": {
+      "pass": 14,
+      "total": 14
+    },
+    "writebuddy": {
+      "pass": 10,
+      "total": 10
+    },
+    "studybuddy": {
+      "pass": 12,
+      "total": 12
+    }
+  },
+  "failures": []
+}
