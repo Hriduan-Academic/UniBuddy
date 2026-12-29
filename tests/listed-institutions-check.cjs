@@ -42,6 +42,12 @@ for (const pre of ['', 'public/']) {
   ok(!uni.includes('national-college'), pre + 'National filter option removed');
   ok(!uni.includes('National University colleges:'), pre + 'National panel removed');
   ok(hier.includes("entry.type !== 'national-college'"), pre + 'National entries hidden in render/search/count');
+  // Founder screenshot 2026-12-29: dropdowns compact, no overlap, responsive.
+  const polish = read(pre + 'assets/site-polish.css');
+  ok(polish.includes('.ub-search-form .ub-filter-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))'), pre + 'filter row 5-col grid');
+  ok(polish.includes('@media(max-width:640px)') && polish.includes('.ub-search-form .ub-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))'), pre + 'filter row 2-col phone');
+  ok(polish.includes('.ub-search-form .ub-filter-row select{width:100%;min-width:0;min-height:44px'), pre + 'filter selects full cell 44px');
+  ok(uni.includes('site-polish.css?v=20261230-uni119'), pre + 'uni119 css cache-bust');
 }
 global.window = {};
 require(path.join(root, 'assets/institutions-registry.js'));
