@@ -20,7 +20,7 @@ refresh stays Block 8 of the new 72-hour run.
   official-source listed and not university-confirmed, and listing a
   university is not an endorsement by that university.
 - Canonical counts stay 14 universities, 75 faculties, schools and
-  colleges, 213 departments, 396 programs, 5,844 courses and 276 programs
+  colleges, 213 departments, 396 programs, 6,366 courses and 270 programs
   pending an official public list.
 - Every feature must work inside UniBuddy own system without issue:
   accounts, catalogue, Courses, UniDrive, UniChat, UniVerse, UniStudio,
@@ -33,11 +33,22 @@ refresh stays Block 8 of the new 72-hour run.
   login route, for students, teachers or alumni. There is no
   alternative-evidence login route.
 - Eligible edu mail means an address on a university domain recorded in
-  the UniBuddy catalogue for that university, where the domain is an
-  education domain ending in .edu or .edu followed by a country suffix
-  such as .edu.bd. A student subdomain of a recorded university domain is
-  eligible. An edu-looking domain that is not recorded for the claimed
-  university is not eligible.
+  the UniBuddy catalogue for that university, where the recorded domain
+  ends in exactly .edu, .edu.bd or .ac.bd (founder decision 29 December
+  2026 15:49 Asia/Dhaka). A student subdomain of a recorded university
+  domain is eligible, for example student.aiub.edu, g.bracu.ac.bd and
+  std.ewubd.edu. Personal email, lookalike domains and academic-looking
+  domains not recorded for the claimed university are not eligible. Other
+  academic suffixes are not eligible until the founder adds them.
+- Recorded domains uni109, checked against official public university
+  pages: AIUB aiub.edu; Daffodil diu.edu.bd and daffodilvarsity.edu.bd;
+  UIU uiu.ac.bd; NSU northsouth.edu; BRAC bracu.ac.bd; Green green.edu.bd
+  and green.ac.bd; IUBAT iubat.edu; IUT iut-dhaka.edu; Uttara uttara.ac.bd
+  and uttarauniversity.edu.bd; Asian aub.ac.bd and aub.edu.bd; East West
+  ewubd.edu and ewu.edu.bd; AUST aust.edu; IUB iub.edu.bd; MIST mist.ac.bd.
+  Recording a domain is a UniBuddy catalogue record only. It is not a
+  university connection, partnership or endorsement, and real login stays
+  disabled until Phase 2 isolation proof.
 - Verification happens inside UniBuddy: UniBuddy sends the confirmation
   link or code to the edu mail, the user proves control of that mailbox,
   then sets a UniBuddy password. UniBuddy never asks for, receives or

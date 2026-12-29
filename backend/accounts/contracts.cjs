@@ -67,12 +67,15 @@ function adminAllows(session, action) {
 }
 
 
-// Edu-mail-only login (founder 2026-12-29): UniBuddy own accounts, never a
-// university server, database or login connection. Eligible means the
-// address domain is an education domain (.edu or .edu.<country>) recorded
-// in the UniBuddy catalogue for the claimed university, or a subdomain of
-// it. Personal email and unrecorded edu-looking domains are denied.
-const EDU_DOMAIN = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.edu(\.[a-z]{2})?$/;
+// Edu-mail-only login (founder 2026-12-29 15:25 and 15:49): UniBuddy own
+// accounts, never a university server, database or login connection.
+// Eligible means the address domain is a recorded academic domain for the
+// claimed university ending in exactly .edu, .edu.bd or .ac.bd, or a
+// subdomain of that recorded domain. Personal email, lookalike domains and
+// unrecorded academic-looking domains are denied. Other academic suffixes
+// (for example .ac.uk or .edu.au) are not eligible until the founder adds
+// them, even if recorded.
+const EDU_DOMAIN = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(edu|edu\.bd|ac\.bd)$/;
 function eduMailEligibility(email, recordedDomains) {
   const value = String(email ?? '').trim().toLowerCase();
   const parts = value.split('@');

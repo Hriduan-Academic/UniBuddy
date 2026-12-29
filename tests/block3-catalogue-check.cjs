@@ -1,0 +1,142 @@
+'use strict';
+/* Uni109 Block 3 catalogue official public completion (increment 1) +
+   recorded academic domains gate. Read-only, no network.
+   Founder 2026-12-29 15:49: recorded domains ending exactly .edu,
+   .edu.bd or .ac.bd, exact per university; personal and lookalike blocked. */
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+let pass = 0, fail = 0;
+const ok = (cond, name) => { if (cond) pass++; else { fail++; console.error('FAIL', name); } };
+const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+
+// Eligibility contract: three suffixes only, recorded exact per university.
+const { eduMailEligibility } = require(path.join(root, 'backend/accounts/contracts.cjs'));
+ok(eduMailEligibility('student@aiub.edu', ['aiub.edu']).eligible, '.edu recorded eligible');
+ok(eduMailEligibility('student@diu.edu.bd', ['diu.edu.bd']).eligible, '.edu.bd recorded eligible');
+ok(eduMailEligibility('student@uiu.ac.bd', ['uiu.ac.bd']).eligible, '.ac.bd recorded eligible');
+ok(eduMailEligibility('student@g.bracu.ac.bd', ['bracu.ac.bd']).eligible, 'subdomain of recorded .ac.bd eligible');
+ok(eduMailEligibility('student@std.ewubd.edu', ['ewubd.edu']).eligible, 'subdomain of recorded .edu eligible');
+ok(!eduMailEligibility('student@uiu.ac.bd', ['aiub.edu']).eligible, 'other university domain denied');
+ok(!eduMailEligibility('student@fakeuiu.ac.bd', ['uiu.ac.bd']).eligible, 'lookalike .ac.bd denied');
+ok(!eduMailEligibility('student@uiu.ac.bd.evil.com', ['uiu.ac.bd']).eligible, 'suffix lookalike denied');
+ok(!eduMailEligibility('student@ox.ac.uk', ['ox.ac.uk']).eligible, '.ac.uk not eligible until founder adds it');
+ok(!eduMailEligibility('student@uni.edu.au', ['uni.edu.au']).eligible, '.edu.au not eligible until founder adds it');
+ok(!eduMailEligibility('student@gmail.com', ['aiub.edu']).eligible, 'personal denied');
+
+// Recorded domains in catalogue data: every university, exact expected set.
+const unis = JSON.parse(read('data/universities.json'));
+const expected = {
+  aiub: ['aiub.edu'],
+  daffodil_international_university: ['diu.edu.bd', 'daffodilvarsity.edu.bd'],
+  uiu: ['uiu.ac.bd'],
+  nsu: ['northsouth.edu'],
+  brac_university: ['bracu.ac.bd'],
+  green_university: ['green.edu.bd', 'green.ac.bd'],
+  iubat: ['iubat.edu'],
+  iut: ['iut-dhaka.edu'],
+  uttara_university: ['uttara.ac.bd', 'uttarauniversity.edu.bd'],
+  asian_university: ['aub.ac.bd', 'aub.edu.bd'],
+  east_west_university: ['ewubd.edu', 'ewu.edu.bd'],
+  aust: ['aust.edu'],
+  iub: ['iub.edu.bd'],
+  mist: ['mist.ac.bd'],
+};
+ok(unis.length === 14, '14 universities');
+for (const u of unis) {
+  ok(JSON.stringify(u.email_domains) === JSON.stringify(expected[u.database_section]),
+    `${u.database_section} recorded domains exact`);
+  for (const d of u.email_domains || [])
+    ok(/\.(edu|edu\.bd|ac\.bd)$/.test(d), `${d} allowed suffix`);
+  // A synthetic address on each recorded domain is eligible for that
+  // university and denied for a different university record.
+  for (const d of u.email_domains || []) {
+    ok(eduMailEligibility(`student@${d}`, u.email_domains).eligible, `${d} synthetic eligible`);
+  }
+}
+const aiub = unis.find(u => u.database_section === 'aiub');
+ok(!eduMailEligibility('student@uiu.ac.bd', aiub.email_domains).eligible, 'cross-university domain denied');
+
+// Catalogue counts reconcile after Block 3 increment 1.
+let programs = 0, courses = 0, pending = 0, partial = 0, noCode = 0, noSource = 0;
+const byUni = {};
+for (const u of unis) {
+  let uc = 0, up = 0;
+  for (const f of u.faculties || []) {
+    const ps = [];
+    for (const d of f.departments || []) ps.push(...(d.programs || []));
+    ps.push(...(f.programs || []));
+    for (const p of ps) {
+      programs++; courses += (p.courses || []).length; uc += (p.courses || []).length;
+      if (p.courses_status === 'pending-official-curriculum') { pending++; up++; ok((p.courses || []).length === 0, `${p.name} pending has no guessed courses`); }
+      if (p.courses_status === 'partial') { partial++; ok((p.courses || []).length > 0, `${p.name} partial lists official courses`); }
+      for (const c of p.courses || []) {
+        ok(Boolean(c.title), `${p.name} course has title`);
+        if (!c.code) noCode++;
+        if (!c.source_url) noSource++;
+      }
+    }
+  }
+  byUni[u.database_section] = { courses: uc, pending: up };
+}
+ok(programs === 371, '371 non-AIUB programs');
+ok(courses === 4514, '4514 non-AIUB courses listed');
+ok(courses + 1852 === 6366, '6366 total with AIUB 1852');
+ok(pending === 270, '270 pending official lists');
+ok(partial === 101, '101 partial programs');
+// Pre-existing catalogue gaps locked exact so they cannot grow silently:
+// 44 listed courses have no code and 763 have no per-course source_url.
+// Every uni109 integrated course has code, title and official source.
+ok(noCode === 44, 'no-code courses locked at 44');
+ok(noSource === 763, 'no-source courses locked at 763');
+ok(byUni.brac_university.courses === 386 && byUni.brac_university.pending === 31, 'BRAC 386 courses 31 pending');
+ok(byUni.nsu.courses === 364 && byUni.nsu.pending === 28, 'NSU 364 courses 28 pending');
+ok(byUni.iub.courses === 77 && byUni.iub.pending === 52, 'IUB 77 courses 52 pending');
+
+// Integrated programs carry their official source on every course.
+const integrated = [
+  ['brac_university', 'Bachelor of Pharmacy (PHR)', 82, 'bracu.ac.bd'],
+  ['brac_university', 'Bachelor of Business Administration (BBA)', 138, 'bracu.ac.bd'],
+  ['nsu', 'BS in Electrical & Electronic Engineering (EEE)', 89, 'northsouth.edu'],
+  ['nsu', 'BS in Civil & Environmental Engineering (CEE)', 92, 'northsouth.edu'],
+  ['nsu', 'Bachelor of Pharmacy (BPharm)', 69, 'northsouth.edu'],
+  ['iub', 'B.Sc. in Electrical & Electronic Engineering (EEE)', 52, 'iub.ac.bd'],
+];
+for (const [uniId, name, count, host] of integrated) {
+  const u = unis.find(x => x.database_section === uniId);
+  let found = null;
+  for (const f of u.faculties || []) {
+    const ps = [];
+    for (const d of f.departments || []) ps.push(...(d.programs || []));
+    ps.push(...(f.programs || []));
+    found = ps.find(p => p.name === name) || found;
+  }
+  ok(Boolean(found), `${name} present`);
+  if (found) {
+    ok(found.courses_status === 'partial', `${name} partial not overclaimed`);
+    ok(found.courses.length === count, `${name} ${count} courses`);
+    ok(found.courses.every(c => c.code && c.title && c.source_url.toLowerCase().includes(host)), `${name} code title official source`);
+  }
+}
+
+// Root and public mirrors identical for every file changed in this release.
+for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html', 'reset-password.html',
+  'assets/site-ui.js', 'data/universities.json', 'data/universities-static.js'])
+  ok(read(rel) === read(path.join('public', rel)), `${rel} root/public identical`);
+
+// Site wording states the three suffixes; counts on home; backend still off.
+for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
+  ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
+const home = read('index.html');
+ok(home.includes('6,366') && home.includes('270'), 'home counts 6366 and 270');
+ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
+const community = read('community.html');
+for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
+const config = read('assets/config.js');
+ok(/enableExperimentalBackend:\s*false/.test(config), 'backend master off');
+const doc = read('docs/BLOCK3_CATALOGUE_OFFICIAL_PUBLIC.md');
+ok(doc.includes('270') && doc.includes('NOT TESTED') && doc.includes('NO-GO'), 'block3 doc honest status');
+ok(!/angel|devil/i.test(doc), 'no banned terms in block3 doc');
+
+console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);
+process.exit(fail ? 1 : 0);
