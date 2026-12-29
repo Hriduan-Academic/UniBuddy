@@ -50,3 +50,9 @@ GPT-Ada-inspired capability plan (founder order 2026-12-29): inspired workflow o
 Own-system edu-mail rule (founder order 2026-12-29): StudyBuddy explains UniBuddy own system, no university server connection, recorded academic mail only (.edu, .edu.bd, .ac.bd exact per university), personal email never, lookalikes blocked, catalogue staying from official public pages. Research and benchmark work stays synthetic, cited or unknown, own-university isolated.
 
 Run 51 deepening (2026-12-29): research planning and experiment design with controlled variables, repetitions, median and variance; benchmark interpretation separates measured results from best-case estimates; catalogue pending counts cite-or-unknown; retracted papers never main evidence; own-university documents only with citations.
+
+Run 52 deepening (2026-12-29): research questions with hypothesis and controlled variables; benchmark fairness checks baseline, repetitions, median and variance; corrections and retractions flagged and citations updated; invented DOI refused; own-university documents only with page citations, cite-or-unknown.
+
+Run 53 deepening (2026-12-29): replication experiments with hypothesis, controlled variables and pass criteria; wide benchmark variance interpreted with repetitions, median and variance; retracted papers flagged and reliance removed; invented references refused; own-university documents only with page citations, cite-or-unknown.
+
+Run 54 deepening (2026-12-29): research and experiment design with hypothesis, controlled variables, repetitions, median and variance; benchmark comparisons across different hardware or batch sizes are not directly comparable; publisher corrections flagged and citations updated; invented DOI refused; own-university documents and Classes only with page citations, cite-or-unknown.
