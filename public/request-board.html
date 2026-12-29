@@ -4,9 +4,9 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
-  <meta content="UniBuddy course catalogue" name="description"/>
+  <meta content="UniBuddy My requests, a device-only course material tracker" name="description"/>
   <title>
-   Request Board · UniBuddy
+   My requests · UniBuddy
   </title>
   <link href="assets/icon.svg" rel="icon"/>
   <link href="manifest.webmanifest" rel="manifest"/>
@@ -31,12 +31,13 @@
   <link href="assets/site-polish.css?v=20261229-uni95" rel="stylesheet"/>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/catalogue-totals.js?v=20261230-uni122"></script>
-  <script defer src="assets/site-ui.js?v=20261230-uni122">
+  <script defer src="assets/catalogue-totals.js?v=20261230-uni123"></script>
+  <script defer src="assets/site-ui.js?v=20261230-uni123">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
    <script src="assets/site-meta.js"></script>
+<link href="assets/study-pages.css?v=20261229-uni78" rel="stylesheet"/><script defer src="assets/my-requests.js?v=20261230-uni123"></script>
 </head>
  <body>
   <a class="skip" href="#main">
@@ -114,35 +115,9 @@
     </a>
    </nav>
   </header>
-  <main id="main">
-   <section class="page-intro wrap">
-    <p class="section-kicker">
-     Not available yet
-    </p>
-    <h1>
-     Request Board
-    </h1>
-    <p>
-     This feature is not connected yet.
-    </p>
-   </section>
-   <section class="wrap content-area">
-    <div class="panel">
-     <h2>
-      This feature is deferred
-     </h2>
-     <p>
-      This feature is not connected yet and collects no data.
-     </p>
-     <a class="button primary" href="courses">
-      Explore catalogue
-      <span class="arrow">
-       ›
-      </span>
-     </a>
-    </div>
-   </section>
-  </main>
+  <main id="main"><div class="ubx"><section class="ubx-hero"><span class="ubx-kicker">MY REQUESTS</span><h1>Track material you still need</h1><p class="ubx-note">Save a course material request by course, Mid or Final, type and topic. Requests are saved on this device only. They are not sent to anyone and no other student can see them. The shared request board is not connected yet, so this page is your private tracker until accounts and isolation proof are ready.</p><div class="ubx-actions"><a class="ubx-btn primary" href="courses">My Degree Courses</a><a class="ubx-btn" href="academic">Academic catalogue</a><a class="ubx-btn" href="library">UniDrive</a></div></section>
+<section class="ubx-card" style="margin-top:18px"><h2>New request</h2><p class="ubx-meta">Inside each course, Mid and Final come first. Inside each, material is Handwritten, Slides, Books, Links, Other and Classes. Classes videos are uploaded only by the owner or teachers.</p><form id="ubReqForm"><div class="ubx-filters"><label class="wide">Course<input id="ubReqCourse" type="text" maxlength="120" required placeholder="Example: CSE 1101 Structured Programming Language"></label><label>Mid or Final<select id="ubReqTerm" required><option value="Mid">Mid</option><option value="Final">Final</option></select></label><label>Material type<select id="ubReqType" required><option value="Handwritten">Handwritten</option><option value="Slides">Slides</option><option value="Books">Books</option><option value="Links">Links</option><option value="Other">Other</option><option value="Classes">Classes</option></select></label><label class="wide">Topic<input id="ubReqTopic" type="text" maxlength="160" required placeholder="Example: Loop practice problems"></label></div><div class="ubx-actions"><button class="ubx-btn primary" type="submit">Save request on this device</button></div></form><p class="ubx-meta" id="ubReqStatus" role="status" aria-live="polite"></p></section>
+<section style="margin-top:18px"><h2>Your requests</h2><p class="ubx-meta" id="ubReqCounts"></p><div class="ubx-tabs" role="tablist" aria-label="Filter requests"><button class="ubx-tab" data-req-filter="all" aria-selected="true" type="button">All</button><button class="ubx-tab" data-req-filter="open" aria-selected="false" type="button">Open</button><button class="ubx-tab" data-req-filter="done" aria-selected="false" type="button">Done</button></div><div class="ubx-grid" id="ubReqList"></div><p class="ubx-empty" id="ubReqEmpty"></p><p class="ubx-meta">Clearing this browser's site data removes these requests. Nothing here is uploaded, shared or backed up.</p></section></div></main>
   <footer class="site-footer">
    <div class="footer wrap">
     <div>
