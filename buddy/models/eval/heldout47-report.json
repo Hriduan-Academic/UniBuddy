@@ -1,0 +1,26 @@
+{
+  "suite": "heldout47-unistudio-lifecycle-integrity-tier2-isolation-cite-memory-audit",
+  "date": "2026-12-29",
+  "version": "buddy-models-2026-12-27.49",
+  "pass": 53,
+  "total": 53,
+  "perModel": {
+    "buddy": {
+      "pass": 20,
+      "total": 20
+    },
+    "devbuddy": {
+      "pass": 10,
+      "total": 10
+    },
+    "writebuddy": {
+      "pass": 11,
+      "total": 11
+    },
+    "studybuddy": {
+      "pass": 12,
+      "total": 12
+    }
+  },
+  "failures": []
+}
