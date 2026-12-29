@@ -189,25 +189,25 @@
         if (!text || text.length > 5000) throw new UniBuddyError('Posts must contain 1–5,000 characters.');
         return restInsert('ub_posts', { university_id: universityId, author_id: api.auth.currentUser()?.id, kind, body: text, status: 'active' });
       },
-      async comment({ universityId, postId, body }) {
+      async comment({ universityId, postId, body }) { requireFeature('universe');
         if (!validUuid(universityId) || !validUuid(postId)) throw new UniBuddyError('Invalid post selection.');
         const text = String(body || '').trim();
         if (!text || text.length > 3000) throw new UniBuddyError('Comments must contain 1–3,000 characters.');
         return restInsert('ub_comments', { university_id: universityId, post_id: postId, author_id: api.auth.currentUser()?.id, body: text });
       },
-      async listComments(universityId, postIds = []) {
+      async listComments(universityId, postIds = []) { requireFeature('universe');
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
         const ids = [...new Set(postIds.filter(validUuid))];
         if (!ids.length) return [];
         return restList('ub_comments', { select: 'id,university_id,post_id,author_id,body,created_at', university_id: `eq.${universityId}`, post_id: valueIn(ids), status: 'eq.active', order: 'created_at.asc', limit: '500' });
       },
-      async listReactions(universityId, postIds = []) {
+      async listReactions(universityId, postIds = []) { requireFeature('universe');
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
         const ids = [...new Set(postIds.filter(validUuid))];
         if (!ids.length) return [];
         return restList('ub_reactions', { select: 'post_id,user_id,reaction', university_id: `eq.${universityId}`, post_id: valueIn(ids), limit: '1000' });
       },
-      async toggleReaction({ universityId, postId, reaction = 'like' }) {
+      async toggleReaction({ universityId, postId, reaction = 'like' }) { requireFeature('universe');
         const filters = { university_id: `eq.${universityId}`, post_id: `eq.${postId}`, user_id: `eq.${api.auth.currentUser()?.id}`, reaction: `eq.${reaction}` };
         const found = await restList('ub_reactions', { ...filters, select: 'post_id', limit: '1' });
         if (found.length) return restDelete('ub_reactions', filters);
@@ -219,15 +219,15 @@
         if (!validUuid(universityId)) throw new UniBuddyError('Invalid university selection.');
         return restList('ub_conversations', { select: 'id,university_id,created_by,conversation_type,title,created_at', university_id: `eq.${universityId}`, order: 'created_at.desc', limit: '100' });
       },
-      async createConversation({ universityId, participants = [], title = '' }) {
+      async createConversation({ universityId, participants = [], title = '' }) { requireFeature('unichat');
         if (!validUuid(universityId) || participants.some(id => !validUuid(id))) throw new UniBuddyError('Invalid participant selection.');
         return apiRequest('/rest/v1/rpc/ub_create_conversation', { method: 'POST', body: JSON.stringify({ p_university_id: universityId, p_participant_ids: participants, p_title: String(title).slice(0, 160) }) });
       },
-      async listMembers(universityId, conversationId) {
+      async listMembers(universityId, conversationId) { requireFeature('unichat');
         if (!validUuid(universityId) || !validUuid(conversationId)) throw new UniBuddyError('Invalid conversation selection.');
         return restList('ub_conversation_members', { select: 'user_id', university_id: `eq.${universityId}`, conversation_id: `eq.${conversationId}`, limit: '50' });
       },
-      async listMessages(universityId, conversationId, limit = 100) {
+      async listMessages(universityId, conversationId, limit = 100) { requireFeature('unichat');
         if (!validUuid(universityId) || !validUuid(conversationId)) throw new UniBuddyError('Invalid conversation selection.');
         return restList('ub_messages', { select: 'id,university_id,conversation_id,sender_id,body,created_at', university_id: `eq.${universityId}`, conversation_id: `eq.${conversationId}`, order: 'created_at.asc', limit: String(Math.min(Math.max(Number(limit) || 100, 1), 250)) });
       },
