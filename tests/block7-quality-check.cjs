@@ -23,7 +23,7 @@ ok(1852 + 12632 === 14484 && 70 + 5 === 75 && 179 + 34 === 213 && 371 + 25 === 3
 ok((raw.match(/pending-official/g) || []).length === 115, '115 pending official lists');
 ok(unis.every(u => /pending authority verification|authority verification pending/i.test(JSON.stringify(u.authority_verification || u.catalogue_status || ''))), 'authority verification pending kept honest');
 const home = read('index.html');
-ok(home.includes('14,484') && home.includes('115'), 'home shows reconciled count and pending');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,484'), 'home counts dynamic from canonical data');
 const academic = read('academic.html');
 ok(academic.includes('No Official Sources'), 'No Official Sources honesty present');
 ok(/Confidential/.test(academic) && /not legal to share/.test(academic), 'Confidential only where legally required wording');
