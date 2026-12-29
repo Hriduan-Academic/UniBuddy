@@ -86,12 +86,12 @@ unis.forEach(u => (u.faculties || []).forEach(f => {
 }));
 const fmt = n => n.toLocaleString('en-US');
 const home = read('index.html');
-ok(home.includes(`<strong>${unis.length}</strong>`), 'home universities total');
-ok(home.includes(`<strong>${fac + cat.faculties.length}</strong>`), 'home faculties total');
-ok(home.includes(`<strong>${dept + aiubDept}</strong>`), 'home departments total');
-ok(home.includes(`<strong>${prog + aiubProg}</strong>`), 'home programs total');
-ok(home.includes(`<strong>${fmt(courses + aiubCourses)}</strong><span>courses listed across all universities</span>`), 'home total courses scope-labelled');
-ok(home.includes(`<strong>${pending}</strong>`), 'home pending total');
+ok(home.includes(`<strong data-ub-count="universities">${unis.length}</strong>`), 'home universities total');
+ok(home.includes(`<strong data-ub-count="faculties">${fac + cat.faculties.length}</strong>`), 'home faculties total');
+ok(home.includes(`<strong data-ub-count="departments">${dept + aiubDept}</strong>`), 'home departments total');
+ok(home.includes(`<strong data-ub-count="programs">${prog + aiubProg}</strong>`), 'home programs total');
+ok(home.includes(`<strong data-ub-count="courses">${fmt(courses + aiubCourses)}</strong><span>courses listed across all universities</span>`), 'home total courses scope-labelled');
+ok(home.includes(`<strong data-ub-count="pending">${pending}</strong>`), 'home pending total');
 // Script order: universities data before catalogue renderer on data pages
 for (const f of ['courses.html', 'universities.html', 'academic.html']) {
   const t = read(f);
@@ -175,7 +175,7 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261230-uni120'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261230-uni121'), `${f} mobile chrome js cache-bust`);
   ok(read(f).includes('site-polish.css?v=20261229-uni95'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');

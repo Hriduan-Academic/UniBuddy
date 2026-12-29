@@ -9,7 +9,7 @@ for(const base of [R,path.join(R,'public')]){
  const fac=fs.readFileSync(path.join(base,'faculties.html'),'utf8');
  ok(idx.includes('role="group" aria-label="Choose slide"'),'dots group not tablist '+base);
  ok(!idx.includes('aria-current="false"'),'no aria-current false');
- ok(idx.includes('uni108'),'cache bust uni108');
+ ok(idx.includes('uni121'),'cache bust uni121');
  ok(js.includes('announce')&&js.includes("go(index+1,false)"),'auto advance does not announce');
  ok(js.includes('suspended=true')&&js.includes('syncPauseBtn'),'hover/focus suspend keeps pause label');
  ok(js.includes("'Home'")&&js.includes("'End'"),'Home End keys');
