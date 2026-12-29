@@ -31,7 +31,8 @@
     "test:phase1-pass": "node tests/phase1-pass-check.cjs",
     "test:buddy-chrome": "node tests/buddy-chrome-visibility-check.cjs",
     "test:phase1-final": "node tests/phase1-final-check.cjs",
-    "test:buddy-scholar-provider": "node tests/buddy-scholar-provider-check.cjs"
+    "test:buddy-scholar-provider": "node tests/buddy-scholar-provider-check.cjs",
+    "test:isolation": "node tests/isolation-harness-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"
