@@ -107,11 +107,16 @@
       });
       const registry = (window.UniBuddy_INSTITUTIONS_REGISTRY || []).filter(entry =>
         (!sector || entry.sector === sector) && (!type || entry.type === type) &&
-        !division && !accreditation && !credit &&
-        entry.name.toLocaleLowerCase().includes(query));
-      registry.forEach(entry => {
-        const kind = entry.type === 'medical-college' ? 'Medical college' : 'University';
-        const detail = `${kind} · ${entry.sector}${entry.domain ? ' · ' + entry.domain : ''} · listed from official UGC/DGME lists · faculties, degrees and course lists pending official import`;
+        (!division || entry.division === division) && !accreditation && !credit &&
+        [entry.name, entry.district, entry.division, entry.nuCode, entry.eiin]
+          .filter(Boolean).join(' ').toLocaleLowerCase().includes(query));
+      // Render cap keeps phones fast; search and filters reach every entry.
+      registry.slice(0, 400).forEach(entry => {
+        const kind = entry.type === 'medical-college' ? 'Medical college'
+          : entry.type === 'national-college' ? 'National University affiliated college' : 'University';
+        const detail = entry.type === 'national-college'
+          ? `${kind} · ${entry.sector === 'public' ? 'government' : 'non-government'} · ${entry.district}, ${entry.division} division · NU code ${entry.nuCode}${entry.eiin ? ' · EIIN ' + entry.eiin : ''} · listed from the official National University College Map · degrees and course lists pending official import`
+          : `${kind} · ${entry.sector}${entry.domain ? ' · ' + entry.domain : ''} · listed from official UGC/DGME lists · faculties, degrees and course lists pending official import`;
         const cardEl = card(entry.name, detail, null, null, 'Listed', undefined);
         cardEl.append(el('span', 'Catalogue import pending', 'badge'));
         u.append(cardEl);
@@ -120,7 +125,7 @@
       const total = universities.length + (window.UniBuddy_INSTITUTIONS_REGISTRY || []).length;
       const count = document.getElementById('universityCount');
       if (count) count.textContent = shown
-        ? `Showing ${shown} of ${total} listed institutions (117 private and 61 public universities, 105 medical colleges, plus MIST and IUT). Course lists only here; files open through Academic Catalogue and Faculties for your own institution.`
+        ? `Showing ${shown} of ${total} listed institutions (117 private and 61 public universities, 105 medical colleges, 2,298 National University affiliated colleges, plus MIST and IUT)${registry.length > 400 ? '; first 400 cards shown, search or filter to narrow' : ''}. Course lists only here; files open through Academic Catalogue and Faculties for your own institution.`
         : 'No listed institution matches. Division, accreditation and credit details show only when recorded from official public sources.';
       if (!shown) u.append(el('p', 'No listed institution matches this search and filter combination. Try clearing a filter.', 'panel ub-empty-message'));
     };

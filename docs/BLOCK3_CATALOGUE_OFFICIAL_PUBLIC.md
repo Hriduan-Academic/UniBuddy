@@ -261,3 +261,29 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   Remaining lists are mostly script-rendered or prose-only official pages
   needing a live-browser render or official PDF.
 - NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
+
+## Increment 6 (uni114, 2026-12-29)
+
+- Founder corrections 18:01 and 18:50 applied with this increment:
+  Exam mode back under Study where it was, My requests added to You,
+  side menu mirrors footer exactly (tests/footer-drawer-check.cjs
+  4128/4128); National University affiliated colleges added to Listed
+  Institutions from the official College Map download
+  (https://www.nu.ac.bd/collegemap/ , read 29 Dec 2026): 2,298 colleges
+  (601 government, 1,697 non-government) with division, district, NU
+  college code and EIIN where the official export states it. Listed
+  Institutions total is now 2,583. The page explains why degrees stay
+  pending: official public code and title only, never guessed.
+- Catalogue: BRAC Bachelor of Arts in Applied English Language Studies
+  (AELS) integrated, 109 named courses from the official program page
+  https://www.bracu.ac.bd/avilable-program/bachelor-arts-applied-english-language-studies-ba-aels
+  status partial (named GenEd, core, concentration and language
+  alternatives listed; open-elective placeholders excluded). BRAC and
+  Daffodil pending programs were re-researched this increment; the rest
+  checked stay pending-official-curriculum because official pages are
+  prose-only or script-rendered without extractable code and title
+  lists. Nothing invented, no unofficial copies.
+- Counts now 14 catalogue institutions, 75, 213, 396, 12,856 courses,
+  171 programs pending official lists, 200 partial. Block 3 is not
+  done; largest pending IUB 46, BRAC 25, Daffodil 15.
+- NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.

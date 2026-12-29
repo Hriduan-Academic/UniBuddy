@@ -45,7 +45,7 @@ for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'cr
   const h = s.match(/<header[\s\S]*?<\/header>/), ft = s.match(/<footer[\s\S]*?<\/footer>/);
   const hc = h ? (h[0].match(/<(?:a|button)\b/g) || []).length : 0;
   const fc = ft ? (ft[0].match(/<a\b/g) || []).length : 0;
-  if (hc === 30 || hc === 31) { standard++; ok(fc === (f === 'low-data.html' ? 32 : 31), `${f} footer pin ${fc}`); }
+  if (hc === 30 || hc === 31) { standard++; ok(fc === (f === 'low-data.html' ? 33 : 32), `${f} footer pin ${fc}`); }
   else if (hc === 7) { legal++; ok(fc === 6, `${f} legal footer pin ${fc}`); }
   else ok(false, `${f} header pin unexpected ${hc}`);
 }

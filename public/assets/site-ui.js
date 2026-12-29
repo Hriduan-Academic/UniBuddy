@@ -460,14 +460,18 @@
       scale:'M12 3v18M5 21h14M12 6l-5 0M12 6l5 0M7 6l-2.5 6a3.5 3.5 0 0 0 5 0zM17 6l-2.5 6a3.5 3.5 0 0 0 5 0z',
       id:'M12 11.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM5.3 20.2c.8-3.6 3.4-5.4 6.7-5.4s5.9 1.8 6.7 5.4M18.7 3.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z',
       doc:'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
-      bolt:'M13 2L4 14h6l-1 8 9-12h-6z'
+      bolt:'M13 2L4 14h6l-1 8 9-12h-6z',
+      inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z'
     };
+    // Founder 2026-12-29 18:01: Exam mode stays in Study where it
+    // was; side menu groups mirror the footer columns exactly,
+    // same buttons, same order, same icons.
     const groups = [
       ['Main', [['Home','./','homeimg'],['UniStudio','earn','uniforgeimg'],['UniChat','messages','unichatimg'],['UniVerse','community','universeimg'],['Ask Buddy','ai','buddyimg'],['UniScholar','scholar','scholarimg'],['UniDrive','library','uniarchiveimg'],['Courses','courses','coursesimg']]],
-      ['UniVerse', [['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart']]],
-      ['Study', [['Listed Institutions','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Citations','cite','cite']]],
-      ['You', [['Exam mode','exam-mode','exam'],['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','notificationsimg'],['Profile','profile','user'],['Account','login','accountimg'],['Settings','settings','gear']]],
-      ['Support', [['Search','search','searchimg'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
+      ['Study', [['Home','./','homeimg'],['Courses','courses','coursesimg'],['UniDrive','library','uniarchiveimg'],['UniScholar','scholar','scholarimg'],['Citations','cite','cite'],['Listed Institutions','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam']]],
+      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['My requests','request-board','inbox'],['Create','earn#create','upload'],['UniStudio','earn','uniforgeimg'],['Notifications','notifications','notificationsimg'],['Profile','profile','user'],['Account','login','accountimg'],['Settings','settings','gear']]],
+      ['UniVerse', [['UniVerse','community','universeimg'],['UniChat','messages','unichatimg'],['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart'],['Ask Buddy','ai','buddyimg']]],
+      ['Support', [['Help','help','help'],['Report an issue','report','flag'],['Launch checklist','prelaunch','check'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Search','search','searchimg']]],
       ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','layers']]]
     ];
     const menu = document.querySelector('#mobile-menu');
@@ -523,7 +527,7 @@
     });
     // Founder 2026-12-28 18:30: every footer button carries its own
     // icon before its name (never the same dot), same as side menu.
-    const footerIcons = {'./':'homeimg',courses:'coursesimg',library:'uniarchiveimg',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'universeimg',messages:'unichatimg',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save','earn#create':'upload',earn:'uniforgeimg',notifications:'notificationsimg',profile:'user',login:'accountimg',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'searchimg',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
+    const footerIcons = {'./':'homeimg',courses:'coursesimg',library:'uniarchiveimg',scholar:'scholarimg',cite:'cite',universities:'uni',faculties:'grid',academic:'list','exam-mode':'exam',community:'universeimg',messages:'unichatimg',videos:'video',events:'cal',alumni:'heart',ai:'buddyimg',dashboard:'dash',saved:'save','request-board':'inbox','earn#create':'upload',earn:'uniforgeimg',notifications:'notificationsimg',profile:'user',login:'accountimg',settings:'gear',help:'help',report:'flag',prelaunch:'check',shortcuts:'bolt',welcome:'wave',search:'searchimg',privacy:'shield',terms:'doc',policies:'scale',transparency:'layers'};
     document.querySelectorAll('.ub-footer-col a, .footer-bottom a').forEach(a => {
       if (a.querySelector('.ub-footer-icon')) return;
       const icon = footerIcons[a.getAttribute('href')];
@@ -547,7 +551,7 @@
       const campus = document.createElement('a');
       campus.className = 'ub-footer-campus'; campus.href = 'universities';
       campus.setAttribute('aria-label','Browse universities, your campus organised');
-      campus.innerHTML = '<span class="ub-campus-scene" aria-hidden="true"><span class="ub-campus-sun"></span><span class="ub-anim-orbit o1"></span><span class="ub-anim-orbit o2"></span><span class="ub-campus-tower t1"></span><span class="ub-campus-tower t2"></span><span class="ub-campus-tower t3"></span><span class="ub-campus-path"></span><span class="ub-campus-hill h1"></span><span class="ub-campus-hill h2"></span><span class="ub-campus-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-campus-copy"><strong>Your campus, organised</strong><small>Find your faculty, department and courses in one calm place.</small><span class="ub-campus-points"><span>14 universities</span><span>213 departments</span><span>12,747 courses</span></span><span class="ub-campus-cta">Browse universities</span></span>';
+      campus.innerHTML = '<span class="ub-campus-scene" aria-hidden="true"><span class="ub-campus-sun"></span><span class="ub-anim-orbit o1"></span><span class="ub-anim-orbit o2"></span><span class="ub-campus-tower t1"></span><span class="ub-campus-tower t2"></span><span class="ub-campus-tower t3"></span><span class="ub-campus-path"></span><span class="ub-campus-hill h1"></span><span class="ub-campus-hill h2"></span><span class="ub-campus-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-campus-copy"><strong>Your campus, organised</strong><small>Find your faculty, department and courses in one calm place.</small><span class="ub-campus-points"><span>14 universities</span><span>213 departments</span><span>12,856 courses</span></span><span class="ub-campus-cta">Browse universities</span></span>';
       footerBrand.append(campus);
     }
     const strip = document.querySelector('.footer-bottom');

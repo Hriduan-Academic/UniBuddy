@@ -1,4 +1,5 @@
-// Listed Institutions gate (uni112): rename, footer Exam mode under You,
+// Listed Institutions gate (uni112, footer corrected uni114 founder 18:01
+// Exam mode back in Study, My requests added to You): rename,
 // registry counts, filters present, dead-end course-list path.
 const fs = require('fs');
 const path = require('path');
@@ -15,9 +16,11 @@ for (const pre of ['', 'public/']) {
     if (s.includes('ub-footer-cols')) {
       ok(s.includes('<a href="universities">Listed Institutions</a>'), pre + page + ' footer Listed Institutions');
       ok(!s.includes('<a href="universities">Universities</a>'), pre + page + ' no old footer label');
-      ok(s.includes('<h3>You</h3><a href="exam-mode">Exam mode</a>'), pre + page + ' Exam mode under You');
       const study = s.split('<h3>Study</h3>')[1]?.split('<h3>You</h3>')[0] || '';
-      ok(!study.includes('exam-mode'), pre + page + ' Exam mode not under Study');
+      ok(study.includes('<a href="exam-mode">Exam mode</a>'), pre + page + ' Exam mode under Study');
+      const you = s.split('<h3>You</h3>')[1]?.split('<h3>UniVerse</h3>')[0] || '';
+      ok(!you.includes('exam-mode'), pre + page + ' Exam mode not under You');
+      ok(you.includes('<a href="request-board">My requests</a>'), pre + page + ' My requests under You');
     }
   }
   const uni = read(pre + 'universities.html');
@@ -31,7 +34,11 @@ for (const pre of ['', 'public/']) {
   ok(!hier.includes("link('Universities'"), pre + 'no old breadcrumb');
   const ui = read(pre + 'assets/site-ui.js');
   ok(ui.includes("['Listed Institutions','universities','uni']"), pre + 'drawer rename');
-  ok(ui.includes("['You', [['Exam mode','exam-mode','exam']"), pre + 'drawer Exam mode under You');
+  ok(ui.includes("['Exam mode','exam-mode','exam']"), pre + 'drawer Exam mode present');
+  ok(!ui.includes("['You', [['Exam mode'"), pre + 'drawer Exam mode not under You');
+  ok(ui.includes("['My requests','request-board','inbox']"), pre + 'drawer My requests');
+  ok(uni.includes('Why some degrees and courses say pending'), pre + 'pending explanation');
+  ok(uni.includes('2,257 affiliated colleges'), pre + 'National University colleges explained');
 }
 global.window = {};
 require(path.join(root, 'assets/institutions-registry.js'));
@@ -40,16 +47,24 @@ require(path.join(root, 'data/universities-static.js'));
 const reg = window.UniBuddy_INSTITUTIONS_REGISTRY;
 const meta = window.UniBuddy_INSTITUTIONS_META;
 const cat = window.UniBuddy_UNIVERSITIES;
-ok(reg.length === 271, 'registry listed-only 271 got ' + reg.length);
+ok(reg.length === 2569, 'registry listed-only 2569 got ' + reg.length);
 ok(cat.length === 14, 'catalogue institutions 14');
-ok(reg.length + cat.length === 285, 'total listed 285');
+ok(reg.length + cat.length === 2583, 'total listed 2583');
 const count = (f) => reg.filter(f).length;
 ok(count(e => e.type === 'university' && e.sector === 'private') === 105, 'registry private universities 105 (117 minus 12 catalogue)');
 ok(count(e => e.type === 'university' && e.sector === 'public') === 61, 'registry public universities 61');
 ok(count(e => e.type === 'medical-college') === 105, 'registry medical colleges 105');
 ok(count(e => e.type === 'medical-college' && e.sector === 'public') === 37, 'public medical 37');
 ok(count(e => e.type === 'medical-college' && e.sector === 'private') === 68, 'private medical 68');
-ok(new Set(reg.map(e => e.name)).size === reg.length, 'registry names unique');
+ok(new Set(reg.filter(e => e.type !== 'national-college').map(e => e.name)).size ===
+  reg.filter(e => e.type !== 'national-college').length, 'university/medical names unique');
+const nu = reg.filter(e => e.type === 'national-college');
+ok(nu.length === 2298, 'National University colleges 2298 got ' + nu.length);
+ok(nu.filter(e => e.sector === 'public').length === 601, 'NU government colleges 601');
+ok(nu.filter(e => e.sector === 'private').length === 1697, 'NU non-government colleges 1697');
+ok(new Set(nu.map(e => e.nuCode)).size === 2298, 'NU college codes unique');
+ok(nu.every(e => e.division && e.district && e.nuCode), 'NU division/district/code on every college');
+ok(nu.filter(e => e.eiin).length === 2002, 'NU EIIN recorded where official export states it');
 ok(Object.keys(meta).length === 14, 'meta covers 14 catalogue institutions');
 for (const u of cat) ok(!!meta[u.isolation.university_id], 'meta for ' + u.name);
 console.log(`listed-institutions ${pass}/${pass + fail}`);

@@ -80,16 +80,16 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 10895, '10895 non-AIUB courses listed');
-ok(courses + 1852 === 12747, '12747 total with AIUB 1852');
-ok(pending === 172, '172 pending official lists');
-ok(partial === 199, '199 partial programs');
+ok(courses === 11004, '11004 non-AIUB courses listed');
+ok(courses + 1852 === 12856, '12856 total with AIUB 1852');
+ok(pending === 171, '171 pending official lists');
+ok(partial === 200, '200 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
 ok(noCode === 53, 'no-code courses locked at 53');
 ok(noSource === 763, 'no-source courses locked at 763');
-ok(byUni.brac_university.courses === 600 && byUni.brac_university.pending === 26, 'BRAC 600 courses 26 pending');
+ok(byUni.brac_university.courses === 709 && byUni.brac_university.pending === 25, 'BRAC 709 courses 25 pending');
 ok(byUni.nsu.courses === 1245 && byUni.nsu.pending === 9, 'NSU 1245 courses 9 pending');
 ok(byUni.iub.courses === 382 && byUni.iub.pending === 46, 'IUB 382 courses 46 pending');
 ok(byUni.mist.courses === 1268 && byUni.mist.pending === 11, 'MIST 1268 courses 11 pending');
@@ -171,14 +171,14 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('12,747') && home.includes('172'), 'home counts 12747 and 172');
+ok(home.includes('12,856') && home.includes('171'), 'home counts 12856 and 171');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
 const config = read('assets/config.js');
 ok(/enableExperimentalBackend:\s*false/.test(config), 'backend master off');
 const doc = read('docs/BLOCK3_CATALOGUE_OFFICIAL_PUBLIC.md');
-ok(doc.includes('172') && doc.includes('NOT TESTED') && doc.includes('NO-GO'), 'block3 doc honest status');
+ok(doc.includes('171') && doc.includes('NOT TESTED') && doc.includes('NO-GO'), 'block3 doc honest status');
 ok(!/angel|devil/i.test(doc), 'no banned terms in block3 doc');
 
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);
