@@ -6,7 +6,7 @@
   <meta content="light dark" name="color-scheme"/>
   <meta content="UniBuddy course catalogue" name="description"/>
   <title>
-   Universities · UniBuddy
+   Listed Institutions · UniBuddy
   </title>
   <link href="assets/icon.svg" rel="icon"/>
   <link href="manifest.webmanifest" rel="manifest"/>
@@ -29,7 +29,9 @@
   </script>
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js?v=20261228-uni54"></script>
-  <script defer="" src="assets/hierarchy.js?v=20261229-uni107">
+  <script defer="" src="assets/institutions-meta.js?v=20261229-uni112"></script>
+  <script defer="" src="assets/institutions-registry.js?v=20261229-uni112"></script>
+  <script defer="" src="assets/hierarchy.js?v=20261229-uni112">
   </script>
   <link href="assets/site-polish.css?v=20261229-uni95" rel="stylesheet"/>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
@@ -74,7 +76,7 @@
      Courses
     </a>
     <a href="universities">
-     Universities
+     Listed Institutions
     </a>
     <a href="faculties">
      Faculties
@@ -120,19 +122,19 @@
   <main id="main">
    <section class="page-intro wrap">
     <p class="section-kicker">
-     Explore the catalogue
+     Universities and medical colleges
     </p>
     <h1>
-     Universities
+     Listed Institutions
     </h1>
     <p>
-     Faculties, schools, colleges, departments, programs and listed courses come from official university pages, each named as its university names it. UniBuddy maintains this catalogue itself from official public pages and is not connected to any university server, database or login system, so records are not university endorsements.
+     Every listed institution shows its faculties, schools, colleges, departments, degrees and course lists, maintained by UniBuddy from official public pages. This directory ends at course lists: files and folders are never opened from here, only through the Academic Catalogue and Faculties paths for your own institution. UniBuddy is not connected to any university server, database or login system, so records are not university endorsements.
     </p>
    </section>
    <section class="wrap content-area">
-    <form class="panel ub-search-form" role="search"><label for="universitySearch">Search universities</label><div class="ub-search-row"><input autocomplete="off" id="universitySearch" placeholder="Try AIUB or Daffodil" type="search"/></div><p class="feature-connection-status" id="universityCount" role="status">Showing the included university structures.</p></form><div aria-live="polite" class="course-grid" id="universityList">
+    <form class="panel ub-search-form" role="search"><label for="universitySearch">Search listed institutions</label><div class="ub-search-row"><input autocomplete="off" id="universitySearch" placeholder="Institution, course, degree or faculty name" type="search"/></div><div class="ub-filter-row"><label>Sector <select id="institutionSector"><option value="">All</option><option value="public">Public</option><option value="private">Private</option><option value="international">International</option></select></label><label>Type <select id="institutionType"><option value="">All institutions</option><option value="university">Universities</option><option value="medical-college">Medical colleges</option><option value="national-college">National colleges</option></select></label><label>Division <select id="institutionDivision"><option value="">All divisions</option><option>Dhaka</option><option>Chattogram</option><option>Rajshahi</option><option>Khulna</option><option>Barishal</option><option>Sylhet</option><option>Rangpur</option><option>Mymensingh</option></select></label><label>Accreditation <select id="institutionAccreditation"><option value="">Any</option><option value="ugc">UGC approved</option><option value="baete">BAETE</option><option value="ieb">IEB</option></select></label><label>Credit system <select id="institutionCredit"><option value="">Any</option><option value="open">Open credit</option><option value="closed">Closed credit</option></select></label></div><p class="feature-connection-status" id="universityCount" role="status">Showing the listed institutions.</p></form><div aria-live="polite" class="course-grid" id="universityList">
      <p>
-      Loading universities…
+      Loading listed institutions…
      </p>
     </div>
    </section>
@@ -153,7 +155,7 @@
       A little closer to your goals, together.
      </p>
     </div>
-    <nav aria-label="Footer navigation" class="footer-links ub-footer-cols"><div class="ub-footer-col"><h3>Study</h3><a href="courses">Courses</a><a href="library">UniDrive</a><a href="scholar">UniScholar</a><a href="cite">Citations</a><a href="universities">Universities</a><a href="faculties">Faculties</a><a href="academic">Academic catalogue</a><a href="exam-mode">Exam mode</a></div><div class="ub-footer-col"><h3>You</h3><a href="dashboard">Dashboard</a><a href="saved">Saved</a><a href="earn#create">Create</a><a href="notifications">Notifications</a><a href="profile">Profile</a><a href="settings">Settings</a></div><div class="ub-footer-col"><h3>UniVerse</h3><a href="community">UniVerse</a><a href="messages">UniChat</a><a href="videos">Videos</a><a href="events">Events</a><a href="alumni">Alumni and mentors</a><a href="ai">Ask Buddy</a></div><div class="ub-footer-col"><h3>Support</h3><a href="help">Help</a><a href="report">Report an issue</a><a href="prelaunch">Launch checklist</a><a href="shortcuts">Shortcuts</a><a href="welcome">Welcome</a><a href="search">Search</a></div></nav>
+    <nav aria-label="Footer navigation" class="footer-links ub-footer-cols"><div class="ub-footer-col"><h3>Study</h3><a href="courses">Courses</a><a href="library">UniDrive</a><a href="scholar">UniScholar</a><a href="cite">Citations</a><a href="universities">Listed Institutions</a><a href="faculties">Faculties</a><a href="academic">Academic catalogue</a></div><div class="ub-footer-col"><h3>You</h3><a href="exam-mode">Exam mode</a><a href="dashboard">Dashboard</a><a href="saved">Saved</a><a href="earn#create">Create</a><a href="notifications">Notifications</a><a href="profile">Profile</a><a href="settings">Settings</a></div><div class="ub-footer-col"><h3>UniVerse</h3><a href="community">UniVerse</a><a href="messages">UniChat</a><a href="videos">Videos</a><a href="events">Events</a><a href="alumni">Alumni and mentors</a><a href="ai">Ask Buddy</a></div><div class="ub-footer-col"><h3>Support</h3><a href="help">Help</a><a href="report">Report an issue</a><a href="prelaunch">Launch checklist</a><a href="shortcuts">Shortcuts</a><a href="welcome">Welcome</a><a href="search">Search</a></div></nav>
    </div>
    <div class="footer-bottom wrap">
     <span>
