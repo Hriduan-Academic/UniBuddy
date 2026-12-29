@@ -12,7 +12,10 @@
     ['grading','Grading structure'],
     ['structure','Academic structure'],
     ['fees','Department and program credit fees and other fees'],
-    ['rankings','Recent rankings and achievements']
+    ['rankings','Recent rankings and achievements'],
+    ['accreditations','UGC approval and status, BAETE and IEB accreditation'],
+    ['partnerships','Partnerships and collaborations'],
+    ['employment','Graduate employment and job rate']
   ];
   const tools = el('div', undefined, 'ub-official-tools');
   // Isolation: a student only ever sees their own university information.

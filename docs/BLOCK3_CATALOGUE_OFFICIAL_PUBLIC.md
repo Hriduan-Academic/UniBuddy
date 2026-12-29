@@ -221,3 +221,22 @@ Folder structure, founder order 29 December 2026 17:26 and 17:27: Mid and
 Final first, inside each Handwritten, Slides, Books, Links, Other and
 Classes; Classes videos only from the owner or teachers. See
 docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
+
+## Increment 4 (uni112, 2026-12-29) and Listed Institutions
+
+- Integrated 1,310 official courses across 23 programs, official source on
+  every course, status partial: Daffodil 1,130 courses in 19 programs from
+  daffodilvarsity.edu.bd program pages (placeholder elective slots excluded;
+  Agricultural Science 47 and Development Studies 8 are official semester
+  offers, partial), IUB 180 courses in 4 programs (Computer Engineering 66,
+  Global Studies and Governance 58, Sociology 34, Climate Change and
+  Development 22). The IUB M.Sc. Economics semester-offer list (3 courses)
+  was researched and deliberately not integrated as a curriculum.
+- Counts now 14 catalogue institutions, 75, 213, 396, 11,180 courses,
+  196 programs pending official lists, 175 partial. Block 3 is not done;
+  largest pending IUB 46, BRAC 28, Daffodil 15. Remaining IUB lists are
+  mostly script-rendered iub.ac.bd pages needing a live-browser render.
+- Listed Institutions directory (docs/LISTED_INSTITUTIONS.md): 285 listed
+  institutions from official UGC and DGME lists, filters and deep search,
+  course-list dead-end, no file or folder access from that path.
+- NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.

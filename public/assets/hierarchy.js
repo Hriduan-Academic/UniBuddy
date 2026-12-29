@@ -53,12 +53,32 @@
 
   const u = document.getElementById('universityList');
   if (u) {
+    const meta = window.UniBuddy_INSTITUTIONS_META || {};
+    const searchText = item => {
+      const parts = [item.name];
+      (item.faculties || []).forEach(f => {
+        parts.push(f.name);
+        (f.programs || []).forEach(pr => { parts.push(pr.name); (pr.courses || []).forEach(c => parts.push(c.code, c.title)); });
+        (f.departments || []).forEach(d => { parts.push(d.name); (d.programs || []).forEach(pr => { parts.push(pr.name); (pr.courses || []).forEach(c => parts.push(c.code, c.title)); }); });
+      });
+      return parts.filter(Boolean).join(' ').toLocaleLowerCase();
+    };
+    const filterValue = id => document.getElementById(id)?.value || '';
     const renderUniversities = query => {
       u.replaceChildren();
-      let ownId='aiub'; try{ownId=JSON.parse(localStorage.getItem('ub-preview-context')||'{}').universityId||'aiub';}catch{}
+      const sector = filterValue('institutionSector'), type = filterValue('institutionType'),
+        division = filterValue('institutionDivision'), accreditation = filterValue('institutionAccreditation'),
+        credit = filterValue('institutionCredit');
       const matches = universities
         .map((item, i) => ({ item, i }))
-        .filter(({ item }) => uniId(item)===ownId && item.name.toLocaleLowerCase().includes(query));
+        .filter(({ item }) => {
+          const m = meta[uniId(item)] || {};
+          return (!sector || m.sector === sector) && (!type || m.type === type) &&
+            (!division || m.division === division) &&
+            (!accreditation || (m.accreditations || []).includes(accreditation)) &&
+            (!credit || m.credit === credit) &&
+            searchText(item).includes(query);
+        });
       matches.forEach(({ item, i }) => {
         const c = counts(item);
         const hasData = c.faculties > 0;
@@ -80,20 +100,35 @@
           : hasData
             ? `${c.faculties} ${unitPlural((item.faculties || []).map(f => f.name))} · ${c.departments} departments · ${c.programs} programs · ${c.courses} courses listed from official university pages · independent catalogue, not university-confirmed`
             : 'Structure only · official catalogue not imported yet';
-        const href = i === 0 ? U : (hasData ? `${U}?university=${encodeURIComponent(uniId(item))}` : null);
-        const cardEl = card(item.name, detail, href, hasData || i === 0 ? 'Browse ' + (i === 0 ? 'faculties' : unitPlural((item.faculties || []).map(f => f.name))) : null, undefined, uniId(item) || 'aiub');
+        const href = i === 0 ? `${U}?via=listed` : `${U}?university=${encodeURIComponent(uniId(item))}&via=listed`;
+        const cardEl = card(item.name, detail, href, 'View faculties, degrees and course lists', undefined, uniId(item) || 'aiub');
         cardEl.append(el('span', (hasData || i === 0) ? 'Independent catalogue' : 'Official import pending', 'badge'));
         u.append(cardEl);
       });
+      const registry = (window.UniBuddy_INSTITUTIONS_REGISTRY || []).filter(entry =>
+        (!sector || entry.sector === sector) && (!type || entry.type === type) &&
+        !division && !accreditation && !credit &&
+        entry.name.toLocaleLowerCase().includes(query));
+      registry.forEach(entry => {
+        const kind = entry.type === 'medical-college' ? 'Medical college' : 'University';
+        const detail = `${kind} · ${entry.sector}${entry.domain ? ' · ' + entry.domain : ''} · listed from official UGC/DGME lists · faculties, degrees and course lists pending official import`;
+        const cardEl = card(entry.name, detail, null, null, 'Listed', undefined);
+        cardEl.append(el('span', 'Catalogue import pending', 'badge'));
+        u.append(cardEl);
+      });
+      const shown = matches.length + registry.length;
+      const total = universities.length + (window.UniBuddy_INSTITUTIONS_REGISTRY || []).length;
       const count = document.getElementById('universityCount');
-      if (count) count.textContent = matches.length
-        ? `Showing ${matches.length} of ${universities.length} university structures.`
-        : 'No university matches this search.';
-      if (!matches.length) u.append(el('p', 'No university matches this search. Try another name.', 'panel ub-empty-message'));
+      if (count) count.textContent = shown
+        ? `Showing ${shown} of ${total} listed institutions (117 private and 61 public universities, 105 medical colleges, plus MIST and IUT). Course lists only here; files open through Academic Catalogue and Faculties for your own institution.`
+        : 'No listed institution matches. Division, accreditation and credit details show only when recorded from official public sources.';
+      if (!shown) u.append(el('p', 'No listed institution matches this search and filter combination. Try clearing a filter.', 'panel ub-empty-message'));
     };
     renderUniversities('');
-    document.getElementById('universitySearch')?.addEventListener('input', event =>
-      renderUniversities(event.target.value.trim().toLocaleLowerCase()));
+    const rerender = () => renderUniversities(document.getElementById('universitySearch')?.value.trim().toLocaleLowerCase() || '');
+    document.getElementById('universitySearch')?.addEventListener('input', rerender);
+    ['institutionSector','institutionType','institutionDivision','institutionAccreditation','institutionCredit']
+      .forEach(id => document.getElementById(id)?.addEventListener('change', rerender));
     if (!universities.length) u.append(el('p', 'No university records are included.'));
   }
 
@@ -102,19 +137,21 @@
 
   let ownId='aiub'; try{ownId=JSON.parse(localStorage.getItem('ub-preview-context')||'{}').universityId||'aiub';}catch{}
   const requestedUni=q.get('university');
-  const uniParam = ownId==='aiub' ? (requestedUni==='aiub'||!requestedUni?null:'__other') : (requestedUni && requestedUni!==ownId ? '__other' : ownId);
+  const viaListed = q.get('via') === 'listed';
+  const uniParam = requestedUni && universities.some(item => uniId(item) === requestedUni) ? requestedUni
+    : (ownId==='aiub' ? null : ownId);
   if (uniParam && uniParam !== 'aiub') {
     const uni = uniParam==='__other' ? null : universities.find(item => uniId(item) === uniParam);
     root.replaceChildren();
     const path = el('nav', undefined, 'hierarchy-path');
     path.setAttribute('aria-label', 'Academic hierarchy');
-    path.append(link('Universities', 'universities', 'back-link'));
+    path.append(link('Listed Institutions', 'universities', 'back-link'));
     const grid = el('div', undefined, 'course-grid');
     if (!uni) {
-      root.append(path, el('p', 'Catalogue information is shown for your university only. Other university information is never shown to a student.', 'panel ub-empty-message'));
+      root.append(path, el('p', 'This institution is not listed yet.', 'panel ub-empty-message'));
       return;
     }
-    const base = `${U}?university=${encodeURIComponent(uniParam)}`;
+    const base = `${U}?university=${encodeURIComponent(uniParam)}${viaListed ? '&via=listed' : ''}`;
     path.append(el('span', ' / '), link(uni.name, base, 'back-link'));
     const fi = q.get('faculty'), di = q.get('department'), pi = q.get('program');
     const faculty = fi !== null ? (uni.faculties || [])[Number(fi)] : null;
@@ -220,7 +257,7 @@
             const bits = [course.code || 'Code pending'];
             if (course.semester) bits.push(/^\d+$/.test(String(course.semester).trim()) ? 'Semester ' + course.semester : String(course.semester));
             if (course.credits) bits.push(course.credits + ' credits');
-            bits.push('Mid and Final folders, each with Handwritten · Slides · Books · Links · Other · Classes');
+            if (!viaListed) bits.push('Mid and Final folders, each with Handwritten · Slides · Books · Links · Other · Classes');
             const c = card(course.title || course.code || 'Course', bits.join(' · '), null, null, 'Course', uniParam, faculty.name);
             if (course.source_url) {
               const src = link('Official source ↗', course.source_url);
@@ -248,7 +285,7 @@
   const faculty = q.get('faculty'), dept = q.get('department');
   const path = el('nav', undefined, 'hierarchy-path');
   path.setAttribute('aria-label', 'Academic hierarchy');
-  path.append(link('Universities', 'universities', 'back-link'), el('span', ' / '), link('AIUB', U, 'back-link'));
+  path.append(link('Listed Institutions', 'universities', 'back-link'), el('span', ' / '), link('AIUB', U, 'back-link'));
   const f = cat.faculties.find((x, i) => facultyKey(x, i) === faculty);
   if (f) path.append(el('span', ' / '), link(facultyName(f), U + '?faculty=' + encodeURIComponent(faculty), 'back-link'));
   if (dept) path.append(el('span', ' / '), el('span', dept));

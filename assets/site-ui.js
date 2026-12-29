@@ -465,8 +465,8 @@
     const groups = [
       ['Main', [['Home','./','homeimg'],['UniStudio','earn','uniforgeimg'],['UniChat','messages','unichatimg'],['UniVerse','community','universeimg'],['Ask Buddy','ai','buddyimg'],['UniScholar','scholar','scholarimg'],['UniDrive','library','uniarchiveimg'],['Courses','courses','coursesimg']]],
       ['UniVerse', [['Videos','videos','video'],['Events','events','cal'],['Alumni and mentors','alumni','heart']]],
-      ['Study', [['Universities','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Exam mode','exam-mode','exam'],['Citations','cite','cite']]],
-      ['You', [['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','notificationsimg'],['Profile','profile','user'],['Account','login','accountimg'],['Settings','settings','gear']]],
+      ['Study', [['Listed Institutions','universities','uni'],['Faculties','faculties','grid'],['Academic catalogue','academic','list'],['Citations','cite','cite']]],
+      ['You', [['Exam mode','exam-mode','exam'],['Dashboard','dashboard','dash'],['Saved','saved','save'],['Create','earn#create','upload'],['Notifications','notifications','notificationsimg'],['Profile','profile','user'],['Account','login','accountimg'],['Settings','settings','gear']]],
       ['Support', [['Search','search','searchimg'],['Help','help','help'],['Report an issue','report','flag'],['Shortcuts','shortcuts','bolt'],['Welcome','welcome','wave'],['Launch checklist','prelaunch','check'],['Admin','admin','keys']]],
       ['Legal', [['Privacy','privacy','shield'],['Terms','terms','doc'],['Policies','policies','scale'],['Transparency','transparency','layers']]]
     ];
