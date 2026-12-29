@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
-  <meta content="UniBuddy course library: Mid and Final folders for handwritten notes, slides, books and links." name="description"/>
+  <meta content="UniBuddy UniDrive: Mid and Final folders, each with Handwritten, Slides, Books, Links, Other and Classes." name="description"/>
   <title>UniDrive · UniBuddy</title>
   <link href="assets/icon.svg" rel="icon"/>
   <link href="manifest.webmanifest" rel="manifest"/>
@@ -144,7 +144,7 @@
      <div class="ub-lib-tools">
       <div class="ub-lib-search">
      <label>Search UniDrive
-      <input autocomplete="off" id="librarySearch" placeholder="Try handwritten, slides, Mid…" type="search" style="width:100%;border-radius:999px;padding:.7rem 1rem"/>
+      <input autocomplete="off" id="librarySearch" placeholder="Try handwritten, classes, Mid…" type="search" style="width:100%;border-radius:999px;padding:.7rem 1rem"/>
      </label>
      <div role="group" aria-label="Filter by assessment and type" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem">
       <button type="button" class="button secondary" data-lib-exam="all" aria-pressed="true">All</button>
@@ -155,23 +155,36 @@
       <button type="button" class="button secondary" data-lib-type="books" aria-pressed="false">Books</button>
       <button type="button" class="button secondary" data-lib-type="links" aria-pressed="false">Links</button>
       <button type="button" class="button secondary" data-lib-type="other" aria-pressed="false">Other</button>
+      <button type="button" class="button secondary" data-lib-type="classes" aria-pressed="false">Classes</button>
      </div>
      <p aria-live="polite" id="libraryCount" role="status"></p>
       </div>
       <figure class="ub-lib-folders"><a class="ub-img-link" href="library" aria-label="UniDrive"><img src="assets/generated/place-library-folders.svg" alt="Private folders with books and plants" width="880" height="680" loading="lazy" decoding="async"/></a></figure>
      </div>
-     <div class="course-grid ub-lib-grid" id="libraryGrid">
-      <article class="panel" data-lib-card data-tags="mid handwritten"><h2>📁 Mid · Handwritten</h2><p>Your own private notes, visible only to you.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
-      <article class="panel" data-lib-card data-tags="mid slides"><h2>📁 Mid · Slides</h2><p>Your own saved slides, visible only to you.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
-      <article class="panel" data-lib-card data-tags="final handwritten"><h2>📁 Final · Handwritten</h2><p>Your private final-term notes.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
-      <article class="panel" data-lib-card data-tags="final slides"><h2>📁 Final · Slides</h2><p>Your private final-term slides.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
-      <article class="panel" data-lib-card data-tags="mid books"><h2>📁 Mid · Books</h2><p>Your private book references and lawful links.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
-      <article class="panel" data-lib-card data-tags="final books"><h2>📁 Final · Books</h2><p>Your private book references and lawful links.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
-      <article class="panel" data-lib-card data-tags="mid links"><h2>📁 Mid · Links</h2><p>Your private saved links for Mid topics.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Sharing opens later</button></article>
-      <article class="panel" data-lib-card data-tags="final links"><h2>📁 Final · Links</h2><p>Your private saved links for Final topics.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Sharing opens later</button></article>
-      <article class="panel" data-lib-card data-tags="mid other"><h2>📁 Mid · Other</h2><p>Your private lab sheets and files.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Sharing opens later</button></article>
-      <article class="panel" data-lib-card data-tags="final other"><h2>📁 Final · Other</h2><p>Your private lab sheets and files.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Sharing opens later</button></article>
-     </div>
+     <section aria-label="Mid folder" data-folder="Mid">
+      <h2>📁 Mid</h2>
+      <p>Inside Mid: Handwritten, Slides, Books, Links, Other and Classes.</p>
+      <div class="course-grid ub-lib-grid">
+      <article class="panel" data-lib-card data-tags="mid handwritten" data-folder-path="Mid/Handwritten"><h3>📁 Mid / Handwritten</h3><p>Your own private notes, visible only to you.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="mid slides" data-folder-path="Mid/Slides"><h3>📁 Mid / Slides</h3><p>Your own saved slides, visible only to you.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="mid books" data-folder-path="Mid/Books"><h3>📁 Mid / Books</h3><p>Your private book references and lawful links.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="mid links" data-folder-path="Mid/Links"><h3>📁 Mid / Links</h3><p>Your private saved links for Mid topics.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="mid other" data-folder-path="Mid/Other"><h3>📁 Mid / Other</h3><p>Your private lab sheets and files.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="mid classes" data-folder-path="Mid/Classes"><h3>📁 Mid / Classes</h3><p>Class videos uploaded only by the owner or teachers.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      </div>
+     </section>
+     <section aria-label="Final folder" data-folder="Final">
+      <h2>📁 Final</h2>
+      <p>Inside Final: Handwritten, Slides, Books, Links, Other and Classes.</p>
+      <div class="course-grid ub-lib-grid">
+      <article class="panel" data-lib-card data-tags="final handwritten" data-folder-path="Final/Handwritten"><h3>📁 Final / Handwritten</h3><p>Your private final-term notes.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="final slides" data-folder-path="Final/Slides"><h3>📁 Final / Slides</h3><p>Your private final-term slides.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="final books" data-folder-path="Final/Books"><h3>📁 Final / Books</h3><p>Your private book references and lawful links.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="final links" data-folder-path="Final/Links"><h3>📁 Final / Links</h3><p>Your private saved links for Final topics.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="final other" data-folder-path="Final/Other"><h3>📁 Final / Other</h3><p>Your private lab sheets and files.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      <article class="panel" data-lib-card data-tags="final classes" data-folder-path="Final/Classes"><h3>📁 Final / Classes</h3><p>Class videos uploaded only by the owner or teachers.</p><p><span class="badge">Private: only you</span></p><button class="button secondary" type="button" disabled title="Not connected yet">Open folder</button></article>
+      </div>
+     </section>
      <p class="feature-connection-status" role="status">Not connected yet: search and filters work on this page, but no file is stored, previewed or downloaded. Real UniDrive access needs verified accounts and safety checks. UniDrive stays closed until verified accounts and safety checks pass.</p>
     </div>
    </section>

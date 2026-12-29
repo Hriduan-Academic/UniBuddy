@@ -220,7 +220,7 @@
             const bits = [course.code || 'Code pending'];
             if (course.semester) bits.push(/^\d+$/.test(String(course.semester).trim()) ? 'Semester ' + course.semester : String(course.semester));
             if (course.credits) bits.push(course.credits + ' credits');
-            bits.push('Mid · Final · Handwritten · Slides · Books · Links · Other');
+            bits.push('Mid and Final folders, each with Handwritten · Slides · Books · Links · Other · Classes');
             const c = card(course.title || course.code || 'Course', bits.join(' · '), null, null, 'Course', uniParam, faculty.name);
             if (course.source_url) {
               const src = link('Official source ↗', course.source_url);

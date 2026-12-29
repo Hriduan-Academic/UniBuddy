@@ -1,5 +1,5 @@
 'use strict';
-/* Uni109 Block 3 catalogue official public completion (increments 1-2) +
+/* Uni109 Block 3 catalogue official public completion (increments 1-3) +
    recorded academic domains gate. Read-only, no network.
    Founder 2026-12-29 15:49: recorded domains ending exactly .edu,
    .edu.bd or .ac.bd, exact per university; personal and lookalike blocked. */
@@ -57,7 +57,7 @@ for (const u of unis) {
 const aiub = unis.find(u => u.database_section === 'aiub');
 ok(!eduMailEligibility('student@uiu.ac.bd', aiub.email_domains).eligible, 'cross-university domain denied');
 
-// Catalogue counts reconcile after Block 3 increments 1-2.
+// Catalogue counts reconcile after Block 3 increments 1-3.
 let programs = 0, courses = 0, pending = 0, partial = 0, noCode = 0, noSource = 0;
 const byUni = {};
 for (const u of unis) {
@@ -80,18 +80,19 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 6025, '6025 non-AIUB courses listed');
-ok(courses + 1852 === 7877, '7877 total with AIUB 1852');
-ok(pending === 252, '252 pending official lists');
-ok(partial === 119, '119 partial programs');
+ok(courses === 8018, '8018 non-AIUB courses listed');
+ok(courses + 1852 === 9870, '9870 total with AIUB 1852');
+ok(pending === 219, '219 pending official lists');
+ok(partial === 152, '152 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
 ok(noCode === 53, 'no-code courses locked at 53');
 ok(noSource === 763, 'no-source courses locked at 763');
-ok(byUni.brac_university.courses === 386 && byUni.brac_university.pending === 31, 'BRAC 386 courses 31 pending');
-ok(byUni.nsu.courses === 364 && byUni.nsu.pending === 28, 'NSU 364 courses 28 pending');
-ok(byUni.iub.courses === 77 && byUni.iub.pending === 52, 'IUB 77 courses 52 pending');
+ok(byUni.brac_university.courses === 555 && byUni.brac_university.pending === 28, 'BRAC 555 courses 28 pending');
+ok(byUni.nsu.courses === 973 && byUni.nsu.pending === 13, 'NSU 973 courses 13 pending');
+ok(byUni.iub.courses === 202 && byUni.iub.pending === 50, 'IUB 202 courses 50 pending');
+ok(byUni.mist.courses === 1268 && byUni.mist.pending === 11, 'MIST 1268 courses 11 pending');
 ok(byUni.east_west_university.courses === 977 && byUni.east_west_university.pending === 14, 'EWU 977 courses 14 pending');
 ok(byUni.uiu.courses === 553 && byUni.uiu.pending === 11, 'UIU 553 courses 11 pending');
 ok(byUni.daffodil_international_university.courses === 689 && byUni.daffodil_international_university.pending === 34, 'Daffodil 689 courses 34 pending');
@@ -170,14 +171,14 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('7,877') && home.includes('252'), 'home counts 7877 and 252');
+ok(home.includes('9,870') && home.includes('219'), 'home counts 9870 and 219');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
 const config = read('assets/config.js');
 ok(/enableExperimentalBackend:\s*false/.test(config), 'backend master off');
 const doc = read('docs/BLOCK3_CATALOGUE_OFFICIAL_PUBLIC.md');
-ok(doc.includes('252') && doc.includes('NOT TESTED') && doc.includes('NO-GO'), 'block3 doc honest status');
+ok(doc.includes('219') && doc.includes('NOT TESTED') && doc.includes('NO-GO'), 'block3 doc honest status');
 ok(!/angel|devil/i.test(doc), 'no banned terms in block3 doc');
 
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);

@@ -40,7 +40,8 @@
     "test:block7": "node tests/block7-quality-check.cjs",
     "test:own-system": "node tests/own-system-edu-mail-check.cjs",
     "test:block2": "node tests/block2-frontend-check.cjs",
-    "test:block3": "node tests/block3-catalogue-check.cjs"
+    "test:block3": "node tests/block3-catalogue-check.cjs",
+    "test:folders": "node tests/folder-tree-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

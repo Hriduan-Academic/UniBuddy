@@ -2,7 +2,7 @@
 (function(){
  var NOTES=[
   {id:'buddy-steps',university:'aiub',title:'Buddy steps',course:'UniBuddy guide',page:1,body:'Buddy is designed to check safety first, then instant tools, then cited university documents, then a specialist. Hard questions reach expert reasoning with a verifier.'},
-  {id:'library',university:'aiub',title:'Library Mid and Final folders',course:'Library guide',page:2,body:'Each course has Mid and Final folders with Handwritten, Slides, Books, Links and Other. Files stay inside your own university.'},
+  {id:'library',university:'aiub',title:'Library Mid and Final folders',course:'Library guide',page:2,body:'Each course has two folders, Mid and Final. Inside each are Handwritten, Slides, Books, Links, Other and Classes. Classes holds class videos uploaded only by the owner or teachers. Files stay inside your own university.'},
   {id:'upload',university:'aiub',title:'Upload rights check',course:'Upload guide',page:3,body:'Upload only your own notes or material you have permission to share. Buddy reads approved files and never changes them.'},
   {id:'other',university:'other',title:'Other university note',course:'Elsewhere',page:1,body:'Notes from another university must never appear in your results.'}];
  function search(q,uni){

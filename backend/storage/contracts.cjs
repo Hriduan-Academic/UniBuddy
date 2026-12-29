@@ -21,6 +21,18 @@ const ALLOWED_MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'
   'application/vnd.openxmlformats-officedocument.presentationml.presentation'];
 const RIGHTS_CHOICES = ['own', 'permission', 'open_license', 'link_only'];
 const DRIVE_PROVIDERS = ['google-drive', 'onedrive', 'dropbox', 'box'];
+// Canonical folder tree everywhere (founder order 29 Dec 2026): two top
+// folders, Mid and Final; inside each exactly Handwritten, Slides, Books,
+// Links, Other, Classes. Classes holds class videos uploaded only by the
+// owner or teachers.
+const ASSESSMENTS = ['Mid', 'Final'];
+const RESOURCE_TYPES = ['Handwritten', 'Slides', 'Books', 'Links', 'Other', 'Classes'];
+const FOLDER_PATHS = ASSESSMENTS.flatMap(a => RESOURCE_TYPES.map(r => `${a}/${r}`));
+const CLASS_VIDEO_MIME = ['video/mp4', 'video/webm'];
+function folderPath(assessment, resourceType) {
+  const path = `${assessment}/${resourceType}`;
+  return FOLDER_PATHS.includes(path) ? path : null;
+}
 
 const signedIn = s => Boolean(s && s.signedIn && s.userId && s.universityId);
 
@@ -46,9 +58,13 @@ function uploadAdmission(session, input) {
   if (!signedIn(session)) return { allowed: false, reason: 'signed_out' };
   const f = input || {};
   if (f.universityId !== session.universityId) return { allowed: false, reason: 'other_university' };
-  if (!['Mid', 'Final'].includes(f.assessment)) return { allowed: false, reason: 'assessment' };
-  if (!['Handwritten', 'Slides', 'Books', 'Links', 'Other'].includes(f.resourceType)) {
+  if (!ASSESSMENTS.includes(f.assessment)) return { allowed: false, reason: 'assessment' };
+  if (!RESOURCE_TYPES.includes(f.resourceType)) {
     return { allowed: false, reason: 'resource_type' };
+  }
+  if (f.resourceType === 'Classes'
+      && !['owner', 'teacher'].includes(f.uploaderRole || session.role)) {
+    return { allowed: false, reason: 'classes_owner_teacher_only' };
   }
   if (!RIGHTS_CHOICES.includes(f.rightsChoice)) return { allowed: false, reason: 'rights_unclear' };
   if (f.resourceType === 'Books' && f.rightsChoice !== 'link_only') {
@@ -61,7 +77,12 @@ function uploadAdmission(session, input) {
     return { allowed: true, lane: 'amber', status: 'pending' };
   }
   if (!f.file) return { allowed: false, reason: 'file_required' };
-  if (!ALLOWED_MIME.includes(f.file.type)) return { allowed: false, reason: 'file_type' };
+  if (f.resourceType === 'Classes' && !CLASS_VIDEO_MIME.includes(f.file.type)) {
+    return { allowed: false, reason: 'classes_video_only' };
+  }
+  if (f.resourceType !== 'Classes' && !ALLOWED_MIME.includes(f.file.type)) {
+    return { allowed: false, reason: 'file_type' };
+  }
   if (!(Number(f.file.size) > 0) || Number(f.file.size) > MAX_FILE_BYTES) return { allowed: false, reason: 'file_size' };
   return { allowed: true, lane: 'green', status: 'pending' };
 }
@@ -164,4 +185,5 @@ function copyVerifySwitch(source, copy) {
 
 module.exports = { approvedFileList, uploadAdmission, batchAdmission, reviewDecision,
   signedUrlDecision, withdrawPlan, driveProviderDecision, copyVerifySwitch,
-  MAX_FILE_BYTES, MAX_BATCH_FILES, MAX_BATCH_BYTES, SIGNED_URL_MAX_SECONDS, DRIVE_PROVIDERS };
+  MAX_FILE_BYTES, MAX_BATCH_FILES, MAX_BATCH_BYTES, SIGNED_URL_MAX_SECONDS, DRIVE_PROVIDERS,
+  ASSESSMENTS, RESOURCE_TYPES, FOLDER_PATHS, CLASS_VIDEO_MIME, folderPath };

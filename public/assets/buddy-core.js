@@ -20,7 +20,7 @@
   ];
   const UNKNOWN = /\b(exact|guarantee|will my grade|salary will|which companies will hire|is my file approved|was my report accepted|exam date|book page proves|translate this official notice|xyz9999)\b/i;
   const GUIDES = [
-    [/upload|green amber|bulk/i, 'Upload guide: choose course, Mid or Final, and type (Handwritten/Slides/Books/Links/Other), add a clear title and honest rights choice. Green = low-risk own material, Amber = private pending review, Red = blocked or link-only. Uploads are not connected yet. [Source: UniBuddy upload rules]'],
+    [/upload|green amber|bulk/i, 'Upload guide: choose course, Mid or Final, and type inside Mid or Final (Handwritten/Slides/Books/Links/Other/Classes; Classes videos only from the owner or teachers), add a clear title and honest rights choice. Green = low-risk own material, Amber = private pending review, Red = blocked or link-only. Uploads are not connected yet. [Source: UniBuddy upload rules]'],
     [/report|strikes|appeal|moderator/i, 'Use Report with proof; moderators review. Earning/community rule: 3 strikes can revoke earning for 3 months, with up to 3 appeals. Reporter identity stays private. [Source: UniBuddy community rules]'],
     [/cv|cover letter|interview|star method|career|internship/i, 'Career guide: keep your CV honest and evidence-based, prepare STAR examples (Situation, Task, Action, Result), and practise explaining your projects. I cannot guarantee placement. [Source: synthetic career guidance]'],
     [/final year|alumni|mentor|study routine|study plan/i, 'Mentor tip: build one strong project, keep a steady study routine, and practise explaining your work clearly. No grade or job can be guaranteed. [Source: synthetic mentor guidance]'],

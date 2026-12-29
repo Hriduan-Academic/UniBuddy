@@ -241,7 +241,7 @@
     files: {
       async createUpload({ universityId, courseId, assessment, resourceType, title, topic = '', rightsChoice, file, externalUrl = '', batchId = crypto.randomUUID() }) { requireFeature('files');
         if (!validUuid(universityId) || !validUuid(courseId)) throw new UniBuddyError('Select a valid course.');
-        if (!['Mid','Final'].includes(assessment) || !['Handwritten','Slides','Books','Links','Other'].includes(resourceType)) throw new UniBuddyError('Choose a supported assessment and resource type.');
+        if (!['Mid','Final'].includes(assessment) || !['Handwritten','Slides','Books','Links','Other','Classes'].includes(resourceType)) throw new UniBuddyError('Choose a supported assessment and resource type.');
         if (!['own','permission','open_license','link_only'].includes(rightsChoice)) throw new UniBuddyError('Unclear rights cannot be hosted. Resolve permission first or share an authorized source link.');
         const linkOnly = rightsChoice === 'link_only';
         if (resourceType === 'Books' && !linkOnly) throw new UniBuddyError('Books without explicit distribution permission must be shared as an authorized source link.');

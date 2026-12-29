@@ -20,7 +20,7 @@ refresh stays Block 8 of the new 72-hour run.
   official-source listed and not university-confirmed, and listing a
   university is not an endorsement by that university.
 - Canonical counts stay 14 universities, 75 faculties, schools and
-  colleges, 213 departments, 396 programs, 7,877 courses and 252 programs
+  colleges, 213 departments, 396 programs, 9,870 courses and 219 programs
   pending an official public list.
 - Every feature must work inside UniBuddy own system without issue:
   accounts, catalogue, Courses, UniDrive, UniChat, UniVerse, UniStudio,

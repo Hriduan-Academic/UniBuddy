@@ -1,4 +1,4 @@
-# Block 3 catalogue official public completion — increments 1-2, uni109-uni110
+# Block 3 catalogue official public completion — increments 1-3, uni109-uni111
 
 Status: in progress, 29 December 2026. Block 3 is not done. This release
 integrates the first verified official lists, records academic email
@@ -163,3 +163,61 @@ is evidence for these slices only. Checker retest and founder real-phone
 acceptance are still owed. Completion stays frontend public surface 94
 percent, full vision 35 percent, pilot 25 percent, production 18 percent,
 native 0 percent until evidence changes it.
+
+## Integrated in uni111, 1,993 courses, 33 programs
+
+Official public sources only, source named on every course record, status
+partial for every program below. Counts after uni111: 9,870 courses listed
+(AIUB 1,852 plus 8,018), 219 programs pending an official public course
+list, 152 partial programs. Block 3 is not done.
+
+- BRAC University Bachelor of Science in Applied Physics & Electronics (APE), 75 courses: https://www.bracu.ac.bd/avilable-program/bachelor-science-applied-physics-and-electronics-ape
+- BRAC University Bachelor of Disaster Management (BDM), 75 courses: https://www.bracu.ac.bd/academics/schools-and-departments/school-architecture-and-design-soad/disaster-management/detail
+- BRAC University M. Pharm in Pharmacology and Clinical Pharmacy, 19 courses: https://www.bracu.ac.bd/avilable-program/m-pharm-pharmacology-and-clinical-pharmacy
+- NSU Bachelor of Architecture, 108 courses: https://www.northsouth.edu/assets/files/Architecture_WebBinder.pdf
+- NSU BSS in History & Global Studies (HGS), 48 courses: https://www.northsouth.edu/academic/shss/dhp.html
+- NSU BS in Biochemistry and Biotechnology, 53 courses: https://www.northsouth.edu/academic/programs-18022021/bachelor/bbt.html
+- NSU BS in Microbiology, 44 courses: https://www.northsouth.edu/academic/programs-18022021/bachelor/bs-in-microbiology.html
+- NSU BS in Environmental Science, 51 courses: https://www.northsouth.edu/academic/shls/esm/bs-env.html
+- NSU BS in Environmental Management, 50 courses: https://www.northsouth.edu/academic/shls/esm/bs-env.html
+- NSU MS in Economics, 29 courses: https://www.northsouth.edu/academic/programs-18022021/master/ms.html
+- NSU MS in CSE, 43 courses: https://ece.northsouth.edu/graduate/academics/programs/ms-cse/
+- NSU MS in EEE, 67 courses: http://ece.northsouth.edu/graduate/academics/programs/ms-eee/
+- NSU Master of Science in Applied Mathematics and Computational Sciences, 22 courses: https://northsouth.edu/newassets/images/mat/curriculum-msc-amsc.pdf
+- NSU Master of Laws, 27 courses: https://northsouth.edu/newassets/images/law/232-ll.m.-curriculum.pdf
+- NSU MA in History and Asian Studies, 15 courses: https://www.northsouth.edu/academic/shss/dhp.html
+- NSU EMPG, 18 courses: https://northsouth.edu/newassets/images/SIPG/empg-sipg-nsu-overview-.pdf
+- NSU MS in Environmental Science & Management, 17 courses: https://northsouth.edu/academic/shls/esm/
+- NSU MPharm in Pharmacology and Clinical Pharmacy, 17 courses: https://www.northsouth.edu/academic/programs-18022021/master/mpcp.html
+- MIST B.Sc in Civil Engineering, 98 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_1dbf6e951c2e4bad83f0dd9548afd078.pdf
+- MIST B.Sc in Civil, Environment, Water and Coastal Engineering, 74 courses: https://dspace.mist.ac.bd/server/api/core/bitstreams/93c87ed0-d773-4e05-992d-3e6d6e12f3a8/content
+- MIST B.Sc in Petroleum & Mining Engineering, 70 courses: https://dspace.mist.ac.bd/server/api/core/bitstreams/93c87ed0-d773-4e05-992d-3e6d6e12f3a8/content
+- MIST B.Sc in Computer Science and Engineering, 107 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_a3dca7d8538f40a09e1bc4c42d7de793.pdf
+- MIST B.Sc in Electrical, Electronic and Communication Engineering, 110 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_a574a8e45e374d1cb7548244d11b204c.pdf
+- MIST B.Sc in Aeronautical Engineering, 153 courses: https://robolucion.mist.ac.bd/pdfs/ae/Department_of_AE_Syllabus_2024.pdf
+- MIST B.Sc in Naval Architecture and Marine Engineering, 82 courses: https://dspace.mist.ac.bd/server/api/core/bitstreams/93c87ed0-d773-4e05-992d-3e6d6e12f3a8/content
+- MIST B.Sc in Industrial and Production Engineering, 88 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_639a5d403da54426b4fa8498bcdf9172.pdf
+- MIST B.Sc in Biomedical Engineering, 61 courses: https://dspace.mist.ac.bd/server/api/core/bitstreams/93c87ed0-d773-4e05-992d-3e6d6e12f3a8/content
+- MIST M.Sc.Engg./M.Engg./Ph.D. in Biomedical Engineering (BME), 21 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_bbf48aa97442405094a3c96a82ef8b32.pdf
+- MIST B.Sc in Nuclear Science and Engineering, 78 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_e907f9860d4840ea96f166b39d54f358.pdf
+- MIST B.Sc in Chemistry and Nanoscience, 63 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_a1f82ad690d0488db98f0df69aef800b.pdf
+- MIST B.Sc in Architecture, 85 courses: https://webapi.mist.ac.bd:8080/uploads/downloads/pdf_a2102afa0d584a918fc851d2edbf955f.pdf
+- IUB B.Sc. in Electronic & Telecommunication Engineering (ETE), 99 courses: http://www.eee.iub.ac.bd/bsc_ete.php
+- IUB Masters of Social Sciences (MSS) in Media & Communication, 26 courses: https://iub.ac.bd/academics/departments/mediacomm/programs/graduate-programs/mss-in-media-and-communication
+
+Researched and left pending this increment, with reasons recorded in the
+research files: BRAC EEE and ECE course tables not readable in text fetch
+and 21 other BRAC programs with structure or prose only; NSU English, MCJ,
+Public Health, MPH and 6 others with no complete readable list; MIST Urban
+and Regional Planning and 10 graduate programs with no complete official
+list; IUB 48 programs where official pages are script-rendered or show
+structure, foundation lists or scattered outlines only. Nothing was
+invented and no unofficial copy was used. Known source name mismatches are
+kept visible in research notes: MIST EECE is renamed EEE in the April 2026
+syllabus, MIST Architecture is B.Arch., and some MIST lists come from the
+2020 prospectus with currency unconfirmed.
+
+Folder structure, founder order 29 December 2026 17:26 and 17:27: Mid and
+Final first, inside each Handwritten, Slides, Books, Links, Other and
+Classes; Classes videos only from the owner or teachers. See
+docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
