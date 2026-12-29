@@ -240,3 +240,24 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   institutions from official UGC and DGME lists, filters and deep search,
   course-list dead-end, no file or folder access from that path.
 - NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
+
+## Increment 5 (uni113, 2026-12-29)
+
+- Integrated 1,567 official courses across 24 programs, official source on
+  every course, status partial: BRAC 45 in 2 programs (MA in TESOL 18,
+  MPSM 27), UIU 429 in 3 (BBA in AIS 75, MBA 179, EMBA 175), East West 193
+  in 7, NSU 272 in 4 (MBA 90, EMBA 86, MA in English 79, MPharm 17; the
+  catalogue MPharm entry shares the official MPharm Pharmacology source),
+  IUT 196 in 2 (ME 86, SWE 110), IUBAT 522 in 6. Placeholder elective slots
+  excluded, codes deduplicated, nothing invented, no unofficial copies.
+- Counts now 14 catalogue institutions, 75, 213, 396, 12,747 courses,
+  172 programs pending official lists, 199 partial. Per-university
+  catalogue_status course counts corrected to actual listed counts.
+  Footer course count corrected from stale 7,877 to 12,747.
+- Folder order re-verified: Mid and Final first, inside each Handwritten,
+  Slides, Books, Links, Other, Classes (Classes owner/teacher videos only),
+  tests/folder-tree-check.cjs 94/94.
+- Block 3 is not done; largest pending IUB 46, BRAC 26, Daffodil 15.
+  Remaining lists are mostly script-rendered or prose-only official pages
+  needing a live-browser render or official PDF.
+- NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
