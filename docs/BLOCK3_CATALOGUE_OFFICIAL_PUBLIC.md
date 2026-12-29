@@ -432,3 +432,10 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   (630 per model, held-out 44/44, main 56/56, server 10/10). No
   generative model, no live Buddy claim.
 - NO-GO unchanged: backend disabled, 35 NOT TESTED.
+
+## Uni126 increment 12 (2026-12-30)
+- Researched 24 pending programs official public only: Green 8, Uttara 8, Asian 8.
+- Integrated Uttara University Executive MBA: 13 official courses from the official uttara.ac.bd semester-wise course distribution PDF, code, title and source on every course, status partial. Elective I to IV without code or title were omitted and the duplicate Project entry was deduped. Full codes cross-checked against the official MBA semester-course PDF on the same domain.
+- Green 8 and Asian 8 stay pending: official pages publish objectives, admission and credit totals or attached files not exposed with code and title lists; undergraduate catalogues were not repurposed for masters programs and faculty courses-taught subsets were not integrated. Uttara other 7 stay pending for the same honest reason.
+- Counts dynamic 14, 75, 213, 396, 14,675 courses, 95 pending, 276 partial. Block 3 is not done; largest pending IUB 21, Daffodil 13, MIST 10, BRAC 9.
+- NO-GO unchanged: backend disabled, 35 NOT TESTED.

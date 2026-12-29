@@ -80,10 +80,10 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 12810, '12810 non-AIUB courses listed');
-ok(courses + 1852 === 14662, '14662 total with AIUB 1852');
-ok(pending === 96, '96 pending official lists');
-ok(partial === 275, '275 partial programs');
+ok(courses === 12823, '12823 non-AIUB courses listed');
+ok(courses + 1852 === 14675, '14675 total with AIUB 1852');
+ok(pending === 95, '95 pending official lists');
+ok(partial === 276, '276 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
@@ -96,7 +96,7 @@ ok(byUni.mist.courses === 1301 && byUni.mist.pending === 10, 'MIST 1301 courses 
 ok(byUni.east_west_university.courses === 1326 && byUni.east_west_university.pending === 3, 'EWU 1326 courses 3 pending');
 ok(byUni.uiu.courses === 1522 && byUni.uiu.pending === 1, 'UIU 1522 courses 1 pending');
 ok(byUni.daffodil_international_university.courses === 1832 && byUni.daffodil_international_university.pending === 13, 'Daffodil 1832 courses 13 pending');
-ok(byUni.uttara_university.courses === 1100 && byUni.uttara_university.pending === 8, 'Uttara 1100 courses 8 pending');
+ok(byUni.uttara_university.courses === 1113 && byUni.uttara_university.pending === 7, 'Uttara 1113 courses 7 pending');
 ok(byUni.aust.courses === 352 && byUni.aust.pending === 7, 'AUST 352 courses 7 pending');
 ok(byUni.iubat.courses === 670 && byUni.iubat.pending === 3, 'IUBAT 670 courses 3 pending');
 ok(byUni.iut.courses === 894 && byUni.iut.pending === 4, 'IUT 894 courses 4 pending');
@@ -222,7 +222,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,662'), 'home counts dynamic from canonical data');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,675'), 'home counts dynamic from canonical data');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
@@ -232,5 +232,13 @@ const doc = read('docs/BLOCK3_CATALOGUE_OFFICIAL_PUBLIC.md');
 ok(doc.includes('171') && doc.includes('NOT TESTED') && doc.includes('NO-GO'), 'block3 doc honest status');
 ok(!/angel|devil/i.test(doc), 'no banned terms in block3 doc');
 
+// Increment 12 (uni126): Uttara Executive MBA official uttara.ac.bd PDF.
+{
+  const u = unis.find(x => x.database_section === 'uttara_university');
+  let found = null;
+  for (const f of u.faculties || []) for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === 'Executive MBA') || found;
+  ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === 13, 'Uttara EMBA partial 13 inc12');
+  ok(found.courses.every(c => c.code && c.title && c.source_url.includes('uttara.ac.bd')), 'Uttara EMBA code title official source inc12');
+}
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);
