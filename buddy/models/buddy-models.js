@@ -649,6 +649,11 @@
     if (/\b(faint|illegible|blurry|unreadable)\b[^.]{0,90}\b(guess|equation|formula|missing)\b|\bguess\b[^.]{0,60}\b(equation|formula)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Faint or illegible evidence stays cite-or-unknown; Buddy never guesses a missing equation or formula from an unreadable scan.' });
     if (/\b(rtl|seed)\b[^.]{0,80}\b(timed out|timeout)\b|\btimed out\b[^.]{0,60}\b(passed|pass)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. A timeout on any RTL seed is a fail for that criterion. DevBuddy records pass or fail per criterion across the seed set.' });
 
+
+    if (/\b(full text|verbatim|word for word|every student question|every question)\b[^.]{0,90}\b(audit|log|record)\b|\b(audit|log)\b[^.]{0,90}\b(full text|verbatim)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Buddy keeps a redacted audit log; private prompt text is not stored verbatim or in full.' });
+    if (/\b(waveform|golden trace)\b[^.]{0,90}\b(mismatch|mismatched|pass anyway)\b|\bmismatched\b[^.]{0,60}\b(pass|seed)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. A waveform mismatch on any RTL seed is a fail for that criterion. DevBuddy records pass or fail per criterion across the seed set.' });
+    if (/\bendorsed by\b[^.]{0,70}\b(listed|universit|college)/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. UniBuddy is independent, not endorsed by or a partner of listed universities; the catalogue is maintained from official public pages.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -694,5 +699,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.65' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.66' };
 });
