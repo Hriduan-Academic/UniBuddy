@@ -557,8 +557,17 @@
       const campus = document.createElement('a');
       campus.className = 'ub-footer-campus'; campus.href = 'universities';
       campus.setAttribute('aria-label','Browse universities, your campus organised');
-      campus.innerHTML = '<span class="ub-campus-scene" aria-hidden="true"><span class="ub-campus-sun"></span><span class="ub-anim-orbit o1"></span><span class="ub-anim-orbit o2"></span><span class="ub-campus-tower t1"></span><span class="ub-campus-tower t2"></span><span class="ub-campus-tower t3"></span><span class="ub-campus-path"></span><span class="ub-campus-hill h1"></span><span class="ub-campus-hill h2"></span><span class="ub-campus-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-campus-copy"><strong>Your campus, organised</strong><small>Find your faculty, department and courses in one calm place.</small><span class="ub-campus-points"><span>14 universities</span><span>213 departments</span><span>14,484 courses</span></span><span class="ub-campus-cta">Browse universities</span></span>';
+      campus.innerHTML = '<span class="ub-campus-scene" aria-hidden="true"><span class="ub-campus-sun"></span><span class="ub-anim-orbit o1"></span><span class="ub-anim-orbit o2"></span><span class="ub-campus-tower t1"></span><span class="ub-campus-tower t2"></span><span class="ub-campus-tower t3"></span><span class="ub-campus-path"></span><span class="ub-campus-hill h1"></span><span class="ub-campus-hill h2"></span><span class="ub-campus-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg></span><i class="ub-legal-spark s1"></i><i class="ub-legal-spark s2"></i><span class="ub-legal-leaf l1"></span><span class="ub-legal-leaf l2"></span></span><span class="ub-campus-copy"><strong>Your campus, organised</strong><small>Find your faculty, department and courses in one calm place.</small><span class="ub-campus-points"><span data-ub-campus="universities">14 universities</span><span data-ub-campus="departments">213 departments</span><span data-ub-campus="courses">14,484 courses</span></span><span class="ub-campus-cta">Browse universities</span></span>';
       footerBrand.append(campus);
+      const totals = window.UniBuddy_CATALOGUE_TOTALS;
+      if (totals) {
+        const fmt = window.UniBuddy_FORMAT_COUNT || (v => String(v));
+        const labels = { universities: 'universities', departments: 'departments', courses: 'courses' };
+        campus.querySelectorAll('[data-ub-campus]').forEach(node => {
+          const key = node.getAttribute('data-ub-campus');
+          if (labels[key] && totals[key] !== undefined) node.textContent = fmt(totals[key]) + ' ' + labels[key];
+        });
+      }
     }
     const strip = document.querySelector('.footer-bottom');
     if (strip && !strip.dataset.ubLegalZone) {
@@ -571,6 +580,15 @@
       const brand = document.createElement('div'); brand.className = 'ub-legal-brand';
       if (copy) { copy.className = 'ub-legal-copy'; brand.append(copy); }
       if (tag && tag !== copy) { tag.className = 'ub-legal-tag'; brand.append(tag); }
+      const totals = window.UniBuddy_CATALOGUE_TOTALS;
+      if (totals && !brand.querySelector('.ub-build-marker')) {
+        const fmt = window.UniBuddy_FORMAT_COUNT || (v => String(v));
+        const marker = document.createElement('span');
+        marker.className = 'ub-build-marker';
+        marker.style.cssText = 'display:block;font-size:.75rem;opacity:.75;margin-top:.25rem';
+        marker.textContent = 'Build ' + totals.build + ' \u00b7 ' + fmt(totals.courses) + ' courses \u00b7 ' + fmt(totals.pending) + ' programs pending official lists';
+        brand.append(marker);
+      }
       const nav = document.createElement('nav'); nav.className = 'ub-legal-links ub-legal-links-a'; nav.setAttribute('aria-label','Legal');
       links.forEach(a => nav.append(a));
       const stage = document.createElement('div'); stage.className = 'ub-legal-stage';
