@@ -36,7 +36,8 @@
     "test:accounts": "node tests/accounts-contracts-check.cjs",
     "test:storage": "node tests/storage-contracts-check.cjs",
     "test:community": "node tests/community-contracts-check.cjs",
-    "test:unistudio": "node tests/unistudio-contracts-check.cjs"
+    "test:unistudio": "node tests/unistudio-contracts-check.cjs",
+    "test:block7": "node tests/block7-quality-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"
