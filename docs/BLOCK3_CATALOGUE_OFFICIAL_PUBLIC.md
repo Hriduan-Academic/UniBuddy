@@ -314,3 +314,37 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   143 programs pending official lists, 228 partial. Block 3 is not done;
   largest pending IUB 46, BRAC 25, Daffodil 15, MIST 11.
 - NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
+
+## Increment 8 (uni116, 2026-12-29) and National colleges hidden
+
+- Founder order 20:31: National University colleges are hidden for now.
+  The 2,298-college registry data from the official College Map stays in
+  assets/institutions-registry.js untouched so the change is reversible;
+  hierarchy.js filters national-college entries out of rendering, search
+  and counts, and the National filter option and explanation panel are
+  removed from universities.html. Visible Listed Institutions total is
+  285 again. tests/listed-institutions-check.cjs asserts both the retained
+  data and the hidden visible state.
+- Integrated 221 official courses across 10 programs, official source on
+  every course, status partial: IUB 103 in 6 (five MBA concentrations from
+  the official Autumn 2026 MBA offered-courses PDF, core plus
+  concentration-prefix courses offered that semester, not a full
+  curriculum catalogue; B.Sc. CSE 8 from the official semester flow-chart
+  PDF with titles verified from official course outlines), BRAC 75 in 2
+  (ECE 55 from the official 2019 course-sequence PDF; Microbiology 20
+  from the official double-major page, core plus electives common to
+  undergraduate Microbiology), NSU BBA 15 from the official course
+  handbook PDF, IUBAT B.Sc. Nursing 28 from the official curriculum page.
+  Placeholder electives excluded, codes deduplicated, nothing invented,
+  no unofficial copies.
+- Researched and left pending with reasons: IUB 40 (script-rendered
+  program pages, partial evidence below threshold; live-browser render of
+  iub.ac.bd program pages or repository.iub.ac.bd Green Book items is the
+  main lead), BRAC 23 and Daffodil 15 (prose-only or script-rendered
+  official pages), MIST 11, Green 8, Uttara 8, Asian 8, AUST 7, IUBAT 4,
+  IUT 4, East West 3, NSU 1, UIU 1 (no official coded course list found;
+  undergraduate lists never substituted for graduate programs).
+- Counts now 14 catalogue institutions, 75, 213, 396, 14,302 courses,
+  133 programs pending official lists, 238 partial. Block 3 is not done;
+  largest pending IUB 40, BRAC 23, Daffodil 15.
+- NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.

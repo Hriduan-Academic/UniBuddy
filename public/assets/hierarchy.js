@@ -105,7 +105,11 @@
         cardEl.append(el('span', (hasData || i === 0) ? 'Independent catalogue' : 'Official import pending', 'badge'));
         u.append(cardEl);
       });
+      // Founder 2026-12-29 20:31: National University colleges hidden for now.
+      // Registry data is kept untouched so this can be reversed by removing
+      // the type check below; hidden entries never render, count or search.
       const registry = (window.UniBuddy_INSTITUTIONS_REGISTRY || []).filter(entry =>
+        entry.type !== 'national-college' &&
         (!sector || entry.sector === sector) && (!type || entry.type === type) &&
         (!division || entry.division === division) && !accreditation && !credit &&
         [entry.name, entry.district, entry.division, entry.nuCode, entry.eiin]
@@ -122,10 +126,10 @@
         u.append(cardEl);
       });
       const shown = matches.length + registry.length;
-      const total = universities.length + (window.UniBuddy_INSTITUTIONS_REGISTRY || []).length;
+      const total = universities.length + (window.UniBuddy_INSTITUTIONS_REGISTRY || []).filter(entry => entry.type !== 'national-college').length;
       const count = document.getElementById('universityCount');
       if (count) count.textContent = shown
-        ? `Showing ${shown} of ${total} listed institutions (117 private and 61 public universities, 105 medical colleges, 2,298 National University affiliated colleges, plus MIST and IUT)${registry.length > 400 ? '; first 400 cards shown, search or filter to narrow' : ''}. Course lists only here; files open through Academic Catalogue and Faculties for your own institution.`
+        ? `Showing ${shown} of ${total} listed institutions (117 private and 61 public universities, 105 medical colleges, plus MIST and IUT)${registry.length > 400 ? '; first 400 cards shown, search or filter to narrow' : ''}. Course lists only here; files open through Academic Catalogue and Faculties for your own institution.`
         : 'No listed institution matches. Division, accreditation and credit details show only when recorded from official public sources.';
       if (!shown) u.append(el('p', 'No listed institution matches this search and filter combination. Try clearing a filter.', 'panel ub-empty-message'));
     };

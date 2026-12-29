@@ -38,7 +38,10 @@ for (const pre of ['', 'public/']) {
   ok(!ui.includes("['You', [['Exam mode'"), pre + 'drawer Exam mode not under You');
   ok(ui.includes("['My requests','request-board','inbox']"), pre + 'drawer My requests');
   ok(uni.includes('Why some degrees and courses say pending'), pre + 'pending explanation');
-  ok(uni.includes('2,257 affiliated colleges'), pre + 'National University colleges explained');
+  // Founder 2026-12-29 20:31: National colleges hidden for now, reversible.
+  ok(!uni.includes('national-college'), pre + 'National filter option removed');
+  ok(!uni.includes('National University colleges:'), pre + 'National panel removed');
+  ok(hier.includes("entry.type !== 'national-college'"), pre + 'National entries hidden in render/search/count');
 }
 global.window = {};
 require(path.join(root, 'assets/institutions-registry.js'));
@@ -49,7 +52,8 @@ const meta = window.UniBuddy_INSTITUTIONS_META;
 const cat = window.UniBuddy_UNIVERSITIES;
 ok(reg.length === 2569, 'registry listed-only 2569 got ' + reg.length);
 ok(cat.length === 14, 'catalogue institutions 14');
-ok(reg.length + cat.length === 2583, 'total listed 2583');
+ok(reg.length + cat.length === 2583, 'registry data retained 2583 incl hidden National');
+ok(reg.filter(e => e.type !== 'national-college').length + cat.length === 285, 'visible listed total 285');
 const count = (f) => reg.filter(f).length;
 ok(count(e => e.type === 'university' && e.sector === 'private') === 105, 'registry private universities 105 (117 minus 12 catalogue)');
 ok(count(e => e.type === 'university' && e.sector === 'public') === 61, 'registry public universities 61');

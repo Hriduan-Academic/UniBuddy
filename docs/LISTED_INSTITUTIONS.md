@@ -55,3 +55,12 @@
   listed only from the institution's official public page; pending means
   the official list is script-rendered, prose-only, login-gated or not
   yet published, never guessed.
+
+## National colleges hidden (uni116, founder 2026-12-29 20:31)
+
+National University affiliated colleges are hidden from Listed
+Institutions for now: no filter option, no cards, no search hits, not in
+the visible count (285). The official College Map registry data (2,298
+colleges) remains in assets/institutions-registry.js untouched, so
+restoring them is removing the national-college filter in hierarchy.js
+and the page option/panel. No data was deleted.
