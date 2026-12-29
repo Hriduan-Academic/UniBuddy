@@ -14,7 +14,6 @@
     'video-player': 'No video is connected yet. Playback, comments, and recommendations are unavailable.',
     alumni: 'Alumni identity and mentoring requests require verified accounts and a trusted university membership.',
     ambassadors: 'Ambassador applications are not connected to a review queue. No application is submitted.',
-    'request-board': 'Requests are samples only; submissions are not saved or sent.',
     reputation: 'Reputation and badges are sample UI only; no score is calculated or awarded.',
     profile: 'Profile edits and private account data are not connected yet.',
     notifications: 'Notifications are not connected to a live account; read states are not saved.'
@@ -50,7 +49,7 @@
     document.querySelectorAll('button').forEach(disable);
   } else if (route.startsWith('admin')) {
     document.querySelectorAll('button').forEach(button => { if (!button.classList.contains('theme-toggle') && !button.classList.contains('menu-toggle')) disable(button); });
-  } else if (route === 'alumni' || route === 'ambassadors' || route === 'request-board' || route === 'reputation') {
+  } else if (route === 'alumni' || route === 'ambassadors' || route === 'reputation') {
     document.querySelectorAll('button,form input,form textarea,form select').forEach(disable);
   }
 })();
