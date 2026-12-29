@@ -1,0 +1,26 @@
+{
+  "suite": "heldout48-gpt-ada-inspired-workflow-isolation-cite-readonly-audit",
+  "date": "2026-12-29",
+  "version": "buddy-models-2026-12-27.50",
+  "pass": 49,
+  "total": 49,
+  "perModel": {
+    "buddy": {
+      "pass": 14,
+      "total": 14
+    },
+    "devbuddy": {
+      "pass": 13,
+      "total": 13
+    },
+    "writebuddy": {
+      "pass": 10,
+      "total": 10
+    },
+    "studybuddy": {
+      "pass": 12,
+      "total": 12
+    }
+  },
+  "failures": []
+}
