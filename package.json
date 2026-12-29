@@ -38,7 +38,8 @@
     "test:community": "node tests/community-contracts-check.cjs",
     "test:unistudio": "node tests/unistudio-contracts-check.cjs",
     "test:block7": "node tests/block7-quality-check.cjs",
-    "test:own-system": "node tests/own-system-edu-mail-check.cjs"
+    "test:own-system": "node tests/own-system-edu-mail-check.cjs",
+    "test:block2": "node tests/block2-frontend-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"
