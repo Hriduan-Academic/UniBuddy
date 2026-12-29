@@ -165,7 +165,7 @@ for (const pre of ['', 'public/']) {
   ok(polish.includes('.ub-select-options.ub-select-portal{max-width:calc(100vw - 24px)}'), pre + 'portal list viewport cap');
   const ui2 = read(pre + 'assets/site-ui.js');
   ok(ui2.includes('Math.min(300, window.innerWidth * 0.88)'), pre + 'dropdown place uses real list width');
-  ok(uni.includes('site-ui.js?v=20261230-uni123'), pre + 'uni123 site-ui cache-bust');
+  ok(uni.includes('site-ui.js?v=20261230-uni124'), pre + 'uni124 site-ui cache-bust');
 }
 for (const rel of ['assets/hierarchy.js', 'assets/institutions-meta.js',
                    'assets/institutions-registry.js', 'universities.html', 'assets/site-polish.css', 'assets/site-ui.js'])

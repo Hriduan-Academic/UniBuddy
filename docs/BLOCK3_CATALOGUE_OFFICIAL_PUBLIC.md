@@ -377,3 +377,40 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   115 programs pending official lists, 256 partial. Block 3 is not
   done; largest pending IUB 40, Daffodil 13, MIST 10, BRAC 9.
 - NO-GO unchanged: backend disabled, all flags false, 35 NOT TESTED.
+
+## Increment 10 (uni124, 2026-12-30)
+
+- IUB lane integrated: 178 official courses across 19 programs (BBA
+  Accounting, Finance, General Management, HRM, International Business,
+  MIS and Marketing; B.Sc. Economics, Mathematics, Physics,
+  Environmental Science and Management, Biochemistry and Biotechnology
+  and Microbiology; M.Sc. Economics; LL.B. (Hons.); BA English Language
+  Teaching and English Literature; BSS Media and Communication and
+  Anthropology). Every course carries code, title and an official
+  iub.ac.bd or iub.edu.bd source URL. Status is partial, never
+  complete, because most undergraduate lists come from the official
+  Autumn 2019 Green Book schedule cross-checked against current
+  official program listings, and M.Sc. Economics combines the official
+  Autumn 2026 and Spring 2023 courses-offered PDFs.
+- Researched and deliberately not integrated: IUB Bachelor of Pharmacy
+  (BPharm). The only readable official evidence was foundation courses
+  mandatory for Pharmacy students, not a BPharm major list, so BPharm
+  stays pending-official-curriculum with no guessed courses. Twenty
+  further IUB programs stay pending with recorded reasons: four EMBA
+  programs and EMBA Entrepreneurship with no official EMBA course list,
+  BBA Supply Chain Management with key subjects but no codes, and
+  graduate programs (M.Sc. CSC, SEN, Computer Networks, EEE,
+  Environment Management, Natural Resources, Biotechnology and
+  Bioinformatics, LLM, MA Applied Linguistics and ELT, MA English
+  Literature, MSS Development Studies, two Master of Pharmacy
+  programs, MPH and EMPH) where official pages give structure or
+  titles without a readable public code and title list. Undergraduate
+  courses were never substituted for graduate programs, and unofficial
+  mirrors were excluded.
+- Counts now 14 catalogue institutions, 75 faculties, schools and
+  colleges, 213 departments, 396 programs, 14,662 courses, 96 programs
+  pending official lists, 275 partial. Block 3 is not done; largest
+  pending IUB 21, Daffodil 13, MIST 10, BRAC 9.
+- NO-GO unchanged: backend disabled, all flags false, 35 authenticated
+  synthetic isolation cases NOT TESTED, no real login, upload, posting,
+  messaging, drive, payment, native app or live generative Buddy.

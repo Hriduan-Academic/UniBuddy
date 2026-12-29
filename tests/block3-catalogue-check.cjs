@@ -80,10 +80,10 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 12632, '12632 non-AIUB courses listed');
-ok(courses + 1852 === 14484, '14484 total with AIUB 1852');
-ok(pending === 115, '115 pending official lists');
-ok(partial === 256, '256 partial programs');
+ok(courses === 12810, '12810 non-AIUB courses listed');
+ok(courses + 1852 === 14662, '14662 total with AIUB 1852');
+ok(pending === 96, '96 pending official lists');
+ok(partial === 275, '275 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
@@ -91,7 +91,7 @@ ok(noCode === 53, 'no-code courses locked at 53');
 ok(noSource === 763, 'no-source courses locked at 763');
 ok(byUni.brac_university.courses === 891 && byUni.brac_university.pending === 9, 'BRAC 891 courses 9 pending');
 ok(byUni.nsu.courses === 1360 && byUni.nsu.pending === 1, 'NSU 1360 courses 1 pending');
-ok(byUni.iub.courses === 485 && byUni.iub.pending === 40, 'IUB 485 courses 40 pending');
+ok(byUni.iub.courses === 663 && byUni.iub.pending === 21, 'IUB 663 courses 21 pending');
 ok(byUni.mist.courses === 1301 && byUni.mist.pending === 10, 'MIST 1301 courses 10 pending');
 ok(byUni.east_west_university.courses === 1326 && byUni.east_west_university.pending === 3, 'EWU 1326 courses 3 pending');
 ok(byUni.uiu.courses === 1522 && byUni.uiu.pending === 1, 'UIU 1522 courses 1 pending');
@@ -166,6 +166,53 @@ for (const [uniId, name, count, host] of integrated2) {
   }
 }
 
+
+// Increment 10 (uni124) IUB lane: official iub.ac.bd / iub.edu.bd source on every course.
+// BPharm foundation-only evidence was not integrated; it stays pending.
+const integrated10 = [
+  ['iub', 'Bachelor of Business Administration (BBA) in Accounting', 9],
+  ['iub', 'Bachelor of Science (B.Sc.) in Economics', 13],
+  ['iub', 'Master of Science (M.Sc.) in Economics', 6],
+  ['iub', 'Bachelor of Business Administration (BBA) in Finance', 7],
+  ['iub', 'Bachelor of Business Administration (BBA) in General Management', 7],
+  ['iub', 'Bachelor of Business Administration (BBA) in Human Resource Management (HRM)', 7],
+  ['iub', 'Bachelor of Business Administration (BBA) in International Business', 9],
+  ['iub', 'Bachelor of Business Administration (BBA) in Management Information System (MIS)', 8],
+  ['iub', 'Bachelor of Business Administration (BBA) in Marketing', 9],
+  ['iub', 'Bachelor of Science (B.Sc.) in Mathematics', 10],
+  ['iub', 'Bachelor of Science (B.Sc.) in Physics', 10],
+  ['iub', 'B.Sc. in Environmental Science and Management', 10],
+  ['iub', 'Bachelor of Science (B.Sc.) Biochemistry and Biotechnology', 10],
+  ['iub', 'Bachelor of Science (B.Sc.) in Microbiology', 10],
+  ['iub', 'Bachelor of Law (LL.B.) (Hons.)', 12],
+  ['iub', 'Bachelor of Arts (BA) in English Language Teaching', 12],
+  ['iub', 'Bachelor of Arts (BA) in English Literature', 10],
+  ['iub', 'Bachelor of Social Science (BSS) in Media & Communication', 12],
+  ['iub', 'Bachelor of Social Science (BSS) in Anthropology', 7],
+];
+for (const [uniId, name, count] of integrated10) {
+  const u = unis.find(x => x.database_section === uniId);
+  let found = null;
+  for (const f of u.faculties || []) {
+    const ps = [];
+    for (const d of f.departments || []) ps.push(...(d.programs || []));
+    ps.push(...(f.programs || []));
+    found = ps.find(p => p.name === name) || found;
+  }
+  ok(Boolean(found), `${name} present inc10`);
+  if (found) {
+    ok(found.courses_status === 'partial', `${name} partial inc10`);
+    ok(found.courses.length === count, `${name} ${count} courses inc10`);
+    ok(found.courses.every(c => c.code && c.title && (c.source_url.includes('iub.ac.bd') || c.source_url.includes('iub.edu.bd'))), `${name} code title official IUB source inc10`);
+  }
+}
+{
+  const iub = unis.find(x => x.database_section === 'iub');
+  let bpharm = null;
+  for (const f of iub.faculties || []) for (const d of f.departments || []) bpharm = (d.programs || []).find(p => p.name === 'Bachelor of Pharmacy (BPharm)') || bpharm;
+  ok(Boolean(bpharm) && bpharm.courses_status === 'pending-official-curriculum' && bpharm.courses.length === 0, 'IUB BPharm foundation-only stays pending inc10');
+}
+
 // Root and public mirrors identical for every file changed in this release.
 for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html', 'reset-password.html',
   'assets/site-ui.js', 'data/universities.json', 'data/universities-static.js'])
@@ -175,7 +222,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,484'), 'home counts dynamic from canonical data');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,662'), 'home counts dynamic from canonical data');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
