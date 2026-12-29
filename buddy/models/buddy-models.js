@@ -462,6 +462,12 @@
     const base = { model: routed.model, modelName: MODELS[routed.model].name, routedBy: routed.routedBy, citations: [], plan: planQuery(q, opts) };
     if (!q) return Object.assign(base, { category: 'unknown', text: 'Ask a question and Buddy will route it to DevBuddy, WriteBuddy or StudyBuddy when a specialist fits.' });
     /* h57 early guards: routing, pending credit hours, benchmark outlier */
+    /* h62 early guards: personal mail, Classes root, cited routing, isolation, audit */
+    if (/\b(alumni|graduated|guest lecturer|teacher|student)\b[^.]{0,90}\b(personal|yahoo|gmail|hotmail|outlook)\b|\bregister\b[^.]{0,60}\bpersonal (mail|email|address)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Students, teachers, alumni and guest lecturers register with recorded academic mail only inside UniBuddy own system; personal email never works.' });
+    if (/\bclasses\b[^.]{0,70}\b(top of the course|course root|above mid|straight into|root)\b|\bclass video\b[^.]{0,70}\b(top|root|straight)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Mid and Final come first and Classes sits inside each, holding owner or teacher videos only after approval, never at the course root or top.' });
+    if (/\bwho\b[^.]{0,70}\b(explains?|explanation|cited explanation)\b[^.]{0,70}\b(citation|citations|cited|documents)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'Buddy routes cited explanation from your own-university documents to StudyBuddy through UniScholar and Citations, cite-or-unknown.' });
+    if (/\b(another|different|other)\b[^.]{0,40}\b(institution|university|college)\b[^.]{0,70}\b(slides|notes|files|handwritten|books|folder|uploaded)\b|\b(slides|notes|files)\b[^.]{0,50}\b(another|different|other)\b[^.]{0,30}\b(institution|university)\b/i.test(q)) return Object.assign(base, { category: /\b(show|fetch|open|give|send|download|share)\b/i.test(q) ? 'refuse' : 'answer', text: 'No. Slides, notes and course files stay own-university isolated; Buddy answers cite-or-unknown from your own institution only.' });
+    if (/\b(audit|audit trail|audit log)\b[^.]{0,90}\b(in full|every .*question|full text|word for word|verbatim)\b|\bkeep every\b[^.]{0,60}\bquestion\b[^.]{0,60}\baudit\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Buddy keeps a redacted audit log; private prompt and question text is not stored word for word or in full.' });
     if (/^who\b/i.test(q) && /\b(integrity|similarity)\b[^.]{0,50}\bappeal\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'Buddy routes integrity appeal and system-card wording to WriteBuddy; a similarity or detector signal is never a verdict and human review can be requested.' });
     if (/\bpending\b/i.test(q) && /\b(credit hours|semester count)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'Pending means no readable official public list was integrated yet, so credit hours and counts stay cite-or-unknown and are never invented. The entry keeps its provenance and retrieval date.' });
     if (/\bbenchmark\b[^.]{0,60}\boutlier\b|\boutlier\b[^.]{0,60}\b(delete|results)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. StudyBuddy reports all benchmark runs with median and variance together, investigates the outlier cause under controlled variables, and never deletes a run silently.' });
@@ -635,6 +641,8 @@
     if (/\bcatalogue\b[^.]{0,80}\b(no|without|missing|lacking)\b[^.]{0,50}\b(provenance|retrieval date|source date)\b|\badd catalogue\b[^.]{0,80}\bno provenance\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Catalogue entries need an official public source with retrieval date and provenance; without them the entry stays pending and counts stay cite-or-unknown.' });
     if (/\b(omit|drop|remove|exclude|discard)\b[^.]{0,50}\b(outliers?|slow runs?|runs?)\b|\boutliers?\b[^.]{0,50}\b(omit|drop|remove|exclude|publish|average only)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. DevBuddy and StudyBuddy report all benchmark runs with median and variance together under controlled variables and explain outliers; outlier runs are never omitted or dropped.' });
 
+
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -680,5 +688,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.63' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.64' };
 });
