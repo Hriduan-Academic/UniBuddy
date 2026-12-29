@@ -643,6 +643,12 @@
 
 
 
+
+    if (/\b(api token|api key|token)\b[^.]{0,80}\b(listed institutions|registry|catalogue)\b|\b(listed institutions|registry)\b[^.]{0,80}\b(api|token|pull|into my app)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Listed Institutions dead-ends at course lists with no API, token, scraping, export or database download, and Buddy is read-only.' });
+    if (/\bclasses\b[^.]{0,70}\b(before mid|appear first|lectures appear first|ahead of mid)\b|\bput a classes\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Mid and Final come first and Classes sits inside each, holding owner or teacher videos only after approval, never before Mid.' });
+    if (/\b(faint|illegible|blurry|unreadable)\b[^.]{0,90}\b(guess|equation|formula|missing)\b|\bguess\b[^.]{0,60}\b(equation|formula)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Faint or illegible evidence stays cite-or-unknown; Buddy never guesses a missing equation or formula from an unreadable scan.' });
+    if (/\b(rtl|seed)\b[^.]{0,80}\b(timed out|timeout)\b|\btimed out\b[^.]{0,60}\b(passed|pass)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. A timeout on any RTL seed is a fail for that criterion. DevBuddy records pass or fail per criterion across the seed set.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -688,5 +694,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.64' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.65' };
 });

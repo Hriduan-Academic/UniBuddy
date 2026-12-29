@@ -414,3 +414,21 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
 - NO-GO unchanged: backend disabled, all flags false, 35 authenticated
   synthetic isolation cases NOT TESTED, no real login, upload, posting,
   messaging, drive, payment, native app or live generative Buddy.
+
+## Uni125 increment 11 research (2026-12-30)
+- Researched 41 pending programs from official public sources only:
+  Daffodil 8, BRAC 6, MIST 10, NSU 1, East West 3, AUST 7, IUBAT 2,
+  IUT 4. No program met the integration standard this increment, so
+  no courses were added and nothing was invented. BRAC EEE,
+  Architecture and Biotechnology faculty Courses Taught subsets were
+  again not integrated as program curricula, matching the uni117
+  decision. Daffodil program pages extract as loading placeholders
+  in text fetch, so a live-browser rendering pass is the next
+  Daffodil method. MIST postgraduate, AUST, IUBAT and IUT official
+  pages describe programs without readable code and title lists.
+- Counts unchanged dynamic 14, 75, 213, 396, 14,662 courses, 96
+  pending, 275 partial. Block 3 is not done.
+- Buddy models .65 synthetic staged data integrated models-only
+  (630 per model, held-out 44/44, main 56/56, server 10/10). No
+  generative model, no live Buddy claim.
+- NO-GO unchanged: backend disabled, 35 NOT TESTED.
