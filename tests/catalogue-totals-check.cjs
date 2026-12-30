@@ -44,7 +44,7 @@ function runTotalsModule(base, window) {
   const listeners = {};
   const document = {
     readyState: 'complete',
-    currentScript: { getAttribute: () => 'assets/catalogue-totals.js?v=20261231-uni133' },
+    currentScript: { getAttribute: () => 'assets/catalogue-totals.js?v=20261231-uni134' },
     querySelectorAll: () => [],
     addEventListener: (name, fn) => { listeners[name] = fn; },
     dispatchEvent: event => { listeners[event.type] = event; return true; },
@@ -63,7 +63,7 @@ for (const base of [R, path.join(R, 'public')]) {
   const idx = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
   const siteUi = fs.readFileSync(path.join(base, 'assets/site-ui.js'), 'utf8');
 
-  ok(totalsSrc.includes("const BUILD = 'uni133'"), pre + 'build uni133');
+  ok(totalsSrc.includes("const BUILD = 'uni134'"), pre + 'build uni134');
   for (const rel of ['data/universities-static.js', 'data/catalogue.js', 'data/eee-curriculum.js'])
     ok(totalsSrc.includes(rel), pre + 'totals reads canonical ' + rel);
   ok(!/(?:courses|pending|departments|programs|faculties|universities):\s*[1-9]\d*/.test(totalsSrc),
@@ -83,7 +83,7 @@ for (const base of [R, path.join(R, 'public')]) {
   ok(Boolean(got), pre + 'totals computed from data in memory');
   for (const key of Object.keys(expected))
     ok(got && got[key] === expected[key], `${pre}computed ${key} matches canonical data (${expected[key]})`);
-  ok(got && got.build === 'uni133', pre + 'computed build uni133');
+  ok(got && got.build === 'uni134', pre + 'computed build uni134');
   ok(listeners['unibuddy:catalogue-totals'] && listeners['unibuddy:catalogue-totals'].detail === got,
     pre + 'event carries the one computed object');
 
@@ -97,13 +97,13 @@ for (const base of [R, path.join(R, 'public')]) {
   ok(moved.courses === expected.courses + 1, pre + 'synthetic course moves computed total by one');
   firstProgram.courses.pop();
 
-  // Every page that loads site-ui loads totals first, both at uni133.
+  // Every page that loads site-ui loads totals first, both at uni134.
   for (const page of fs.readdirSync(base).filter(f => f.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(base, page), 'utf8');
     if (!html.includes('site-ui.js')) continue;
-    const t = html.indexOf('catalogue-totals.js?v=20261231-uni133');
-    const u = html.indexOf('site-ui.js?v=20261231-uni133');
-    ok(t !== -1 && u !== -1 && t < u, pre + page + ' totals before site-ui uni133');
+    const t = html.indexOf('catalogue-totals.js?v=20261231-uni134');
+    const u = html.indexOf('site-ui.js?v=20261231-uni134');
+    ok(t !== -1 && u !== -1 && t < u, pre + page + ' totals before site-ui uni134');
   }
 }
 console.log(`catalogue-totals ${pass}/${pass + fail}`);

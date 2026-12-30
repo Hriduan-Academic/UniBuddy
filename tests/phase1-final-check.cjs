@@ -65,7 +65,7 @@ ok(css.includes('16:25: no large gap after footer'), 'footer gap fix');
 ok(js.includes("create.href = 'create-video'"), 'header Create opens create-video page');
 ok(earn.includes('id="create"') && earn.includes('What will you create today?'), 'canonical create section');
 ok(fs.readFileSync('assets/creator-studio.js','utf8').includes('openCreateFromHash'), 'create auto-open from hash');
-ok(fs.readFileSync('upload.html','utf8').includes("location.replace('earn#create')"), 'old upload page redirects to Create');
+ok(fs.readFileSync('upload.html','utf8').includes('assets/redirect.js" data-target="earn#create"'), 'old upload page redirects to Create');
 ok(css.includes('@keyframes ub-buddy-direct-float') && css.includes('translate:0 -9px'), 'floating Buddy direct translate animation');
 ok(js.includes('ub-floating-buddy-img'), 'floating Buddy direct img layer');
 

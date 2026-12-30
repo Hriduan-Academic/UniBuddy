@@ -356,7 +356,7 @@ for (const name of ['MSc in Computer Science and Engineering (CSE)', 'MEngg in C
   }
 }
 
-// Increment 18 (uni133, 20-lane): 15 programs, 122 official courses, partial.
+// Increment 18 (uni134, 20-lane): 15 programs, 122 official courses, partial.
 // Daffodil MA English 1, MSS JMC 7, PGD ISLM 5; UIU MDS 16; BRAC BIO 31;
 // IUT BScTE 9, BBA-TM 6; Uttara MSc CSE 14; IUB EMBA Finance 3, HRM 3,
 // Marketing 5, MSc Networks 13, MSc/MEng EEE 2, MSc NRDM 5, LLM 2.

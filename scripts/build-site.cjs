@@ -64,11 +64,25 @@ const securityHeaders = [
   ['Referrer-Policy', 'strict-origin-when-cross-origin'],
   ['X-Frame-Options', 'DENY'],
   ['Permissions-Policy', 'camera=(), microphone=(), geolocation=()'],
-  ['Strict-Transport-Security', 'max-age=31536000']
+  ['Strict-Transport-Security', 'max-age=31536000'],
+  ['Content-Security-Policy-Report-Only', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.crossref.org https://api.openalex.org https://openlibrary.org; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"]
 ];
 const netlifyHeaders = ['/*', ...securityHeaders.map(([name, value]) => `  ${name}: ${value}`), ''].join('\n');
 fs.writeFileSync(path.join(publicDir, '_headers'), netlifyHeaders);
 fs.writeFileSync(path.join(rootDir, '_headers'), netlifyHeaders);
+// RFC 9116 security contact. URL only, no invented email; founder supplies a
+// real security mailbox before launch.
+const securityTxt = [
+  `Contact: ${origin}/security`,
+  'Expires: 2027-06-30T00:00:00.000Z',
+  `Canonical: ${origin}/.well-known/security.txt`,
+  'Preferred-Languages: en, bn',
+  ''
+].join('\n');
+for (const dir of [publicDir, rootDir]) {
+  fs.mkdirSync(path.join(dir, '.well-known'), { recursive: true });
+  fs.writeFileSync(path.join(dir, '.well-known', 'security.txt'), securityTxt);
+}
 
 const vercelConfig = {
   buildCommand: 'npm run build',

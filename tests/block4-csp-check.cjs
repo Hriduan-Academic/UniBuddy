@@ -31,7 +31,7 @@ for (const part of rootCsp.split(';')) {
 }
 const expected = {
   'default-src': ["'self'"],
-  'script-src': ["'self'", "'unsafe-inline'"],
+  'script-src': ["'self'"],
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': ["'self'", 'data:', 'blob:'],
   'font-src': ["'self'", 'data:'],
@@ -58,5 +58,25 @@ for (const f of ['assets/scholar.js', 'assets/citations.js', 'assets/buddy-schol
     ok(directives['connect-src'].includes('https://' + m[1]), f + ' origin ' + m[1] + ' allowed');
   }
 }
+// uni134: no inline scripts or inline event handlers remain in shipped pages,
+// so script-src dropped 'unsafe-inline'. Inline style attributes remain, so
+// style-src keeps it until they move to classes.
+for (const pre of ['', 'public/']) {
+  for (const name of fs.readdirSync(path.join(root, pre || '.')).filter(n => n.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(root, pre + name), 'utf8');
+    ok(!/<script(?![^>]*\bsrc=)[^>]*>\s*\S/.test(html), pre + name + ' no inline script');
+    ok(!/\son(click|load|submit|change|input)=/.test(html), pre + name + ' no inline handler');
+  }
+  const sec = fs.readFileSync(path.join(root, pre + '.well-known/security.txt'), 'utf8');
+  ok(sec.includes('Contact: https://unibuddy-bd.vercel.app/security'), pre + 'security.txt contact URL');
+  ok(!/Contact:.*@/.test(sec), pre + 'security.txt no invented email');
+  ok(/^Expires: /m.test(sec) && /^Canonical: /m.test(sec), pre + 'security.txt expires canonical');
+}
+const buildSrc = fs.readFileSync(path.join(root, 'scripts/build-site.cjs'), 'utf8');
+ok(buildSrc.includes('Content-Security-Policy-Report-Only'), 'build generator keeps CSP in _headers and vercel.json');
+ok(buildSrc.includes("script-src 'self';"), 'build generator CSP script-src self only');
+const scholar = fs.readFileSync(path.join(root, 'assets/scholar.js'), 'utf8');
+ok(scholar.includes('safeHttps'), 'scholar https-only href guard');
+ok(!scholar.includes('href="${esc(r.url)}"') && !scholar.includes('href="${esc(r.pdf)}"'), 'scholar no unvalidated href');
 console.log(`block4-csp ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);
