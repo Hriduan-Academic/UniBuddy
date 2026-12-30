@@ -239,9 +239,157 @@ function withdrawResource(session, resource) {
       universityId: session.universityId } };
 }
 
+/* Increment 3 (uni137): export, deletion, password, edu-domain, CORS,
+   health, token handling. Same synthetic, unmounted, flags-off status. */
+
+const EXPORT_SECTIONS = ['profile','memberships','uploads_metadata',
+  'posts','messages_metadata','requests','audit_visible_events'];
+const DELETION_REQUEST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const PASSWORD_MIN_LENGTH = 12;
+const EDU_DOMAIN_RE = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(edu|edu\.bd|ac\.bd)$/;
+const CANONICAL_ORIGINS = ['https://unibuddy-bd.vercel.app',
+  'https://unibuddy-bd.pages.dev'];
+const ACCESS_TOKEN_MAX_MS = 15 * 60 * 1000;
+
+// Export: own data only, every section named, secrets and other users
+// never included, retention note always attached. Admin export of another
+// user is denied here; lawful process is a separate founder decision.
+function exportBundle(session, requestedUserId, sections) {
+  if (!signedIn(session)) return { allowed: false, reason: 'signed_out' };
+  if (requestedUserId !== session.userId) return { allowed: false, reason: 'own_export_only' };
+  const wanted = Array.isArray(sections) && sections.length ? sections : EXPORT_SECTIONS;
+  const unknown = wanted.filter(x => !EXPORT_SECTIONS.includes(x));
+  if (unknown.length) return { allowed: false, reason: 'unknown_export_section' };
+  return { allowed: true, sections: [...wanted],
+    exclude: ['password_hash','refresh_tokens','service_keys','other_users_private_data'],
+    retentionNote: 'Audit stubs and legal retention records may remain after deletion.',
+    audit: { type: 'export_requested', userId: session.userId,
+      universityId: session.universityId } };
+}
+
+// Deletion: reauthentication, 7-day request expiry, cancellation window,
+// trusted-server execution only, Storage API byte erasure, salted-hash
+// retention log, session revocation, audit anonymisation.
+function deletionWorkflow(session, request, nowMs = Date.now()) {
+  const req = request || {};
+  if (!signedIn(session)) return { allowed: false, reason: 'signed_out' };
+  if (req.userId !== session.userId) return { allowed: false, reason: 'own_deletion_only' };
+  if (req.action === 'cancel') {
+    if (req.status !== 'pending') return { allowed: false, reason: 'nothing_to_cancel' };
+    return { allowed: true, nextStatus: 'cancelled',
+      audit: { type: 'deletion_cancelled', userId: session.userId } };
+  }
+  if (req.action !== 'request' && req.action !== 'execute') {
+    return { allowed: false, reason: 'unknown_deletion_action' };
+  }
+  if (!(Number(session.freshAuthAt) > 0) || nowMs - Number(session.freshAuthAt) > FRESH_AUTH_MS) {
+    return { allowed: false, reason: 'reauthentication_required' };
+  }
+  if (req.action === 'request') {
+    return { allowed: true, nextStatus: 'pending',
+      expiresAt: nowMs + DELETION_REQUEST_TTL_MS, cancellable: true,
+      audit: { type: 'deletion_requested', userId: session.userId } };
+  }
+  if (req.status !== 'pending') return { allowed: false, reason: 'no_pending_request' };
+  if (nowMs > Number(req.expiresAt)) return { allowed: false, reason: 'deletion_request_expired' };
+  if (req.executorIdentity !== 'trusted_server') {
+    return { allowed: false, reason: 'trusted_server_only' };
+  }
+  return { allowed: true, nextStatus: 'deleted',
+    steps: ['revoke_sessions','erase_storage_bytes','anonymise_audit',
+      'write_salted_retention_log','confirm_completion'],
+    audit: { type: 'deletion_executed', userId: session.userId } };
+}
+
+// Password: minimum 12 enforced server-side at signup and reset. The
+// password itself is never returned, logged or stored by this contract.
+function passwordPolicy(password, context) {
+  const value = String(password ?? '');
+  const ctx = context || {};
+  if (value.length < PASSWORD_MIN_LENGTH) return { allowed: false, reason: 'password_too_short' };
+  if (ctx.email && value.toLowerCase() === String(ctx.email).trim().toLowerCase()) {
+    return { allowed: false, reason: 'password_equals_email' };
+  }
+  if (ctx.currentPassword && value === String(ctx.currentPassword)) {
+    return { allowed: false, reason: 'password_unchanged' };
+  }
+  return { allowed: true };
+}
+
+// Edu-domain server check: exact recorded domain or its subdomain only,
+// recorded domain must end .edu, .edu.bd or .ac.bd. Lookalike, hyphen
+// variant, personal mail and unrecorded suffix denied. Mailbox proof only,
+// role approval stays separate. Responses stay non-enumerating upstream.
+function eduDomainServerCheck(email, recordedDomains) {
+  const value = String(email ?? '').trim().toLowerCase();
+  const parts = value.split('@');
+  if (parts.length !== 2 || !parts[0] || !parts[1]) {
+    return { eligible: false, reason: 'invalid_email' };
+  }
+  const domain = parts[1];
+  if (!EDU_DOMAIN_RE.test(domain)) return { eligible: false, reason: 'not_edu_mail' };
+  const recorded = (recordedDomains || [])
+    .map(d => String(d).trim().toLowerCase()).filter(d => EDU_DOMAIN_RE.test(d));
+  const match = recorded.find(d => domain === d || domain.endsWith('.' + d));
+  if (!match) return { eligible: false, reason: 'domain_not_recorded_for_university' };
+  return { eligible: true, domain, recordedDomain: match,
+    proves: 'mailbox_only', roleApprovalRequired: true };
+}
+
+// CORS: canonical origins only, exact match, no wildcard, credentials
+// never paired with a reflected unknown origin.
+function corsDecision(origin) {
+  const value = String(origin ?? '').trim();
+  if (!value) return { allowed: false, reason: 'origin_required' };
+  if (value === '*') return { allowed: false, reason: 'wildcard_origin_denied' };
+  if (!CANONICAL_ORIGINS.includes(value)) {
+    return { allowed: false, reason: 'origin_not_canonical' };
+  }
+  return { allowed: true, allowOrigin: value, allowCredentials: true,
+    vary: 'Origin' };
+}
+
+// Health: honest probe result only. Configured is never reported as ok
+// without a real dependency probe; disabled backend reports disabled.
+function healthDecision(state) {
+  const s = state || {};
+  if (s.backendEnabled !== true) return { status: 'disabled', ok: false };
+  if (s.probePerformed !== true) return { status: 'unprobed', ok: false };
+  if (s.databaseOk !== true || s.storageOk !== true) {
+    return { status: 'degraded', ok: false };
+  }
+  return { status: 'ok', ok: true };
+}
+
+// Token handling: refresh token out of JavaScript reach where the
+// platform allows, short access lifetime, rotation on every use, reuse
+// of a rotated token revokes the whole session family.
+function tokenHandling(session, presented) {
+  const p = presented || {};
+  if (!signedIn(session)) return { allowed: false, reason: 'signed_out' };
+  if (p.refreshTokenStorage === 'localStorage' || p.refreshTokenStorage === 'sessionStorage') {
+    return { allowed: false, reason: 'refresh_token_js_reachable' };
+  }
+  if (Number(p.accessTokenLifetimeMs) > ACCESS_TOKEN_MAX_MS) {
+    return { allowed: false, reason: 'access_token_too_long' };
+  }
+  if (p.reusedRotatedToken === true) {
+    return { allowed: false, reason: 'refresh_token_reuse',
+      revokeSessionFamily: true,
+      audit: { type: 'token_reuse_revoked', userId: session.userId } };
+  }
+  if (p.rotate !== true) return { allowed: false, reason: 'rotation_required' };
+  return { allowed: true, rotate: true, accessTokenMaxMs: ACCESS_TOKEN_MAX_MS };
+}
+
+
 module.exports = { forceTrustFields, quarantineGate, adminAllowlist,
   reportIntake, moderationAction, appealReview, lifecycleTransition,
   rightsLane, quotaCheck, withdrawResource,
+  exportBundle, deletionWorkflow, passwordPolicy, eduDomainServerCheck,
+  corsDecision, healthDecision, tokenHandling,
   TRUST_FIELDS, ADMIN_ACTIONS, ADMIN_ROLES, MAX_FILE_BYTES,
   MAX_ARCHIVE_ENTRIES, MAX_ARCHIVE_EXPANSION_RATIO, SNIFFED_TYPES, FRESH_AUTH_MS,
-  REPORT_REASONS, MODERATION_ACTIONS, LIFECYCLE, RIGHTS_LANES, QUOTA };
+  REPORT_REASONS, MODERATION_ACTIONS, LIFECYCLE, RIGHTS_LANES, QUOTA,
+  EXPORT_SECTIONS, DELETION_REQUEST_TTL_MS, PASSWORD_MIN_LENGTH,
+  CANONICAL_ORIGINS, ACCESS_TOKEN_MAX_MS };
