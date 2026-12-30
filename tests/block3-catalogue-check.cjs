@@ -80,10 +80,10 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 14031, '14031 non-AIUB courses listed');
-ok(courses + 1852 === 15883, '15883 total with AIUB 1852');
-ok(pending === 65, '65 pending official lists');
-ok(partial === 306, '306 partial programs');
+ok(courses === 14244, '14244 non-AIUB courses listed');
+ok(courses + 1852 === 16096, '16096 total with AIUB 1852');
+ok(pending === 60, '60 pending official lists');
+ok(partial === 311, '311 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
@@ -223,7 +223,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('15,883'), 'home counts dynamic from canonical data');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('16,096'), 'home counts dynamic from canonical data');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
@@ -305,6 +305,27 @@ for (const name of ['MSc in Computer Science and Engineering (CSE)', 'MEngg in C
     for (const f of u.faculties || []) { for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === name) || found; found = (f.programs || []).find(x => x.name === name) || found; }
     ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === count, `${name} partial ${count} inc15`);
     ok(Boolean(found) && found.courses.every(c => c.code && c.title && c.source_url.includes(domain)), `${name} code title official source inc15`);
+  }
+}
+
+// Increment 16 (uni130): 5 programs, 213 official courses, partial.
+// Green Textile 87 (tex.green.edu.bd revised syllabus), Asian Bengali BA 58
+// MA 22, Islamic History MA 22, Islamic Studies MA 24 (aub.ac.bd catalogs).
+// IUB 20, MIST PG 9, Daffodil 8, BRAC 7 stay pending, nothing invented.
+{
+  const inc16 = [
+    ['green_university','BSc in Textile Engineering',87,'green.edu.bd'],
+    ['asian_university','B.A. (Hons.) in Bengali',58,'aub.ac.bd'],
+    ['asian_university','M.A. in Bengali',22,'aub.ac.bd'],
+    ['asian_university','M.A. in Islamic History & Civilization',22,'aub.ac.bd'],
+    ['asian_university','M.A. in Islamic Studies',24,'aub.ac.bd']
+  ];
+  for (const [section, name, count, domain] of inc16) {
+    const u = unis.find(x => x.database_section === section);
+    let found = null;
+    for (const f of u.faculties || []) for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === name) || found;
+    ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === count, `${name} partial ${count} inc16`);
+    ok(Boolean(found) && found.courses.every(c => c.code && c.title && c.source_url.includes(domain)), `${name} code title official source inc16`);
   }
 }
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);

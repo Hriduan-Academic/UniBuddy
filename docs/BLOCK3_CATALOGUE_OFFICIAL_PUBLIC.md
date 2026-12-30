@@ -492,3 +492,5 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
   partial. Block 3 is not done; largest pending IUB 20, MIST 9,
   Daffodil 8.
 - NO-GO unchanged: backend disabled, 35 NOT TESTED.
+
+- Uni130 increment 16: 5 programs, 213 official courses partial (Green Textile 87; Asian Bengali BA 58 MA 22, Islamic History MA 22, Islamic Studies MA 24). Counts dynamic 14, 75, 213, 396, 16,096 courses, 60 pending, 311 partial. Asian University 0 pending. IUB 20, MIST PG 9, Daffodil 8, BRAC 7 remain pending; official pages give overviews/fees/titles without codes, faculty subsets not borrowed, nothing invented.
