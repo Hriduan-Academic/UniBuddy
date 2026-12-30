@@ -4,7 +4,9 @@
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { forceTrustFields, quarantineGate, adminAllowlist, ADMIN_ACTIONS } =
+const { forceTrustFields, quarantineGate, adminAllowlist, ADMIN_ACTIONS,
+  reportIntake, moderationAction, appealReview, lifecycleTransition,
+  rightsLane, quotaCheck, withdrawResource, QUOTA } =
   require('../backend/hardening/contracts.cjs');
 let n = 0; const ok = (cond, msg) => { assert(cond, msg); n++; };
 const session = { signedIn: true, userId: 'u1', universityId: 'aiub', role: 'student' };
@@ -64,4 +66,50 @@ ok(proposal.includes('ub-quarantine'), 'proposal has quarantine bucket');
 ok(proposal.includes('revoke insert (status, rights_lane)'), 'proposal revokes trust columns');
 const config = fs.readFileSync(path.join(__dirname, '..', 'assets', 'config.js'), 'utf8');
 ok(config.includes('enableExperimentalBackend: false'), 'backend flag off');
+// Increment 2: reports, moderation, appeals, lifecycle, rights, quota, withdraw.
+const mod = { signedIn: true, userId: 'm1', universityId: 'aiub', serverRole: 'moderator' };
+let q = reportIntake(session, { reason: 'exam_leak', targetId: 'r9', targetUniversityId: 'aiub', targetOwnerId: 'u7' });
+ok(q.allowed && q.priority === 'high' && q.queue === 'moderation', 'exam leak report high priority');
+ok(reportIntake(session, { reason: 'assignment_selling', targetId: 'r9', targetUniversityId: 'aiub', targetOwnerId: 'u7' }).priority === 'high', 'assignment selling high priority');
+ok(reportIntake(session, { reason: 'spam', targetId: 'r9', targetUniversityId: 'other', targetOwnerId: 'u7' }).reason === 'cross_tenant_report', 'cross tenant report denied');
+ok(reportIntake(session, { reason: 'made_up', targetId: 'r9', targetUniversityId: 'aiub', targetOwnerId: 'u7' }).reason === 'unknown_reason', 'unknown reason denied');
+ok(reportIntake(session, { reason: 'spam', targetId: 'r9', targetUniversityId: 'aiub', targetOwnerId: 'u1' }).reason === 'self_report', 'self report denied');
+const target = { ownerId: 'u7', universityId: 'aiub' };
+ok(moderationAction(mod, target, 'remove', 'exam_leak').allowed, 'moderation allowed rule linked');
+ok(moderationAction(session, target, 'remove', 'spam').reason === 'moderator_role_required', 'student moderation denied');
+ok(moderationAction({ ...mod, role: 'moderator', serverRole: 'student' }, target, 'remove', 'spam').reason === 'moderator_role_required', 'client moderator role ignored');
+ok(moderationAction(mod, { ...target, universityId: 'other' }, 'remove', 'spam').reason === 'cross_tenant_moderation', 'cross tenant moderation denied');
+ok(moderationAction(mod, { ...target, ownerId: 'm1' }, 'remove', 'spam').reason === 'own_content_moderation', 'own content moderation denied');
+ok(moderationAction(mod, target, 'remove', 'no_rule').reason === 'rule_required', 'rule required');
+ok(moderationAction(mod, target, 'ban_everyone', 'spam').reason === 'unknown_action', 'unknown moderation action denied');
+const appeal = { universityId: 'aiub', originalModeratorId: 'm1', appellantId: 'u7' };
+const mod2 = { ...mod, userId: 'm2' };
+ok(appealReview(mod2, appeal, 'overturn').allowed, 'different reviewer appeal allowed');
+ok(appealReview(mod, appeal, 'uphold').reason === 'same_reviewer_appeal', 'same reviewer appeal denied');
+ok(appealReview({ ...mod2, userId: 'u7' }, appeal, 'overturn').reason === 'own_appeal_review', 'own appeal denied');
+ok(appealReview(mod2, { ...appeal, universityId: 'other' }, 'uphold').reason === 'cross_tenant_appeal', 'cross tenant appeal denied');
+ok(lifecycleTransition('quarantined', 'pending').allowed, 'quarantined to pending');
+ok(lifecycleTransition('pending', 'approved').allowed, 'pending to approved');
+ok(lifecycleTransition('approved', 'withdrawn').allowed, 'approved to withdrawn');
+ok(lifecycleTransition('approved', 'pending').reason === 'illegal_transition', 'approved never back to pending');
+ok(lifecycleTransition('expired', 'approved').reason === 'illegal_transition', 'expired terminal');
+ok(lifecycleTransition('quarantined', 'approved').reason === 'illegal_transition', 'quarantine cannot skip review');
+ok(rightsLane('own_work').lane === 'green', 'own work green');
+ok(rightsLane('teacher_material').lane === 'amber', 'teacher material amber');
+ok(rightsLane('library_link').lane === 'amber', 'library link amber');
+ok(rightsLane('publisher_material').allowed === false, 'publisher upload denied');
+ok(rightsLane('unknown').reason === 'unknown_rights_source', 'unknown rights denied');
+const usage = { userHourlyUploads: 1, userTotalBytes: 1024, tenantHourlyUploads: 10, tenantTotalBytes: 2048 };
+ok(quotaCheck(usage, 1024).allowed, 'quota clean allowed');
+ok(quotaCheck({ ...usage, userHourlyUploads: QUOTA.perUserHourlyUploads }, 1024).reason === 'user_hourly_quota', 'user hourly quota');
+ok(quotaCheck({ ...usage, userTotalBytes: QUOTA.perUserTotalBytes }, 1024).reason === 'user_total_quota', 'user total quota');
+ok(quotaCheck({ ...usage, tenantHourlyUploads: QUOTA.perTenantHourlyUploads }, 1024).reason === 'tenant_hourly_quota', 'tenant hourly quota');
+ok(quotaCheck({ ...usage, tenantTotalBytes: QUOTA.perTenantTotalBytes }, 1024).reason === 'tenant_total_quota', 'tenant total quota');
+const res = { ownerId: 'u1', universityId: 'aiub', status: 'approved' };
+q = withdrawResource(session, res);
+ok(q.allowed && q.listingRemoved && q.accessVersionBump && q.scheduleByteErasure && q.keepAuditStub, 'owner withdraw kills urls schedules erasure');
+ok(withdrawResource(mod, { ...res, ownerId: 'u7' }).allowed, 'moderator withdraw allowed');
+ok(withdrawResource({ ...session, userId: 'u8' }, res).reason === 'withdraw_not_permitted', 'stranger withdraw denied');
+ok(withdrawResource(session, { ...res, universityId: 'other' }).reason === 'cross_tenant_withdraw', 'cross tenant withdraw denied');
+ok(withdrawResource(session, { ...res, status: 'withdrawn' }).reason === 'not_withdrawable', 'double withdraw denied');
 console.log(`block6-hardening ${n}/${n} PASS`);
