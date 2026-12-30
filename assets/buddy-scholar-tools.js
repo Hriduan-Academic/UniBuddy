@@ -12,13 +12,13 @@
   if (root) root.UniBuddyScholarTools = api;
 })(typeof window !== 'undefined' ? window : null, function () {
   'use strict';
-  var MODELS = ['Buddy', 'DevBuddy', 'WriteBuddy', 'StudyBuddy', 'Buddy Pro'];
+  var MODELS = ['Buddy', 'DevBuddy', 'WriteBuddy', 'StudyBuddy', 'Super Buddy'];
   var CAPABILITIES = {
     Buddy: ['scholar.search', 'scholar.detail', 'cite.generate'],
     DevBuddy: ['scholar.search', 'scholar.detail', 'cite.generate'],
     WriteBuddy: ['scholar.search', 'scholar.detail', 'cite.generate'],
     StudyBuddy: ['scholar.search', 'scholar.detail', 'scholar.citedBy', 'scholar.related', 'cite.generate'],
-    'Buddy Pro': ['scholar.search', 'scholar.detail', 'scholar.citedBy', 'scholar.related', 'cite.generate']
+    'Super Buddy': ['scholar.search', 'scholar.detail', 'scholar.citedBy', 'scholar.related', 'cite.generate']
   };
   var STYLES = ['APA 7', 'MLA 9', 'Chicago author-date', 'Harvard', 'IEEE', 'Vancouver', 'BibTeX', 'RIS'];
 

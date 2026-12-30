@@ -27,7 +27,7 @@ external AI contacted by this increment.
   instructions, redacted audit with no full prompt stored.
 - Server handler contract: 503 while backend or Buddy flag is off,
   verified institution membership required, canonical models only
-  Buddy, DevBuddy, WriteBuddy, StudyBuddy and Buddy Pro, unknown answer without
+  Buddy, DevBuddy, WriteBuddy, StudyBuddy and Super Buddy, unknown answer without
   citations, and no provider call executed in this increment.
 
 ## Still required before live Buddy

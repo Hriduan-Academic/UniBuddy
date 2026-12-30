@@ -17,7 +17,7 @@
     devbuddy:   { name: 'DevBuddy',   role: 'Code and technical help: explain, debug, review, plan builds.' },
     writebuddy: { name: 'WriteBuddy', role: 'Academic writing help: structure, clarity, citation style, feedback.' },
     studybuddy: { name: 'StudyBuddy', role: 'Literature, research and tutoring: cited explanations and study plans.' },
-    'buddy-pro': { name: 'Buddy Pro', role: 'Premium deeper multi-step reasoning across study, code, writing and research. Same safety, isolation and cite-or-unknown rules. Not connected yet, no payments yet.' }
+    'super-buddy': { name: 'Super Buddy', role: 'Expert in everything, every niche and topic: combined power of Buddy, DevBuddy, WriteBuddy and StudyBuddy and more. Not connected yet, no payments yet. Same safety, isolation and cite-or-unknown rules.' }
   };
 
   /* ---------- safety: checked before routing, same for every model ---------- */

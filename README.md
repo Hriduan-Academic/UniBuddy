@@ -1,4 +1,4 @@
-> **Current delivery uni140 (31 Dec 2026): NO-GO.** Live Vercel and Cloudflare Pages, 14 catalogue institutions, 75 faculties/schools/colleges, 213 departments, 396 programs, 16,887 courses, 35 programs pending official lists, 336 partial, 285 Listed Institutions visible. Buddy .88 synthetic only (860 examples per model), no generative model connected. Backend disabled, all 10 feature flags false, hosted isolation rerun required before any launch. See `PRODUCTION_STATUS.md` and `docs/BLOCK8_DOCUMENTS_FINAL_CHECKER.md`. Do not enable the backend or use real data.
+> **Current delivery uni141 (31 Dec 2026): NO-GO.** Live Vercel and Cloudflare Pages, 14 catalogue institutions, 75 faculties/schools/colleges, 213 departments, 396 programs, 16,887 courses, 35 programs pending official lists, 336 partial, 285 Listed Institutions visible. Buddy .88 synthetic only (860 examples per model), no generative model connected. Backend disabled, all 10 feature flags false, hosted isolation rerun required before any launch. See `PRODUCTION_STATUS.md` and `docs/BLOCK8_DOCUMENTS_FINAL_CHECKER.md`. Do not enable the backend or use real data.
 
 > **Current handoff (26 Dec 2026):** See `PRODUCTION_STATUS.md` at the repository root and `docs/DISPOSABLE_EXECUTION.md` for the current gate. Older statements below are historical; automatic seeding is disabled and legacy SQL was removed. No live verification was run.
 
@@ -63,10 +63,10 @@ Read [`backend/README.md`](backend/README.md) before using Supabase. The migrati
 
 See [`docs/ASSET_MANIFEST.md`](docs/ASSET_MANIFEST.md) and [`docs/ASSET_LIST.pdf`](docs/ASSET_LIST.pdf). The current-vs-target functionality is mapped in [`docs/FEATURE_MAP.md`](docs/FEATURE_MAP.md), and AI provider/retrieval/evaluation steps are in [`docs/AI_ROADMAP.md`](docs/AI_ROADMAP.md). Artwork was supplied with the source archive; creator and redistribution/license permissions were not documented, so verify those rights before public launch.
 
-## Uni140 Buddy Pro — 31 December 2026
+## Uni141 Super Buddy — 31 December 2026
 
-Buddy Pro added as fifth canonical model (premium deeper multi-step reasoning across study, code, writing and research) across Buddy page, registry, UniScholar tools, contracts, docs and tests, without changing structure, design or brand identity. Synthetic/not connected, no generative model, backend disabled, flags off, no payments yet. Counts unchanged 16,887 courses / 35 pending / 336 partial. NO-GO unchanged, hosted isolation rerun required. See docs/BUDDY_PRO.md.
+Fifth canonical model renamed to Super Buddy: expert in everything, every niche and topic, planned to hold the combined power of all other Buddy models and more across Buddy page, registry, UniScholar tools, contracts, docs and tests, without changing structure, design or brand identity. Synthetic/not connected, no generative model, backend disabled, flags off, no payments yet. Counts unchanged 16,887 courses / 35 pending / 336 partial. NO-GO unchanged, hosted isolation rerun required. See docs/SUPER_BUDDY.md.
 
-## Uni140 Buddy Pro — 31 December 2026
+## Uni141 Super Buddy — 31 December 2026
 
-Buddy Pro is the fifth canonical model: premium deeper multi-step reasoning across study, code, writing and research, same safety, isolation and cite-or-unknown rules. Synthetic/not connected, no generative model, backend disabled, flags off, no payments yet. Counts 16,887 courses / 35 pending / 336 partial. NO-GO unchanged. See docs/BUDDY_PRO.md.
+Super Buddy is the fifth canonical model: expert in everything, combined power of all other Buddy models and more, same safety, isolation and cite-or-unknown rules. Synthetic/not connected, no generative model, backend disabled, flags off, no payments yet. Counts 16,887 courses / 35 pending / 336 partial. NO-GO unchanged. See docs/SUPER_BUDDY.md.

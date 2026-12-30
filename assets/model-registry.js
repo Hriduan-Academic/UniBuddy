@@ -17,7 +17,7 @@
     { id: 'devbuddy', displayName: 'DevBuddy', capabilities: ['code'] },
     { id: 'writebuddy', displayName: 'WriteBuddy', capabilities: ['writing'] },
     { id: 'studybuddy', displayName: 'StudyBuddy', capabilities: ['research', 'chat'] },
-    { id: 'buddy-pro', displayName: 'Buddy Pro', capabilities: ['chat', 'code', 'writing', 'research'], premium: true, connected: false }
+    { id: 'super-buddy', displayName: 'Super Buddy', capabilities: ['chat', 'code', 'writing', 'research', 'vision', 'tools'], premium: true, connected: false }
   ];
   var SECTIONS = ['chat', 'code', 'writing', 'research', 'vision', 'tools'];
 

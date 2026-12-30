@@ -634,7 +634,7 @@
       ['Create announcement', 'create-announcement', 'notice post announcement', 'Tell your campus clearly'],
       ['UniChat', 'messages', 'messages chat inbox direct study circle', 'Chats, Study Circles and Course Rooms'],
       ['UniVerse', 'community', 'community feed posts global international', 'The global student space'],
-      ['Ask Buddy', 'ai', 'buddy ai assistant help devbuddy writebuddy studybuddy buddy pro premium', 'Buddy, DevBuddy, WriteBuddy, StudyBuddy and Buddy Pro'],
+      ['Ask Buddy', 'ai', 'buddy ai assistant help devbuddy writebuddy studybuddy super buddy expert everything premium', 'Buddy, DevBuddy, WriteBuddy, StudyBuddy and Super Buddy'],
       ['UniScholar', 'scholar', 'papers journals research articles citations scholar', 'Find research and cite it with confidence'],
       ['Citations', 'cite', 'cite reference apa mla ieee bibtex doi isbn', 'Build references in 18 styles'],
       ['Integrity Studio', 'integrity', 'plagiarism paraphrase grammar ai detector humanizer writebuddy', 'Grammar, paraphrase and similarity evidence'],
