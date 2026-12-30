@@ -29,15 +29,16 @@
   <link href="assets/site-polish.css?v=20261229-uni95" rel="stylesheet"/>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/catalogue-totals.js?v=20261231-uni141"></script>
-  <script defer src="assets/site-ui.js?v=20261231-uni141">
+  <script defer src="assets/catalogue-totals.js?v=20261231-uni142"></script>
+  <script defer src="assets/site-ui.js?v=20261231-uni142">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
    <script src="assets/site-meta.js"></script>
   <script defer src="data/universities-static.js?v=20261228-phase1"></script>
    <script defer src="assets/user-context.js?v=20261228-nopreview"></script>
- </head>
+ <link rel="stylesheet" href="assets/inline-extracted.css?v=20261231-uni142">
+</head>
  <body>
   <a class="skip" href="#main">
    Skip to content
@@ -129,13 +130,13 @@
     <a class="ub-img-link ub-lib-hero-media" href="library" aria-label="UniDrive personal space"><img width="1000" height="562" alt="Students with backpacks beside personal library shelves" class="ub-lib-hero-img" decoding="async" loading="eager" fetchpriority="high" src="assets/generated/home-library-unique.svg"/></a>
    </section>
    <section class="wrap content-area" aria-label="Your personal library space">
-    <div class="panel" style="border-radius:22px;padding:20px">
+    <div class="panel ub-inline-31">
      <p class="section-kicker">UniDrive · Personal space</p>
      <h2>Your private documents, in your own space</h2>
      <p>Yes — UniDrive is your personal space. Your own private documents will live in <strong>UniDrive</strong>, connected to your own drive account, visible only to you. UniDrive options never connect to Courses or University pages.</p>
-     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px">
-      <article style="border:1px solid rgba(100,116,139,.3);border-radius:18px;padding:16px"><h3>UniDrive (private)</h3><p>Personal notes, documents and saved material. Only you can open them. Nothing here is public.</p><p><a class="button" href="account">Connect my drive</a></p><small>Drive connection opens after accounts connect. Nothing is uploaded yet.</small></article>
-      <article style="border:1px solid rgba(100,116,139,.3);border-radius:18px;padding:16px"><h3>Connected drives</h3><p>Each student connects their own drive, such as Google Drive, OneDrive, Dropbox or Box. UniBuddy keeps the index and permissions; your files stay in your drive.</p><p><a class="button" href="settings">Drive settings</a></p><small>No drive is connected yet and no password is ever asked here.</small></article>
+     <div class="ub-inline-32">
+      <article class="ub-inline-33"><h3>UniDrive (private)</h3><p>Personal notes, documents and saved material. Only you can open them. Nothing here is public.</p><p><a class="button" href="account">Connect my drive</a></p><small>Drive connection opens after accounts connect. Nothing is uploaded yet.</small></article>
+      <article class="ub-inline-33"><h3>Connected drives</h3><p>Each student connects their own drive, such as Google Drive, OneDrive, Dropbox or Box. UniBuddy keeps the index and permissions; your files stay in your drive.</p><p><a class="button" href="settings">Drive settings</a></p><small>No drive is connected yet and no password is ever asked here.</small></article>
       
      </div>
     </div>
@@ -145,9 +146,9 @@
      <div class="ub-lib-tools">
       <div class="ub-lib-search">
      <label>Search UniDrive
-      <input autocomplete="off" id="librarySearch" placeholder="Try handwritten, classes, Mid…" type="search" style="width:100%;border-radius:999px;padding:.7rem 1rem"/>
+      <input autocomplete="off" id="librarySearch" placeholder="Try handwritten, classes, Mid…" type="search"/ class="ub-inline-34">
      </label>
-     <div role="group" aria-label="Filter by assessment and type" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem">
+     <div role="group" aria-label="Filter by assessment and type" class="ub-inline-35">
       <button type="button" class="button secondary" data-lib-exam="all" aria-pressed="true">All</button>
       <button type="button" class="button secondary" data-lib-exam="mid" aria-pressed="false">Mid</button>
       <button type="button" class="button secondary" data-lib-exam="final" aria-pressed="false">Final</button>

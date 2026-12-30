@@ -18,7 +18,7 @@ for(const base of [R,path.join(R,'public')]){
  ok(css.includes('.ub-carousel-btn{width:44px;height:44px'),'carousel buttons 44');
  ok(css.includes('font-size:.8rem'),'mobile slide body readable');
  ok(!acad.includes('aria-live="polite" id="hierarchy"'),'catalogue hierarchy not live region');
- ok(fac.includes('min-height:48px;font-size:16px'),'faculty search 48px 16px');
+ ok(fs.readFileSync(path.join(base,'assets/inline-extracted.css'),'utf8').includes('min-height:48px;font-size:16px'),'faculty search 48px 16px extracted');
  // invariants preserved
  for(const n of ['Pulse','Sparks','Waves','Signals']) ok(fs.readFileSync(path.join(base,'community.html'),'utf8').includes(n),'format '+n);
  ok(idx.includes('data-ub-count="courses"') && !idx.includes('14,484'),'dynamic counts, no hard-coded total');
