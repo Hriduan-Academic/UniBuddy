@@ -2,7 +2,7 @@
 const assert = require('assert'); const fs = require('fs');
 let n = 0; const ok = (c, m) => { assert(c, m); n++; };
 const c = require('../backend/buddy-readiness/contracts.cjs');
-ok(c.MODELS.join(',') === 'Buddy,DevBuddy,WriteBuddy,StudyBuddy,Buddy Pro', 'canonical models');
+ok(c.MODELS.join(',') === 'Buddy,DevBuddy,WriteBuddy,StudyBuddy,Super Buddy', 'canonical models');
 const base = { backendEnabled: true, buddyFlag: true, actor: { role: 'admin', mfa: true },
   provider: 'synthetic', exactName: 'Synthetic Model', exactVersion: 'synthetic-1',
   keyLocation: 'server-secret-store', maxRequestsPerMinute: 30, maxRequestsPerDay: 2000,

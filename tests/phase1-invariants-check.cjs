@@ -37,7 +37,7 @@ const badNames = [/Buddy Nano/i, /Buddy Mini/i, /Buddy Standard/i, /Buddy Think/
   /Buddy Code/i, /Buddy Vision/i, /Buddy Instant/i, /Buddy 1\.1/i];
 for (const f of publicHtml) for (const re of badNames) ok(!re.test(read(f)), `${f} model name ${re}`);
 const ai = read('ai.html');
-for (const n of ['Buddy', 'DevBuddy', 'WriteBuddy', 'StudyBuddy', 'Buddy Pro']) ok(ai.includes(n), `ai.html shows ${n}`);
+for (const n of ['Buddy', 'DevBuddy', 'WriteBuddy', 'StudyBuddy', 'Super Buddy']) ok(ai.includes(n), `ai.html shows ${n}`);
 // 4. Legal pages: one stable date, summary only
 const dates = ['privacy.html', 'terms.html', 'policies.html', 'transparency.html'].map(f => {
   const m = read(f).match(/Last updated:\s*([^·<]+)/); return m && m[1].trim();
@@ -176,7 +176,7 @@ ok(chromeCss.includes('env(safe-area-inset-bottom)'), 'safe-area insets');
 ok(/prefers-reduced-motion:reduce\)\{\s*\.site-header,\.bottom-nav/.test(chromeCss), 'reduced motion chrome');
 ok(!/facebook/i.test(chromeJs + chromeCss), 'no copied Facebook branding in chrome');
 for (const f of ['index.html', 'courses.html', 'ai.html', 'messages.html', 'earn.html']) {
-  ok(read(f).includes('site-ui.js?v=20261231-uni140'), `${f} mobile chrome js cache-bust`);
+  ok(read(f).includes('site-ui.js?v=20261231-uni141'), `${f} mobile chrome js cache-bust`);
   ok(read(f).includes('site-polish.css?v=20261229-uni95'), `${f} mobile chrome css cache-bust`);
 }
 ok(read('public/assets/site-ui.js') === chromeJs, 'public site-ui parity');
