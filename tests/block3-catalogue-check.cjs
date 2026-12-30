@@ -80,22 +80,22 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 14244, '14244 non-AIUB courses listed');
-ok(courses + 1852 === 16096, '16096 total with AIUB 1852');
-ok(pending === 60, '60 pending official lists');
-ok(partial === 311, '311 partial programs');
+ok(courses === 14913, '14913 non-AIUB courses listed');
+ok(courses + 1852 === 16765, '16765 total with AIUB 1852');
+ok(pending === 50, '50 pending official lists');
+ok(partial === 321, '321 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
 ok(noCode === 53, 'no-code courses locked at 53');
 ok(noSource === 763, 'no-source courses locked at 763');
-ok(byUni.brac_university.courses === 933 && byUni.brac_university.pending === 7, 'BRAC 933 courses 7 pending');
+ok(byUni.brac_university.courses === 1395 && byUni.brac_university.pending === 2, 'BRAC 1395 courses 2 pending');
 ok(byUni.nsu.courses === 1360 && byUni.nsu.pending === 1, 'NSU 1360 courses 1 pending');
-ok(byUni.iub.courses === 703 && byUni.iub.pending === 20, 'IUB 703 courses 20 pending');
-ok(byUni.mist.courses === 1372 && byUni.mist.pending === 9, 'MIST 1372 courses 9 pending');
+ok(byUni.iub.courses === 764 && byUni.iub.pending === 19, 'IUB 764 courses 19 pending');
+ok(byUni.mist.courses === 1508 && byUni.mist.pending === 6, 'MIST 1508 courses 6 pending');
 ok(byUni.east_west_university.courses === 1326 && byUni.east_west_university.pending === 3, 'EWU 1326 courses 3 pending');
 ok(byUni.uiu.courses === 1522 && byUni.uiu.pending === 1, 'UIU 1522 courses 1 pending');
-ok(byUni.daffodil_international_university.courses === 2020 && byUni.daffodil_international_university.pending === 8, 'Daffodil 2020 courses 8 pending');
+ok(byUni.daffodil_international_university.courses === 2030 && byUni.daffodil_international_university.pending === 7, 'Daffodil 2030 courses 7 pending');
 ok(byUni.uttara_university.courses === 1251 && byUni.uttara_university.pending === 3, 'Uttara 1251 courses 3 pending');
 ok(byUni.aust.courses === 673 && byUni.aust.pending === 1, 'AUST 673 courses 1 pending');
 ok(byUni.iubat.courses === 774 && byUni.iubat.pending === 1, 'IUBAT 774 courses 1 pending');
@@ -223,7 +223,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('16,096'), 'home counts dynamic from canonical data');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('16,765'), 'home counts dynamic from canonical data');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
@@ -326,6 +326,33 @@ for (const name of ['MSc in Computer Science and Engineering (CSE)', 'MEngg in C
     for (const f of u.faculties || []) for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === name) || found;
     ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === count, `${name} partial ${count} inc16`);
     ok(Boolean(found) && found.courses.every(c => c.code && c.title && c.source_url.includes(domain)), `${name} code title official source inc16`);
+  }
+}
+
+// Increment 17 (uni132, fast lane): 10 programs, 669 official courses, partial.
+// BRAC full-extracted d11.bracu.ac.bd curriculum pages (MBA 82 EMBA 83 EEE 182
+// Medical Physics 30 Architecture 85, MAT 091 skipped no title on page);
+// IUB SEN 61, MIST CSE PG 57 ME PG 50 IPE PG 29, Daffodil English 10.
+// Remaining 50 stay pending, nothing invented, faculty subsets not borrowed.
+{
+  const inc17 = [
+    ['daffodil_international_university','Bachelor of Arts (Hons) in English',10,'daffodilvarsity.edu.bd'],
+    ['brac_university','Master of Business Administration (MBA)',82,'bracu.ac.bd'],
+    ['brac_university','Executive Master of Business Administration (EMBA)',83,'bracu.ac.bd'],
+    ['brac_university','Bachelor of Science in Electrical and Electronic Engineering (EEE)',182,'bracu.ac.bd'],
+    ['brac_university','Master of Science in Medical Physics',30,'bracu.ac.bd'],
+    ['brac_university','Bachelor of Architecture (ARC)',85,'bracu.ac.bd'],
+    ['iub','M.Sc. in Software Engineering (SEN)',61,'iub.ac.bd'],
+    ['mist','M.Sc.Engg./M.Engg./Ph.D. in Computer Science and Engineering (CSE)',57,'mist.ac.bd'],
+    ['mist','M.Sc.Engg./M.Engg./Ph.D. in Mechanical Engineering (ME)',50,'mist.ac.bd'],
+    ['mist','M.Sc.Engg./M.Engg. in Industrial and Production Engineering (IPE)',29,'mist.ac.bd']
+  ];
+  for (const [section, name, count, domain] of inc17) {
+    const u = unis.find(x => x.database_section === section);
+    let found = null;
+    for (const f of u.faculties || []) { found = (f.programs || []).find(x => x.name === name) || found; for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === name) || found; }
+    ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === count, `${name} partial ${count} inc17`);
+    ok(Boolean(found) && found.courses.every(c => c.code && c.title && c.source_url.includes(domain)), `${name} code title official source inc17`);
   }
 }
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);
