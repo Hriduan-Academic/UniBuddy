@@ -9,6 +9,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeHttps=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch{return '';}};
 const state={tab:'papers',results:[],page:1,query:'',saved:JSON.parse(localStorage.getItem('ub-scholar-saved')||'[]'),alerts:JSON.parse(localStorage.getItem('ub-scholar-alerts')||'[]')};
 const uniName=()=>{try{const c=JSON.parse(localStorage.getItem('ub-user-context')||'{}');return c.universityName||c.university||'American International University-Bangladesh';}catch{return 'American International University-Bangladesh';}};
 function saveList(){localStorage.setItem('ub-scholar-saved',JSON.stringify(state.saved));renderSaved();}
@@ -140,11 +141,11 @@ function merge(a,b){const map=new Map();for(const r of[...a,...b]){const k=r.id&
  citationCounts:{...(old.citationCounts||(old.citations!==null&&old.citations!==undefined?{[old.source]:old.citations}:{})),...(r.citationCounts||(r.citations!==null&&r.citations!==undefined?{[r.source]:r.citations}:{}))},affiliations:[...new Set([...(old.affiliations||[]),...(r.affiliations||[])])]});}return[...map.values()];}
 function isOwnUni(r){const u=uniName().toLowerCase();const short=u.includes('american international')?'aiub':'';return (r.affiliations||[]).some(a=>a.toLowerCase().includes(u)||(short&&a.toLowerCase().includes(short)));}
 function detailHtml(r,i){return `
-   ${r.abstract&&r.abstractLicence?`<h4>Abstract</h4><p>${esc(r.abstract)}</p><p class="ub-paper-meta">Abstract shown in full as provided, under: ${esc(r.abstractLicence)}. It is never shortened or rewritten by UniBuddy.</p>`:r.abstract?`<h4>Abstract</h4><p>The abstract for this work is held by its publisher and its licence does not clearly allow republication here, so UniBuddy does not copy it. <a href="${esc(r.url)}" target="_blank" rel="noopener">Read it at the publisher</a>.</p>`:'<p>No abstract is available from the data source for this record.</p>'}
+   ${r.abstract&&r.abstractLicence?`<h4>Abstract</h4><p>${esc(r.abstract)}</p><p class="ub-paper-meta">Abstract shown in full as provided, under: ${esc(r.abstractLicence)}. It is never shortened or rewritten by UniBuddy.</p>`:r.abstract?`<h4>Abstract</h4><p>The abstract for this work is held by its publisher and its licence does not clearly allow republication here, so UniBuddy does not copy it. <a href="${esc(safeHttps(r.url))}" target="_blank" rel="noopener">Read it at the publisher</a>.</p>`:'<p>No abstract is available from the data source for this record.</p>'}
    ${r.pdf?`<p class="ub-paper-meta">Open-access full text licence: ${esc(r.licence||'stated at the source')}. The file stays with its host; UniBuddy links to it and does not copy it.</p>`:r.doi?`<p class="ub-paper-meta">No open-access copy was found in the sources checked. UniBuddy shows metadata and the publisher link only, never a copied PDF.</p>`:''}
    ${(r.integrity||[]).length?`<p class="ub-paper-meta"><strong>Integrity notice:</strong> the record source flags this work as ${esc(r.integrity.join(', '))}. Check the publisher record before citing it.</p>`:''}
    ${r.affiliations?.length?`<h4>Affiliations</h4><p>${esc([...new Set(r.affiliations)].slice(0,8).join('; '))}</p>`:''}
-   ${r.versions?.length?`<h4>Versions and full-text locations</h4><p>${r.versions.slice(0,6).map(v=>`<a href="${esc(v.pdf||v.url)}" target="_blank" rel="noopener">${esc(v.name)}${v.pdf?' (PDF)':''}</a>`).join(' · ')}</p>`:''}
+   ${r.versions?.length?`<h4>Versions and full-text locations</h4><p>${r.versions.slice(0,6).map(v=>`<a href="${esc(safeHttps(v.pdf||v.url))}" target="_blank" rel="noopener">${esc(v.name)}${v.pdf?' (PDF)':''}</a>`).join(' · ')}</p>`:''}
    <div class="ub-subresults" id="sub-${i}"></div>
    <p class="ub-paper-meta">Provenance: metadata from ${esc(r.source)}, retrieved ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}.${r.doi?` Canonical DOI: <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">https://doi.org/${esc(r.doi)}</a>.`:''}${r.issn?` Venue ISSN: ${esc(r.issn)}.`:''} Citation counts are labelled by source and date because services count differently; they are never merged into one number.</p>
    <p class="ub-paper-meta">Author and venue matching can be uncertain when names are shared. Check affiliations, ORCID and ISSN before relying on identity. Spotted an error, a retraction we missed, or content that should not be shown? <a href="report">Report it for correction or removal</a>.</p>
@@ -165,7 +166,7 @@ function render(){
  $('#scholarStatus').textContent=rows.length?`${tabLabel}: ${rows.length} result${rows.length===1?'':'s'} inside UniScholar. Open a result for details, save it on this device, or follow its DOI to the publisher.`:`${tabLabel}: no results matched. Try fewer words, a wider year range, or another type.`;
  list.innerHTML=rows.map((r,i)=>`<li class="ub-paper">
   <div class="ub-paper-badges"><span class="ub-badge-chip">${esc(r.type||'work')}</span>${r.oa||r.pdf?'<span class="ub-badge-chip oa">Open access</span>':''}${isOwnUni(r)?'<span class="ub-badge-chip uni">Your university</span>':''}${citationLabel(r)?`<span class="ub-badge-chip">${esc(citationLabel(r))}</span>`:''}${versionLabel(r)?`<span class="ub-badge-chip uni">${esc(versionLabel(r))}</span>`:''}${(r.integrity||[]).length?`<span class="ub-badge-chip" style="background:#fde2e2;color:#8c1d1d">${esc(r.integrity.join(', '))} — check publisher record</span>`:''}</div>
-  <h3>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}</h3>
+  <h3>${r.url?`<a href="${esc(safeHttps(r.url))}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}</h3>
   ${r.authors.length?`<p class="ub-paper-authors">${esc(r.authors.slice(0,6).join(', '))}${r.authors.length>6?' and others':''}</p>`:''}
   <p class="ub-paper-venue">${esc([r.venue,r.year].filter(Boolean).join(' · '))}${r.doi?`${r.venue||r.year?' · ':''}DOI: ${esc(r.doi)}`:''}</p>
   <div class="ub-paper-actions">
@@ -176,14 +177,14 @@ function render(){
    ${r.openAlexId?`<button type="button" data-cited="${i}">Cited by (${esc(r.citations??0)})</button><button type="button" data-related="${i}">Related papers</button>`:''}
    ${r.journal&&r.issn?`<button type="button" data-journal-works="${i}">Browse journal articles</button>`:''}
    ${r.authorProfile?`<button type="button" data-author-works="${i}">View author papers</button>`:''}
-   ${r.pdf?`<a class="primary" href="${esc(r.pdf)}" target="_blank" rel="noopener">Open full text</a>`:''}
-   ${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${r.doi?'Publisher page (DOI)':'Open'}</a>`:''}
+   ${r.pdf?`<a class="primary" href="${esc(safeHttps(r.pdf))}" target="_blank" rel="noopener">Open full text</a>`:''}
+   ${r.url?`<a href="${esc(safeHttps(r.url))}" target="_blank" rel="noopener">${r.doi?'Publisher page (DOI)':'Open'}</a>`:''}
   </div>
   ${!r.journal?`<p class="ub-paper-ext">Optional external check: <a href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.title)}" target="_blank" rel="noopener">search this title on Google Scholar (external site)</a></p>`:''}
   <div class="ub-paper-detail" id="detail-${i}" hidden></div></li>`).join('');
  list.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{const d=buildDetail(+b.dataset.detail);d.hidden=!d.hidden;b.textContent=d.hidden?'Details':'Hide details';});
  list.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.save];const at=state.saved.findIndex(s=>s.id===r.id);if(at>=0)state.saved.splice(at,1);else state.saved.push(r);saveList();render();});
- list.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const r=rows[+b.dataset.share];const text=`${r.title}${r.doi?' — https://doi.org/'+r.doi:''}`;try{if(navigator.share)await navigator.share({title:r.title,text,url:r.url||location.href});else{await navigator.clipboard.writeText(text);b.textContent='Copied';}}catch{}});
+ list.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const r=rows[+b.dataset.share];const text=`${r.title}${r.doi?' — https://doi.org/'+r.doi:''}`;try{if(navigator.share)await navigator.share({title:r.title,text,url:safeHttps(r.url)||location.href});else{await navigator.clipboard.writeText(text);b.textContent='Copied';}}catch{}});
  wireExtraActions(rows);
 }
 function renderSaved(){
@@ -306,7 +307,7 @@ async function searchAuthors(q,signal){
   oa:false,pdf:'',url:a.id,source:'OpenAlex',authorProfile:true,openAlexId:a.id}));
 }
 function subList(el,rows,label){
- el.innerHTML=`<h4>${esc(label)}</h4>`+(rows.length?rows.slice(0,10).map(r=>`<div class="ub-paper"><h3>${esc(r.title)}</h3><p class="ub-paper-meta">${esc((r.authors||[]).slice(0,4).join(', '))}${r.year?' · '+esc(r.year):''}${r.venue?' · '+esc(r.venue):''}${r.doi?'<br>DOI: '+esc(r.doi):''}</p>${r.url?`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Open record</a></p>`:''}</div>`).join(''):'<p>No records returned by the data source.</p>');
+ el.innerHTML=`<h4>${esc(label)}</h4>`+(rows.length?rows.slice(0,10).map(r=>`<div class="ub-paper"><h3>${esc(r.title)}</h3><p class="ub-paper-meta">${esc((r.authors||[]).slice(0,4).join(', '))}${r.year?' · '+esc(r.year):''}${r.venue?' · '+esc(r.venue):''}${r.doi?'<br>DOI: '+esc(r.doi):''}</p>${r.url?`<p><a href="${esc(safeHttps(r.url))}" target="_blank" rel="noopener">Open record</a></p>`:''}</div>`).join(''):'<p>No records returned by the data source.</p>');
 }
 function wireExtraActions(rows){
  const list=$('#scholarResults');

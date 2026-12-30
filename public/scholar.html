@@ -25,8 +25,8 @@
   <link href="assets/site-polish.css?v=20261229-uni95" rel="stylesheet"/>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/catalogue-totals.js?v=20261231-uni133"></script>
-  <script defer src="assets/site-ui.js?v=20261231-uni133">
+  <script defer src="assets/catalogue-totals.js?v=20261231-uni134"></script>
+  <script defer src="assets/site-ui.js?v=20261231-uni134">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
@@ -155,7 +155,7 @@
     <div class="ub-scholar-panel ub-scholar-alerts"><h2>Search alerts</h2><p class="ub-paper-meta">Save an alert for this search on this device. Email and account alerts are not connected yet, so no messages will be sent.</p><button type="button" class="ub-scholar-tab" id="scholarAlert">Create alert for current search</button><ul id="scholarAlertList"></ul></div>
     <div class="ub-scholar-saved" id="scholarSaved"></div>
     <div class="ub-scholar-panel" style="margin-bottom:1.2rem"><h2>How UniScholar protects integrity</h2><p class="ub-paper-meta">Every record names its authoritative source and retrieval date, and DOI links go to the canonical publisher record. Abstracts are shown in full only where the source licence allows it, and are never shortened or rewritten. Open-access full text is linked with its licence shown; paywalled work shows metadata and a publisher link only, never a copied PDF. Preprints are labelled as not yet peer reviewed, and retraction or correction flags from the source are shown on the record. Citation counts stay labelled by source and date. If something is wrong or should be removed, <a href="report">report it for correction or removal</a>.</p></div>
-    <p class="ub-scholar-credit">UniScholar is UniBuddy’s own research search, built on open scholarly records from Crossref and OpenAlex. It is not Google Scholar and is not affiliated with Google. Google Scholar offers no official public API or embedding, so UniBuddy never copies its results; each result only carries one small optional link to check the same title on that external site.</p>
+    <p class="ub-scholar-credit">UniScholar is UniBuddy’s own research search, built on open scholarly records from Crossref and OpenAlex. It is not Google Scholar and is not affiliated with Google. Google Scholar offers no official public API or embedding, so UniBuddy never copies its results; when you search, your search terms are sent from your browser directly to Crossref and OpenAlex, so those services see the query and your IP address; UniBuddy does not store the query. Each result only carries one small optional link to check the same title on that external site.</p>
    </section>
   </main>
   <footer class="site-footer">
@@ -204,11 +204,6 @@
     Profile
    </a>
   </nav>
-<script>
-   // Scholar speed 2026-12-28: catalogue and user-context data (over
-   // 1 MB) load after the search is usable, in the same order as
-   // before, so no information or dynamic context is lost.
-   (function(){var files=['data/catalogue.js','data/eee-curriculum.js','data/universities-static.js?v=20261228-phase1','assets/phase1-catalogue.js?v=20261228-uni54','assets/user-context.js?v=20261228-nopreview'];var i=0;function next(){if(i>=files.length)return;var s=document.createElement('script');s.src=files[i++];s.onload=next;s.onerror=next;document.body.appendChild(s);}function start(){if('requestIdleCallback' in window)requestIdleCallback(next,{timeout:2500});else setTimeout(next,600);}if(document.readyState==='complete')start();else window.addEventListener('load',start);})();
-  </script>
+<script defer src="assets/scholar-boot.js"></script>
  </body>
 </html>

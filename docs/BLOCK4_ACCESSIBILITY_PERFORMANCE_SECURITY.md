@@ -1,6 +1,6 @@
 # Block 4 accessibility, performance and security
 
-Status: increment 1 shipped in uni131 (2026-12-30). Block 3 catalogue work
+Status: increment 1 shipped in uni131 (2026-12-30), increment 2 in uni134 (2026-12-31): build generator CSP parity fix, inline scripts externalised, script-src unsafe-inline dropped, security.txt, UniScholar https-only links and query disclosure. Style attributes, catalogue split, accessibility evidence and CSP enforcement remain. Block 3 catalogue work
 stays open for the 60 programs with no official coded course list published;
 nothing was invented for them, and Block 4 starts without closing Block 3.
 NO-GO stands: backend disabled, every feature flag off, 35 hosted synthetic
