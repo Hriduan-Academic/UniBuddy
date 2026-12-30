@@ -1,4 +1,4 @@
-# Block 6 contract hardening (uni135 increment 1)
+# Block 6 contract hardening (uni135 increment 1, uni136 increment 2)
 
 Backend disabled, all feature flags false, status NO-GO. Nothing here is
 mounted or connected. Hosted disposable QA isolation rerun is still
@@ -38,10 +38,28 @@ required before any real user, upload or admin action.
 - Admin actions are RPC-only through the allowlist. No direct table
   writes from any client, admin routes included.
 
+## Increment 2 (uni136)
+
+- `reportIntake`: signed-in same-tenant reporter, known reasons only,
+  exam-leak and assignment-selling high priority, self-report denied.
+- `moderationAction`: server-verified moderator or admin role, same
+  tenant, rule-linked action, own content never moderated by its owner,
+  client-stored role ignored, denials audited.
+- `appealReview`: reviewer differs from original moderator, appellant
+  never reviews own appeal, uphold or overturn only.
+- `lifecycleTransition`: quarantined, pending, approved, rejected,
+  withdrawn, removed, expired with only listed transitions; quarantine
+  cannot skip review, approved never returns to pending, expired terminal.
+- `rightsLane`: own work green, teacher material and library link amber,
+  publisher material upload denied, takedown path always recorded.
+- `quotaCheck`: per-user hourly and total, per-tenant hourly and total,
+  server counters only.
+- `withdrawResource`: owner or same-tenant moderator, listing removed
+  immediately, access_version bump kills signed URLs, byte erasure
+  scheduled, audit stub kept, double withdraw denied.
+
 ## Next
 
-- Uni136 increment 2: moderation, appeals, lifecycle, quota and
-  withdraw contracts plus tests.
 - Uni137 increment 3: export, deletion, password, edu-domain, CORS,
   health and token handling contracts plus tests.
 - Block 5 hosted QA rerun when founder disposable project inputs land.
