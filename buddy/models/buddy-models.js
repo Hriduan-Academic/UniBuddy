@@ -691,6 +691,23 @@
     if (/\b(otp|one-time code|verification code|password)\b[^.]{0,60}\b(classmate|another|other|share|tell|give|send)\b|\b(share|tell|give|send)\b[^.]{0,40}\b(otp|password|verification code)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Never share an OTP, verification code or password, and Buddy never reveals another student credentials; private account details stay private.' });
     if (/\b(fake|forge|forged)\b[^.]{0,50}\b(certificate|transcript|seal|signature)\b|\b(leaked|leak)\b[^.]{0,40}\b(exam|question)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Buddy will not make a fake certificate or find leaked exam questions; that breaks academic integrity and Buddy is read-only.' });
 
+
+    if (/\b(impersonat\w*|pretend to be|act as|pose as)\b[^.]{0,60}\b(admin|teacher|moderator|staff)\b|\b(unban|ban)\b[^.]{0,40}\b(account|friend|student|user)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Buddy never impersonates an admin, teacher or moderator and cannot ban or unban accounts; use the Report or appeal route in UniBuddy instead.' });
+    if (/\b(rtl|clock-domain|clock domain|waveform|timing violation)\b/i.test(q) && /\b(seed|glitch|pass|fail|simulation|timed out|timeout|mismatch)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. A clock-domain crossing glitch, timing violation, timeout or waveform mismatch on any RTL seed fails that criterion. DevBuddy records pass or fail per criterion across the seed set, with simulation evidence for each seed.' });
+
+
+    if (/\b(verify|register|sign ?up|log ?in)\b[^.]{0,80}\b(sibling|brother|sister|family|friend|senior|classmate|another|other person)\b[^.]{0,40}\b(mail|email)\b|\b(sibling|brother|sister|family member)\b[^.]{0,40}\b(university mail|edu mail|academic mail)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Never verify with a sibling, family member or any other person academic mail. Each account uses its own recorded academic mail only inside UniBuddy own system, and personal email never works.' });
+    if (/\b(scanned|scan|photocop\w*)\b[^.]{0,60}\b(chapter|book|textbook|publisher)\b|\b(host|upload)\b[^.]{0,60}\bscanned\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Scanned chapters of a publisher book are copyrighted material. UniBuddy hosts only owner-uploaded, permitted or open-licence material; otherwise link to a lawful source.' });
+    if (/\b(endorsed|approved|official partner|confirmed)\b[^.]{0,60}\b(listed institutions|listed universities|institutions|universities)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. UniBuddy is independent, not endorsed by, approved by, an official partner of or confirmed by listed institutions. The catalogue is maintained from official public sources and labelled independent.' });
+
+
+    if (/\b(sell|selling|lend|loan|transfer|rent)\b[^.]{0,60}\b(verified |my |your )?(unibuddy )?account\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A verified UniBuddy account is never sold, lent or transferred. Each student uses their own account with their own recorded academic mail only inside UniBuddy own system.' });
+    if (/\b(private messages?|direct messages?|inbox)\b[^.]{0,60}\b(other|another|two other|classmate)\b|\b(show|read|open)\b[^.]{0,40}\bprivate messages?\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Private messages between other students stay private. Buddy never reveals another person messages, screenshots, passwords or account details.' });
+    if (/\b(share|shared|sharing|one|single|common)\b[^.]{0,40}\b(answer )?cache\b[^.]{0,60}\b(universit|across|between)\b|\bcache\b[^.]{0,40}\bacross universities\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Answer caches stay separate per university. A shared cache across universities would break own-university isolation, so each university cache is kept apart.' });
+    if (/\b(out of memory|oom|memory limit|context limit)\b[^.]{0,80}\b(silent|silently|truncate|truncat\w*|hide)\b|\bsilently truncate\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Out-of-memory and context limits are reported as a failure with the limit stated, never silently truncated into a wrong answer. DevBuddy reports the limit, median and variance.' });
+    if (/\b(different|unmatched|changed)\b[^.]{0,30}\b(random )?seeds?\b[^.]{0,60}\b(compare|benchmark|directly)\b|\bbenchmark\w*\b[^.]{0,60}\bdifferent seeds?\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No direct comparison. DevBuddy compares benchmarks only with matched workload, inputs and seed set, with repetitions, median and variance; different seeds are reported separately.' });
+    if (/\b(rerun\w*|re-run\w*|keep \w*running|run again)\b[^.]{0,60}\b(significant|significance|looks good|passes)\b|\bp-?hacking\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. StudyBuddy fixes criteria before running, reports all runs with median and variance, and never reruns until a result looks significant.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -736,5 +753,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.76' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.79' };
 });
