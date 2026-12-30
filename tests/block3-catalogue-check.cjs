@@ -80,10 +80,10 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 12905, '12905 non-AIUB courses listed');
-ok(courses + 1852 === 14757, '14757 total with AIUB 1852');
-ok(pending === 92, '92 pending official lists');
-ok(partial === 279, '279 partial programs');
+ok(courses === 14031, '14031 non-AIUB courses listed');
+ok(courses + 1852 === 15883, '15883 total with AIUB 1852');
+ok(pending === 65, '65 pending official lists');
+ok(partial === 306, '306 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
@@ -92,13 +92,13 @@ ok(noSource === 763, 'no-source courses locked at 763');
 ok(byUni.brac_university.courses === 933 && byUni.brac_university.pending === 7, 'BRAC 933 courses 7 pending');
 ok(byUni.nsu.courses === 1360 && byUni.nsu.pending === 1, 'NSU 1360 courses 1 pending');
 ok(byUni.iub.courses === 703 && byUni.iub.pending === 20, 'IUB 703 courses 20 pending');
-ok(byUni.mist.courses === 1301 && byUni.mist.pending === 10, 'MIST 1301 courses 10 pending');
+ok(byUni.mist.courses === 1372 && byUni.mist.pending === 9, 'MIST 1372 courses 9 pending');
 ok(byUni.east_west_university.courses === 1326 && byUni.east_west_university.pending === 3, 'EWU 1326 courses 3 pending');
 ok(byUni.uiu.courses === 1522 && byUni.uiu.pending === 1, 'UIU 1522 courses 1 pending');
-ok(byUni.daffodil_international_university.courses === 1832 && byUni.daffodil_international_university.pending === 13, 'Daffodil 1832 courses 13 pending');
-ok(byUni.uttara_university.courses === 1113 && byUni.uttara_university.pending === 7, 'Uttara 1113 courses 7 pending');
-ok(byUni.aust.courses === 352 && byUni.aust.pending === 7, 'AUST 352 courses 7 pending');
-ok(byUni.iubat.courses === 670 && byUni.iubat.pending === 3, 'IUBAT 670 courses 3 pending');
+ok(byUni.daffodil_international_university.courses === 2020 && byUni.daffodil_international_university.pending === 8, 'Daffodil 2020 courses 8 pending');
+ok(byUni.uttara_university.courses === 1251 && byUni.uttara_university.pending === 3, 'Uttara 1251 courses 3 pending');
+ok(byUni.aust.courses === 673 && byUni.aust.pending === 1, 'AUST 673 courses 1 pending');
+ok(byUni.iubat.courses === 774 && byUni.iubat.pending === 1, 'IUBAT 774 courses 1 pending');
 ok(byUni.iut.courses === 894 && byUni.iut.pending === 4, 'IUT 894 courses 4 pending');
 
 // Integrated programs carry their official source on every course.
@@ -223,7 +223,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,757'), 'home counts dynamic from canonical data');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('15,883'), 'home counts dynamic from canonical data');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
@@ -264,6 +264,48 @@ for (const name of ['MSc in Computer Science and Engineering (CSE)', 'MEngg in C
   for (const f of u.faculties || []) for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === 'Bachelor of Pharmacy (BPharm)') || found;
   ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === 40, 'IUB BPharm partial 40 inc14');
   ok(found.courses.every(c => c.code && c.title && c.source_url.includes('iub.edu.bd')), 'IUB BPharm code title official source inc14');
+}
+
+// Increment 15 (uni129): 27 programs, 1126 official courses, partial.
+// Daffodil 5 (official API/booklet), MIST URP, AUST 6, Green 5, Asian 4,
+// Uttara 4, IUBAT 2. BRAC BIO common-subset and IUB graduate/EMBA stay pending.
+{
+  const inc15 = [
+    ['daffodil_international_university','Master of Business Administration (MBA) (Regular)',25,'daffodilvarsity.edu.bd'],
+    ['daffodil_international_university','Master of Business Administration (MBA) (Executive)',25,'daffodilvarsity.edu.bd'],
+    ['daffodil_international_university','M.Sc.in Management Information System (MIS)',41,'daffodilvarsity.edu.bd'],
+    ['daffodil_international_university','Bachelor of Science in Artificial Intelligence and Data Engineering (AIDE)',61,'daffodilvarsity.edu.bd'],
+    ['daffodil_international_university','M.Sc. in Electronics & Telecommunication Engineering (ETE)',36,'daffodilvarsity.edu.bd'],
+    ['mist','B.Sc in Urban and Regional Planning',71,'mist.ac.bd'],
+    ['aust','Bachelor of Architecture (ARC)',69,'aust.edu'],
+    ['aust','M. Arch',27,'aust.edu'],
+    ['aust','M Sc Engg./ M. Engg in EEE',70,'aust.edu'],
+    ['aust','Bachelor of Business Administration(SoB)',111,'aust.edu'],
+    ['aust','MBA',22,'aust.edu'],
+    ['aust','EMBA',22,'aust.edu'],
+    ['green_university','BA (Hons) in English',56,'green.edu.bd'],
+    ['green_university','BSS in Sociology',55,'green.edu.bd'],
+    ['green_university','Master of Business Administration (MBA) (Regular)',23,'green.edu.bd'],
+    ['green_university','Executive Master of Business Administration (EMBA)',23,'green.edu.bd'],
+    ['green_university','BSc in Software Engineering (SWE)',71,'green.edu.bd'],
+    ['asian_university','B.S.S. (Hons) in Social Work',30,'aub.ac.bd'],
+    ['asian_university','M.S.S. in Social Work',13,'aub.ac.bd'],
+    ['asian_university','B.Ed.',24,'aub.ac.bd'],
+    ['asian_university','M.Ed.',9,'aub.ac.bd'],
+    ['uttara_university','BA (Hons) in Bangla',48,'uttara.ac.bd'],
+    ['uttara_university','MA in Bangla (1 Year)',14,'uttara.ac.bd'],
+    ['uttara_university','MA in Bangla (2 Years)',26,'uttara.ac.bd'],
+    ['uttara_university','BBA (Accounting, Finance, Marketing, HRM, MIS)',50,'uttara.ac.bd'],
+    ['iubat','Bachelor of Arts in Tourism and Hospitality Management (BATHM)',73,'iubat.edu'],
+    ['iubat','Diploma in Computer Science and Engineering (DSCE)',31,'iubat.edu']
+  ];
+  for (const [section, name, count, domain] of inc15) {
+    const u = unis.find(x => x.database_section === section);
+    let found = null;
+    for (const f of u.faculties || []) { for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === name) || found; found = (f.programs || []).find(x => x.name === name) || found; }
+    ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === count, `${name} partial ${count} inc15`);
+    ok(Boolean(found) && found.courses.every(c => c.code && c.title && c.source_url.includes(domain)), `${name} code title official source inc15`);
+  }
 }
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

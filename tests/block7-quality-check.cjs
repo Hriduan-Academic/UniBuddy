@@ -15,12 +15,12 @@ const sum = k => unis.reduce((a, u) => a + (u[k] || []).length, 0);
 ok(sum('faculties') === 70 && sum('departments') === 179, 'non-AIUB faculties departments');
 ok(sum('degrees') === 371, 'non-AIUB programs');
 // Course totals are stated per university in catalogue_status; they must
-// reconcile with the public total: AIUB 1,852 plus the other 13 = 14,757.
+// reconcile with the public total: AIUB 1,852 plus the other 13 = 15,883.
 const stated = unis.slice(1).map(u => Number((u.catalogue_status.match(/(\d+) courses listed/) || [])[1]));
 ok(stated.every(x => x > 0), 'every non-AIUB university states listed courses');
-ok(stated.reduce((a, b) => a + b, 0) === 12905, 'non-AIUB stated courses 12905 match actual');
-ok(1852 + 12905 === 14757 && 70 + 5 === 75 && 179 + 34 === 213 && 371 + 25 === 396, 'public totals reconcile');
-ok((raw.match(/pending-official/g) || []).length === 92, '92 pending official lists');
+ok(stated.reduce((a, b) => a + b, 0) === 14031, 'non-AIUB stated courses 14031 match actual');
+ok(1852 + 14031 === 15883 && 70 + 5 === 75 && 179 + 34 === 213 && 371 + 25 === 396, 'public totals reconcile');
+ok((raw.match(/pending-official/g) || []).length === 65, '65 pending official lists');
 ok(unis.every(u => /pending authority verification|authority verification pending/i.test(JSON.stringify(u.authority_verification || u.catalogue_status || ''))), 'authority verification pending kept honest');
 const home = read('index.html');
 ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,484'), 'home counts dynamic from canonical data');

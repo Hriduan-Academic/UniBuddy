@@ -455,3 +455,40 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
 - Researched and deliberately not integrated: BRAC Biotechnology common-subset list (6 readable courses marked common to Microbiology and Biotechnology) stays pending per the uni127 decision; IUB EMBA majors, graduate programs and East West, UIU MDS and NSU BPH publish structure or titles without readable programme-specific code and title lists. Nothing was invented.
 - Counts dynamic 14, 75, 213, 396, 14,757 courses, 92 pending, 279 partial. Block 3 is not done; largest pending IUB 20, Daffodil 13, MIST 10.
 - NO-GO unchanged: backend disabled, 35 NOT TESTED.
+
+## Uni129 increment 15 (2026-12-30)
+- Uni128 verified live on all three hosts (Vercel, Cloudflare Pages,
+  GitHub Pages) Build uni128, 14,757 courses, 92 pending before this
+  increment.
+- Researched pending programs official public only with different
+  reliable methods: Daffodil script-rendered pages rendered in a
+  browser, which exposed the official site JSON API on
+  webbackend.daffodilvarsity.edu.bd; AUST syllabus pages inspected
+  for embedded official syllabus PDFs; Green department curriculum
+  pages; Asian University of Bangladesh official domain confirmed
+  aub.ac.bd with catalogue PDFs; Uttara department pages; IUBAT
+  department curriculum pages; MIST Prospectus 2026 on
+  dspace.mist.ac.bd.
+- Integrated 27 programs, 1,126 official courses, status partial,
+  code, title and official source on every course: Daffodil MBA
+  Regular 25 and MBA Executive 25 (joint official MBA booklet core
+  list), M.Sc. MIS 41, BSc AIDE 61, M.Sc. ETE 36; MIST B.Sc Urban
+  and Regional Planning 71; AUST B.Arch 69, M.Arch 27, M.Sc./M.Engg
+  EEE 70, BBA 111, MBA 22 and EMBA 22 (joint official routine list);
+  Green BA English 56, BSS Sociology 55, MBA Regular 23 core, EMBA
+  23 core, BSc Software Engineering 71; Asian BSS Social Work 30,
+  MSS Social Work 13, B.Ed. 24, M.Ed. 9; Uttara BA Bangla 48, MA
+  Bangla 1 Year 14, MA Bangla 2 Years 26, BBA 50 core; IUBAT BATHM
+  73, Diploma CSE 31.
+- Still pending with recorded reasons: IUB 20 graduate and EMBA
+  programs, MIST 9 postgraduate programs, Daffodil 8 (English, JMC,
+  ISLM and research degrees), BRAC 7 including Biotechnology
+  common-subset deliberately not integrated, IUT 4, Asian 4 (Bengali
+  catalogues in legacy Bijoy encoding, Islamic MA PDFs fetch
+  failed), Green 3, Uttara 3, East West 3, UIU 1, NSU 1, AUST
+  Master of Education 1, IUBAT MSc Civil 1. Nothing was invented
+  and no other program list was borrowed.
+- Counts dynamic 14, 75, 213, 396, 15,883 courses, 65 pending, 306
+  partial. Block 3 is not done; largest pending IUB 20, MIST 9,
+  Daffodil 8.
+- NO-GO unchanged: backend disabled, 35 NOT TESTED.
