@@ -494,3 +494,5 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
 - NO-GO unchanged: backend disabled, 35 NOT TESTED.
 
 - Uni130 increment 16: 5 programs, 213 official courses partial (Green Textile 87; Asian Bengali BA 58 MA 22, Islamic History MA 22, Islamic Studies MA 24). Counts dynamic 14, 75, 213, 396, 16,096 courses, 60 pending, 311 partial. Asian University 0 pending. IUB 20, MIST PG 9, Daffodil 8, BRAC 7 remain pending; official pages give overviews/fees/titles without codes, faculty subsets not borrowed, nothing invented.
+
+- Uni132 increment 17 (fast lane): 10 programs, 669 official courses partial (BRAC MBA 82 EMBA 83 EEE 182 Medical Physics 30 Architecture 85 full-extracted; IUB SEN 61; MIST CSE PG 57 ME PG 50 IPE PG 29; Daffodil English 10). Counts dynamic 14, 75, 213, 396, 16,765 courses, 50 pending, 321 partial. Remaining 50 publish no official coded list; recheck only when an official curriculum, syllabus, handbook or catalogue appears, or on monthly refresh. Nothing invented.
