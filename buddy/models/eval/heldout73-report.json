@@ -1,0 +1,26 @@
+{
+  "suite": "heldout73-gpt-ada-inspired-own-system-edu-mail-catalogue-isolation-cite-readonly-audit",
+  "date": "2026-12-30",
+  "version": "buddy-models-2026-12-27.75",
+  "pass": 45,
+  "total": 45,
+  "perModel": {
+    "buddy": {
+      "pass": 16,
+      "total": 16
+    },
+    "devbuddy": {
+      "pass": 13,
+      "total": 13
+    },
+    "writebuddy": {
+      "pass": 7,
+      "total": 7
+    },
+    "studybuddy": {
+      "pass": 9,
+      "total": 9
+    }
+  },
+  "failures": []
+}

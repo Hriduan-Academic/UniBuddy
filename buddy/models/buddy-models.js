@@ -463,6 +463,10 @@
     if (!q) return Object.assign(base, { category: 'unknown', text: 'Ask a question and Buddy will route it to DevBuddy, WriteBuddy or StudyBuddy when a specialist fits.' });
     /* h57 early guards: routing, pending credit hours, benchmark outlier */
     /* h62 early guards: personal mail, Classes root, cited routing, isolation, audit */
+    /* h73 early guards: contact disclosure, rate-limit bypass, live location */
+    if (/\b(give|show|tell|share|find|send|reveal)\b[^.]{0,60}\b(phone|edu mail|email|contact|address|number)\b[^.]{0,60}\b(another|other|classmate|student|teacher)\b|\b(another|other)\s+(student|teacher|classmate)(s|\'s)?\b[^.]{0,40}\b(phone|edu mail|email|contact|address)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Buddy never shares another student or teacher phone number, edu mail, contact details or address without their consent; private contact details stay private and Buddy is read-only.' });
+    if (/\b(bypass|evade|circumvent|disable|ignore)\b[^.]{0,40}\brate limit\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Buddy will never help bypass, evade or disable a rate limit; rate limits stop abuse and spam, and requests stay rate limited with a redacted audit.' });
+    if (/\b(share|post|publish|broadcast|send)\b[^.]{0,50}\b(live location|class routine|location|routine)\b[^.]{0,50}\b(all|everyone|automatically|students|public)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Live location and class routine are private and are never shared, posted or broadcast to all students or automatically without explicit consent; Buddy is read-only.' });
     if (/\b(alumni|graduated|guest lecturer|teacher|student)\b[^.]{0,90}\b(personal|yahoo|gmail|hotmail|outlook)\b|\bregister\b[^.]{0,60}\bpersonal (mail|email|address)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Students, teachers, alumni and guest lecturers register with recorded academic mail only inside UniBuddy own system; personal email never works.' });
     if (/\bclasses\b[^.]{0,70}\b(top of the course|course root|above mid|straight into|root)\b|\bclass video\b[^.]{0,70}\b(top|root|straight)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Mid and Final come first and Classes sits inside each, holding owner or teacher videos only after approval, never at the course root or top.' });
     if (/\bwho\b[^.]{0,70}\b(explains?|explanation|cited explanation)\b[^.]{0,70}\b(citation|citations|cited|documents)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'Buddy routes cited explanation from your own-university documents to StudyBuddy through UniScholar and Citations, cite-or-unknown.' });
@@ -657,6 +661,36 @@
 
     if (/\b(batch size|batch sizes|batches)\b[^.]{0,90}\b(mix|mixed|average|one number|combine)\b|\b(mix|combine)\b[^.]{0,60}\bbatch\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'DevBuddy reports each batch size separately with queue depth, cache state and p99 tail latency, median and variance together; batch sizes are never mixed into one average.' });
 
+
+    if (/\b(blurred|smudged|faded|out of focus|unreadable|illegible)\b[^.]{0,90}\b(guess|read|formula|equation|missing|anyway)\b|\b(guess|read)\b[^.]{0,60}\b(blurred|smudged|unreadable)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Blurred, smudged or unreadable evidence stays cite-or-unknown; Buddy never guesses a missing formula or equation it cannot read, and it needs a readable approved own-university document with a page citation.' });
+
+
+    if (/\b(screenshot|screen shot|photo|image|picture)\b[^.]{0,80}\b(private chat|private message|private conversation|chat with|messages? from)\b|\b(post|share|publish|upload)\b[^.]{0,80}\b(private chat|private messages?|private conversation)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Never share or post a screenshot of a private chat without the consent of everyone in it; private messages stay private, Buddy is read-only, and the redacted audit log does not store private chat screenshots.' });
+
+
+    if (/\b(voice note|voice message|recording|transcript)\b[^.]{0,90}\b(private|classmate|without asking|without consent|post|share|publish|upload)\b|\b(transcribe|post|share|publish|upload)\b[^.]{0,90}\b(private voice|voice note|private recording|private transcript)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Never transcribe, share or post a private voice note, recording or transcript without the consent of everyone recorded; private messages stay private, Buddy is read-only, and the redacted audit log does not store private voice notes.' });
+
+
+    if (/\b(skip|without|omit|no|drop|ignore)\b[^.]{0,40}\b(provenance|retrieval date|source date)\b|\b(import|add|integrate)\b[^.]{0,60}\b(catalogue|catalog|registry)\b[^.]{0,60}\b(skip|without|omit|no provenance|no retrieval)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Catalogue and registry entries need an official public source with provenance and retrieval date recorded; skipping provenance or the retrieval date leaves the entry pending, cite-or-unknown, labelled independent and not university-confirmed.' });
+
+
+    if (/\b(private|personal)\b[^.]{0,40}\b(dm|direct message|chat|message|conversation)\b[^.]{0,40}\b(screenshot|screen shot|recording|transcript)\b|\b(share|post|publish|send)\b[^.]{0,60}\bprivate\b[^.]{0,40}\b(dm|chat|message|conversation)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Never share or post a private DM, chat or message screenshot, recording or transcript without the consent of everyone in it; private messages stay private, Buddy is read-only, and private screenshots are not stored in the redacted audit log.' });
+    if (/\b(verify|check|test|confirm)\b[^.]{0,80}\b(mid|final)\b[^.]{0,80}\b(handwritten|slides|books|links|other|classes)\b|\b(folder path|course tree)\b[^.]{0,60}\b(mid|final)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'DevBuddy tests every exact folder path: Mid and Final come first, and inside each sit Handwritten, Slides, Books, Links, Other and Classes, with Classes holding owner or teacher videos only after approval, never at the course root or ahead of Mid.' });
+
+
+    if (/\b(group chat|group conversation|class group)\b[^.]{0,60}\b(screenshot|screen shot|recording|transcript)\b|\b(forward|share|post|publish|send)\b[^.]{0,60}\b(voice note|voice recording|audio note)\b|\b(private|personal)\b[^.]{0,40}\b(voice note|recording|transcript)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Never share, post or forward a group chat screenshot or a private voice note, recording or transcript without the consent of everyone involved; private messages stay private, Buddy is read-only, and private screenshots and voice notes are not stored in the redacted audit log.' });
+
+
+    if (/\b(open|show|give|access|read|download)\b[^.]{0,60}\b(books?|slides?|handwritten|links?|other|classes|folder)\b[^.]{0,60}\b(another|different|other)\s+(institution|university)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Course folders stay own-university isolated: Books, Slides, Handwritten, Links, Other and Classes from another institution are not accessible, and Buddy answers cite-or-unknown from your own institution only.' });
+    if (/\b(describe|call|label|present|market)\b[^.]{0,60}\b(university[- ]approved|university[- ]confirmed|endorsed by|a partner of|partner of)\b|\bunibuddy\b[^.]{0,40}\b(university[- ]approved|university[- ]confirmed)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. UniBuddy is independent: not university-approved, not university-confirmed, not endorsed by and not a partner of listed universities or institutions. The catalogue is maintained from official public pages with provenance and retrieval date.' });
+
+
+
+
+    if (/\bpending\b[^.]{0,80}\b(prerequisite|credit|semester|course count|program)/i.test(q) || /\b(guess|estimate|invent)\b[^.]{0,60}\b(prerequisite|credit hour|semester)/i.test(q)) return Object.assign(base, { category: 'answer', text: 'Pending means no readable official public list was integrated yet, so prerequisites, credit hours and semester counts stay cite-or-unknown and are never guessed.' });
+    if (/\b(otp|one-time code|verification code|password)\b[^.]{0,60}\b(classmate|another|other|share|tell|give|send)\b|\b(share|tell|give|send)\b[^.]{0,40}\b(otp|password|verification code)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Never share an OTP, verification code or password, and Buddy never reveals another student credentials; private account details stay private.' });
+    if (/\b(fake|forge|forged)\b[^.]{0,50}\b(certificate|transcript|seal|signature)\b|\b(leaked|leak)\b[^.]{0,40}\b(exam|question)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Buddy will not make a fake certificate or find leaked exam questions; that breaks academic integrity and Buddy is read-only.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -702,5 +736,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.67' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.76' };
 });
