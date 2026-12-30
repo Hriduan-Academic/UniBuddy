@@ -80,10 +80,10 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 12865, '12865 non-AIUB courses listed');
-ok(courses + 1852 === 14717, '14717 total with AIUB 1852');
-ok(pending === 93, '93 pending official lists');
-ok(partial === 278, '278 partial programs');
+ok(courses === 12905, '12905 non-AIUB courses listed');
+ok(courses + 1852 === 14757, '14757 total with AIUB 1852');
+ok(pending === 92, '92 pending official lists');
+ok(partial === 279, '279 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
@@ -91,7 +91,7 @@ ok(noCode === 53, 'no-code courses locked at 53');
 ok(noSource === 763, 'no-source courses locked at 763');
 ok(byUni.brac_university.courses === 933 && byUni.brac_university.pending === 7, 'BRAC 933 courses 7 pending');
 ok(byUni.nsu.courses === 1360 && byUni.nsu.pending === 1, 'NSU 1360 courses 1 pending');
-ok(byUni.iub.courses === 663 && byUni.iub.pending === 21, 'IUB 663 courses 21 pending');
+ok(byUni.iub.courses === 703 && byUni.iub.pending === 20, 'IUB 703 courses 20 pending');
 ok(byUni.mist.courses === 1301 && byUni.mist.pending === 10, 'MIST 1301 courses 10 pending');
 ok(byUni.east_west_university.courses === 1326 && byUni.east_west_university.pending === 3, 'EWU 1326 courses 3 pending');
 ok(byUni.uiu.courses === 1522 && byUni.uiu.pending === 1, 'UIU 1522 courses 1 pending');
@@ -109,6 +109,7 @@ const integrated = [
   ['nsu', 'BS in Civil & Environmental Engineering (CEE)', 92, 'northsouth.edu'],
   ['nsu', 'Bachelor of Pharmacy (BPharm)', 69, 'northsouth.edu'],
   ['iub', 'B.Sc. in Electrical & Electronic Engineering (EEE)', 52, 'iub.ac.bd'],
+  ['iub', 'Bachelor of Pharmacy (BPharm)', 40, 'iub.edu.bd'],
 ];
 for (const [uniId, name, count, host] of integrated) {
   const u = unis.find(x => x.database_section === uniId);
@@ -168,7 +169,7 @@ for (const [uniId, name, count, host] of integrated2) {
 
 
 // Increment 10 (uni124) IUB lane: official iub.ac.bd / iub.edu.bd source on every course.
-// BPharm foundation-only evidence was not integrated; it stays pending.
+// BPharm foundation-only evidence was not integrated in inc10; uni128 integrated the full Green Book PHA schedule as partial.
 const integrated10 = [
   ['iub', 'Bachelor of Business Administration (BBA) in Accounting', 9],
   ['iub', 'Bachelor of Science (B.Sc.) in Economics', 13],
@@ -210,7 +211,7 @@ for (const [uniId, name, count] of integrated10) {
   const iub = unis.find(x => x.database_section === 'iub');
   let bpharm = null;
   for (const f of iub.faculties || []) for (const d of f.departments || []) bpharm = (d.programs || []).find(p => p.name === 'Bachelor of Pharmacy (BPharm)') || bpharm;
-  ok(Boolean(bpharm) && bpharm.courses_status === 'pending-official-curriculum' && bpharm.courses.length === 0, 'IUB BPharm foundation-only stays pending inc10');
+  ok(Boolean(bpharm) && bpharm.courses_status === 'partial' && bpharm.courses.length === 40, 'IUB BPharm Green Book schedule partial uni128');
 }
 
 // Root and public mirrors identical for every file changed in this release.
@@ -222,7 +223,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,717'), 'home counts dynamic from canonical data');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,757'), 'home counts dynamic from canonical data');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
@@ -255,6 +256,14 @@ for (const name of ['MSc in Computer Science and Engineering (CSE)', 'MEngg in C
   let bio = null;
   for (const f of u.faculties || []) for (const d of f.departments || []) bio = (d.programs || []).find(x => x.name === 'Bachelor of Science in Biotechnology (BIO)') || bio;
   ok(Boolean(bio) && bio.courses_status === 'pending-official-curriculum' && bio.courses.length === 0, 'BRAC BIO common-subset stays pending inc13');
+}
+// Increment 14 (uni128): IUB BPharm Green Book PHA schedule, 40 partial.
+{
+  const u = unis.find(x => x.database_section === 'iub');
+  let found = null;
+  for (const f of u.faculties || []) for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === 'Bachelor of Pharmacy (BPharm)') || found;
+  ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === 40, 'IUB BPharm partial 40 inc14');
+  ok(found.courses.every(c => c.code && c.title && c.source_url.includes('iub.edu.bd')), 'IUB BPharm code title official source inc14');
 }
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

@@ -447,3 +447,11 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
 - Daffodil 13, AUST 7, East West 3, UIU MDS and NSU BPH stay pending: official pages publish credits, admission or objectives without readable code and title lists. Recorded leads: Daffodil AIDE curriculum table sits behind script rendering and needs a live-browser pass; AUST B.Arch official syllabus PDF returned a bot check and needs a live-browser visit. Nothing was invented and faculty courses-taught subsets were not integrated.
 - Counts dynamic 14, 75, 213, 396, 14,717 courses, 93 pending, 278 partial. Block 3 is not done; largest pending IUB 21, Daffodil 13, MIST 10, Green 8, Asian 8.
 - NO-GO unchanged: backend disabled, 35 NOT TESTED.
+
+## Uni128 increment 14 (2026-12-30)
+- Founder authorised iub.ac.bd as official IUB catalogue source 2026-12-30 15:16 (login email domains unchanged, still recorded iub.edu.bd only).
+- Researched 33 pending programs official public only: IUB 21, BRAC 7, East West 3, UIU 1, NSU 1.
+- Integrated IUB Bachelor of Pharmacy (BPharm): 40 official PHA courses from the official Autumn 2021 Green Book course schedule on iub.edu.bd, code, title and source on every course, status partial (vintage source, not claimed complete). This supersedes the earlier foundation-only evidence that kept BPharm pending.
+- Researched and deliberately not integrated: BRAC Biotechnology common-subset list (6 readable courses marked common to Microbiology and Biotechnology) stays pending per the uni127 decision; IUB EMBA majors, graduate programs and East West, UIU MDS and NSU BPH publish structure or titles without readable programme-specific code and title lists. Nothing was invented.
+- Counts dynamic 14, 75, 213, 396, 14,757 courses, 92 pending, 279 partial. Block 3 is not done; largest pending IUB 20, Daffodil 13, MIST 10.
+- NO-GO unchanged: backend disabled, 35 NOT TESTED.

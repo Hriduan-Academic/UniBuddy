@@ -12,7 +12,7 @@ for (const pre of ['', 'public/']) {
   const js = read(pre + 'assets/my-requests.js');
   const guard = read(pre + 'assets/feature-guard.js');
   ok(page.includes('<title>\n   My requests · UniBuddy') || page.includes('My requests · UniBuddy'), pre + 'title My requests');
-  ok(page.includes('assets/my-requests.js?v=20261230-uni127'), pre + 'my-requests script uni127');
+  ok(page.includes('assets/my-requests.js?v=20261230-uni128'), pre + 'my-requests script uni128');
   ok(page.includes('assets/study-pages.css'), pre + 'study pages css');
   ok(page.includes('id="ubReqForm"') && page.includes('id="ubReqCourse"') && page.includes('id="ubReqTopic"'), pre + 'form fields');
   ok(page.includes('id="ubReqTerm"') && page.includes('>Mid<') && page.includes('>Final<'), pre + 'Mid Final first');
@@ -27,7 +27,7 @@ for (const pre of ['', 'public/']) {
   ok(js.includes("ub-my-requests-v1") && js.includes('localStorage'), pre + 'localStorage only');
   ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/.test(js), pre + 'no network calls');
   ok(!guard.includes("'request-board'"), pre + 'feature guard no longer disables My requests');
-  ok(page.includes('catalogue-totals.js?v=20261230-uni127') && page.includes('site-ui.js?v=20261230-uni127'), pre + 'build uni127 cache-bust');
+  ok(page.includes('catalogue-totals.js?v=20261230-uni128') && page.includes('site-ui.js?v=20261230-uni128'), pre + 'build uni128 cache-bust');
 }
 ok(read('request-board.html') === read('public/request-board.html'), 'root public page identical');
 ok(read('assets/my-requests.js') === read('public/assets/my-requests.js'), 'root public script identical');
