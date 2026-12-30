@@ -14,7 +14,7 @@
 // render, so the footer count is still the real catalogue count.
 (() => {
   'use strict';
-  const BUILD = 'uni141';
+  const BUILD = 'uni142';
   const format = value => Number(value).toLocaleString('en-US');
   window.UniBuddy_FORMAT_COUNT = format;
 
@@ -125,11 +125,13 @@
     if (!window.UniBuddy_UNIVERSITIES) needed.push(base + 'data/universities-static.js');
     if (!window.UniBuddy_CATALOGUE) needed.push(base + 'data/catalogue.js');
     if (!window.UniBuddy_EEE) needed.push(base + 'data/eee-curriculum.js');
-    Promise.all(needed.map(loadScript)).then(() => {
+    const loadNeeded = () => Promise.all(needed.map(loadScript)).then(() => {
       if (!publish()) console.warn('UniBuddy catalogue counts unavailable: catalogue data incomplete.');
     }).catch(() => {
       console.warn('UniBuddy catalogue counts unavailable: catalogue data failed to load.');
     });
+    if ('requestIdleCallback' in window) window.requestIdleCallback(loadNeeded, { timeout: 2000 });
+    else window.setTimeout(loadNeeded, 800);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

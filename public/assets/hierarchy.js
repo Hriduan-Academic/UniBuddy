@@ -330,8 +330,9 @@
             if (course.credits) bits.push(course.credits + ' credits');
             if (!viaListed) bits.push('Mid and Final folders, each with Handwritten · Slides · Books · Links · Other · Classes');
             const c = card(course.title || course.code || 'Course', bits.join(' · '), null, null, 'Course', uniParam, faculty.name);
-            if (course.source_url) {
-              const src = link('Official source ↗', course.source_url);
+            const courseSource = course.source_url || program.courses_source_url || program.source_url;
+            if (courseSource) {
+              const src = link('Official source ↗', courseSource);
               src.target = '_blank'; src.rel = 'noopener noreferrer'; c.append(src);
             }
             grid.append(c);
