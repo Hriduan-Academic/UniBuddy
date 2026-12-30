@@ -3,7 +3,7 @@
    unmounted, flags off. No generative model is connected and nothing
    here contacts an external AI. These contracts define the gates a
    future server handler must pass before any live Buddy answer. */
-const MODELS = ['Buddy', 'DevBuddy', 'WriteBuddy', 'StudyBuddy'];
+const MODELS = ['Buddy', 'DevBuddy', 'WriteBuddy', 'StudyBuddy', 'Buddy Pro'];
 
 function providerRegistryGate(input) {
   input = input || {};

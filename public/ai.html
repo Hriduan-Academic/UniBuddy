@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="light dark" name="color-scheme"/>
-  <meta content="Ask Buddy with Buddy, DevBuddy, WriteBuddy and StudyBuddy. Chat is not connected yet." name="description"/>
+  <meta content="Ask Buddy with Buddy, DevBuddy, WriteBuddy, StudyBuddy and Buddy Pro. Chat is not connected yet and no payments are taken." name="description"/>
   <title>
    AI · UniBuddy
   </title>
@@ -38,8 +38,8 @@
   <script defer src="assets/model-registry.js?v=20261228-provider1"></script>
   <script defer src="assets/backend-client.js?v=20261227-lane-a">
   </script>
-  <script defer src="assets/catalogue-totals.js?v=20261231-uni139"></script>
-  <script defer src="assets/site-ui.js?v=20261231-uni139">
+  <script defer src="assets/catalogue-totals.js?v=20261231-uni140"></script>
+  <script defer src="assets/site-ui.js?v=20261231-uni140">
   </script>
   <script defer src="assets/feature-guard.js">
   </script>
@@ -148,6 +148,7 @@
        <button class="ub-model-card" type="button" data-buddy-model="DevBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>DevBuddy</strong><small>Code and technical help</small><span class="ub-model-state">Use in planner</span></span></button>
        <button class="ub-model-card" type="button" data-buddy-model="WriteBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>WriteBuddy</strong><small>Academic writing, with integrity</small><span class="ub-model-state">Use in planner</span></span></button>
        <button class="ub-model-card" type="button" data-buddy-model="StudyBuddy" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>StudyBuddy</strong><small>Research, tutoring and planning</small><span class="ub-model-state">Use in planner</span></span></button>
+       <button class="ub-model-card" type="button" data-buddy-model="Buddy Pro" aria-pressed="false"><img class="buddy-card-mark" src="assets/brand/buddy-icon-v8.svg?v=20261227-smoothfix" alt="" width="36" height="36"/><span><strong>Buddy Pro</strong><small>Deeper multi-step help across study, code, writing and research. Premium later, no payments yet</small><span class="ub-model-state">Use in planner</span></span></button>
       </nav>
       <div data-model-section-wrap hidden><h2>Connected models for chat</h2><nav class="ub-buddy-models" data-model-section="chat" aria-label="Connected models for chat"></nav></div><div data-model-section-wrap hidden><h2>Connected models for code</h2><nav class="ub-buddy-models" data-model-section="code" aria-label="Connected models for code"></nav></div><div data-model-section-wrap hidden><h2>Connected models for writing</h2><nav class="ub-buddy-models" data-model-section="writing" aria-label="Connected models for writing"></nav></div><div data-model-section-wrap hidden><h2>Connected models for research</h2><nav class="ub-buddy-models" data-model-section="research" aria-label="Connected models for research"></nav></div><div data-model-section-wrap hidden><h2>Connected models for vision</h2><nav class="ub-buddy-models" data-model-section="vision" aria-label="Connected models for vision"></nav></div><div data-model-section-wrap hidden><h2>Connected models for tools</h2><nav class="ub-buddy-models" data-model-section="tools" aria-label="Connected models for tools"></nav></div><h2>Recent chats</h2>
       <div class="ub-history-group"><h3>Today</h3><ul class="ub-chat-history">
@@ -169,7 +170,7 @@
        <button class="ub-icon-btn ub-rail-trigger" type="button" data-toggle-rail aria-expanded="false" aria-haspopup="true" aria-label="Open Buddy menu">☰</button>
        <h1 id="buddy-title" class="ub-visually-hidden">Ask Buddy AI</h1>
        <label class="ub-model-picker"><span class="ub-visually-hidden">Choose Buddy model for planner</span>
-        <select id="buddyModelPicker"><option>Buddy</option><option>DevBuddy</option><option>WriteBuddy</option><option>StudyBuddy</option></select></label>
+        <select id="buddyModelPicker"><option>Buddy</option><option>DevBuddy</option><option>WriteBuddy</option><option>StudyBuddy</option><option>Buddy Pro</option></select></label>
        <span class="ub-status-pill"><span aria-hidden="true"></span> Chat not connected yet</span>
        <div class="ub-top-actions">
         <button type="button" disabled title="Sharing opens at launch">Share</button>
@@ -260,7 +261,7 @@
    </dialog>
    <section class="wrap content-area" id="buddy-scholar-tools"><div class="panel">
     <h2>Buddy with UniScholar and Citations</h2>
-    <p>Every Buddy model can use UniScholar and Citations for better answers when your question needs papers, journals or references. Buddy, DevBuddy and WriteBuddy can search papers, open paper details and create citations. StudyBuddy can also follow cited-by and related papers for deeper research. Scholar answers name the source, show provenance and licence information, flag retracted or corrected work, and say unknown when no source matches instead of inventing one.</p>
+    <p>Every Buddy model can use UniScholar and Citations for better answers when your question needs papers, journals or references. Buddy, DevBuddy and WriteBuddy can search papers, open paper details and create citations. StudyBuddy and Buddy Pro can also follow cited-by and related papers for deeper research. Buddy Pro is the premium deeper-reasoning model planned for hard multi-step questions across study, code, writing and research, under the same safety, isolation and cite-or-unknown rules. It is not connected yet and no payments are taken. Scholar answers name the source, show provenance and licence information, flag retracted or corrected work, and say unknown when no source matches instead of inventing one.</p>
     <p>Scholar uses public scholarly metadata only. Your university files stay inside your own university, Buddy stays read-only, and nothing private is sent to a scholarly source. Chat is not connected yet, so these tools open with Buddy at launch.</p>
     <p><a class="button" href="scholar">Open UniScholar</a> <a class="button" href="cite">Open UniBuddy Citations</a></p>
    </div></section>
@@ -283,6 +284,7 @@
        <option value="DevBuddy">DevBuddy</option>
        <option value="WriteBuddy">WriteBuddy</option>
        <option value="StudyBuddy">StudyBuddy</option>
+       <option value="Buddy Pro">Buddy Pro</option>
       </select></label>
      <button class="button primary" type="submit">See the plan</button>
     </form>

@@ -566,3 +566,6 @@
 - Footer: many shortcuts in Study, Community, You and Support columns plus legal row.
 - Buddy page: custom calm dropdowns for model picker and answer style (descriptions, check mark, keyboard arrows, Escape, outside-click close), native selects retained as value holders; cascade/vault selects restyled to match. Chat remains closed, backend disabled, 35 authenticated isolation cases NOT TESTED, NO-GO.
 
+## Uni140 Buddy Pro — 31 December 2026
+
+Buddy Pro added as fifth canonical model (premium deeper multi-step reasoning across study, code, writing and research) across Buddy page, registry, UniScholar tools, contracts, docs and tests, without changing structure, design or brand identity. Synthetic/not connected, no generative model, backend disabled, flags off, no payments yet. Counts unchanged 16,887 courses / 35 pending / 336 partial. NO-GO unchanged, hosted isolation rerun required. See docs/BUDDY_PRO.md.

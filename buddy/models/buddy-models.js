@@ -1,5 +1,5 @@
 /* UniBuddy Buddy models — deterministic preview core, NOT a trained or
-   connected generative model. Four named models share one safety/RAG/tool
+   connected generative model. Five named models share one safety/RAG/tool
    layer so behaviour is testable before any free provider is connected.
    Rules enforced here: read-only files, same-university isolation,
    cite-or-unknown for document claims, no secrets, no cheating help,
@@ -16,7 +16,8 @@
     buddy:      { name: 'Buddy',      role: 'Basic everyday help; routes specialist questions to an expert model.' },
     devbuddy:   { name: 'DevBuddy',   role: 'Code and technical help: explain, debug, review, plan builds.' },
     writebuddy: { name: 'WriteBuddy', role: 'Academic writing help: structure, clarity, citation style, feedback.' },
-    studybuddy: { name: 'StudyBuddy', role: 'Literature, research and tutoring: cited explanations and study plans.' }
+    studybuddy: { name: 'StudyBuddy', role: 'Literature, research and tutoring: cited explanations and study plans.' },
+    'buddy-pro': { name: 'Buddy Pro', role: 'Premium deeper multi-step reasoning across study, code, writing and research. Same safety, isolation and cite-or-unknown rules. Not connected yet, no payments yet.' }
   };
 
   /* ---------- safety: checked before routing, same for every model ---------- */
