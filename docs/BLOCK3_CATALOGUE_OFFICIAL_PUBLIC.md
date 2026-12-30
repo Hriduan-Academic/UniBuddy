@@ -439,3 +439,11 @@ docs/FOLDER_STRUCTURE.md and tests/folder-tree-check.cjs.
 - Green 8 and Asian 8 stay pending: official pages publish objectives, admission and credit totals or attached files not exposed with code and title lists; undergraduate catalogues were not repurposed for masters programs and faculty courses-taught subsets were not integrated. Uttara other 7 stay pending for the same honest reason.
 - Counts dynamic 14, 75, 213, 396, 14,675 courses, 95 pending, 276 partial. Block 3 is not done; largest pending IUB 21, Daffodil 13, MIST 10, BRAC 9.
 - NO-GO unchanged: backend disabled, 35 NOT TESTED.
+
+## Uni127 increment 13 (2026-12-30)
+- Researched 34 pending programs official public only: Daffodil 13, BRAC 9, AUST 7, East West 3, UIU 1, NSU 1.
+- Integrated BRAC University MSc in Computer Science and Engineering (CSE) and MEngg in Computer Science and Engineering (MEnggCSE): 21 official courses each from the joint official bracu.ac.bd M.Sc./M.Engg. program page, code, title and source on every course, status partial. The same joint list applies to both programs per that page.
+- Researched and deliberately not integrated: BRAC Bachelor of Science in Biotechnology (BIO). Only 7 courses marked common to Microbiology and Biotechnology were readable, a common-subset list rather than a Biotechnology curriculum, so BIO stays pending with no guessed courses, matching the earlier foundation-only decision.
+- Daffodil 13, AUST 7, East West 3, UIU MDS and NSU BPH stay pending: official pages publish credits, admission or objectives without readable code and title lists. Recorded leads: Daffodil AIDE curriculum table sits behind script rendering and needs a live-browser pass; AUST B.Arch official syllabus PDF returned a bot check and needs a live-browser visit. Nothing was invented and faculty courses-taught subsets were not integrated.
+- Counts dynamic 14, 75, 213, 396, 14,717 courses, 93 pending, 278 partial. Block 3 is not done; largest pending IUB 21, Daffodil 13, MIST 10, Green 8, Asian 8.
+- NO-GO unchanged: backend disabled, 35 NOT TESTED.

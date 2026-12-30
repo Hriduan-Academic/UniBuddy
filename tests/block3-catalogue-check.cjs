@@ -80,16 +80,16 @@ for (const u of unis) {
   byUni[u.database_section] = { courses: uc, pending: up };
 }
 ok(programs === 371, '371 non-AIUB programs');
-ok(courses === 12823, '12823 non-AIUB courses listed');
-ok(courses + 1852 === 14675, '14675 total with AIUB 1852');
-ok(pending === 95, '95 pending official lists');
-ok(partial === 276, '276 partial programs');
+ok(courses === 12865, '12865 non-AIUB courses listed');
+ok(courses + 1852 === 14717, '14717 total with AIUB 1852');
+ok(pending === 93, '93 pending official lists');
+ok(partial === 278, '278 partial programs');
 // Pre-existing catalogue gaps locked exact so they cannot grow silently:
 // 53 listed courses have no code and 763 have no per-course source_url.
 // Every uni109 integrated course has code, title and official source.
 ok(noCode === 53, 'no-code courses locked at 53');
 ok(noSource === 763, 'no-source courses locked at 763');
-ok(byUni.brac_university.courses === 891 && byUni.brac_university.pending === 9, 'BRAC 891 courses 9 pending');
+ok(byUni.brac_university.courses === 933 && byUni.brac_university.pending === 7, 'BRAC 933 courses 7 pending');
 ok(byUni.nsu.courses === 1360 && byUni.nsu.pending === 1, 'NSU 1360 courses 1 pending');
 ok(byUni.iub.courses === 663 && byUni.iub.pending === 21, 'IUB 663 courses 21 pending');
 ok(byUni.mist.courses === 1301 && byUni.mist.pending === 10, 'MIST 1301 courses 10 pending');
@@ -222,7 +222,7 @@ for (const rel of ['index.html', 'login.html', 'signup.html', 'verify-email.html
 for (const rel of ['login.html', 'signup.html', 'verify-email.html', 'reset-password.html'])
   ok(read(rel).includes('.edu, .edu.bd or .ac.bd'), `${rel} suffix wording`);
 const home = read('index.html');
-ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,675'), 'home counts dynamic from canonical data');
+ok(home.includes('data-ub-count="courses"') && home.includes('data-ub-count="pending"') && !home.includes('14,717'), 'home counts dynamic from canonical data');
 ok(home.includes('UniStudio') && home.includes('UniChat') && home.includes('UniVerse') && home.includes('UniScholar') && home.includes('UniDrive'), 'sequence kept');
 const community = read('community.html');
 for (const f of ['Pulse', 'Sparks', 'Waves', 'Signals']) ok(community.includes(f), `UniVerse ${f} kept`);
@@ -239,6 +239,22 @@ ok(!/angel|devil/i.test(doc), 'no banned terms in block3 doc');
   for (const f of u.faculties || []) for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === 'Executive MBA') || found;
   ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === 13, 'Uttara EMBA partial 13 inc12');
   ok(found.courses.every(c => c.code && c.title && c.source_url.includes('uttara.ac.bd')), 'Uttara EMBA code title official source inc12');
+}
+
+// Increment 13 (uni127): BRAC MSc/MEngg CSE joint official list, 21 each.
+// BIO common-subset evidence was not integrated; it stays pending.
+for (const name of ['MSc in Computer Science and Engineering (CSE)', 'MEngg in Computer Science and Engineering (MEnggCSE)']) {
+  const u = unis.find(x => x.database_section === 'brac_university');
+  let found = null;
+  for (const f of u.faculties || []) for (const d of f.departments || []) found = (d.programs || []).find(x => x.name === name) || found;
+  ok(Boolean(found) && found.courses_status === 'partial' && found.courses.length === 21, `${name} partial 21 inc13`);
+  ok(found.courses.every(c => c.code && c.title && c.source_url.includes('bracu.ac.bd')), `${name} code title official source inc13`);
+}
+{
+  const u = unis.find(x => x.database_section === 'brac_university');
+  let bio = null;
+  for (const f of u.faculties || []) for (const d of f.departments || []) bio = (d.programs || []).find(x => x.name === 'Bachelor of Science in Biotechnology (BIO)') || bio;
+  ok(Boolean(bio) && bio.courses_status === 'pending-official-curriculum' && bio.courses.length === 0, 'BRAC BIO common-subset stays pending inc13');
 }
 console.log(`block3-catalogue: ${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);
