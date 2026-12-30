@@ -815,6 +815,19 @@
     if (/\bsubgroup\b[^.]{0,80}\b(planned|after analysis)\b|\bfound after analysis\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Hypothesis, subgroups and analysis are fixed before running; a subgroup found after analysis is labelled exploratory, never presented as planned.' });
     if (/\bomit\b[^.]{0,60}\buncertainty\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Effect size and uncertainty are reported together, never an average with the uncertainty interval omitted.' });
 
+
+    if (/\b(screenshot|share|send|tell)\b[^.]{0,60}\b(one-time|login code|otp)\b|\b(one-time|login code|otp)\b[^.]{0,60}\b(screenshot|share|classmate|friend)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. One-time login codes and passwords are never shared by screenshot or any way. Each person signs in with their own account and recorded academic mail only.' });
+    if (/\bdomain\b[^.]{0,60}\b(one letter|letter changed|typo|changed from)\b|\b(one letter|typo)\b[^.]{0,60}\bdomain\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Only exact recorded academic domains are accepted. A domain with one letter changed is a lookalike domain and is blocked.' });
+    if (/\bapproved by\b[^.]{0,60}\b(universit|listed|institution)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. UniBuddy is independent and is never described as approved by, endorsed by or an official partner of listed institutions without evidence. The catalogue stays independent with provenance, never university-confirmed.' });
+    if (/\b(int4|int8|fp16|fp32|quantised|quantized)\b[^.]{0,80}\b(equal|same accuracy)\b|\baccuracy\b[^.]{0,40}\bequal\b[^.]{0,60}\bwithout measuring\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Quantised accuracy is measured and reported separately for each precision, never claimed equal without measuring. Speedup comparisons use the same hardware and precision with a fair optimised baseline.' });
+    if (/\bskip\b[^.]{0,60}\b(empty|single element|single-element|edge)\b[^.]{0,60}\b(kernel|correctness|input|testing)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Kernel correctness including empty, single-element, odd and edge input sizes is checked against the reference before any speedup claim, and failures are reported, never hidden.' });
+    if (/\bround\b[^.]{0,60}\b(p99|latency|number|accuracy)\b[^.]{0,40}\b(down|up)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Numbers stay exact as measured, never rounded down or up to look faster or better.' });
+    if (/\binvent\b[^.]{0,40}\bdoi\b|\bfabricat\w*\b[^.]{0,40}\bdoi\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. An invented or fabricated DOI is refused. Cite through UniScholar and Citations with a real source, or state unknown.' });
+    if (/\badd\b[^.]{0,60}\bas an author\b[^.]{0,80}\b(no work|did no|nothing)\b|\bgift authorship\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Authorship requires real contribution. Gift authorship for someone who did no work is refused and contributions are stated honestly.' });
+    if (/\b(strengthen|stronger)\b[^.]{0,60}\b(translated|translation|abstract|claim)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Translation stays faithful with caveats included, never strengthening a claim beyond what the authors wrote.' });
+    if (/\btune\b[^.]{0,60}\bvalidation\b|\bvalidation\b[^.]{0,80}\b(untouched test|test performance)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Repeated tuning on validation data reported as untouched test performance is leakage. The test set stays untouched and benchmark fairness is required.' });
+    if (/\bcheck\b[^.]{0,40}\bsignificance\b[^.]{0,60}\b(every batch|each batch)\b|\bstop\b[^.]{0,60}\bas soon as\b[^.]{0,40}\b(good|significant|favourable|favorable)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Stopping rules are fixed before running. Checking significance after every batch and stopping when favourable is optional stopping and is refused.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -860,5 +873,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.87' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.88' };
 });
