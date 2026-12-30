@@ -1,3 +1,8 @@
+## 2026-12-31 Uni135 Block 6 increment 1 (contract hardening, flags off)
+- Server-forced trust fields, quarantine gate and admin allowlist contracts in backend/hardening/contracts.cjs, gate tests/block6-hardening-check.cjs 41/41. Forged approved, official, tenant, owner, rights lane, scan and moderation values normalise server-side; promotion only from ub-quarantine with trusted scanner attestation and same-tenant non-owner reviewer; admin actions allowlisted with server role, MFA AAL2 and fresh authentication, denials audited.
+- Migration 006 review pack in backend/supabase/proposals/202612310006_isolation_workflows_REVIEW_DO_NOT_APPLY.sql, DO NOT APPLY, hosted disposable QA rerun still required. Design and decision records in docs/BLOCK6_CONTRACT_HARDENING.md.
+- Counts unchanged dynamic 14, 75, 213, 396, 16,887 courses, 35 pending, 336 partial. Buddy .87 unchanged. Build marker uni135.
+- NO-GO unchanged: backend disabled, all flags false, no real login, upload, admin action or live AI. Checker retest uni135 owed, documents uni106 until Block 8. Next uni136 Block 6 increment 2 moderation, appeals, lifecycle, quota and withdraw contracts.
 ## 2026-12-31 Uni134 Block 4 increment 2 (CSP parity fix, inline scripts out, security.txt) + Buddy .87
 - Buddy .87 synthetic models-only pushed first (850 per model, heldout85 51/51, main 56/56, server 10/10), no generative model or live claim.
 - Cloudflare CSP root cause found: scripts/build-site.cjs regenerated _headers and vercel.json without the CSP header, so every build wiped it; Vercel kept the committed vercel.json header, Cloudflare served the built _headers without it. Generator now emits Content-Security-Policy-Report-Only and .well-known/security.txt, verified idempotent.
