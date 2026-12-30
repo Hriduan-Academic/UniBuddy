@@ -58,7 +58,7 @@ for (const f of ['assets/scholar.js', 'assets/citations.js', 'assets/buddy-schol
     ok(directives['connect-src'].includes('https://' + m[1]), f + ' origin ' + m[1] + ' allowed');
   }
 }
-// uni134: no inline scripts or inline event handlers remain in shipped pages,
+// uni135: no inline scripts or inline event handlers remain in shipped pages,
 // so script-src dropped 'unsafe-inline'. Inline style attributes remain, so
 // style-src keeps it until they move to classes.
 for (const pre of ['', 'public/']) {
