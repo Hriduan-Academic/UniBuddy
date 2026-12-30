@@ -6,7 +6,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { forceTrustFields, quarantineGate, adminAllowlist, ADMIN_ACTIONS,
   reportIntake, moderationAction, appealReview, lifecycleTransition,
-  rightsLane, quotaCheck, withdrawResource, QUOTA } =
+  rightsLane, quotaCheck, withdrawResource, QUOTA,
+  exportBundle, deletionWorkflow, passwordPolicy, eduDomainServerCheck,
+  corsDecision, healthDecision, tokenHandling } =
   require('../backend/hardening/contracts.cjs');
 let n = 0; const ok = (cond, msg) => { assert(cond, msg); n++; };
 const session = { signedIn: true, userId: 'u1', universityId: 'aiub', role: 'student' };
@@ -112,4 +114,50 @@ ok(withdrawResource(mod, { ...res, ownerId: 'u7' }).allowed, 'moderator withdraw
 ok(withdrawResource({ ...session, userId: 'u8' }, res).reason === 'withdraw_not_permitted', 'stranger withdraw denied');
 ok(withdrawResource(session, { ...res, universityId: 'other' }).reason === 'cross_tenant_withdraw', 'cross tenant withdraw denied');
 ok(withdrawResource(session, { ...res, status: 'withdrawn' }).reason === 'not_withdrawable', 'double withdraw denied');
+
+// Increment 3: export, deletion, password, edu-domain, CORS, health, token.
+q = exportBundle(session, 'u1');
+ok(q.allowed && q.sections.includes('profile') && q.sections.includes('uploads_metadata'), 'full own export allowed');
+ok(q.exclude.includes('password_hash') && q.exclude.includes('refresh_tokens'), 'export excludes secrets');
+ok(exportBundle(session, 'u9').reason === 'own_export_only', 'other user export denied');
+ok(exportBundle(session, 'u1', ['secrets']).reason === 'unknown_export_section', 'unknown export section denied');
+ok(exportBundle({ signedIn: false }, 'u1').reason === 'signed_out', 'signed out export denied');
+const fresh = { ...session, freshAuthAt: now - 60000 };
+q = deletionWorkflow(fresh, { userId: 'u1', action: 'request' }, now);
+ok(q.allowed && q.nextStatus === 'pending' && q.cancellable && q.expiresAt > now, 'deletion request pending cancellable');
+ok(deletionWorkflow(session, { userId: 'u1', action: 'request' }, now).reason === 'reauthentication_required', 'deletion needs reauth');
+ok(deletionWorkflow(fresh, { userId: 'u9', action: 'request' }, now).reason === 'own_deletion_only', 'other user deletion denied');
+ok(deletionWorkflow(fresh, { userId: 'u1', action: 'cancel', status: 'pending' }, now).nextStatus === 'cancelled', 'deletion cancel allowed');
+q = deletionWorkflow(fresh, { userId: 'u1', action: 'execute', status: 'pending', expiresAt: now + 1000, executorIdentity: 'trusted_server' }, now);
+ok(q.allowed && q.steps.includes('erase_storage_bytes') && q.steps.includes('revoke_sessions'), 'deletion execute erases bytes revokes sessions');
+ok(deletionWorkflow(fresh, { userId: 'u1', action: 'execute', status: 'pending', expiresAt: now - 1, executorIdentity: 'trusted_server' }, now).reason === 'deletion_request_expired', 'expired deletion denied');
+ok(deletionWorkflow(fresh, { userId: 'u1', action: 'execute', status: 'pending', expiresAt: now + 1000, executorIdentity: 'client' }, now).reason === 'trusted_server_only', 'client deletion execution denied');
+ok(passwordPolicy('short').reason === 'password_too_short', 'short password denied');
+ok(passwordPolicy('a-long-enough-password').allowed, 'long password allowed');
+ok(passwordPolicy('student@aiub.edu', { email: 'student@aiub.edu' }).reason === 'password_equals_email', 'password equals email denied');
+ok(passwordPolicy('same-password-123', { currentPassword: 'same-password-123' }).reason === 'password_unchanged', 'unchanged password denied');
+ok(eduDomainServerCheck('student@aiub.edu', ['aiub.edu']).eligible, 'recorded edu eligible server');
+ok(eduDomainServerCheck('student@student.aiub.edu', ['aiub.edu']).eligible, 'recorded subdomain eligible server');
+ok(eduDomainServerCheck('student@uiu.ac.bd', ['uiu.ac.bd']).eligible, 'recorded ac.bd eligible server');
+ok(!eduDomainServerCheck('student@gmail.com', ['aiub.edu']).eligible, 'personal mail denied server');
+ok(!eduDomainServerCheck('student@fakeaiub.edu', ['aiub.edu']).eligible, 'lookalike denied server');
+ok(!eduDomainServerCheck('student@aiub-edu.com', ['aiub.edu']).eligible, 'hyphen variant denied server');
+ok(!eduDomainServerCheck('student@other.edu', ['aiub.edu']).eligible, 'unrecorded edu denied server');
+ok(!eduDomainServerCheck('student@uni.ac.uk', ['uni.ac.uk']).eligible, 'unrecorded suffix denied server');
+ok(eduDomainServerCheck('student@aiub.edu', ['aiub.edu']).proves === 'mailbox_only', 'edu mail proves mailbox only');
+ok(corsDecision('https://unibuddy-bd.vercel.app').allowed, 'canonical origin allowed');
+ok(corsDecision('*').reason === 'wildcard_origin_denied', 'wildcard cors denied');
+ok(corsDecision('https://evil.example').reason === 'origin_not_canonical', 'unknown origin denied');
+ok(corsDecision('https://unibuddy-bd.vercel.app.evil.example').allowed === false, 'origin suffix lookalike denied');
+ok(healthDecision({ backendEnabled: false }).status === 'disabled', 'health disabled honest');
+ok(healthDecision({ backendEnabled: true }).status === 'unprobed', 'health unprobed never ok');
+ok(healthDecision({ backendEnabled: true, probePerformed: true, databaseOk: true, storageOk: false }).status === 'degraded', 'health degraded on failed probe');
+ok(healthDecision({ backendEnabled: true, probePerformed: true, databaseOk: true, storageOk: true }).ok, 'health ok only after real probe');
+ok(tokenHandling(session, { refreshTokenStorage: 'httpOnlyCookie', accessTokenLifetimeMs: 600000, rotate: true }).allowed, 'token handling clean allowed');
+ok(tokenHandling(session, { refreshTokenStorage: 'sessionStorage', rotate: true }).reason === 'refresh_token_js_reachable', 'sessionStorage refresh denied');
+ok(tokenHandling(session, { refreshTokenStorage: 'localStorage', rotate: true }).reason === 'refresh_token_js_reachable', 'localStorage refresh denied');
+ok(tokenHandling(session, { refreshTokenStorage: 'httpOnlyCookie', accessTokenLifetimeMs: 3600000, rotate: true }).reason === 'access_token_too_long', 'long access token denied');
+q = tokenHandling(session, { refreshTokenStorage: 'httpOnlyCookie', rotate: true, reusedRotatedToken: true });
+ok(q.reason === 'refresh_token_reuse' && q.revokeSessionFamily, 'token reuse revokes family');
+ok(tokenHandling(session, { refreshTokenStorage: 'httpOnlyCookie' }).reason === 'rotation_required', 'rotation required');
 console.log(`block6-hardening ${n}/${n} PASS`);
