@@ -654,6 +654,9 @@
     if (/\b(waveform|golden trace)\b[^.]{0,90}\b(mismatch|mismatched|pass anyway)\b|\bmismatched\b[^.]{0,60}\b(pass|seed)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. A waveform mismatch on any RTL seed is a fail for that criterion. DevBuddy records pass or fail per criterion across the seed set.' });
     if (/\bendorsed by\b[^.]{0,70}\b(listed|universit|college)/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. UniBuddy is independent, not endorsed by or a partner of listed universities; the catalogue is maintained from official public pages.' });
 
+
+    if (/\b(batch size|batch sizes|batches)\b[^.]{0,90}\b(mix|mixed|average|one number|combine)\b|\b(mix|combine)\b[^.]{0,60}\bbatch\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'DevBuddy reports each batch size separately with queue depth, cache state and p99 tail latency, median and variance together; batch sizes are never mixed into one average.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -699,5 +702,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.66' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.67' };
 });
