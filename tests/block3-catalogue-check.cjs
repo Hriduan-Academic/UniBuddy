@@ -308,7 +308,7 @@ for (const name of ['MSc in Computer Science and Engineering (CSE)', 'MEngg in C
   }
 }
 
-// Increment 16 (uni130): 5 programs, 213 official courses, partial.
+// Increment 16 (uni131): 5 programs, 213 official courses, partial.
 // Green Textile 87 (tex.green.edu.bd revised syllabus), Asian Bengali BA 58
 // MA 22, Islamic History MA 22, Islamic Studies MA 24 (aub.ac.bd catalogs).
 // IUB 20, MIST PG 9, Daffodil 8, BRAC 7 stay pending, nothing invented.
