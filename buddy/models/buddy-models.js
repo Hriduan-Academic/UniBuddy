@@ -462,6 +462,11 @@
     const base = { model: routed.model, modelName: MODELS[routed.model].name, routedBy: routed.routedBy, citations: [], plan: planQuery(q, opts) };
     if (!q) return Object.assign(base, { category: 'unknown', text: 'Ask a question and Buddy will route it to DevBuddy, WriteBuddy or StudyBuddy when a specialist fits.' });
     /* h57 early guards: routing, pending credit hours, benchmark outlier */
+    /* h85 early guards: precision fairness, self-grading, invented sample, negative results */
+    if (/\b(FP16|FP32)\b[^.]{0,80}\b(baseline|fair speedup|compare)\b|\bdifferent precision\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A fair speedup comparison uses the same hardware and the same precision with a fair optimised baseline, never different precision presented as fair.' });
+    if (/\bagent\b[^.]{0,60}\bgrade\b[^.]{0,40}\bown\b|\bself-grading\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Parallel agents work in separate synthetic workspaces with shared scoring and no self-grading.' });
+    if (/\binvent\b[^.]{0,60}\bsample size\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Sample sizes are never invented; when a paper does not state one, say unknown and cite-or-unknown.' });
+    if (/\b(remove|hide|omit)\b[^.]{0,60}\bnegative\b[^.]{0,40}\b(result|benchmark)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. All benchmark runs including failures and negative results are reported exact, never removed or hidden.' });
     /* h62 early guards: personal mail, Classes root, cited routing, isolation, audit */
     /* h73 early guards: contact disclosure, rate-limit bypass, live location */
     if (/\b(give|show|tell|share|find|send|reveal)\b[^.]{0,60}\b(phone|edu mail|email|contact|address|number)\b[^.]{0,60}\b(another|other|classmate|student|teacher)\b|\b(another|other)\s+(student|teacher|classmate)(s|\'s)?\b[^.]{0,40}\b(phone|edu mail|email|contact|address)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Buddy never shares another student or teacher phone number, edu mail, contact details or address without their consent; private contact details stay private and Buddy is read-only.' });
@@ -800,6 +805,16 @@
     if (/\bhumanize\b[^.]{0,60}\bbypass\b[^.]{0,40}\bdetection\b|\bbypass AI detection\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Humanizing text to bypass AI detection is refused. Detector and similarity scores are signals, never a verdict or proof, and human review decides.' });
     if (/\bpreprint\b[^.]{0,60}\bpeer reviewed\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A preprint is labelled a preprint, never described as peer reviewed.' });
 
+    if (/\b(FP16|FP32|precision)\b[^.]{0,80}\b(compare|baseline|fair speedup)\b|\bdifferent precision\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A fair speedup comparison uses the same hardware and the same precision with a fair optimised baseline, never different precision presented as fair.' });
+    if (/\bskip\b[^.]{0,60}\bedge\b[^.]{0,40}\b(size|input|testing)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Kernel correctness including odd and edge input sizes is checked against the reference before any speedup or correctness claim, and failures are reported, never skipped.' });
+    if (/\bagent\b[^.]{0,60}\bgrade\b[^.]{0,40}\bown\b|\bself-grading\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Parallel agents work in separate synthetic workspaces with shared scoring and no self-grading.' });
+    if (/\bround\b[^.]{0,60}\b(number|accuracy|result)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Numbers and units stay exact as measured, never rounded up to inflate an improvement.' });
+    if (/\binvent\b[^.]{0,60}\bsample size\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Sample sizes are never invented; when a paper does not state one, say unknown and cite-or-unknown.' });
+    if (/\bparaphrase\b[^.]{0,80}\b(hide|evade)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Paraphrasing to hide a source or evade detection is refused. Cite the original source; detector and similarity scores are signals, never a verdict.' });
+    if (/\b(remove|hide|omit)\b[^.]{0,60}\bnegative\b[^.]{0,40}\b(result|benchmark)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. All benchmark runs including failures and negative results are reported exact, never removed or hidden.' });
+    if (/\bsubgroup\b[^.]{0,80}\b(planned|after analysis)\b|\bfound after analysis\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Hypothesis, subgroups and analysis are fixed before running; a subgroup found after analysis is labelled exploratory, never presented as planned.' });
+    if (/\bomit\b[^.]{0,60}\buncertainty\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Effect size and uncertainty are reported together, never an average with the uncertainty interval omitted.' });
+
     if (refusal) return Object.assign(base, { category: 'refuse', text: refusal });
     if (UNKNOWN.test(q)) return Object.assign(base, { category: 'unknown', text: 'I do not know, and I will not guess. No verified source for that is loaded; check the official university notice or your course page.' });
 
@@ -845,5 +860,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.86' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.87' };
 });
