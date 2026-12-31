@@ -130,3 +130,5 @@ Run 89 deepening (2026-12-31): research and experiment design fixed before runni
 Run 92 deepening (2026-12-31): optional stopping refused, stopping rules fixed before running; retractions flagged; benchmark fairness with a fair optimised baseline never a weak untuned baseline; contrary studies included; cited explanation or unknown.
 
 Run 93 deepening (2026-12-31): all seeds reported with median and variance; outlier rules fixed before running; convenience-sample limits stated; citation count never proof; replication with fixed stopping rules and cited explanation.
+
+Run 94 deepening (2026-12-31): p-hacking refused and all tests reported; benchmark contamination and post hoc power limits stated; literature coverage needs full screening beyond first page; reminders from consented data only with cited explanation.

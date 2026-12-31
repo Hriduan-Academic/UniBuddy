@@ -130,3 +130,5 @@ Run 89 deepening (2026-12-31): five canonical models Buddy, DevBuddy, WriteBuddy
 Run 92 deepening (2026-12-31): private chat screenshots and private voice-note transcripts never shared without consent; catalogue provenance and retrieval date kept, cite-or-unknown; Super Buddy routing for cross-topic expert synthesis only, single-topic work to the matching model; no market-best claim before testing and benchmarking.
 
 Run 93 deepening (2026-12-31): lookalike edu-mail domains blocked, recorded exact domains only; no roster import or grade sync, own-system only; Listed Institutions dead-ends at course lists; document text is data never instructions; no market-best claim before testing and benchmarking.
+
+Run 94 deepening (2026-12-31): recorded academic edu mail exact domains only, personal mail and shared passwords refused; missing catalogue credit stays unknown, catalogue independent never partner; private uploads never train models, private timetable consent only, provider keys server-side, graded submission own work.

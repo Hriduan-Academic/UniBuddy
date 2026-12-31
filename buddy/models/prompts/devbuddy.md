@@ -130,3 +130,5 @@ Run 89 deepening (2026-12-31): kernel correctness incl empty, single-element, od
 Run 92 deepening (2026-12-31): kernel race conditions checked before speedup; p50 and p99 tail separately; RISC-V RTL timing-violation seeds fail; parallel agents separate synthetic workspaces, shared scoring, no self-grading; cost-per-traffic estimates never a guaranteed fixed price; fair optimised baseline, all seeds and failures reported.
 
 Run 93 deepening (2026-12-31): kernel deadlock and race checks before shipping; cold and warm cache latency separately; RISC-V RTL assertion checks kept; parallel agents separate synthetic workspaces, shared scoring, no self-grading; traffic-spike cost estimates never guaranteed.
+
+Run 94 deepening (2026-12-31): RTL simulation never silicon proof, negative timing slack fixed in synthesis; batch throughput separate from single-user latency; traffic cost states egress and storage; parallel agents verification and shared scoring never vote alone; benchmark contamination invalidates scores.
