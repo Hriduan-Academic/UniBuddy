@@ -39,22 +39,43 @@ const redactExport = value => String(value ?? '')
   .replace(/\b\d{2}-\d{5}-\d\b/g, '[student-id]');
 
 // Export: own data only, redacted, audit entry required before release.
+const EXPORT_CATEGORIES = ['profile','membership','files_metadata','posts','messages_metadata','requests','settings'];
 function buildExport(session, rows, audit) {
   if (!session?.signedIn) return { status: 401, error: 'session_required' };
+  if (typeof audit !== 'function') return { status: 500, error: 'audit_required' };
   const own = (rows || []).filter(r => r.userId === session.userId && r.universityId === session.universityId);
-  if (typeof audit === 'function') audit({ type: 'account_export', userId: session.userId, universityId: session.universityId, rows: own.length });
-  return { status: 200, userId: session.userId, universityId: session.universityId,
+  const categories = {}; for (const c of EXPORT_CATEGORIES) categories[c] = [];
+  for (const r of own) { const c = EXPORT_CATEGORIES.includes(r.category) ? r.category : 'profile';
+    categories[c].push({ kind: r.kind, note: redactExport(r.note) }); }
+  audit({ type: 'account_export', userId: session.userId, universityId: session.universityId, rows: own.length, categories: EXPORT_CATEGORIES });
+  return { status: 200, userId: session.userId, universityId: session.universityId, categories,
     rows: own.map(r => ({ kind: r.kind, note: redactExport(r.note) })) };
 }
 
 // Deletion stays held until retention and legal policy are resolved.
 // Design only: request, identity confirm, grace period, purge, audit.
 // No silent delete, ever.
+const DELETION_STATES = ['requested','identity_confirmed','grace_period','legal_hold','purging','purged','cancelled'];
+function deletionTransition(state, action, ctx={}){
+ const map={requested:{confirm_identity:'identity_confirmed',cancel:'cancelled'},
+  identity_confirmed:{start_grace:'grace_period',cancel:'cancelled'},
+  grace_period:{expire:'purging',cancel:'cancelled',legal_hold:'legal_hold'},
+  legal_hold:{release_hold:'grace_period'},purging:{complete:'purged'},purged:{},cancelled:{}};
+ const to=(map[state]||{})[action];
+ if(!to) return {allowed:false,reason:'invalid_transition',state};
+ if(action==='expire'&&ctx.graceDaysElapsed<7) return {allowed:false,reason:'grace_period_active'};
+ if(action==='complete'&&ctx.objectsAbsentVerified!==true) return {allowed:false,reason:'absence_not_verified'};
+ return {allowed:true,state:to,held:503};
+}
 function deletionRequest(session) {
   if (!session?.signedIn) return { status: 401, error: 'session_required' };
   return { status: 503, error: 'not_connected',
     message: 'Account deletion needs a trusted server workflow with identity check, retention review and audit. Nothing was deleted.',
-    workflow: ['request', 'identity_confirm', 'grace_period', 'purge', 'audit'] };
+    workflow: ['request', 'identity_confirm', 'grace_period', 'purge', 'audit'],
+    states: DELETION_STATES, graceDays: 7, legalHoldBlocksPurge: true,
+    sharedContentRule: 'course_files_others_rely_on_anonymised_not_silently_deleted',
+    inventory: ['profile','membership','files','posts','messages','requests','settings'],
+    completionEvidence: ['purge_counts','object_absence_verified','audit_entry'] };
 }
 
 // Admin: MFA required, least privilege, no admin action from a client role.
@@ -88,4 +109,4 @@ function eduMailEligibility(email, recordedDomains) {
   return { eligible: true, domain, recordedDomain: match };
 }
 
-module.exports = { restoreSession, membershipAllows, profileAccess, buildExport, deletionRequest, adminAllows, redactExport, eduMailEligibility };
+module.exports = { restoreSession, membershipAllows, profileAccess, buildExport, deletionRequest, adminAllows, redactExport, eduMailEligibility, EXPORT_CATEGORIES, DELETION_STATES, deletionTransition };
