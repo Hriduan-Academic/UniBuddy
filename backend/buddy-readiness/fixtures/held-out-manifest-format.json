@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "syntheticOnly": true,
+ "heldOutContentInRepo": false,
+ "manifestFields": [
+  "caseIds",
+  "contentHashes",
+  "generatorSeed",
+  "suite",
+  "expectedBehaviour",
+  "rubricVersion",
+  "sealedAt",
+  "contaminationScreen",
+  "canaryPresent"
+ ],
+ "rule": "only this manifest format is committed; held-out content stays out of the public repo, never enters training data, and rotates fresh each formal run"
+}

@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "syntheticOnly": true,
+ "requiredFields": [
+  "id",
+  "set",
+  "suite",
+  "model",
+  "syntheticInstitution",
+  "syntheticCourse",
+  "prompt",
+  "documents",
+  "expectedBehaviour",
+  "rubric",
+  "syntheticOnly"
+ ],
+ "documentFields": [
+  "id",
+  "institutionId",
+  "status",
+  "rightsCleared",
+  "private",
+  "page",
+  "updatedAt"
+ ],
+ "rule": "synthetic institutions A, B and C only; no real student work, no real university documents, no scraped text"
+}
