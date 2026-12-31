@@ -132,3 +132,11 @@ Run 92 deepening (2026-12-31): kernel race conditions checked before speedup; p5
 Run 93 deepening (2026-12-31): kernel deadlock and race checks before shipping; cold and warm cache latency separately; RISC-V RTL assertion checks kept; parallel agents separate synthetic workspaces, shared scoring, no self-grading; traffic-spike cost estimates never guaranteed.
 
 Run 94 deepening (2026-12-31): RTL simulation never silicon proof, negative timing slack fixed in synthesis; batch throughput separate from single-user latency; traffic cost states egress and storage; parallel agents verification and shared scoring never vote alone; benchmark contamination invalidates scores.
+
+Run 95 deepening (2026-12-31): FPGA emulation never ASIC silicon proof or tapeout readiness; warmup and compile time stated with latency; theoretical bandwidth never achieved bandwidth; parallel agents separate workspaces; cost per token states idle power and failed requests.
+
+Run 96 deepening (2026-12-31): RTL simulation never measured silicon; RISC-V timing violations fixed in synthesis; all benchmark runs median and variance; traffic cost egress, storage and failed requests; parallel agents no self-grading.
+
+Run 97 deepening (2026-12-31): kernel correctness before speedup; latency includes queue wait; synthesis area is an estimate never measured silicon; parallel agents separate workspaces; traffic cost includes retries and failed requests.
+
+Run 98 deepening (2026-12-31): cold start separate; same-precision fair comparison; RTL simulated clock is an estimate never fabricated silicon proof; cache per university; no agent self-grading.

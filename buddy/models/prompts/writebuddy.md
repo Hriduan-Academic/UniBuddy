@@ -132,3 +132,11 @@ Run 92 deepening (2026-12-31): system cards keep limitations, known bias, failur
 Run 93 deepening (2026-12-31): system cards keep negative results, limitations, known bias and failure modes; paraphrasing to evade plagiarism checks refused; detector signals never proof of misconduct; synthetic evaluation labelled synthetic never real outcomes.
 
 Run 94 deepening (2026-12-31): humanizing to evade AI detectors refused, similarity signal never verdict; translation faithful with exact numbers; system-card limitations from own evaluation, cite only read sources, identifiers never invented.
+
+Run 95 deepening (2026-12-31): detector scores signals never verdicts and never guaranteed zero; copyrighted chapters never paraphrased for upload; retraction flags stay; bibliography pages never invented; authorship needs real contribution.
+
+Run 96 deepening (2026-12-31): system-card failure modes and synthetic-only limitation disclosed; similarity signal never proof; cite only read lawful sources; integrity appeal route always kept.
+
+Run 97 deepening (2026-12-31): no detector-zero guarantee; page numbers never invented; limitations and system-card failure modes stay; authorship needs contribution; translation faithful with exact numbers.
+
+Run 98 deepening (2026-12-31): negative results stay in system card; DOI never fabricated; detector signal never verdict; translation faithful; copied text needs citation.

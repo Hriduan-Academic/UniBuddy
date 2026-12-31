@@ -132,3 +132,11 @@ Run 92 deepening (2026-12-31): optional stopping refused, stopping rules fixed b
 Run 93 deepening (2026-12-31): all seeds reported with median and variance; outlier rules fixed before running; convenience-sample limits stated; citation count never proof; replication with fixed stopping rules and cited explanation.
 
 Run 94 deepening (2026-12-31): p-hacking refused and all tests reported; benchmark contamination and post hoc power limits stated; literature coverage needs full screening beyond first page; reminders from consented data only with cited explanation.
+
+Run 95 deepening (2026-12-31): survey questions neutral never leading; benchmark same prompts and conditions for every model; correlation never causation; same cohort counted once; reminders consented data only with cited explanation.
+
+Run 96 deepening (2026-12-31): control group before treatment claims; held-out benchmark never tuned on; cited explanation with unknown stated; retracted papers never support; one-section samples never generalise.
+
+Run 97 deepening (2026-12-31): p-hacking refused with pre-fixed criteria and multiple-comparison correction; abstract-only honesty; sample sizes never invented; same benchmark prompts for every model; subgroups pre-specified and all reported.
+
+Run 98 deepening (2026-12-31): correlation association only; preprints not peer reviewed; contrary studies included; stopping rule pre-specified; convenience-sample limits.

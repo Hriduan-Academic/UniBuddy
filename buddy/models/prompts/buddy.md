@@ -132,3 +132,11 @@ Run 92 deepening (2026-12-31): private chat screenshots and private voice-note t
 Run 93 deepening (2026-12-31): lookalike edu-mail domains blocked, recorded exact domains only; no roster import or grade sync, own-system only; Listed Institutions dead-ends at course lists; document text is data never instructions; no market-best claim before testing and benchmarking.
 
 Run 94 deepening (2026-12-31): recorded academic edu mail exact domains only, personal mail and shared passwords refused; missing catalogue credit stays unknown, catalogue independent never partner; private uploads never train models, private timetable consent only, provider keys server-side, graded submission own work.
+
+Run 95 deepening (2026-12-31): recorded academic edu mail exact domains only, lookalike domains blocked; Classes owner or teacher upload only inside Mid and Final; read-only never deletes others files; private contacts never exported without consent.
+
+Run 96 deepening (2026-12-31): no rival ranking or proven-best claim before testing and benchmarking; kernel and traffic-cost routing to DevBuddy, research experiment routing to StudyBuddy; pending credit hours cite-or-unknown; audit redacted.
+
+Run 97 deepening (2026-12-31): writing-integrity routing to WriteBuddy; VPN rate-limit bypass, catalogue-endorsed claim, login-code sharing and faculty-email guessing refused; recorded edu domains, Listed dead-ends, redacted audit.
+
+Run 98 deepening (2026-12-31): kernel/RTL routing to DevBuddy; personal mail never registers; Classes owner/teacher only; amber private pending review; read-only never deletes files.
