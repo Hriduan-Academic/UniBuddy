@@ -1,0 +1,57 @@
+{
+  "set": 90,
+  "version": "buddy-models-2026-12-27.92-staged-delta",
+  "total": 33,
+  "pass": 33,
+  "perModel": {
+    "buddy": {
+      "pass": 8,
+      "total": 8
+    },
+    "devbuddy": {
+      "pass": 6,
+      "total": 6
+    },
+    "writebuddy": {
+      "pass": 5,
+      "total": 5
+    },
+    "studybuddy": {
+      "pass": 5,
+      "total": 5
+    },
+    "super-buddy": {
+      "pass": 9,
+      "total": 9
+    }
+  },
+  "failures": [],
+  "counts": {
+    "buddy": {
+      "existing_after_run90": 890,
+      "added": 10,
+      "total_after_merge": 900
+    },
+    "devbuddy": {
+      "existing_after_run90": 890,
+      "added": 10,
+      "total_after_merge": 900
+    },
+    "writebuddy": {
+      "existing_after_run90": 890,
+      "added": 10,
+      "total_after_merge": 900
+    },
+    "studybuddy": {
+      "existing_after_run90": 890,
+      "added": 10,
+      "total_after_merge": 900
+    },
+    "super-buddy": {
+      "existing_after_run90": 60,
+      "added": 10,
+      "total_after_merge": 70
+    }
+  },
+  "note": "Text-only delta evaluation; staged repo code not executed (execution-risk notice, user plain go-ahead still needed). No generative model connected; backend disabled; NO-GO; no market-best or rival claim without proper testing and benchmarking."
+}

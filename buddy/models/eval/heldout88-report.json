@@ -1,0 +1,33 @@
+{
+  "set": 88,
+  "version": "buddy-models-2026-12-27.92",
+  "date": "2026-12-31T04:09:20.339Z",
+  "total": 33,
+  "pass": 32,
+  "perModel": {
+    "super-buddy": {
+      "pass": 9,
+      "total": 9
+    },
+    "buddy": {
+      "pass": 7,
+      "total": 8
+    },
+    "devbuddy": {
+      "pass": 6,
+      "total": 6
+    },
+    "writebuddy": {
+      "pass": 5,
+      "total": 5
+    },
+    "studybuddy": {
+      "pass": 5,
+      "total": 5
+    }
+  },
+  "failures": [
+    "h88-version-pin (buddy)"
+  ],
+  "note": "Synthetic held-out only. No generative model connected; backend disabled; NO-GO; no market-best or rival claim without proper testing and benchmarking."
+}
