@@ -123,7 +123,7 @@
           : entry.type === 'national-college' ? 'National University affiliated college' : 'University';
         const detail = entry.type === 'national-college'
           ? `${kind} · ${entry.sector === 'public' ? 'government' : 'non-government'} · ${entry.district}, ${entry.division} division · NU code ${entry.nuCode}${entry.eiin ? ' · EIIN ' + entry.eiin : ''} · listed from the official National University College Map · degrees and course lists pending official import`
-          : `${kind} · ${entry.sector}${entry.domain ? ' · ' + entry.domain : ''} · listed from official UGC/DGME lists · faculties, degrees and course lists pending official import`;
+          : `${kind} · ${entry.sector}${entry.division ? ' · ' + entry.division + ' division' : ''}${entry.domain ? ' · ' + entry.domain : ''}${(entry.accreditations || []).includes('baete') ? ' · BAETE-accredited programme (programme-level)' : ''}${entry.credit ? ' · ' + entry.credit + ' credit' : ''} · listed from official UGC/DGME lists · faculties, degrees and course lists pending official import`;
         const cardEl = card(entry.name, detail, null, null, 'Listed', undefined);
         cardEl.append(el('span', 'Catalogue import pending', 'badge'));
         u.append(cardEl);
@@ -134,7 +134,7 @@
       const coverage = division
         ? ` Division is recorded for ${divisionRecorded} of ${total} listed institutions, so institutions without a recorded division do not appear under a division filter.`
         : accreditation
-          ? ` Accreditation is recorded for ${accreditationRecorded} of ${total} listed institutions (UGC-listed universities); BAETE and IEB programme accreditation is not recorded yet.`
+          ? ` Accreditation is recorded for ${accreditationRecorded} of ${total} listed institutions: UGC listing for 178 universities, plus BAETE programme accreditation for 18 institutions with at least one programme current on 31 December 2026 (programme-level only, never institution-wide).`
           : credit
             ? ` Credit system is recorded for ${creditRecorded} of ${total} listed institutions.`
             : '';
@@ -146,9 +146,11 @@
     // Founder 2026-12-29 21:48 (uni120): every dropdown option shows its
     // exact match count computed from the same data the filters use, and
     // an option with zero recorded matches is disabled instead of leading
-    // to a dead empty result. Division is recorded only for the 14
-    // catalogue institutions, accreditation only as UGC listing for the
-    // 178 UGC-listed universities, credit system is not recorded yet;
+    // to a dead empty result. Division is recorded for the 14 catalogue
+    // institutions and all 105 medical colleges, accreditation as UGC
+    // listing for the
+    // 178 UGC-listed universities plus 18 BAETE programme records, credit
+    // recorded for 1 institution only;
     // options enable automatically when official records are added.
     const visibleRegistry = (window.UniBuddy_INSTITUTIONS_REGISTRY || [])
       .filter(entry => entry.type !== 'national-college');
@@ -179,10 +181,10 @@
     const filterNote = document.getElementById('institutionFilterNote');
     if (filterNote) filterNote.textContent =
       `Option counts are exact matches among the ${filterRows.length} listed institutions. ` +
-      `Division is recorded for ${divisionRecorded} and accreditation for ${accreditationRecorded} ` +
-      `(UGC-listed universities) from official public sources; credit system is recorded for ` +
-      `${creditRecorded} yet, so its options stay disabled until official records are added. ` +
-      'Nothing is guessed.';
+      `Division is recorded for ${divisionRecorded}, accreditation for ${accreditationRecorded} ` +
+      `(UGC listing, plus BAETE programme accreditation at programme level only) and credit system ` +
+      `for ${creditRecorded} of the ${filterRows.length} listed institutions, from official public ` +
+      'sources. Nothing is guessed.';
     renderUniversities('');
     const rerender = () => renderUniversities(document.getElementById('universitySearch')?.value.trim().toLocaleLowerCase() || '');
     document.querySelector('.ub-search-form')?.addEventListener('submit', event => {

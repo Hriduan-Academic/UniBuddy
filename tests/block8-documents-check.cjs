@@ -19,10 +19,10 @@ check('block8 buddy .88', block8.includes('Buddy .88') && block8.includes('860')
 check('block8 listed 285', block8.includes('285 visible'));
 check('block8 drive guardrail', block8.includes('nothing is shared'));
 check('block8 checker prep', block8.includes('Final checker preparation'));
-check('status uni142 entry', status.startsWith('## 2026-12-31 Uni142'));
-check('readme uni142', readme.includes('uni142') && readme.includes('16,887'));
-check('build marker', read('assets/catalogue-totals.js').includes("const BUILD = 'uni142'"));
-check('public build marker', read('public/assets/catalogue-totals.js').includes("const BUILD = 'uni142'"));
+check('status uni143 entry', status.startsWith('## 2026-12-31 Uni143'));
+check('readme uni143', readme.includes('uni143') && readme.includes('16,887'));
+check('build marker', read('assets/catalogue-totals.js').includes("const BUILD = 'uni143'"));
+check('public build marker', read('public/assets/catalogue-totals.js').includes("const BUILD = 'uni143'"));
 check('security.txt', fs.existsSync(path.join(root, '.well-known/security.txt')));
 console.log(`block8-documents ${pass}/${pass + fail}`);
 process.exit(fail ? 1 : 0);
