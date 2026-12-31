@@ -44,7 +44,7 @@ function runTotalsModule(base, window) {
   const listeners = {};
   const document = {
     readyState: 'complete',
-    currentScript: { getAttribute: () => 'assets/catalogue-totals.js?v=20261231-uni142' },
+    currentScript: { getAttribute: () => 'assets/catalogue-totals.js?v=20261231-uni143' },
     querySelectorAll: () => [],
     addEventListener: (name, fn) => { listeners[name] = fn; },
     dispatchEvent: event => { listeners[event.type] = event; return true; },
@@ -63,7 +63,7 @@ for (const base of [R, path.join(R, 'public')]) {
   const idx = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
   const siteUi = fs.readFileSync(path.join(base, 'assets/site-ui.js'), 'utf8');
 
-  ok(totalsSrc.includes("const BUILD = 'uni142'"), pre + 'build uni142');
+  ok(totalsSrc.includes("const BUILD = 'uni143'"), pre + 'build uni143');
   for (const rel of ['data/universities-static.js', 'data/catalogue.js', 'data/eee-curriculum.js'])
     ok(totalsSrc.includes(rel), pre + 'totals reads canonical ' + rel);
   ok(!/(?:courses|pending|departments|programs|faculties|universities):\s*[1-9]\d*/.test(totalsSrc),
@@ -83,7 +83,7 @@ for (const base of [R, path.join(R, 'public')]) {
   ok(Boolean(got), pre + 'totals computed from data in memory');
   for (const key of Object.keys(expected))
     ok(got && got[key] === expected[key], `${pre}computed ${key} matches canonical data (${expected[key]})`);
-  ok(got && got.build === 'uni142', pre + 'computed build uni142');
+  ok(got && got.build === 'uni143', pre + 'computed build uni143');
   ok(listeners['unibuddy:catalogue-totals'] && listeners['unibuddy:catalogue-totals'].detail === got,
     pre + 'event carries the one computed object');
 
@@ -101,8 +101,8 @@ for (const base of [R, path.join(R, 'public')]) {
   for (const page of fs.readdirSync(base).filter(f => f.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(base, page), 'utf8');
     if (!html.includes('site-ui.js')) continue;
-    const t = html.indexOf('catalogue-totals.js?v=20261231-uni142');
-    const u = html.indexOf('site-ui.js?v=20261231-uni142');
+    const t = html.indexOf('catalogue-totals.js?v=20261231-uni143');
+    const u = html.indexOf('site-ui.js?v=20261231-uni143');
     ok(t !== -1 && u !== -1 && t < u, pre + page + ' totals before site-ui uni142');
   }
 }

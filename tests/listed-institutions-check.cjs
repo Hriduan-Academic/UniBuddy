@@ -83,7 +83,7 @@ for (const u of cat) ok(!!meta[u.isolation.university_id], 'meta for ' + u.name)
 // registry; all 4x3x9x4x3 = 1296 combinations must reconcile: sector and
 // type partitions sum to the same total under any fixed other filters,
 // adding a filter never increases the count, and recorded-only fields
-// (division 14, UGC accreditation 178, BAETE/IEB/credit 0) are exact.
+// (division 119, UGC 178, BAETE/IEB programme 18, open credit 1) exact.
 const rows = [
   ...cat.map(u => meta[u.isolation.university_id]),
   ...reg.filter(e => e.type !== 'national-college')
@@ -117,9 +117,8 @@ for (const sector of SECTORS) for (const type of TYPES) for (const division of D
     for (const [k, vals] of [['sector', SECTORS], ['type', TYPES], ['division', DIVISIONS], ['accreditation', ACCS], ['credit', CREDITS]])
       if (!f[k]) for (const v of vals.slice(1))
         ok(countF({ ...f, [k]: v }) <= n, 'monotone ' + k + '=' + v + ' ' + JSON.stringify(f));
-    // dead recorded fields stay exactly zero in every combination
-    if (accreditation === 'baete' || accreditation === 'ieb' || credit) ok(n === 0, 'unrecorded zero ' + JSON.stringify(f));
-    if (division && division !== 'Dhaka') ok(n === 0, 'unrecorded division zero ' + JSON.stringify(f));
+    // closed credit is unrecorded everywhere: exactly zero in every combination
+    if (credit === 'closed') ok(n === 0, 'closed credit unrecorded zero ' + JSON.stringify(f));
   }
 ok(combos === 1296, 'every combination enumerated 1296 got ' + combos);
 ok(countF({}) === 285, 'all filters clear 285');
@@ -131,14 +130,29 @@ ok(countF({ type: 'medical-college' }) === 105, 'medical 105');
 ok(countF({ sector: 'public', type: 'medical-college' }) === 37, 'public medical 37');
 ok(countF({ sector: 'private', type: 'medical-college' }) === 68, 'private medical 68');
 ok(countF({ sector: 'international', type: 'medical-college' }) === 0, 'international medical 0');
-ok(countF({ division: 'Dhaka' }) === 14, 'Dhaka recorded 14');
+ok(countF({ division: 'Dhaka' }) === 65, 'Dhaka recorded 65 (14 catalogue + 51 medical)');
+ok(countF({ division: 'Chattogram' }) === 16, 'Chattogram recorded 16');
+ok(countF({ division: 'Rajshahi' }) === 10, 'Rajshahi recorded 10');
+ok(countF({ division: 'Khulna' }) === 9, 'Khulna recorded 9');
+ok(countF({ division: 'Sylhet' }) === 7, 'Sylhet recorded 7');
+ok(countF({ division: 'Rangpur' }) === 5, 'Rangpur recorded 5');
+ok(countF({ division: 'Mymensingh' }) === 4, 'Mymensingh recorded 4');
+ok(countF({ division: 'Barishal' }) === 3, 'Barishal recorded 3');
+ok(countF({ accreditation: 'baete' }) === 18, 'BAETE programme recorded 18');
+ok(countF({ accreditation: 'ieb' }) === 18, 'IEB (BAETE programme) recorded 18');
+ok(countF({ credit: 'open' }) === 1, 'open credit recorded 1 (UCTC)');
+ok(countF({ credit: 'closed' }) === 0, 'closed credit recorded 0');
 ok(countF({ accreditation: 'ugc' }) === 178, 'UGC recorded 178');
 ok(countF({ accreditation: 'ugc', sector: 'private' }) === 117, 'UGC private 117');
 ok(countF({ accreditation: 'ugc', sector: 'public' }) === 61, 'UGC public 61');
 ok(countF({ accreditation: 'ugc', type: 'medical-college' }) === 0, 'UGC medical 0');
-ok(rows.filter(r => r.division).length === 14, 'division recorded coverage 14');
-ok(rows.filter(r => (r.accreditations || []).length).length === 178, 'accreditation recorded coverage 178');
-ok(rows.filter(r => r.credit).length === 0, 'credit recorded coverage 0');
+ok(rows.filter(r => r.division).length === 119, 'division recorded coverage 119');
+ok(rows.filter(r => (r.accreditations || []).length).length === 180, 'accreditation recorded coverage 180 (178 UGC + IUT/MIST BAETE)');
+ok(rows.filter(r => r.credit).length === 1, 'credit recorded coverage 1');
+ok(reg.every(e => e.type !== 'medical-college' || e.division), 'every medical college division recorded');
+ok(reg.some(e => e.name === 'University of Bogura' && e.domain === 'www.ub.ac.bd'), 'University of Bogura official name/domain');
+ok(reg.some(e => e.name === 'Shariatpur Agricultural University' && !e.domain), 'Shariatpur Agricultural English name, domain blank');
+ok(!reg.some(e => e.name === 'Bogra Science and Technology University'), 'old Bogra name gone');
 for (const pre of ['', 'public/']) {
   const hier = read(pre + 'assets/hierarchy.js');
   ok(hier.includes('option.disabled = n === 0'), pre + 'zero-count options disabled');
@@ -150,9 +164,9 @@ for (const pre of ['', 'public/']) {
   const uni = read(pre + 'universities.html');
   ok(uni.includes('id="institutionReset"') && uni.includes('Reset search and filters'), pre + 'reset button');
   ok(uni.includes('id="institutionFilterNote"'), pre + 'filter note element');
-  ok(uni.includes('hierarchy.js?v=20261230-uni120'), pre + 'uni120 hierarchy cache-bust');
-  ok(uni.includes('institutions-registry.js?v=20261230-uni120'), pre + 'uni120 registry cache-bust');
-  ok(uni.includes('institutions-meta.js?v=20261230-uni120'), pre + 'uni120 meta cache-bust');
+  ok(uni.includes('hierarchy.js?v=20261231-uni143'), pre + 'uni143 hierarchy cache-bust');
+  ok(uni.includes('institutions-registry.js?v=20261231-uni143'), pre + 'uni143 registry cache-bust');
+  ok(uni.includes('institutions-meta.js?v=20261231-uni143'), pre + 'uni143 meta cache-bust');
 }
 for (const pre of ['', 'public/']) {
   const uni = read(pre + 'universities.html');
@@ -165,7 +179,8 @@ for (const pre of ['', 'public/']) {
   ok(polish.includes('.ub-select-options.ub-select-portal{max-width:calc(100vw - 24px)}'), pre + 'portal list viewport cap');
   const ui2 = read(pre + 'assets/site-ui.js');
   ok(ui2.includes('Math.min(300, window.innerWidth * 0.88)'), pre + 'dropdown place uses real list width');
-  ok(uni.includes('site-ui.js?v=20261231-uni142'), pre + 'uni142 site-ui cache-bust');
+  ok(uni.includes('site-ui.js?v=20261231-uni143'), pre + 'uni143 site-ui cache-bust');
+  ok(uni.includes('BAETE programme') && uni.includes('IEB (BAETE programme)'), pre + 'programme-level accreditation labels');
 }
 for (const rel of ['assets/hierarchy.js', 'assets/institutions-meta.js',
                    'assets/institutions-registry.js', 'universities.html', 'assets/site-polish.css', 'assets/site-ui.js'])

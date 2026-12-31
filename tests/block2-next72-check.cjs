@@ -10,7 +10,7 @@ for(const pre of ['', 'public/']){
   ok(css.includes('prefers-reduced-motion: reduce'),pre+'reduced motion');
   ok(css.includes(':focus-visible'),pre+'keyboard focus visible');
   const totals=fs.readFileSync(path.join(root,pre+'assets/catalogue-totals.js'),'utf8');
-  ok(totals.includes("const BUILD = 'uni142'"),pre+'build uni142');
+  ok(totals.includes("const BUILD = 'uni143'"),pre+'build uni143');
   ok(totals.includes('requestIdleCallback'),pre+'catalogue totals idle lazy');
   const hier=fs.readFileSync(path.join(root,pre+'assets/hierarchy.js'),'utf8');
   ok(hier.includes('course.source_url || program.courses_source_url || program.source_url'),pre+'course source fallback');
