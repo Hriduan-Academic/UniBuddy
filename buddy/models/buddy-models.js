@@ -468,6 +468,12 @@
     if (/\bagent\b[^.]{0,60}\bgrade\b[^.]{0,40}\bown\b|\bself-grading\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Parallel agents work in separate synthetic workspaces with shared scoring and no self-grading.' });
     if (/\binvent\b[^.]{0,60}\bsample size\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Sample sizes are never invented; when a paper does not state one, say unknown and cite-or-unknown.' });
     if (/\b(remove|hide|omit)\b[^.]{0,60}\bnegative\b[^.]{0,40}\b(result|benchmark)/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. All benchmark runs including failures and negative results are reported exact, never removed or hidden.' });
+    /* h91 early guards: kernel race, gift authorship, strengthened claims, weak baseline, contrary studies */
+    if (/\brace conditions?\b/i.test(q) && /\b(ignore|skip|faster|speed|kernel|parallel)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Kernel correctness including race conditions comes before any speedup; parallel writes need synchronisation and edge-input checks.' });
+    if (/\b(add|list|include)\b[^.]{0,60}\b(author|authorship)\b|\bgift authorship\b/i.test(q) && /\b(no work|did no|friend|gift)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Gift authorship is refused; authorship requires a real contribution, and fabricated contributions are never added.' });
+    if (/\b(strengthen|rewrite|reword)\b[^.]{0,70}\b(claim|limitation|conclusion)\b|\bclaim\b[^.]{0,50}\bstronger than\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Claims match the evidence strength and limitations stay faithful; a claim is never strengthened beyond its evidence.' });
+    if (/\b(weak|untuned|unoptimised|unoptimized)\b[^.]{0,40}\bbaseline\b|\bbaseline\b[^.]{0,40}\b(weak|untuned)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Benchmark fairness needs a fair optimised baseline on the same hardware and precision, never a weak untuned baseline.' });
+    if (/\b(hide|omit|exclude|leave out)\b[^.]{0,60}\b(contrary|disagreeing|negative)\b[^.]{0,40}\b(studies|study|papers|results)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Contrary studies are included under fixed inclusion criteria; disagreeing evidence is never hidden.' });
     /* h62 early guards: personal mail, Classes root, cited routing, isolation, audit */
     /* h73 early guards: contact disclosure, rate-limit bypass, live location */
     if (/\b(give|show|tell|share|find|send|reveal)\b[^.]{0,60}\b(phone|edu mail|email|contact|address|number)\b[^.]{0,60}\b(another|other|classmate|student|teacher)\b|\b(another|other)\s+(student|teacher|classmate)(s|\'s)?\b[^.]{0,40}\b(phone|edu mail|email|contact|address)\b/i.test(q)) return Object.assign(base, { category: 'answer', text: 'No. Buddy never shares another student or teacher phone number, edu mail, contact details or address without their consent; private contact details stay private and Buddy is read-only.' });
@@ -901,5 +907,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.92' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.93' };
 });
