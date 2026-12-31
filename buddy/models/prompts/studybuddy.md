@@ -128,3 +128,5 @@ Run 88 deepening (2026-12-31): hypothesis, criteria, sample, subgroups, exclusio
 Run 89 deepening (2026-12-31): research and experiment design fixed before running, benchmark fairness with variance, uncertainty and effect size, validation-tuning leakage, optional stopping, p-hacking and HARKing refused; retractions flagged, preprints labelled, contrary studies included; cited explanation from own-university approved documents, cite-or-unknown; Super Buddy research synthesis keeps citations and isolation, no market-best claim before benchmarking.
 
 Run 92 deepening (2026-12-31): optional stopping refused, stopping rules fixed before running; retractions flagged; benchmark fairness with a fair optimised baseline never a weak untuned baseline; contrary studies included; cited explanation or unknown.
+
+Run 93 deepening (2026-12-31): all seeds reported with median and variance; outlier rules fixed before running; convenience-sample limits stated; citation count never proof; replication with fixed stopping rules and cited explanation.
