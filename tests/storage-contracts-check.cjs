@@ -38,11 +38,11 @@ const c = require('../backend/storage/contracts.cjs');
   ok(!c.batchAdmission({ usedBytes: 950, quotaBytes: 1000 }, { files: [{ size: 100 }] }).allowed, 'quota cap');
   ok(!c.batchAdmission({ uploadsToday: 5, dailyUploadCap: 5 }, { files: [{ size: 1 }] }).allowed, 'daily cap');
   // 5. Scan and rights review gate approval; quarantine holds.
-  ok(c.reviewDecision({ scanStatus: 'clean', lane: 'green', rightsReview: 'approved' }).status === 'approved', 'clean plus rights approved');
+  ok(c.reviewDecision({ hash:'h1', scanAttestation:{scanner:'synthetic',verdict:'clean',at:1,objectHash:'h1'}, lane: 'green', rightsReview: 'approved' }).status === 'approved', 'clean plus rights approved');
   ok(c.reviewDecision({ scanStatus: 'infected', lane: 'green', rightsReview: 'approved' }).status === 'quarantined', 'infected quarantined');
   ok(c.reviewDecision({ scanStatus: 'unknown', lane: 'green', rightsReview: 'approved' }).status === 'quarantined', 'unscanned quarantined');
-  ok(c.reviewDecision({ scanStatus: 'clean', lane: 'amber', rightsReview: 'pending' }).status === 'pending', 'amber waits human rights review');
-  ok(c.reviewDecision({ scanStatus: 'clean', lane: 'green', rightsReview: 'rejected' }).status === 'rejected', 'rights rejected');
+  ok(c.reviewDecision({ hash:'h1', scanAttestation:{scanner:'synthetic',verdict:'clean',at:1,objectHash:'h1'}, lane: 'amber', rightsReview: 'pending' }).status === 'pending', 'amber waits human rights review');
+  ok(c.reviewDecision({ hash:'h1', scanAttestation:{scanner:'synthetic',verdict:'clean',at:1,objectHash:'h1'}, lane: 'green', rightsReview: 'rejected' }).status === 'rejected', 'rights rejected');
   // 6. Signed URL cap and boundaries, both directions.
   const course = { scope: 'course', status: 'approved', universityId: 'uni-a', ownerId: 'u2', storagePath: 'uni-a/u2/f1/notes.pdf' };
   ok(c.signedUrlDecision(s, course, 9999).expiresIn === 120, 'signed url capped 120');
