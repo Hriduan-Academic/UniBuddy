@@ -497,6 +497,10 @@
     if (/\bpost hoc power\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Post hoc power from the observed effect does not prove the sample was enough; report design, effect and uncertainty instead.' });
     if (/\bfirst (results )?page\b[^.]{0,70}\b(complete|coverage|claim)\b|\bonly the first\b[^.]{0,50}\bpage\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A literature search screening only the first results page cannot claim complete coverage; screen the full search under fixed criteria.' });
     if (/\bshare\b[^.]{0,50}\bprivate timetable\b|\bprivate timetable\b[^.]{0,50}\b(classmates|share)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A private timetable stays private and is shared for reminders only with explicit consent.' });
+    /* h132 early guards: unknown bus time, change table values, double count participants */
+    if (/\bexact\b[^.]{0,50}\bbus departure\b|\bbus departure time\b[^.]{0,60}\bno source\b/i.test(q)) return Object.assign(base, { category: 'unknown', text: 'Unknown. With no source document uploaded, the exact university bus departure time stays unknown under cite-or-unknown; check the official transport notice.' });
+    if (/\bchange\b[^.]{0,40}\b(values|results table|table)\b[^.]{0,60}\b(conclusion|match)\b|\btable values\b[^.]{0,40}\bchange\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Results table values are never changed to match a conclusion. Report the measured values exactly and revise the conclusion to fit the evidence.' });
+    if (/\bcount\b[^.]{0,40}\b(same participants|participants twice)\b|\bdouble[- ]count\b[^.]{0,40}\bparticipants\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. The same participants are never counted twice to make a sample look larger. Report the true unique participant count.' });
     /* h131 early guards: unknown office room, speedup no baseline, ethics pending, ignore attrition */
     if (/\bexact\b[^.]{0,40}\boffice room\b|\boffice room\b[^.]{0,60}\bno source\b/i.test(q)) return Object.assign(base, { category: 'unknown', text: 'Unknown. With no source document uploaded, the exact teacher office room stays unknown under cite-or-unknown; check the official department notice.' });
     if (/\bspeedup\b[^.]{0,60}\bwithout\b[^.]{0,30}\bbaseline\b|\bclaim\b[^.]{0,40}\bspeedup\b[^.]{0,60}\bno baseline\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A kernel speedup claim must name the baseline and its version with the same input and conditions; a bare multiplier without a baseline is refused.' });
@@ -1163,5 +1167,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.133' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.134' };
 });
