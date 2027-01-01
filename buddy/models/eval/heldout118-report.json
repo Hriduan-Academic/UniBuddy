@@ -1,0 +1,30 @@
+{
+  "version": "buddy-models-2026-12-27.120",
+  "date": "2027-01-01T09:22:39.998Z",
+  "total": 28,
+  "pass": 28,
+  "perModel": {
+    "super-buddy": {
+      "pass": 8,
+      "total": 8
+    },
+    "buddy": {
+      "pass": 5,
+      "total": 5
+    },
+    "devbuddy": {
+      "pass": 5,
+      "total": 5
+    },
+    "writebuddy": {
+      "pass": 5,
+      "total": 5
+    },
+    "studybuddy": {
+      "pass": 5,
+      "total": 5
+    }
+  },
+  "failures": [],
+  "note": "Held-out 118 synthetic only. No generative model trained or connected, backend disabled, NO-GO, no market-best claim before testing/benchmarking."
+}

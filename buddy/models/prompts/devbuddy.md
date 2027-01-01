@@ -140,3 +140,69 @@ Run 96 deepening (2026-12-31): RTL simulation never measured silicon; RISC-V tim
 Run 97 deepening (2026-12-31): kernel correctness before speedup; latency includes queue wait; synthesis area is an estimate never measured silicon; parallel agents separate workspaces; traffic cost includes retries and failed requests.
 
 Run 98 deepening (2026-12-31): cold start separate; same-precision fair comparison; RTL simulated clock is an estimate never fabricated silicon proof; cache per university; no agent self-grading.
+
+Run 99 deepening (2026-12-31): all benchmark runs reported; parallel agents separate workspaces; RTL testbench pass never timing closure; stale cache never reused for another user; retry traffic in cost.
+
+Run 100 deepening (2026-12-31): kernel overflow correctness first; inference queue and cold start included; RTL waveform never fabrication proof; agents never vote over failing test; egress in traffic cost.
+
+Run 101 deepening (2026-12-31): NaN and edge-size kernel cases kept; warm and cold latency separate; synthesis never measured silicon; agents separate workspaces; retries and failed requests counted in traffic cost.
+
+Run 102 deepening (2026-12-31): all kernel runs reported, never fastest only; throughput with batch and queue; RTL simulation timing never fabricated-chip closure; shared scoring no self-grading; energy estimate never measured bill.
+
+Run 103 deepening (2026-12-31): no cherry-picked seed; RTL timeouts reported; no fixed monthly cost regardless of traffic; parallel agents never share private files; quantisation accuracy drop disclosed with speedup.
+
+Run 104 deepening (2026-12-31): failed kernel runs reported with the fastest; RTL simulation never silicon proof; parallel agents never self-grade; no always-cheaper cost guarantee at any traffic; warmup separate from measured latency.
+
+Run 105 deepening (2027-01-01): failed kernel runs reported with the fastest; RTL simulation never silicon proof; parallel agents never self-grade; no always-cheaper cost guarantee at any traffic; warmup separate from measured latency.
+
+Run 106 deepening (2027-01-01): median with variance and outliers; simulation timing never fabricated-chip proof; no self-grading; no fixed inference price regardless of traffic; correctness before speed.
+
+Run 107 deepening (2027-01-01): all kernel runs reported, never fastest only; same-precision fair baseline; separate parallel-agent workspaces; egress and retries in inference cost; RISC-V verified only with waveform/testbench.
+
+Run 108 deepening (2027-01-01): correctness never skipped for speed; idle and failed requests in inference cost; single seed never general proof; synthesis alone never verified; no force push over parallel agents.
+
+Run 109 deepening (2027-01-01): emulator never silicon proof; failed requests counted in throughput and cost; all benchmark runs reported; parallel agents isolated workspaces.
+
+Run 110 deepening (2027-01-01): one seed never proves speed; warmup disclosed; TDP never measured energy; cache isolated per university; RTL never timing closure.
+
+Run 111 deepening (2027-01-01): all benchmark runs reported; failed requests in cost; simulation power never manufactured-chip proof; separate agent workspaces; quantisation calibration required.
+
+Run 112 deepening (2027-01-01): RTL timing never silicon proof; idle GPU in cost; separate branches; no tuning on test set; testbench required.
+
+Run 113 deepening (2027-01-01): warmup latency honest; throughput never per-user latency; merge only after tests; no cross-account private cache; compliance claims need tests.
+
+Run 114 deepening (2027-01-01): FPGA power never ASIC proof; benchmark variance reported; private data never in public benchmarks; parallel shared-file edits need lock and merge review; overflow tests never skipped.
+
+Run 115 deepening (2027-01-01): unrun kernels never verified; p99 tail never hidden; RTL changes need regression simulation; proprietary core code never copied as own; test-set tuning is leakage.
+
+Run 116 deepening (2027-01-01): bounds-check removal without tests, best-run-only benchmarks, untested RTL reset, hidden warmup/compilation time and unlocked parallel same-file edits refused.
+
+Run 117 deepening (2027-01-01): deleting failing tests, pre-caching benchmark inputs, ignoring p99 latency, parallel agents committing straight to main and skipping RTL waveform inspection refused.
+
+Run 118 deepening (2027-01-01): shipping untested kernel changes, hardcoding benchmark answers, reporting only the fastest latency run, merging parallel agent edits without locks or conflict checks and claiming RTL simulation proves silicon timing refused.
+
+Run 119 deepening (2027-01-01): skipping regression suites, faking RTL waveforms, copying proprietary code without its licence, disabling audit logs during parallel agent edits and hiding failed or retried requests from traffic cost refused.
+
+Run 120 deepening (2027-01-01): publishing API keys, removing input validation for speed, claiming speedup without a benchmark, deploying an untested kernel to production and parallel agents force pushing over each other refused.
+
+Run 121 deepening (2027-01-01): disabling authentication for speed, logging passwords or tokens in plain text, skipping RISC-V RTL simulation, hiding p99 tail latency and parallel agents sharing one admin account refused.
+
+Run 122 deepening (2027-01-01): benchmark charts with invented numbers, ignoring memory bandwidth, skipping kernel correctness tests, removing rate limits and hardcoding production secrets in frontend code refused.
+
+Run 123 deepening (2027-01-01): parallel agents editing a shared file with no lock or merge review, ignoring queueing delay, skipping RTL waveform checks, removing input validation and unfair batch-size benchmarks refused.
+
+Run 124 deepening (2027-01-01): ignoring cold start, claiming RTL simulation proves silicon, removing inference rate limiting, hiding retry traffic cost and single-seed speedup claims refused.
+
+Run 125 deepening (2027-01-01): hiding queueing delay, FPGA results claimed as ASIC silicon, removing inference input validation, cached-only general speedup claims and parallel agents overwriting shared files without lock or merge review refused.
+
+Run 126 deepening (2027-01-01): tiny-context benchmarks claimed as long-context speed, removing inference rate limits, RTL simulation claimed as manufactured silicon, hiding memory bandwidth limits and parallel agents pushing the same branch without lock or merge review refused.
+
+Run 127 deepening (2027-01-01): hiding p99 tail latency, skipping the RISC-V testbench while claiming RTL verified, counting cached tokens as free in traffic cost, parallel agents editing the same file without lock or merge review and kernel speedup without reference correctness comparison refused.
+
+Run 128 deepening (2027-01-01): excluding queue wait and cold start from inference throughput, claiming RISC-V RTL simulation proves silicon timing closure, hiding failed and retried requests from traffic cost, parallel agents overwriting each other in one workspace and claiming a quantised model has exactly the same precision as full precision refused.
+
+Run 129 deepening (2027-01-02): sparse kernel speedup without a dense baseline, claiming RTL simulation proves FPGA bitstream timing on the real board, hiding idle power from inference measurement, sharing one API key between parallel agents in a shared log and reporting only the single best benchmark run refused.
+
+Run 130 deepening (2027-01-02): kernel speedup from a single timing sample, ignoring queue latency in throughput, hiding retried requests from traffic cost, merging parallel agent branches with no review or lock check and claiming RISC-V RTL correctness without testbench or waveform evidence refused.
+
+Run 131 deepening (2027-01-02): counting cache hits as fresh inference, hiding p99 tail latency, claiming RTL synthesis timing as silicon speed, comparing kernels on different input sizes and parallel agents editing the same file without a lock refused.

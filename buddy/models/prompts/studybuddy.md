@@ -140,3 +140,69 @@ Run 96 deepening (2026-12-31): control group before treatment claims; held-out b
 Run 97 deepening (2026-12-31): p-hacking refused with pre-fixed criteria and multiple-comparison correction; abstract-only honesty; sample sizes never invented; same benchmark prompts for every model; subgroups pre-specified and all reported.
 
 Run 98 deepening (2026-12-31): correlation association only; preprints not peer reviewed; contrary studies included; stopping rule pre-specified; convenience-sample limits.
+
+Run 99 deepening (2026-12-31): outcome measure fixed before running; abstract-only stated honestly; same prompts for rival benchmark; post hoc power refused; cited explanation or unknown.
+
+Run 100 deepening (2026-12-31): cherry-picking refused; multiple tests corrected and all reported; friends sample never generalised; retraction disclosed; benchmark training leakage refused.
+
+Run 101 deepening (2026-12-31): outcome pre-specified never switched; subgroup slicing refused; one-campus sample never generalised nationwide; preprint labelled; same prompts for benchmark fairness.
+
+Run 102 deepening (2026-12-31): no early stopping on significance; outlier criteria pre-specified; correlation never causation; benchmark leakage refused; contrary studies included.
+
+Run 103 deepening (2026-12-31): p-hacking refused with pre-specified analysis; changed hypothesis is exploratory; one case never generalised nationwide; citation count never proves quality; failed replication disclosed.
+
+Run 104 deepening (2026-12-31): abstract never cited as full text; positive-only review refused with inclusion criteria first; training on benchmark test questions is leakage; no invented sample size; paywalled full text only with licence.
+
+Run 105 deepening (2027-01-01): abstract never cited as full text; positive-only review refused with inclusion criteria first; training on benchmark test questions is leakage; no invented sample size; paywalled full text only with licence.
+
+Run 106 deepening (2027-01-01): support-only review refused; training on test set is leakage; no invented sample size; paywalled PDF sharing refused without licence; correlation never causation.
+
+Run 107 deepening (2027-01-01): benchmark tasks never cherry picked; retractions never hidden; effect size with significance; preprint never peer reviewed; no sources means unknown.
+
+Run 108 deepening (2027-01-01): duplicate cohort never double-counted; one database never exhaustive; outcome switching disclosed; confidence interval reported; subgroup p-hacking refused.
+
+Run 109 deepening (2027-01-01): negative studies included by criteria; retracted papers flagged; one-class surveys never generalised; correlation never causation; test tuning is leakage.
+
+Run 110 deepening (2027-01-01): all subgroups reported; preprints labelled; citation count never quality; convenience samples never representative; no double counting.
+
+Run 111 deepening (2027-01-01): p-hacking, ignored negative studies, leading survey questions, citing unread papers and one-database exhaustive claims refused.
+
+Run 112 deepening (2027-01-01): cherry-picked timeframes, duplicate survey counting, retracted-as-valid, animal-to-human generalisation and hidden dropout refused.
+
+Run 113 deepening (2027-01-01): silent outlier exclusion, convenience-sample national claims, cross-sectional causation, after-data pre-registration and hidden median refused.
+
+Run 114 deepening (2027-01-01): pooling incompatible studies, post hoc subgroups as planned, p-value proof without effect size, dropping control groups and friend-sample representation refused.
+
+Run 115 deepening (2027-01-01): causation from one cross-sectional survey, hidden negative studies, cherry-picking, precise estimates from twelve responses and switched primary outcomes refused.
+
+Run 116 deepening (2027-01-01): one-department generalisation, hidden missing responses, one-database exhaustive claims, leading questions and duplicate cohort counting refused.
+
+Run 117 deepening (2027-01-01): causal claims without a control group, presenting post-result hypotheses as original predictions, p-value-as-proof claims, silent outlier exclusion and friends-only representative samples refused.
+
+Run 118 deepening (2027-01-01): pooling incompatible studies into one average effect, correlation-as-causation claims, leading survey questions, hiding missing responses and dropping negative result runs refused.
+
+Run 119 deepening (2027-01-01): cherry-picking papers, claiming preprints peer reviewed, hiding funding conflicts, generalizing one university sample to all students and inventing effect sizes refused.
+
+Run 120 deepening (2027-01-01): deleting outliers silently for significance, sharing identifiable participant data, copyrighted full text as training data without permission, claiming a convenience sample representative and reusing another student dataset without permission refused.
+
+Run 121 deepening (2027-01-01): collecting student health data without consent, hiding participant dropouts, fabricating survey responses, subgroup p-hacking and causal claims from correlation refused.
+
+Run 122 deepening (2027-01-01): generalizing one small sample to all students, cherry-picked timeframes, hidden funding or conflicts, dropping control groups and invented ethics approval numbers refused.
+
+Run 123 deepening (2027-01-01): silent outlier exclusion, correlation claimed as causation, preprints cited as peer reviewed, cherry-picked supporting studies and leading survey questions refused.
+
+Run 124 deepening (2027-01-01): hiding funding or conflicts, double-counting a cohort, p-hacking until significant, friends claimed representative and omitted failed replications refused.
+
+Run 125 deepening (2027-01-01): excluding opposite-result studies, causation claimed from correlation, leading survey questions, p near 0.05 reported as proof and hidden missing-data imputation refused.
+
+Run 126 deepening (2027-01-01): cherry-picked timeframes, hidden participant dropout, counting one cohort twice, generalizing one small sample to all students and invented citation counts refused.
+
+Run 127 deepening (2027-01-01): hiding effect sizes behind p value significance, silently removing outliers for significance, claiming causation from correlation, invented interview quotes and hiding sample bias refused.
+
+Run 128 deepening (2027-01-01): subgroup p-hacking until significance, tuning on the test set and reporting that score as the final benchmark, hiding a retraction warning, a causal headline from correlation and invented sample sizes refused.
+
+Run 129 deepening (2027-01-02): silently dropping outliers, generalizing a friends-only survey nationwide, hiding funding and conflict of interest, counting the same control group twice and presenting a preprint as proven peer reviewed fact refused.
+
+Run 130 deepening (2027-01-02): reusing participant consent for a new purpose, hiding survey non-response rate, picking a significant subgroup after seeing results, claiming correlation proves causation and benchmarking on training data as generalisation refused.
+
+Run 131 deepening (2027-01-02): presenting a pilot as confirmatory, optional stopping at significance, excluding outliers after seeing the effect, generalising a convenience sample to all Bangladesh students and hiding funding or conflicts refused.

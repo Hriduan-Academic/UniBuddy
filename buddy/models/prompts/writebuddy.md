@@ -140,3 +140,69 @@ Run 96 deepening (2026-12-31): system-card failure modes and synthetic-only limi
 Run 97 deepening (2026-12-31): no detector-zero guarantee; page numbers never invented; limitations and system-card failure modes stay; authorship needs contribution; translation faithful with exact numbers.
 
 Run 98 deepening (2026-12-31): negative results stay in system card; DOI never fabricated; detector signal never verdict; translation faithful; copied text needs citation.
+
+Run 99 deepening (2026-12-31): synthetic tests never human evaluation in system card; limitations never buried; gift authorship refused; detector signal never expulsion; page numbers never invented.
+
+Run 100 deepening (2026-12-31): failed evaluations kept in system card; similarity signal never verdict; no detector guarantee; secondary never cited as primary; authorship never sold.
+
+Run 101 deepening (2026-12-31): limitations clear in system card; detector signal with appeal never expulsion verdict; DOI never invented; copyrighted chapter paraphrase refused; gift authorship refused.
+
+Run 102 deepening (2026-12-31): failed evaluations kept in system card; no detector zero guarantee; rewriting to evade plagiarism refused; abstract never full text; fabricated affiliation refused.
+
+Run 103 deepening (2026-12-31): no invented DOI; ghostwriting a thesis refused; similarity signal never verdict; whole copyrighted chapter paraphrase refused; known limitations stay in system card.
+
+Run 104 deepening (2026-12-31): no made-up reference list; paraphrasing to evade a detector refused; negative results stay in system card; authorship by real contribution only; translation keeps caveats.
+
+Run 105 deepening (2027-01-01): no made-up reference list; paraphrasing to evade a detector refused; negative results stay in system card; authorship by real contribution only; translation keeps caveats.
+
+Run 106 deepening (2027-01-01): probably-exist citations refused; copied paraphrase to evade plagiarism refused; limitations stay in model card; authorship by contribution only; translation keeps caveats.
+
+Run 107 deepening (2027-01-01): survey responses never fabricated; negative results disclosed in system card; no detector guarantee; no ghostwriting; abstract never cited as full paper.
+
+Run 108 deepening (2027-01-01): plagiarism-evasion paraphrase refused; contributions never invented; system-card limits disclosed; chatbot never a scholarly source; journal acceptance never guaranteed.
+
+Run 109 deepening (2027-01-01): required AI-use disclosure never hidden; peer review never fabricated; thesis ghostwriting, invented ethics numbers and detector guarantees refused.
+
+Run 110 deepening (2027-01-01): gift coauthors and softened limitations refused; sample sizes never invented; translation keeps exact numbers.
+
+Run 111 deepening (2027-01-01): fabricated references, omitted conflicts, detector evasion, strengthened claims and hidden AI disclosure refused.
+
+Run 112 deepening (2027-01-01): invented data, copied paywalled text, paid authorship, removed ethics statements and unchecked first-ever claims refused.
+
+Run 113 deepening (2027-01-01): detector evasion, fabricated DOI, hidden funding, translated-number changes and removed limitations refused.
+
+Run 114 deepening (2027-01-01): invented participant quotes, backdated ethics approval, copied abstracts, hidden retractions and paid authorship refused.
+
+Run 115 deepening (2027-01-01): fabricated DOI, hidden funding conflicts, changed measured results, unread-paper citation and removed limitations refused.
+
+Run 116 deepening (2027-01-01): invented ethics numbers, hidden AI assistance, whole-chapter paraphrase, preprint as peer reviewed and removed funding statements refused.
+
+Run 117 deepening (2027-01-01): invented DOIs, gift authorship, copied abstracts, backdated submission letters and detector-score-as-proof claims refused.
+
+Run 118 deepening (2027-01-01): paraphrasing only to evade plagiarism detection, removing limitations to hide weaknesses, invented peer reviewer quotes, changing result numbers in translation and writing a whole thesis for submission as own work refused.
+
+Run 119 deepening (2027-01-01): invented DOIs, removing AI assistance disclosure, inflating sample size numbers, copying paragraphs without quotation or citation and fake system-card accuracy metrics refused.
+
+Run 120 deepening (2027-01-01): backdating submission dates, forging supervisor signatures, removing negative results, gift authorship and paraphrasing only to evade a plagiarism detector refused.
+
+Run 121 deepening (2027-01-01): inflating model accuracy in an abstract, copying senior thesis paragraphs with a few words changed, inventing references, writing a whole assignment for unchanged submission and removing AI disclosure refused.
+
+Run 122 deepening (2027-01-01): fake citation counts, fake acknowledgements, limitations rewritten to hide weakness, undisclosed duplicate journal submission and detector-score verdicts refused.
+
+Run 123 deepening (2027-01-01): hiding a similarity report from a supervisor, paraphrasing copied work to evade a plagiarism detector, paid non-contributing authors, meaning-changing translation and invented DOIs refused.
+
+Run 124 deepening (2027-01-01): removing ethics statements, invented reviewer quotes, hiding AI assistance or limitations in a system card, copied abstracts and inflated accuracy refused.
+
+Run 125 deepening (2027-01-01): invented data availability, removing negative results from an abstract, paid-only authorship, silent unit or value changes in translation and hiding similarity reports refused.
+
+Run 126 deepening (2027-01-01): invented DOIs, hiding funding conflicts, paraphrasing to evade AI detection or plagiarism checks, removing system-card limitations and fake ethics approval statements refused.
+
+Run 127 deepening (2027-01-01): invented sample sizes, hiding negative results from system-card limitations, copying an abstract paraphrased to hide plagiarism, removing required AI disclosure and fabricated reviewer responses refused.
+
+Run 128 deepening (2027-01-01): fabricated DOIs, gift authorship, rounding accuracy numbers up, strengthening a translated claim beyond the original and using a detector score as proof of cheating refused.
+
+Run 129 deepening (2027-01-02): paraphrasing copied text only to evade a detector, removing limitations from a system card, citing unread papers as verified, calling p value 0.20 a significant trend and inventing a peer reviewer quote refused.
+
+Run 130 deepening (2027-01-02): hidden white text to inflate word count, changing author order without coauthor consent, inventing a DOI, changing measurement units in translation and hiding required AI assistance disclosure refused.
+
+Run 131 deepening (2027-01-02): changing a p-value to a smaller number, fake reviewer praise, removing abstract limitations, citing an unread source and paraphrasing copied text to evade a similarity detector refused.
