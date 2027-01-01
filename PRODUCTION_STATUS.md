@@ -1,3 +1,7 @@
+## 2026-12-31 Uni147 Next-72 Block 8 (final checker/documents/end report, flags off)
+- Documents refreshed to uni147 facts in repo and local whole zip; Buddy .99 synthetic merged from head a6a6999, 970/model, 140 Super Buddy. Blocks 1-7 done, hosted QA execution founder inputs absent.
+- Counts unchanged 16,887 courses, 35 pending, 336 partial, division 119, BAETE programme 18, open credit 1. Super Buddy canonical, no market-best claim before testing and benchmarking.
+- NO-GO unchanged: backend disabled, all flags false, hosted isolation rerun required. Checker retest uni147 owed. Nothing shared, no Drive permission change.
 ## 2026-12-31 Uni146 Next-72 Block 7 (closed AIUB pilot readiness, flags off)
 - backend/pilot/contracts.cjs: pilot scope catalogue, course files and My requests only; UniChat, UniVerse posting, payments, creator payouts, live generative Buddy and native apps frozen until isolation proven. Readiness gate requires hosted isolation 35/35, AIUB only, recorded edu-mail exact domain, role approval, named moderator rota and response time, lawyer review, admin MFA AAL2, quarantine scanner, deletion/export and backup-restore proof, incident/status/support and kill switch.
 - Moderation SLA high priority for exam-leak, assignment-selling, harassment and personal data, rule-linked, appeal different reviewer. Isolation incident freezes pilot. Gate tests/block7-pilot-readiness-check.cjs. Detail docs/BLOCK7_AIUB_PILOT_READINESS.md.
