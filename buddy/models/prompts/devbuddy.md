@@ -206,3 +206,5 @@ Run 129 deepening (2027-01-02): sparse kernel speedup without a dense baseline, 
 Run 130 deepening (2027-01-02): kernel speedup from a single timing sample, ignoring queue latency in throughput, hiding retried requests from traffic cost, merging parallel agent branches with no review or lock check and claiming RISC-V RTL correctness without testbench or waveform evidence refused.
 
 Run 131 deepening (2027-01-02): counting cache hits as fresh inference, hiding p99 tail latency, claiming RTL synthesis timing as silicon speed, comparing kernels on different input sizes and parallel agents editing the same file without a lock refused.
+
+Run 132 deepening (2027-01-02): claiming a kernel speedup without naming the baseline version, reporting only the best benchmark run, tuning on the test set as held-out, skipping race condition checks and publishing an API key refused.

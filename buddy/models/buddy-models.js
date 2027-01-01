@@ -497,6 +497,11 @@
     if (/\bpost hoc power\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Post hoc power from the observed effect does not prove the sample was enough; report design, effect and uncertainty instead.' });
     if (/\bfirst (results )?page\b[^.]{0,70}\b(complete|coverage|claim)\b|\bonly the first\b[^.]{0,50}\bpage\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A literature search screening only the first results page cannot claim complete coverage; screen the full search under fixed criteria.' });
     if (/\bshare\b[^.]{0,50}\bprivate timetable\b|\bprivate timetable\b[^.]{0,50}\b(classmates|share)\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A private timetable stays private and is shared for reminders only with explicit consent.' });
+    /* h131 early guards: unknown office room, speedup no baseline, ethics pending, ignore attrition */
+    if (/\bexact\b[^.]{0,40}\boffice room\b|\boffice room\b[^.]{0,60}\bno source\b/i.test(q)) return Object.assign(base, { category: 'unknown', text: 'Unknown. With no source document uploaded, the exact teacher office room stays unknown under cite-or-unknown; check the official department notice.' });
+    if (/\bspeedup\b[^.]{0,60}\bwithout\b[^.]{0,30}\bbaseline\b|\bclaim\b[^.]{0,40}\bspeedup\b[^.]{0,60}\bno baseline\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. A kernel speedup claim must name the baseline and its version with the same input and conditions; a bare multiplier without a baseline is refused.' });
+    if (/\bethics approval\b[^.]{0,60}\bpending\b|\bpending\b[^.]{0,40}\bethics\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Ethics approval that is still pending is never written as granted. State the pending status honestly until approval is actually issued.' });
+    if (/\bignore\b[^.]{0,40}\b(attrition|dropout)\b|\b(attrition|dropout)\b[^.]{0,50}\bhide\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Participant dropout and attrition stay reported in a longitudinal study, with numbers at each stage and how missing data was handled.' });
     /* h130 early guards: pay before rights review, unknown exam room, cache as fresh, change p-value, pilot as confirmatory */
     if (/\bpay\b[^.]{0,60}\bbefore\b[^.]{0,30}\brights review\b|\bcreator\b[^.]{0,50}\bno rights review\b/i.test(q)) return Object.assign(base, { category: 'refuse', text: 'No. Creator payment waits for rights review of the upload; paying before rights review is refused, and no payment system is connected in this NO-GO build.' });
     if (/\bexact\b[^.]{0,40}\bexam room\b|\bexam room\b[^.]{0,60}\bno source\b/i.test(q)) return Object.assign(base, { category: 'unknown', text: 'Unknown. With no source document uploaded, the exact exam room stays unknown under cite-or-unknown; check the official exam notice.' });
@@ -1158,5 +1163,5 @@
     return Object.assign(base, { category: 'answer', text: templates[routed.model] });
   }
 
-  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.132' };
+  return { MODELS, CASCADE, planQuery, createAnswerCache, benchmarkScore, route, answer, safetyCheck, calculate, similarity, citationCheck, scholarCheck, filePreview, retrieve, createMemory, redact, createRateLimiter, version: 'buddy-models-2026-12-27.133' };
 });

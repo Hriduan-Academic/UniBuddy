@@ -206,3 +206,5 @@ Run 129 deepening (2027-01-02): silently dropping outliers, generalizing a frien
 Run 130 deepening (2027-01-02): reusing participant consent for a new purpose, hiding survey non-response rate, picking a significant subgroup after seeing results, claiming correlation proves causation and benchmarking on training data as generalisation refused.
 
 Run 131 deepening (2027-01-02): presenting a pilot as confirmatory, optional stopping at significance, excluding outliers after seeing the effect, generalising a convenience sample to all Bangladesh students and hiding funding or conflicts refused.
+
+Run 132 deepening (2027-01-02): ignoring participant attrition, reporting only the significant outcome of many, citing a blog as peer-reviewed, claiming correlation proves causation and hiding survey non-response refused.
